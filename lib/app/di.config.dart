@@ -115,6 +115,7 @@ import '../presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart
     as _i661;
 import '../presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart'
     as _i637;
+import '../presentation/assistant/ux/comparison_fetcher.dart' as _i78;
 import '../presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart'
     as _i705;
 import '../presentation/customers/contact_form_cubit/contact_form_cubit.dart'
@@ -299,6 +300,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i673.GetProfileUsecase>(
       () => _i673.GetProfileUsecase(gh<_i770.GetProfileRepository>()),
     );
+    gh.factory<_i745.GetNotificationsUseCase>(
+      () => _i745.GetNotificationsUseCase(gh<_i821.NotificationRepository>()),
+    );
     gh.factory<_i180.MarkAllNotificationsReadUseCase>(
       () => _i180.MarkAllNotificationsReadUseCase(
         gh<_i821.NotificationRepository>(),
@@ -310,9 +314,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i454.RunRemindersScanUseCase>(
       () => _i454.RunRemindersScanUseCase(gh<_i821.NotificationRepository>()),
-    );
-    gh.lazySingleton<_i745.GetNotificationsUseCase>(
-      () => _i745.GetNotificationsUseCase(gh<_i821.NotificationRepository>()),
     );
     gh.lazySingleton<_i533.AssistantRepository>(
       () => _i667.AssistantRepositoryImpl(
@@ -429,13 +430,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i182.InstallmentRepository>(),
       ),
     );
-    gh.factory<_i529.PayInstallmentUseCase>(
-      () => _i529.PayInstallmentUseCase(gh<_i182.InstallmentRepository>()),
-    );
-    gh.lazySingleton<_i200.GetInstallmentsHistoryUseCase>(
+    gh.factory<_i200.GetInstallmentsHistoryUseCase>(
       () => _i200.GetInstallmentsHistoryUseCase(
         gh<_i182.InstallmentRepository>(),
       ),
+    );
+    gh.factory<_i529.PayInstallmentUseCase>(
+      () => _i529.PayInstallmentUseCase(gh<_i182.InstallmentRepository>()),
     );
     gh.factory<_i298.RegisterCubit>(
       () => _i298.RegisterCubit(gh<_i224.RegisterUseCase>()),
@@ -449,20 +450,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1060.GetTransactionByIdUseCase>(
       () => _i1060.GetTransactionByIdUseCase(gh<_i132.TransactionRepository>()),
     );
-    gh.lazySingleton<_i474.GetListVoiceNotesUseCase>(
-      () => _i474.GetListVoiceNotesUseCase(gh<_i402.VoiceNoteRepository>()),
-    );
-    gh.lazySingleton<_i560.GetVoiceNotesSummaryUseCase>(
-      () => _i560.GetVoiceNotesSummaryUseCase(gh<_i402.VoiceNoteRepository>()),
-    );
     gh.factory<_i618.CreateVoiceNoteUseCase>(
       () => _i618.CreateVoiceNoteUseCase(gh<_i402.VoiceNoteRepository>()),
     );
     gh.factory<_i544.DeleteVoiceNoteUseCase>(
       () => _i544.DeleteVoiceNoteUseCase(gh<_i402.VoiceNoteRepository>()),
     );
+    gh.factory<_i474.GetListVoiceNotesUseCase>(
+      () => _i474.GetListVoiceNotesUseCase(gh<_i402.VoiceNoteRepository>()),
+    );
     gh.factory<_i131.GetVoiceNoteByIdUseCase>(
       () => _i131.GetVoiceNoteByIdUseCase(gh<_i402.VoiceNoteRepository>()),
+    );
+    gh.factory<_i560.GetVoiceNotesSummaryUseCase>(
+      () => _i560.GetVoiceNotesSummaryUseCase(gh<_i402.VoiceNoteRepository>()),
     );
     gh.factory<_i531.SendOtpCubit>(
       () => _i531.SendOtpCubit(gh<_i508.SendOtpUseCase>()),
@@ -543,7 +544,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i705.VerifyOtpCubit>(
       () => _i705.VerifyOtpCubit(gh<_i484.VerifyOtpUseCase>()),
     );
-    gh.lazySingleton<_i463.GetListTransactionsUseCase>(
+    gh.factory<_i463.GetListTransactionsUseCase>(
       () => _i463.GetListTransactionsUseCase(
         gh<_i92.GetListTransactionsRepository>(),
       ),
@@ -567,18 +568,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1070.DataRefreshManager>(),
       ),
     );
-    gh.factory<_i661.AssistantChatCubit>(
-      () => _i661.AssistantChatCubit(
-        gh<_i757.StartAssistantSessionUseCase>(),
-        gh<_i226.SendAssistantCommandUseCase>(),
-        gh<_i403.ConfirmAssistantActionUseCase>(),
-        gh<_i153.CancelAssistantActionUseCase>(),
-        gh<_i980.EndAssistantSessionUseCase>(),
-        gh<_i1070.DataRefreshManager>(),
-      ),
-    );
     gh.factory<_i955.GetListVoiceNotesCubit>(
       () => _i955.GetListVoiceNotesCubit(gh<_i474.GetListVoiceNotesUseCase>()),
+    );
+    gh.lazySingleton<_i78.ComparisonFetcher>(
+      () => _i78.ComparisonFetcher(
+        gh<_i273.DailyStatisticsUseCase>(),
+        gh<_i588.MonthlyStatisticsUseCase>(),
+      ),
     );
     gh.factory<_i995.LogoutCubit>(
       () => _i995.LogoutCubit(gh<_i235.LogoutUseCase>()),
@@ -602,6 +599,17 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i710.SelectUserTypeCubit>(
       () => _i710.SelectUserTypeCubit(gh<_i684.SelectUserTypeUseCase>()),
+    );
+    gh.factory<_i661.AssistantChatCubit>(
+      () => _i661.AssistantChatCubit(
+        gh<_i757.StartAssistantSessionUseCase>(),
+        gh<_i226.SendAssistantCommandUseCase>(),
+        gh<_i403.ConfirmAssistantActionUseCase>(),
+        gh<_i153.CancelAssistantActionUseCase>(),
+        gh<_i980.EndAssistantSessionUseCase>(),
+        gh<_i1070.DataRefreshManager>(),
+        gh<_i78.ComparisonFetcher>(),
+      ),
     );
     gh.factory<_i877.GetListTransactionCubit>(
       () => _i877.GetListTransactionCubit(

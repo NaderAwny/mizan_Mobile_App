@@ -38,12 +38,16 @@ class _RunRemindersSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
-      child: BlocConsumer<RunRemindersScanCubit, RunRemindersScanState>(
+      child: BlocListener<RunRemindersScanCubit, RunRemindersScanState>(
         listenWhen:
             (RunRemindersScanState previous, RunRemindersScanState current) =>
-                current.isSuccess && current.result != null,
+                previous.flowState != current.flowState ||
+                (current.isSuccess &&
+                    current.result != null &&
+                    (!previous.isSuccess || previous.result != current.result)),
         listener: (BuildContext context, RunRemindersScanState state) {
           if (state.isSuccess && state.result != null) {
+            FlowDialog.dismiss(context);
             final int count = state.result!.remindersProcessed;
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -60,30 +64,23 @@ class _RunRemindersSheet extends StatelessWidget {
             );
             onSuccess();
             Navigator.of(context).pop();
+            return;
           }
+          FlowDialog.handle(context, state.flowState);
         },
-        builder: (BuildContext context, RunRemindersScanState state) {
-          final Widget content = Container(
-            decoration: BoxDecoration(
-              color: ColorManager.surface,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
-            ),
-            padding: EdgeInsets.fromLTRB(
-              20.w,
-              0,
-              20.w,
-              MediaQuery.of(context).viewInsets.bottom + 24.h,
-            ),
-            child: const _SheetBody(),
-          );
-
-          return state.flowState?.getScreenWidget(
-                context,
-                content,
-                () => context.read<RunRemindersScanCubit>().run(),
-              ) ??
-              content;
-        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: ColorManager.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+          ),
+          padding: EdgeInsets.fromLTRB(
+            20.w,
+            0,
+            20.w,
+            MediaQuery.of(context).viewInsets.bottom + 24.h,
+          ),
+          child: const _SheetBody(),
+        ),
       ),
     );
   }

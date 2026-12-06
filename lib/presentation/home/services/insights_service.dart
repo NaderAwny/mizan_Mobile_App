@@ -33,9 +33,8 @@ class InsightsService {
   /// If data is insufficient, returns an empty list (never displays fake numbers).
   List<InsightItem> generateInsights(StatisticsPageModel? stats) {
     if (stats == null) return const <InsightItem>[];
-    final List<TransactionStatisticsModel> txns =
-        stats.transactions ?? const <TransactionStatisticsModel>[];
-    final int opCount = stats.operationsCount ?? txns.length;
+    final List<TransactionStatisticsModel> txns = stats.transactions;
+    final int opCount = stats.operationsCount;
     if (txns.isEmpty && opCount == 0) {
       return const <InsightItem>[];
     }
@@ -50,15 +49,17 @@ class InsightsService {
     final Map<String, double> customerSalesMap = <String, double>{};
 
     for (final TransactionStatisticsModel t in txns) {
-      final String opType = t.operationType?.toLowerCase() ?? '';
+      final String opType = t.operationType.toLowerCase();
       final bool isSale = opType.contains('sale') || opType.contains('بيع');
       final bool isPurchase =
           opType.contains('purchase') || opType.contains('شراء');
-      final double amt = (t.amount ?? 0).toDouble();
+      final double amt = t.amount.toDouble();
 
       // Check date
-      final DateTime? date =
-          DateTime.tryParse(t.operationDate ?? t.createdAt ?? '');
+      final String effectiveDate = t.operationDate.isNotEmpty
+          ? t.operationDate
+          : t.createdAt;
+      final DateTime? date = DateTime.tryParse(effectiveDate);
       if (date != null &&
           date.year == now.year &&
           date.month == now.month &&
@@ -73,9 +74,9 @@ class InsightsService {
 
       // Track customer
       if (isSale) {
-        final String name = (t.contactName?.isNotEmpty == true)
-            ? t.contactName!
-            : (t.partyName?.isNotEmpty == true ? t.partyName! : '');
+        final String name = t.contactName.isNotEmpty
+            ? t.contactName
+            : (t.partyName.isNotEmpty ? t.partyName : '');
         if (name.isNotEmpty && name != 'غير محدد') {
           customerSalesMap[name] = (customerSalesMap[name] ?? 0) + amt;
         }
@@ -113,8 +114,8 @@ class InsightsService {
     }
 
     // 3. Sales vs purchases insight
-    final double totalSales = (stats.totalSales ?? 0).toDouble();
-    final double totalPurchases = (stats.totalPurchases ?? 0).toDouble();
+    final double totalSales = stats.totalSales.toDouble();
+    final double totalPurchases = stats.totalPurchases.toDouble();
     if (totalSales > 0 && totalPurchases > 0) {
       final double ratio = (totalSales / (totalSales + totalPurchases)) * 100;
       if (ratio >= 60) {
@@ -154,8 +155,7 @@ class InsightsService {
   /// If data has fewer than 2 days or empty, returns empty list.
   List<double> calculateDailyCumulativeNet(StatisticsPageModel? stats) {
     if (stats == null) return const <double>[];
-    final List<TransactionStatisticsModel> txns =
-        stats.transactions ?? const <TransactionStatisticsModel>[];
+    final List<TransactionStatisticsModel> txns = stats.transactions;
     if (txns.isEmpty) return const <double>[];
 
     final DateTime now = DateTime.now();
@@ -172,15 +172,17 @@ class InsightsService {
     final Set<int> distinctDays = <int>{};
 
     for (final TransactionStatisticsModel t in txns) {
-      final DateTime? date =
-          DateTime.tryParse(t.operationDate ?? t.createdAt ?? '');
+      final String effectiveDate = t.operationDate.isNotEmpty
+          ? t.operationDate
+          : t.createdAt;
+      final DateTime? date = DateTime.tryParse(effectiveDate);
       if (date != null && date.year == now.year && date.month == now.month) {
         final int day = date.day;
         if (day >= 1 && day <= currentDay) {
           distinctDays.add(day);
-          final String opType = t.operationType?.toLowerCase() ?? '';
+          final String opType = t.operationType.toLowerCase();
           final bool isSale = opType.contains('sale') || opType.contains('بيع');
-          final double amt = (t.amount ?? 0).toDouble();
+          final double amt = t.amount.toDouble();
           dailyDelta[day] = (dailyDelta[day] ?? 0.0) + (isSale ? amt : -amt);
         }
       }

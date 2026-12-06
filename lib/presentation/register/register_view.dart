@@ -7,6 +7,7 @@ import 'package:mizan/app/di.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
 import 'package:mizan/presentation/register/cubit/register_cubit.dart';
 import 'package:mizan/presentation/register/cubit/register_state.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -44,23 +45,36 @@ class _RegisterScreenState extends State<_RegisterScreen>
   final TextEditingController _emailController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  late AnimationController _animController;
-  late Animation<double> _fadeAnim;
-  late Animation<Offset> _slideAnim;
+  late final AnimationController _animController;
+  late final Animation<double> _fadeAnim;
+  late final Animation<Offset> _slideAnim;
 
   @override
   void initState() {
     super.initState();
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 700),
+      duration: AppAnimation.screenEntranceSlow,
     );
-    _fadeAnim = CurvedAnimation(parent: _animController, curve: Curves.easeOut);
+    _fadeAnim = CurvedAnimation(
+      parent: _animController,
+      curve: AppAnimation.easeOut,
+    );
     _slideAnim = Tween<Offset>(
       begin: const Offset(0, 0.12),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
+    ).animate(
+      CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
+    );
     _animController.forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _animController.value = 1.0;
+    }
   }
 
   @override
@@ -74,45 +88,29 @@ class _RegisterScreenState extends State<_RegisterScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<RegisterCubit, RegisterState>(
+    return BlocListener<RegisterCubit, RegisterState>(
       listenWhen: (RegisterState prev, RegisterState curr) =>
-          curr.registerSuccess && !prev.registerSuccess,
+          prev.flowState != curr.flowState ||
+          (curr.registerSuccess && !prev.registerSuccess),
       listener: (BuildContext ctx, RegisterState state) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          // 1. Dismiss any open loading dialog safely
-          Navigator.of(ctx, rootNavigator: true).popUntil((
-            Route<dynamic> route,
-          ) {
-            return route is! PopupRoute;
+        if (state.registerSuccess) {
+          FlowDialog.dismiss(ctx);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!ctx.mounted) return;
+            ctx.read<RegisterCubit>().resetSuccess();
+            Navigator.of(ctx).pushNamed(
+              Routes.authVerificationRoute,
+              arguments: AuthVerificationArgs(
+                email: state.email,
+                isFromRegistration: true,
+              ),
+            );
           });
-
-          // 2. Reset success flag
-          ctx.read<RegisterCubit>().resetSuccess();
-
-          // 3. Navigate to AuthVerification screen, signalling Registration flow
-          //    so that on OTP success the user is routed to SelectUser, not Home.
-          Navigator.of(ctx).pushNamed(
-            Routes.authVerificationRoute,
-            arguments: AuthVerificationArgs(
-              email: state.email,
-              isFromRegistration: true,
-            ),
-          );
-        });
-      },
-      builder: (BuildContext ctx, RegisterState state) {
-        // Show loading/error overlay only when state is LoadingState or ErrorState
-        final FlowState? flowState = state.flowState;
-        if (flowState is LoadingState || flowState is ErrorState) {
-          final Widget? overlay = flowState!.getScreenWidget(
-            ctx,
-            _buildBody(ctx, state),
-            () => ctx.read<RegisterCubit>().register(),
-          );
-          if (overlay != null) return _withScaffold(overlay);
+          return;
         }
-        return _withScaffold(_buildBody(ctx, state));
+        FlowDialog.handle(ctx, state.flowState);
       },
+      child: _withScaffold(_buildBody(context)),
     );
   }
 
@@ -120,7 +118,7 @@ class _RegisterScreenState extends State<_RegisterScreen>
     return Scaffold(backgroundColor: ColorManager.background, body: body);
   }
 
-  Widget _buildBody(BuildContext context, RegisterState state) {
+  Widget _buildBody(BuildContext context) {
     return SafeArea(
       child: FadeTransition(
         opacity: _fadeAnim,
@@ -137,7 +135,7 @@ class _RegisterScreenState extends State<_RegisterScreen>
                   SizedBox(height: 24.h),
 
                   // ── Header ──────────────────────────────────────────────
-                  _HeaderSection(),
+                  const _HeaderSection(),
 
                   SizedBox(height: 32.h),
 
@@ -168,21 +166,28 @@ class _RegisterScreenState extends State<_RegisterScreen>
                   // ── First Name ────────────────────────────────────────────
                   _buildLabel('الاسم الأول'),
                   SizedBox(height: 6.h),
-                  _MizanTextField(
-                    controller: _firstNameController,
-                    hintText: 'مثال: Ahmed',
-                    keyboardType: TextInputType.name,
-                    textDirection: TextDirection.ltr,
-                    prefixIcon: IconAssets.user,
-                    showError:
-                        state.firstNameTouched && !state.isFirstNameValid,
-                    errorText: _firstNameHint(state),
-                    onChanged: (String val) {
-                      context.read<RegisterCubit>().touchFirstName();
-                      context.read<RegisterCubit>().setFirstName(val);
+                  BlocBuilder<RegisterCubit, RegisterState>(
+                    buildWhen: (RegisterState p, RegisterState c) =>
+                        p.firstNameTouched != c.firstNameTouched ||
+                        p.isFirstNameValid != c.isFirstNameValid,
+                    builder: (BuildContext ctx, RegisterState state) {
+                      return _MizanTextField(
+                        controller: _firstNameController,
+                        hintText: 'مثال: Ahmed',
+                        keyboardType: TextInputType.name,
+                        textDirection: TextDirection.ltr,
+                        prefixIcon: IconAssets.user,
+                        showError:
+                            state.firstNameTouched && !state.isFirstNameValid,
+                        errorText: _firstNameHint(state),
+                        onChanged: (String val) {
+                          ctx.read<RegisterCubit>().touchFirstName();
+                          ctx.read<RegisterCubit>().setFirstName(val);
+                        },
+                        showSuccess:
+                            state.firstNameTouched && state.isFirstNameValid,
+                      );
                     },
-                    showSuccess:
-                        state.firstNameTouched && state.isFirstNameValid,
                   ),
 
                   SizedBox(height: 16.h),
@@ -190,19 +195,28 @@ class _RegisterScreenState extends State<_RegisterScreen>
                   // ── Last Name ─────────────────────────────────────────────
                   _buildLabel('الاسم الأخير'),
                   SizedBox(height: 6.h),
-                  _MizanTextField(
-                    controller: _lastNameController,
-                    hintText: 'مثال: Mostafa',
-                    keyboardType: TextInputType.name,
-                    textDirection: TextDirection.ltr,
-                    prefixIcon: IconAssets.user,
-                    showError: state.lastNameTouched && !state.isLastNameValid,
-                    errorText: _lastNameHint(state),
-                    onChanged: (String val) {
-                      context.read<RegisterCubit>().touchLastName();
-                      context.read<RegisterCubit>().setLastName(val);
+                  BlocBuilder<RegisterCubit, RegisterState>(
+                    buildWhen: (RegisterState p, RegisterState c) =>
+                        p.lastNameTouched != c.lastNameTouched ||
+                        p.isLastNameValid != c.isLastNameValid,
+                    builder: (BuildContext ctx, RegisterState state) {
+                      return _MizanTextField(
+                        controller: _lastNameController,
+                        hintText: 'مثال: Mostafa',
+                        keyboardType: TextInputType.name,
+                        textDirection: TextDirection.ltr,
+                        prefixIcon: IconAssets.user,
+                        showError:
+                            state.lastNameTouched && !state.isLastNameValid,
+                        errorText: _lastNameHint(state),
+                        onChanged: (String val) {
+                          ctx.read<RegisterCubit>().touchLastName();
+                          ctx.read<RegisterCubit>().setLastName(val);
+                        },
+                        showSuccess:
+                            state.lastNameTouched && state.isLastNameValid,
+                      );
                     },
-                    showSuccess: state.lastNameTouched && state.isLastNameValid,
                   ),
 
                   SizedBox(height: 16.h),
@@ -210,35 +224,51 @@ class _RegisterScreenState extends State<_RegisterScreen>
                   // ── Email ─────────────────────────────────────────────────
                   _buildLabel('البريد الإلكتروني'),
                   SizedBox(height: 6.h),
-                  _MizanTextField(
-                    controller: _emailController,
-                    hintText: 'example@gmail.com',
-                    keyboardType: TextInputType.emailAddress,
-                    textDirection: TextDirection.ltr,
-                    prefixIcon: IconAssets.mailPlus,
-                    showError: state.emailTouched && !state.isEmailValid,
-                    errorText: _emailHint(state),
-                    onChanged: (String val) {
-                      context.read<RegisterCubit>().touchEmail();
-                      context.read<RegisterCubit>().setEmail(val);
+                  BlocBuilder<RegisterCubit, RegisterState>(
+                    buildWhen: (RegisterState p, RegisterState c) =>
+                        p.emailTouched != c.emailTouched ||
+                        p.isEmailValid != c.isEmailValid,
+                    builder: (BuildContext ctx, RegisterState state) {
+                      return _MizanTextField(
+                        controller: _emailController,
+                        hintText: 'example@gmail.com',
+                        keyboardType: TextInputType.emailAddress,
+                        textDirection: TextDirection.ltr,
+                        prefixIcon: IconAssets.mailPlus,
+                        showError: state.emailTouched && !state.isEmailValid,
+                        errorText: _emailHint(state),
+                        onChanged: (String val) {
+                          ctx.read<RegisterCubit>().touchEmail();
+                          ctx.read<RegisterCubit>().setEmail(val);
+                        },
+                        showSuccess: state.emailTouched && state.isEmailValid,
+                      );
                     },
-                    showSuccess: state.emailTouched && state.isEmailValid,
                   ),
 
                   SizedBox(height: 12.h),
 
                   // ── Validation info card ──────────────────────────────────
-                  _ValidationHintCard(),
+                  const _ValidationHintCard(),
 
                   SizedBox(height: 32.h),
 
                   // ── Register Button ───────────────────────────────────────
-                  _RegisterButton(
-                    isEnabled:
-                        state.isAllValid && state.flowState is! LoadingState,
-                    onPressed: () {
-                      FocusScope.of(context).unfocus();
-                      context.read<RegisterCubit>().register();
+                  BlocBuilder<RegisterCubit, RegisterState>(
+                    buildWhen: (RegisterState p, RegisterState c) =>
+                        p.isAllValid != c.isAllValid ||
+                        (p.flowState is LoadingState) !=
+                            (c.flowState is LoadingState),
+                    builder: (BuildContext ctx, RegisterState state) {
+                      return _RegisterButton(
+                        isEnabled:
+                            state.isAllValid &&
+                            state.flowState is! LoadingState,
+                        onPressed: () {
+                          FocusScope.of(ctx).unfocus();
+                          ctx.read<RegisterCubit>().register();
+                        },
+                      );
                     },
                   ),
 
@@ -329,6 +359,8 @@ class _RegisterScreenState extends State<_RegisterScreen>
 // Header Section
 // ─────────────────────────────────────────────────────────────────────────────
 class _HeaderSection extends StatelessWidget {
+  const _HeaderSection();
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -619,6 +651,8 @@ class _MizanTextField extends StatelessWidget {
 // Validation Hint Card
 // ─────────────────────────────────────────────────────────────────────────────
 class _ValidationHintCard extends StatelessWidget {
+  const _ValidationHintCard();
+
   @override
   Widget build(BuildContext context) {
     return Container(

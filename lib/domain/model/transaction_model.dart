@@ -1,43 +1,31 @@
-class Installment {
-  final String id;
-  final int installmentNumber;
-  final num amount;
-  final String dueDate;
-  final bool isPaid;
-  final String status;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const Installment({
-    required this.id,
-    required this.installmentNumber,
-    required this.amount,
-    required this.dueDate,
-    required this.isPaid,
-    required this.status,
-  });
+part 'transaction_model.freezed.dart';
+
+@freezed
+abstract class Installment with _$Installment {
+  const factory Installment({
+    @Default('') String id,
+    @Default(0) int installmentNumber,
+    @Default(0) num amount,
+    @Default('') String dueDate,
+    @Default(false) bool isPaid,
+    @Default('') String status,
+  }) = _Installment;
 }
 
-class Transaction {
-  final String id;
-  final String contactId;
-  final String contactName;
-  final String type;
-  final num amount;
-  final String paymentMethod;
-  final String transactionDate;
-  final bool isInstallment;
-  final List<Installment> installments;
-  final String createdAt;
-
-  const Transaction({
-    required this.id,
-    required this.contactId,
-    required this.contactName,
-    required this.type,
-    required this.amount,
-    required this.paymentMethod,
-    required this.transactionDate,
-    required this.isInstallment,
-    required this.installments,
-    required this.createdAt,
-  });
+@freezed
+abstract class Transaction with _$Transaction {
+  const factory Transaction({
+    @Default('') String id,
+    @Default('') String contactId,
+    @Default('') String contactName,
+    @Default('') String type,
+    @Default(0) num amount,
+    @Default('') String paymentMethod,
+    @Default('') String transactionDate,
+    @Default(false) bool isInstallment,
+    @Default(<Installment>[]) List<Installment> installments,
+    @Default('') String createdAt,
+  }) = _Transaction;
 }

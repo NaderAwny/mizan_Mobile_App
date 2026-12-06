@@ -13,5 +13,6 @@ abstract class ContactsState with _$ContactsState {
     @Default(true) bool hasMore,
     @Default(false) bool isVipOnly,
     @Default('') String searchQuery,
+    @Default(<Object>[]) List<Object> flatRows,
   }) = _ContactsState;
 }

@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/domain/model/onboarding_model.dart';
 import 'package:mizan/presentation/onboarding/cubit/onboarding_cubit.dart';
 import 'package:mizan/presentation/onboarding/cubit/onboarding_state.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -44,7 +45,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
       value: _cubit,
       child: BlocConsumer<OnBoardingCubit, OnBoardingState>(
         listenWhen: (OnBoardingState p, OnBoardingState c) =>
-            p.completed != c.completed,
+            c.completed && !p.completed,
         listener: (BuildContext context, OnBoardingState state) {
           if (state.completed) {
             Navigator.pushReplacementNamed(context, Routes.registerRoute);
@@ -307,8 +308,8 @@ class OnboardingIndicatorDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
+      duration: AppAnimation.sectionExpand,
+      curve: AppAnimation.easeInOut,
       margin: EdgeInsets.symmetric(horizontal: 3.w),
       width: isActive ? 24.w : 8.w,
       height: 8.h,

@@ -3,19 +3,16 @@
 // ─────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
-import 'package:mizan/app/date_utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/app/di.dart';
 import 'package:mizan/domain/model/contact_model.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_state.dart';
-import 'package:mizan/presentation/customers/widgets/contact_financial_summary_card.dart';
-import 'package:mizan/presentation/customers/widgets/contact_profile_header.dart';
-import 'package:mizan/presentation/customers/widgets/contact_transaction_tile.dart';
+import 'package:mizan/presentation/customers/widgets/contact_profile_content.dart';
 import 'package:mizan/presentation/customers/widgets/delete_contact_bottom_sheet.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/presentation/operations/quick_transaction_args.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -24,7 +21,6 @@ import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
-import 'package:mizan/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart';
 
 class ContactProfileView extends StatelessWidget {
   final String contactId;
@@ -239,10 +235,22 @@ class _ContactProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<ContactProfileCubit, ContactProfileState>(
       listenWhen: (ContactProfileState prev, ContactProfileState curr) =>
-          curr.isDeleted && !prev.isDeleted,
+          prev.flowState != curr.flowState ||
+          (curr.isDeleted && !prev.isDeleted),
       listener: (BuildContext context, ContactProfileState state) {
-        Navigator.of(context).pop(true);
+        if (state.isDeleted) {
+          FlowDialog.dismiss(context);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) {
+              Navigator.of(context).pop(true);
+            }
+          });
+          return;
+        }
+        FlowDialog.handle(context, state.flowState);
       },
+      buildWhen: (ContactProfileState prev, ContactProfileState curr) =>
+          prev.data != curr.data || prev.flowState != curr.flowState,
       builder: (BuildContext context, ContactProfileState state) {
         final ContactProfile? profile = state.data;
 
@@ -314,288 +322,27 @@ class _ContactProfileScreen extends StatelessWidget {
             ],
           ),
           body:
-              state.flowState?.getScreenWidget(
+              state.flowState?.renderFullScreen(
                 context,
-                profile == null
+                content: profile == null
                     ? const SizedBox.shrink()
-                    : _buildProfileContent(context, profile),
-                () => context.read<ContactProfileCubit>().getProfile(contactId),
+                    : ContactProfileContent(
+                        profile: profile,
+                        onAddTransaction: () =>
+                            _onAddTransaction(context, profile),
+                      ),
+                onRetry: () =>
+                    context.read<ContactProfileCubit>().getProfile(contactId),
               ) ??
               (profile == null
                   ? const SizedBox.shrink()
-                  : _buildProfileContent(context, profile)),
+                  : ContactProfileContent(
+                      profile: profile,
+                      onAddTransaction: () =>
+                          _onAddTransaction(context, profile),
+                    )),
         );
       },
-    );
-  }
-
-  Widget _buildProfileContent(BuildContext context, ContactProfile profile) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          // Header Banner (Figma Node #3:1234)
-          ContactProfileHeader(profile: profile),
-
-          SizedBox(height: 16.h),
-
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                // Financial Summary Card (2 columns: عدد العمليات / إجمالي الحساب)
-                ContactFinancialSummaryCard(
-                  totalTransactions: profile.totalTransactions,
-                  totalAmount: profile.totalAmount,
-                ),
-
-                SizedBox(height: 16.h),
-
-                // Quick Action Buttons Row: Call & WhatsApp
-                Row(
-                  children: <Widget>[
-                    // WhatsApp Button
-                    Expanded(
-                      child: Container(
-                        height: 46.h,
-                        decoration: BoxDecoration(
-                          color: ColorManager.successContainer,
-                          borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                        ),
-                        child: Material(
-                          color: ColorManager.transparent,
-                          child: InkWell(
-                            onTap: () {},
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.r14.r,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                Text(
-                                  AppStrings.whatsapp,
-                                  style: getBoldStyle(
-                                    color: ColorManager.success,
-                                    fontSize: FontSize.s13,
-                                  ),
-                                ),
-                                SizedBox(width: 8.w),
-                                Icon(
-                                  Icons.chat_outlined,
-                                  color: ColorManager.success,
-                                  size: 18.r,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    SizedBox(width: 12.w),
-
-                    // Call Button
-                    Expanded(
-                      child: Container(
-                        height: 46.h,
-                        decoration: BoxDecoration(
-                          color: ColorManager.surfaceVariant,
-                          borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                          border: Border.all(
-                            color: ColorManager.border,
-                            width: 1,
-                          ),
-                        ),
-                        child: Material(
-                          color: ColorManager.transparent,
-                          child: InkWell(
-                            onTap: () {},
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.r14.r,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                Text(
-                                  AppStrings.call,
-                                  style: getBoldStyle(
-                                    color: ColorManager.textPrimary,
-                                    fontSize: FontSize.s13,
-                                  ),
-                                ),
-                                SizedBox(width: 8.w),
-                                Icon(
-                                  Icons.phone_outlined,
-                                  color: ColorManager.textPrimary,
-                                  size: 18.r,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-                // Notes Card (If available)
-                if (profile.notes.trim().isNotEmpty) ...<Widget>[
-                  SizedBox(height: 16.h),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 14.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: ColorManager.surface,
-                      borderRadius: BorderRadius.circular(AppRadius.r16.r),
-                      border: Border.all(
-                        color: ColorManager.border,
-                        width: 1.2,
-                      ),
-                      boxShadow: const <BoxShadow>[
-                        BoxShadow(
-                          color: ColorManager.shadowWarm,
-                          offset: Offset(0, 2),
-                          blurRadius: 8,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Container(
-                              padding: EdgeInsets.all(6.r),
-                              decoration: BoxDecoration(
-                                color: ColorManager.lightPrimary,
-                                borderRadius: BorderRadius.circular(
-                                  AppRadius.r8.r,
-                                ),
-                              ),
-                              child: Icon(
-                                Icons.sticky_note_2_outlined,
-                                color: ColorManager.primary,
-                                size: 16.r,
-                              ),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text(
-                              "ملاحظات",
-                              style: getBoldStyle(
-                                color: ColorManager.textPrimary,
-                                fontSize: FontSize.s13,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10.h),
-                        Text(
-                          profile.notes.trim(),
-                          style: getRegularStyle(
-                            color: ColorManager.textSecondary,
-                            fontSize: FontSize.s13,
-                            height: 1.6,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-
-                SizedBox(height: 24.h),
-
-                // Recent Transactions Title & Add Action
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                        AppStrings.recentTransactions,
-                        style: getBoldStyle(
-                          color: ColorManager.textPrimary,
-                          fontSize: FontSize.s16,
-                        ),
-                      ),
-                      TextButton.icon(
-                        onPressed: () => _onAddTransaction(context, profile),
-                        icon: const Icon(
-                          Icons.add_circle_outline_rounded,
-                          size: 18,
-                        ),
-                        label: Text(
-                          "إضافة عملية",
-                          style: getBoldStyle(
-                            color: ColorManager.primary,
-                            fontSize: FontSize.s13,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                SizedBox(height: 12.h),
-
-                // Transactions List
-                if (profile.transactions.isEmpty)
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.all(24.r),
-                    decoration: BoxDecoration(
-                      color: ColorManager.surface,
-                      borderRadius: BorderRadius.circular(AppRadius.r16.r),
-                      border: Border.all(color: ColorManager.border),
-                    ),
-                    child: Center(
-                      child: Text(
-                        AppStrings.noTransactionsTitle,
-                        style: getMediumStyle(
-                          color: ColorManager.textSecondary,
-                          fontSize: FontSize.s13,
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  ...(List<ContactTransaction>.from(profile.transactions)
-                        ..sort(
-                          (ContactTransaction a, ContactTransaction b) =>
-                              (tryParseServerTime(b.transactionDate) ??
-                                      DateTime.fromMillisecondsSinceEpoch(0))
-                                  .compareTo(
-                                    tryParseServerTime(a.transactionDate) ??
-                                        DateTime.fromMillisecondsSinceEpoch(0),
-                                  ),
-                        ))
-                      .map(
-                    (ContactTransaction tx) => ContactTransactionTile(
-                      transaction: tx,
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (BuildContext context) =>
-                                TransactionDetailsView(
-                                  id: tx.id,
-                                  transactionId: tx.id,
-                                ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-
-                SizedBox(height: 40.h),
-              ],
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

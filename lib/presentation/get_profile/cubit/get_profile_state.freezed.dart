@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$GetProfileModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -69,7 +69,19 @@ as FlowState?,data: freezed == data ? _self.data : data // ignore: cast_nullable
 as GetProfileModel?,
   ));
 }
+/// Create a copy of GetProfileState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GetProfileModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $GetProfileModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 
@@ -247,7 +259,7 @@ $Res call({
 });
 
 
-
+@override $GetProfileModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -268,7 +280,19 @@ as GetProfileModel?,
   ));
 }
 
+/// Create a copy of GetProfileState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$GetProfileModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $GetProfileModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 // dart format on

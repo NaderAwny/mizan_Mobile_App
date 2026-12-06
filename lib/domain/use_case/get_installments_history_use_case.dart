@@ -14,7 +14,7 @@ class InstallmentHistoryStatus {
   static const String paid = 'paid';
 }
 
-@lazySingleton
+@injectable
 class GetInstallmentsHistoryUseCase
     implements
         BaseUsecase<GetInstallmentsHistoryParams, InstallmentsHistoryPage> {

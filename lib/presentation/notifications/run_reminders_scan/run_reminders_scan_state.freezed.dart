@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$RemindersScanResultCopyWith<$Res>? get result;
 
 }
 /// @nodoc
@@ -70,7 +70,19 @@ as bool,result: freezed == result ? _self.result : result // ignore: cast_nullab
 as RemindersScanResult?,
   ));
 }
+/// Create a copy of RunRemindersScanState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RemindersScanResultCopyWith<$Res>? get result {
+    if (_self.result == null) {
+    return null;
+  }
 
+  return $RemindersScanResultCopyWith<$Res>(_self.result!, (value) {
+    return _then(_self.copyWith(result: value));
+  });
+}
 }
 
 
@@ -249,7 +261,7 @@ $Res call({
 });
 
 
-
+@override $RemindersScanResultCopyWith<$Res>? get result;
 
 }
 /// @nodoc
@@ -271,7 +283,19 @@ as RemindersScanResult?,
   ));
 }
 
+/// Create a copy of RunRemindersScanState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$RemindersScanResultCopyWith<$Res>? get result {
+    if (_self.result == null) {
+    return null;
+  }
 
+  return $RemindersScanResultCopyWith<$Res>(_self.result!, (value) {
+    return _then(_self.copyWith(result: value));
+  });
+}
 }
 
 // dart format on

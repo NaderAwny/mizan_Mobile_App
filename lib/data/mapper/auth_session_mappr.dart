@@ -5,15 +5,15 @@ import 'package:mizan/domain/model/auth_session_model/auth_session_model.dart';
 
 extension AuthSessionResponseMapper on AuthSessionData {
   AuthSession toDomain() => AuthSession(
-        token?.orEmpty() ?? Constants.empty,
-        refreshToken?.orEmpty() ?? Constants.empty,
-        expiresInSeconds?.orZero() ?? Constants.zero,
-        isNewUser?.orFalse() ?? Constants.isFalse,
-        userId?.orEmpty() ?? Constants.empty,
-        firstName?.orEmpty() ?? Constants.empty,
-        lastName?.orEmpty() ?? Constants.empty,
-        email?.orEmpty() ?? Constants.empty,
-        userType?.orEmpty() ?? Constants.empty,
-        shopName?.orEmpty() ?? Constants.empty,
-      );
+    token: token?.orEmpty() ?? Constants.empty,
+    refreshToken: refreshToken?.orEmpty() ?? Constants.empty,
+    expiresInSeconds: expiresInSeconds?.orZero() ?? Constants.zero,
+    isNewUser: isNewUser?.orFalse() ?? Constants.isFalse,
+    userId: userId?.orEmpty() ?? Constants.empty,
+    firstName: firstName?.orEmpty() ?? Constants.empty,
+    lastName: lastName?.orEmpty() ?? Constants.empty,
+    email: email?.orEmpty() ?? Constants.empty,
+    userType: userType?.orEmpty() ?? Constants.empty,
+    shopName: shopName?.orEmpty() ?? Constants.empty,
+  );
 }

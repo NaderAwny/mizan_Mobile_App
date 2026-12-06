@@ -4,6 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
@@ -54,20 +55,30 @@ class _TransactionDetailsScreen extends StatelessWidget {
         backgroundColor: ColorManager.background,
         body: SafeArea(
           child: BlocConsumer<GetTransactionByIdCubit, GetTransactionByIdState>(
-            listenWhen: (GetTransactionByIdState prev, GetTransactionByIdState curr) =>
-                curr.isDeleted && !prev.isDeleted,
+            listenWhen:
+                (GetTransactionByIdState prev, GetTransactionByIdState curr) =>
+                    prev.flowState != curr.flowState ||
+                    (curr.isDeleted && !prev.isDeleted),
+            buildWhen:
+                (GetTransactionByIdState prev, GetTransactionByIdState curr) =>
+                    prev.flowState != curr.flowState || prev.data != curr.data,
             listener: (BuildContext context, GetTransactionByIdState state) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (context.mounted) {
-                  Navigator.of(context).pop(true);
-                }
-              });
+              if (state.isDeleted) {
+                FlowDialog.dismiss(context);
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (context.mounted) {
+                    Navigator.of(context).pop(true);
+                  }
+                });
+                return;
+              }
+              FlowDialog.handle(context, state.flowState);
             },
             builder: (BuildContext context, GetTransactionByIdState state) {
-              return state.flowState?.getScreenWidget(
+              return state.flowState?.renderFullScreen(
                     context,
-                    _buildContent(context, state.data),
-                    () => context
+                    content: _buildContent(context, state.data),
+                    onRetry: () => context
                         .read<GetTransactionByIdCubit>()
                         .getTransactionById(transactionId),
                   ) ??
@@ -93,42 +104,57 @@ class _TransactionDetailsScreen extends StatelessWidget {
         _buildHeader(context, data),
 
         Expanded(
-          child: SingleChildScrollView(
+          child: CustomScrollView(
+            scrollCacheExtent: const ScrollCacheExtent.pixels(600),
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 24.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                // Amount Card
-                _buildAmountCard(data),
+            slivers: <Widget>[
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 0),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      // Amount Card
+                      _buildAmountCard(data),
 
-                SizedBox(height: 12.h),
+                      SizedBox(height: 12.h),
 
-                // Details Table
-                _buildDetailsTable(data),
+                      // Details Table
+                      _buildDetailsTable(data),
+                    ],
+                  ),
+                ),
+              ),
 
-                // Installments Tracking Section
-                if (data.isInstallment == true ||
-                    (data.installments != null &&
-                        data.installments!.isNotEmpty)) ...<Widget>[
-                  SizedBox(height: 14.h),
-                  _buildInstallmentTrackingSection(context, data),
-                ],
+              // Installments Tracking Section (lazy sliver list)
+              if (data.isInstallment || data.installments.isNotEmpty)
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0),
+                  sliver: _buildInstallmentTrackingSliver(context, data),
+                ),
 
-                // Notes & Voice Note
-                if ((data.noteText != null &&
-                        data.noteText!.trim().isNotEmpty) ||
-                    data.hasVoiceNote == true) ...<Widget>[
-                  SizedBox(height: 14.h),
-                  _buildNotesCard(data),
-                ],
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      // Notes & Voice Note
+                      if (data.noteText.trim().isNotEmpty ||
+                          data.hasVoiceNote) ...<Widget>[
+                        SizedBox(height: 14.h),
+                        _buildNotesCard(data),
+                      ],
 
-                SizedBox(height: 16.h),
+                      SizedBox(height: 16.h),
 
-                // Delete Action
-                _buildActionsRow(context, data),
-              ],
-            ),
+                      // Delete Action
+                      _buildActionsRow(context, data),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],
@@ -270,9 +296,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
   Widget _buildDetailsTable(TransactionbyidModel data) {
     final String partyLabel = _getPartyLabel(data.type);
-    final String partyValue = data.contactName?.isNotEmpty == true
-        ? data.contactName!
-        : (data.partyName?.isNotEmpty == true ? data.partyName! : "—");
+    final String partyValue = data.effectivePartyName;
 
     return Container(
       width: double.infinity,
@@ -302,7 +326,11 @@ class _TransactionDetailsScreen extends StatelessWidget {
           ),
           _buildMetaRow(
             label: AppStrings.txDetailsDateLabel,
-            value: _formatDateTime(data.transactionDate ?? data.createdAt),
+            value: _formatDateTime(
+              data.transactionDate.isNotEmpty
+                  ? data.transactionDate
+                  : data.createdAt,
+            ),
           ),
           _buildMetaRow(
             label: AppStrings.txDetailsPaymentMethodLabel,
@@ -310,8 +338,8 @@ class _TransactionDetailsScreen extends StatelessWidget {
           ),
           _buildMetaRow(
             label: AppStrings.txDetailsPaymentPlan,
-            value: data.isInstallment == true
-                ? "${_getInstallmentPlanModeLabel(data.installmentPlanMode)} (${data.installments?.length ?? 0} أقساط)"
+            value: data.isInstallment
+                ? "${_getInstallmentPlanModeLabel(data.installmentPlanMode)} (${data.installments.length} أقساط)"
                 : AppStrings.txDetailsFullPayment,
             isLast: true,
           ),
@@ -382,22 +410,16 @@ class _TransactionDetailsScreen extends StatelessWidget {
   // Installments Section
   // ─────────────────────────────────────────────────────────────
 
-  Widget _buildInstallmentTrackingSection(
+  Widget _buildInstallmentTrackingSliver(
     BuildContext context,
     TransactionbyidModel data,
   ) {
-    final num totalPaid = data.totalPaid ?? 0;
-    final num totalAmount = data.amount ?? 0;
-    final num totalRemaining = data.totalRemaining ?? (totalAmount - totalPaid);
-    final double progressRatio = totalAmount > 0
-        ? (totalPaid / totalAmount).clamp(0.0, 1.0)
-        : 0.0;
-    final List<InstallmentbyidModel> installments =
-        data.installments ?? <InstallmentbyidModel>[];
+    final num totalPaid = data.totalPaid;
+    final num totalRemaining = data.totalRemaining;
+    final double progressRatio = data.progressRatio;
+    final List<InstallmentbyidModel> installments = data.installments;
 
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+    return DecoratedSliver(
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -410,70 +432,76 @@ class _TransactionDetailsScreen extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          // Section Title
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  AppStrings.txDetailsInstallmentsTitle,
-                  textAlign: TextAlign.right,
-                  style: getBoldStyle(
-                    color: ColorManager.textPrimary,
-                    fontSize: FontSize.s16.sp,
+      sliver: SliverPadding(
+        padding: EdgeInsets.all(16.w),
+        sliver: SliverMainAxisGroup(
+          slivers: <Widget>[
+            SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  // Section Title
+                  Row(
+                    children: <Widget>[
+                      Expanded(
+                        child: Text(
+                          AppStrings.txDetailsInstallmentsTitle,
+                          textAlign: TextAlign.right,
+                          style: getBoldStyle(
+                            color: ColorManager.textPrimary,
+                            fontSize: FontSize.s16.sp,
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: 10.w),
+                      Container(
+                        width: 32.r,
+                        height: 32.r,
+                        decoration: const BoxDecoration(
+                          color: ColorManager.lightPrimary,
+                          shape: BoxShape.circle,
+                        ),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          Icons.receipt_long_rounded,
+                          size: 18.r,
+                          color: ColorManager.primary,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+
+                  SizedBox(height: 14.h),
+
+                  // Summary & Progress Bar
+                  _buildInstallmentsSummary(
+                    totalPaid: totalPaid,
+                    totalRemaining: totalRemaining,
+                    progressRatio: progressRatio,
+                  ),
+
+                  SizedBox(height: 14.h),
+                ],
               ),
-              SizedBox(width: 10.w),
-              Container(
-                width: 32.r,
-                height: 32.r,
-                decoration: const BoxDecoration(
-                  color: ColorManager.lightPrimary,
-                  shape: BoxShape.circle,
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.receipt_long_rounded,
-                  size: 18.r,
-                  color: ColorManager.primary,
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(height: 14.h),
-
-          // Summary & Progress Bar
-          _buildInstallmentsSummary(
-            totalPaid: totalPaid,
-            totalRemaining: totalRemaining,
-            progressRatio: progressRatio,
-          ),
-
-          SizedBox(height: 14.h),
-
-          // List of Installment Cards
-          if (installments.isEmpty)
-            _buildEmptyInstallments()
-          else
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: installments.length,
-              separatorBuilder: (_, _) => SizedBox(height: 10.h),
-              itemBuilder: (BuildContext ctx, int index) {
-                return _buildInstallmentItem(
-                  context,
-                  installments[index],
-                  index,
-                  data,
-                );
-              },
             ),
-        ],
+
+            // List of Installment Cards (lazy sliver list)
+            if (installments.isEmpty)
+              SliverToBoxAdapter(child: _buildEmptyInstallments())
+            else
+              SliverList.separated(
+                itemCount: installments.length,
+                separatorBuilder: (_, _) => SizedBox(height: 10.h),
+                itemBuilder: (BuildContext ctx, int index) {
+                  final InstallmentbyidModel item = installments[index];
+                  return KeyedSubtree(
+                    key: ValueKey<String>(item.id),
+                    child: _buildInstallmentItem(context, item, index, data),
+                  );
+                },
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -598,13 +626,11 @@ class _TransactionDetailsScreen extends StatelessWidget {
     TransactionbyidModel txData,
   ) {
     final int installmentNumber = inst.installmentNumber ?? (index + 1);
-    final String statusStr = inst.status?.toLowerCase() ?? '';
+    final String statusStr = inst.status.toLowerCase();
     final bool isPaid =
-        inst.isPaid == true || statusStr == 'paid' || statusStr == 'مدفوع';
+        inst.isPaid || statusStr == 'paid' || statusStr == 'مدفوع';
 
-    final String partyName = txData.contactName?.isNotEmpty == true
-        ? txData.contactName!
-        : (txData.partyName?.isNotEmpty == true ? txData.partyName! : '—');
+    final String partyName = txData.effectivePartyName;
 
     return GestureDetector(
       onTap: isPaid
@@ -614,7 +640,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
               installment: inst,
               contactName: partyName,
               transactionType: txData.type,
-              totalInstallments: txData.installments?.length,
+              totalInstallments: txData.installments.length,
               onSuccess: () {
                 // Reload transaction to update full UI
                 context.read<GetTransactionByIdCubit>().getTransactionById(
@@ -700,9 +726,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             ),
 
             // Paid Date if paid
-            if (isPaid &&
-                inst.paidAt != null &&
-                inst.paidAt!.isNotEmpty) ...<Widget>[
+            if (isPaid && inst.paidAt.isNotEmpty) ...<Widget>[
               SizedBox(height: 8.h),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
@@ -817,18 +841,15 @@ class _TransactionDetailsScreen extends StatelessWidget {
   // ─────────────────────────────────────────────────────────────
 
   Widget _buildInstallmentStatusBadge(InstallmentbyidModel inst) {
-    final String statusStr = inst.status?.toLowerCase() ?? "";
+    final String statusStr = inst.status.toLowerCase();
     final bool isPaid =
-        inst.isPaid == true || statusStr == "paid" || statusStr == "مدفوع";
+        inst.isPaid || statusStr == "paid" || statusStr == "مدفوع";
 
     bool isOverdue = statusStr == "overdue" || statusStr == "متأخر";
 
-    if (!isPaid &&
-        !isOverdue &&
-        inst.dueDate != null &&
-        inst.dueDate!.isNotEmpty) {
+    if (!isPaid && !isOverdue && inst.dueDate.isNotEmpty) {
       try {
-        final DateTime due = parseBusinessDate(inst.dueDate!);
+        final DateTime due = parseBusinessDate(inst.dueDate);
         if (due.isBefore(DateTime.now())) {
           isOverdue = true;
         }
@@ -927,11 +948,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
             ],
           ),
 
-          if (data.noteText != null &&
-              data.noteText!.trim().isNotEmpty) ...<Widget>[
+          if (data.noteText.trim().isNotEmpty) ...<Widget>[
             SizedBox(height: 8.h),
             Text(
-              data.noteText!,
+              data.noteText,
               textAlign: TextAlign.right,
               style: getMediumStyle(
                 color: ColorManager.textSecondary,
@@ -941,7 +961,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             ),
           ],
 
-          if (data.hasVoiceNote == true) ...<Widget>[
+          if (data.hasVoiceNote) ...<Widget>[
             SizedBox(height: 10.h),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
@@ -1087,7 +1107,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.of(dialogContext).pop();
-                        context.read<GetTransactionByIdCubit>().deleteTransaction();
+                        context
+                            .read<GetTransactionByIdCubit>()
+                            .deleteTransaction();
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: ColorManager.error,
@@ -1131,7 +1153,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
   }
 
   String _getAmountSubtitle(TransactionbyidModel data) {
-    final String lower = data.type?.toLowerCase() ?? "";
+    final String lower = data.type.toLowerCase();
     if (lower == "sale" || lower == "بيع") return "إجمالي قيمة المبيعات";
     if (lower == "purchase" || lower == "شراء") return "إجمالي قيمة المشتريات";
     if (lower == "collect" || lower == "تحصيل") return "المبلغ المحصل";

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -102,10 +103,13 @@ class _QuickActionButtonState extends State<_QuickActionButton>
     super.initState();
     _scaleController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 100),
+      duration: AppAnimation.fastTap,
     );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.92).animate(
-      CurvedAnimation(parent: _scaleController, curve: Curves.easeInOut),
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: AppAnimation.quickActionPressed,
+    ).animate(
+      CurvedAnimation(parent: _scaleController, curve: AppAnimation.easeInOut),
     );
   }
 
@@ -116,16 +120,22 @@ class _QuickActionButtonState extends State<_QuickActionButton>
   }
 
   void _onTapDown(TapDownDetails details) {
-    _scaleController.forward();
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      _scaleController.forward();
+    }
   }
 
   void _onTapUp(TapUpDetails details) {
-    _scaleController.reverse();
+    if (_scaleController.value > 0) {
+      _scaleController.reverse();
+    }
     widget.onTap();
   }
 
   void _onTapCancel() {
-    _scaleController.reverse();
+    if (_scaleController.value > 0) {
+      _scaleController.reverse();
+    }
   }
 
   @override

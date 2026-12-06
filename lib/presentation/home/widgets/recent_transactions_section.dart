@@ -26,15 +26,7 @@ class RecentTransactionsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<GetListTransactionsModel> list =
-        List<GetListTransactionsModel>.from(
-          transactions ?? <GetListTransactionsModel>[],
-        )..sort(
-            (GetListTransactionsModel a, GetListTransactionsModel b) =>
-                effectiveTransactionTime(b.transactionDate, b.createdAt)
-                    .compareTo(
-                      effectiveTransactionTime(a.transactionDate, a.createdAt),
-                    ),
-          );
+        transactions ?? const <GetListTransactionsModel>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,9 +76,9 @@ class RecentTransactionsSection extends StatelessWidget {
         SizedBox(height: 10.h),
 
         if (isLoading && list.isEmpty)
-          _buildLoadingState()
+          const _RecentTransactionsLoadingState()
         else if (list.isEmpty)
-          _buildEmptyState(context)
+          const _RecentTransactionsEmptyState()
         else
           Column(
             children: list
@@ -100,8 +92,13 @@ class RecentTransactionsSection extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildLoadingState() {
+class _RecentTransactionsLoadingState extends StatelessWidget {
+  const _RecentTransactionsLoadingState();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: 24.h),
@@ -112,8 +109,13 @@ class RecentTransactionsSection extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildEmptyState(BuildContext context) {
+class _RecentTransactionsEmptyState extends StatelessWidget {
+  const _RecentTransactionsEmptyState();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
@@ -155,6 +157,8 @@ class RecentTransactionsSection extends StatelessWidget {
 }
 
 class _TransactionItemTile extends StatelessWidget {
+  static final NumberFormat _amountFormat = NumberFormat('#,##0.##');
+
   final GetListTransactionsModel transaction;
 
   const _TransactionItemTile({required this.transaction});
@@ -246,7 +250,7 @@ class _TransactionItemTile extends StatelessWidget {
         : IconAssets.arrowUpRight;
     final String amountPrefix = isIncome ? "+ " : "- ";
     final String formattedAmount =
-        "$amountPrefix${NumberFormat('#,##0.##').format(transaction.amount)} ج.م";
+        "$amountPrefix${_amountFormat.format(transaction.amount)} ج.م";
 
     final String title = transaction.contactName.trim().isNotEmpty
         ? transaction.contactName.trim()

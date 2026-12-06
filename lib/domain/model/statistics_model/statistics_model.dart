@@ -1,41 +1,35 @@
-class TransactionStatisticsModel {
-  String? id;
-  String? shopId;
-  String? contactId;
-  String? contactName;
-  String? partyName;
-  String? operationType;
-  num? amount;
-  String? paymentMethod;
-  String? operationDate;
-  String? createdAt;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  TransactionStatisticsModel({
-    this.id,
-    this.shopId,
-    this.contactId,
-    this.contactName,
-    this.partyName,
-    this.operationType,
-    this.amount,
-    this.paymentMethod,
-    this.operationDate,
-    this.createdAt,
-  });
+part 'statistics_model.freezed.dart';
+
+@freezed
+abstract class TransactionStatisticsModel with _$TransactionStatisticsModel {
+  const factory TransactionStatisticsModel({
+    @Default('') String id,
+    @Default('') String shopId,
+    @Default('') String contactId,
+    @Default('') String contactName,
+    @Default('') String partyName,
+    @Default('') String operationType,
+    @Default(0) num amount,
+    @Default('') String paymentMethod,
+    @Default('') String operationDate,
+    @Default('') String createdAt,
+  }) = _TransactionStatisticsModel;
 }
 
-class StatisticsPageModel {
-  String? date;
-  num? totalSales;
-  num? totalPurchases;
-  int? operationsCount;
-  List<TransactionStatisticsModel>? transactions;
+@freezed
+abstract class StatisticsPageModel with _$StatisticsPageModel {
+  const StatisticsPageModel._();
 
-  StatisticsPageModel({
-    this.date,
-    this.totalSales,
-    this.totalPurchases,
-    this.operationsCount,
-    this.transactions,
-  });
+  const factory StatisticsPageModel({
+    @Default('') String date,
+    @Default(0) num totalSales,
+    @Default(0) num totalPurchases,
+    @Default(0) int operationsCount,
+    @Default(<TransactionStatisticsModel>[])
+    List<TransactionStatisticsModel> transactions,
+  }) = _StatisticsPageModel;
+
+  num get balance => totalSales - totalPurchases;
 }

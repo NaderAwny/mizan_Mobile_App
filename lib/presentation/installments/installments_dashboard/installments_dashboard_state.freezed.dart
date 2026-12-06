@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$InstallmentsDashboardModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -69,7 +69,19 @@ as FlowState?,data: freezed == data ? _self.data : data // ignore: cast_nullable
 as InstallmentsDashboardModel?,
   ));
 }
+/// Create a copy of InstallmentsDashboardState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InstallmentsDashboardModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $InstallmentsDashboardModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 
@@ -247,7 +259,7 @@ $Res call({
 });
 
 
-
+@override $InstallmentsDashboardModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -268,7 +280,19 @@ as InstallmentsDashboardModel?,
   ));
 }
 
+/// Create a copy of InstallmentsDashboardState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InstallmentsDashboardModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $InstallmentsDashboardModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 // dart format on

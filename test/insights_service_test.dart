@@ -16,7 +16,7 @@ void main() {
     });
 
     test('Returns empty insights when stats has zero operations and empty transactions', () {
-      final StatisticsPageModel stats = StatisticsPageModel(
+      const StatisticsPageModel stats = StatisticsPageModel(
         operationsCount: 0,
         transactions: <TransactionStatisticsModel>[],
       );

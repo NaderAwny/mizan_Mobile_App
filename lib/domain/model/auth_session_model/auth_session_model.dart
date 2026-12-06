@@ -1,25 +1,19 @@
-class AuthSession {
-  String token;
-  String refreshToken;
-  int expiresInSeconds;
-  bool isNewUser;
-  String userId;
-  String firstName;
-  String lastName;
-  String email;
-  String userType; // "customer" | "shop_owner"
-  String shopName;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  AuthSession(
-    this.token,
-    this.refreshToken,
-    this.expiresInSeconds,
-    this.isNewUser,
-    this.userId,
-    this.firstName,
-    this.lastName,
-    this.email,
-    this.userType,
-    this.shopName,
-  );
+part 'auth_session_model.freezed.dart';
+
+@freezed
+abstract class AuthSession with _$AuthSession {
+  const factory AuthSession({
+    @Default('') String token,
+    @Default('') String refreshToken,
+    @Default(0) int expiresInSeconds,
+    @Default(false) bool isNewUser,
+    @Default('') String userId,
+    @Default('') String firstName,
+    @Default('') String lastName,
+    @Default('') String email,
+    @Default('') String userType, // "customer" | "shop_owner"
+    @Default('') String shopName,
+  }) = _AuthSession;
 }

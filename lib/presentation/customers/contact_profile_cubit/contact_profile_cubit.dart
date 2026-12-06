@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:mizan/app/date_utils.dart';
 import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/domain/model/contact_model.dart';
 import 'package:mizan/domain/use_case/delete_contact_use_case.dart';
@@ -26,7 +27,7 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
   Future<void> getProfile(String contactId) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
           title: AppStrings.loading,
           message: "جاري جلب سجل الطرف المالي...",
@@ -52,7 +53,22 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
       },
       (ContactProfile profile) {
         if (isClosed) return;
-        emit(state.copyWith(data: profile, flowState: ContentState()));
+        final List<ContactTransaction> sortedTransactions =
+            List<ContactTransaction>.from(profile.transactions)..sort(
+              (ContactTransaction a, ContactTransaction b) =>
+                  (tryParseServerTime(b.transactionDate) ??
+                          DateTime.fromMillisecondsSinceEpoch(0))
+                      .compareTo(
+                        tryParseServerTime(a.transactionDate) ??
+                            DateTime.fromMillisecondsSinceEpoch(0),
+                      ),
+            );
+        emit(
+          state.copyWith(
+            data: profile.copyWith(transactions: sortedTransactions),
+            flowState: const ContentState(),
+          ),
+        );
       },
     );
   }
@@ -61,15 +77,8 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
     final ContactProfile? profile = state.data;
     if (profile == null) return;
 
-    final ContactProfile updatedProfile = ContactProfile(
-      contactId: profile.contactId,
-      contactName: profile.contactName,
-      phoneNumber: profile.phoneNumber,
-      contactEmail: profile.contactEmail,
+    final ContactProfile updatedProfile = profile.copyWith(
       isVip: !profile.isVip,
-      totalTransactions: profile.totalTransactions,
-      totalAmount: profile.totalAmount,
-      transactions: profile.transactions,
     );
 
     emit(state.copyWith(data: updatedProfile));
@@ -96,15 +105,12 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
         if (isClosed) return;
         emit(
           state.copyWith(
-            data: ContactProfile(
+            data: profile.copyWith(
               contactId: updatedContact.id,
               contactName: updatedContact.name,
               phoneNumber: updatedContact.phoneNumber,
               contactEmail: updatedContact.contactEmail,
               isVip: updatedContact.isVip,
-              totalTransactions: profile.totalTransactions,
-              totalAmount: profile.totalAmount,
-              transactions: profile.transactions,
             ),
           ),
         );
@@ -118,7 +124,7 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: "جاري الحذف",
           message: "جاري حذف الطرف...",
@@ -146,7 +152,7 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
       },
       (_) {
         if (isClosed) return true;
-        emit(state.copyWith(isDeleted: true, flowState: ContentState()));
+        emit(state.copyWith(isDeleted: true, flowState: const ContentState()));
         return true;
       },
     );

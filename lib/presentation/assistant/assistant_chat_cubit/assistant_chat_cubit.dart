@@ -10,6 +10,8 @@ import 'package:mizan/domain/use_case/assistant/end_assistant_session_use_case.d
 import 'package:mizan/domain/use_case/assistant/send_assistant_command_use_case.dart';
 import 'package:mizan/domain/use_case/assistant/start_assistant_session_use_case.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
+import 'package:mizan/presentation/assistant/ux/comparison.dart';
+import 'package:mizan/presentation/assistant/ux/comparison_fetcher.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -22,6 +24,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
   final CancelAssistantActionUseCase _cancelAssistantActionUseCase;
   final EndAssistantSessionUseCase _endAssistantSessionUseCase;
   final DataRefreshManager? _dataRefreshManager;
+  final ComparisonFetcher? _comparisonFetcher;
 
   Timer? _pendingExpirationTimer;
   Timer? _rateLimitTimer;
@@ -33,7 +36,17 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     this._cancelAssistantActionUseCase,
     this._endAssistantSessionUseCase, [
     this._dataRefreshManager,
+    this._comparisonFetcher,
   ]) : super(const AssistantChatState());
+
+  Future<double?> fetchComparisonValue(
+    ComparisonSource source,
+    bool isPurchases,
+  ) {
+    final ComparisonFetcher? fetcher = _comparisonFetcher;
+    if (fetcher == null) return Future<double?>.value(null);
+    return fetcher.fetchPreviousValue(source: source, isPurchases: isPurchases);
+  }
 
   /// Ensures an active session exists and is not within 1 minute of expiring
   Future<String?> ensureSession() async {
@@ -73,7 +86,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     if (trimmed.isEmpty) {
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.popupErrorStatete,
             AppStrings.assistantEmptyTextError,
           ),
@@ -85,7 +98,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     if (trimmed.length > 500) {
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.popupErrorStatete,
             AppStrings.assistantMaxCharsError,
           ),
@@ -111,7 +124,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     emit(
       state.copyWith(
         messages: updatedMessages,
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: AppStrings.assistantThinking,
         ),
@@ -146,7 +159,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: AppStrings.assistantThinking,
         ),
@@ -208,7 +221,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
         pendingAction: nextPending,
         isActionExpired: isAlreadyExpired,
         expiredActionId: isAlreadyExpired ? nextPending?.actionId : null,
-        flowState: ContentState(),
+        flowState: const ContentState(),
         isRateLimited: false,
         rateLimitMessage: null,
         lastFailedText: null,
@@ -253,7 +266,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     emit(
       state.copyWith(
         messages: updatedMessages,
-        flowState: ErrorState(
+        flowState: const ErrorState(
           StateRendererType.popupErrorStatete,
           AppStrings.assistantErrorRateLimit,
         ),
@@ -301,7 +314,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     if (action.isExpired) {
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.popupErrorStatete,
             AppStrings.assistantActionExpired,
           ),
@@ -314,7 +327,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     emit(
       state.copyWith(
         isExecutingAction: true,
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: AppStrings.assistantExecuting,
         ),
@@ -364,7 +377,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
             currentSessionId: reply.sessionId.isNotEmpty
                 ? reply.sessionId
                 : state.currentSessionId,
-            flowState: ContentState(),
+            flowState: const ContentState(),
           ),
         );
       },
@@ -380,7 +393,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
     emit(
       state.copyWith(
         isExecutingAction: true,
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: AppStrings.assistantExecuting,
         ),
@@ -429,7 +442,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
             currentSessionId: reply.sessionId.isNotEmpty
                 ? reply.sessionId
                 : state.currentSessionId,
-            flowState: ContentState(),
+            flowState: const ContentState(),
           ),
         );
       },

@@ -17,7 +17,7 @@ Future<void> _wakeServer() async {
         receiveTimeout: const Duration(seconds: 10),
         validateStatus: (_) => true,
       ),
-    ).head(Constants.baseUrl);
+    ).head<void>(Constants.baseUrl);
   } catch (_) {}
 }
 

@@ -50,6 +50,7 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
   late final NotificationsCubit _notificationsCubit;
+  late final GetProfileCubit _profileCubit;
 
   @override
   void initState() {
@@ -59,8 +60,8 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     // جلب العدد فور بناء الصفحة
     _notificationsCubit.fetchUnreadCount();
     // لو الـ splash ما جابش البروفايل (فشل/timeout) نجيبه هنا تلقائياً.
-    final GetProfileCubit profile = getIt<GetProfileCubit>();
-    if (profile.state.data == null) profile.getProfile();
+    _profileCubit = getIt<GetProfileCubit>();
+    if (_profileCubit.state.data == null) _profileCubit.getProfile();
   }
 
   @override
@@ -83,7 +84,7 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     return MultiBlocProvider(
       providers: <BlocProvider<StateStreamableSource<Object?>>>[
         // GetProfileCubit lazySingleton: .value عشان الـ widget ما يقفلوش.
-        BlocProvider<GetProfileCubit>.value(value: getIt<GetProfileCubit>()),
+        BlocProvider<GetProfileCubit>.value(value: _profileCubit),
         BlocProvider<StatisticsCubit>(
           create: (_) => getIt<StatisticsCubit>()
             ..getMonthlyStatistics(now.year.toString(), now.month.toString()),
@@ -121,15 +122,16 @@ class _HomeScreen extends StatelessWidget {
           tabs.selectTab(notification.targetIndex);
           return true;
         },
-        child: BlocBuilder<HomeTabCubit, HomeTabState>(
-          builder: (BuildContext context, HomeTabState tab) {
-            return Scaffold(
-              backgroundColor: ColorManager.background,
-              drawer: const MizanDrawer(),
-              body: IndexedStack(
+        child: Scaffold(
+          backgroundColor: ColorManager.background,
+          drawer: const MizanDrawer(),
+          body: BlocBuilder<HomeTabCubit, HomeTabState>(
+            buildWhen: (HomeTabState p, HomeTabState c) => p != c,
+            builder: (BuildContext context, HomeTabState tab) {
+              return IndexedStack(
                 index: tab.index,
                 children: <Widget>[
-                  _buildHomeDashboardTab(context),
+                  const _HomeDashboardTab(),
                   tab.isBuilt(1)
                       ? const TransactionsView()
                       : const SizedBox.shrink(),
@@ -140,27 +142,41 @@ class _HomeScreen extends StatelessWidget {
                       ? const InstallmentsView()
                       : const SizedBox.shrink(),
                 ],
-              ),
-              floatingActionButton: tab.index == 0
-                  ? _buildSmartVoiceFAB(context)
-                  : null,
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.endFloat,
-              bottomNavigationBar: CustomBottomNavBar(
-                currentIndex: tab.index,
+              );
+            },
+          ),
+          floatingActionButton: BlocSelector<HomeTabCubit, HomeTabState, bool>(
+            selector: (HomeTabState s) => s.index == 0,
+            builder: (BuildContext context, bool showFab) => showFab
+                ? _SmartVoiceFAB(
+                    onTap: () => _openVoiceRecordDialog(context),
+                  )
+                : const SizedBox.shrink(),
+          ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+          bottomNavigationBar: BlocSelector<HomeTabCubit, HomeTabState, int>(
+            selector: (HomeTabState s) => s.index,
+            builder: (BuildContext context, int currentIndex) {
+              return CustomBottomNavBar(
+                currentIndex: currentIndex,
                 onTap: tabs.selectTab,
                 onAssistantTap: () {
                   Navigator.of(context).pushNamed(Routes.assistantRoute);
                 },
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildHomeDashboardTab(BuildContext context) {
+class _HomeDashboardTab extends StatelessWidget {
+  const _HomeDashboardTab();
+
+  @override
+  Widget build(BuildContext context) {
     return SafeArea(
       child: RefreshIndicator(
         color: ColorManager.primary,
@@ -168,15 +184,17 @@ class _HomeScreen extends StatelessWidget {
         onRefresh: () async {
           final DateTime now = DateTime.now();
           await Future.wait(<Future<void>>[
-            context.read<GetProfileCubit>().getProfile(),
+            context.read<GetProfileCubit>().getProfile(silent: true),
             context.read<StatisticsCubit>().getMonthlyStatistics(
               now.year.toString(),
               now.month.toString(),
+              silent: true,
             ),
-            context.read<GetListTransactionCubit>().getListTransactions(),
+            context.read<GetListTransactionCubit>().getListTransactions(
+              silent: true,
+            ),
           ]);
         },
-
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
@@ -187,16 +205,18 @@ class _HomeScreen extends StatelessWidget {
             children: <Widget>[
               // 1. Top Header Bar (Real Profile & Shop data)
               BlocBuilder<GetProfileCubit, GetProfileState>(
+                buildWhen: (GetProfileState p, GetProfileState c) =>
+                    p.data != c.data,
                 builder: (BuildContext context, GetProfileState profileState) {
                   final GetProfileModel? profile = profileState.data;
                   final String userName =
                       (profile != null && profile.firstName.isNotEmpty)
                       ? "${profile.firstName} ${profile.lastName}".trim()
-                      : "مرحباً بك";
+                      : AppStrings.homeWelcomeUser;
                   final String shopName =
-                      profile?.shop?.shopName?.isNotEmpty == true
-                      ? profile!.shop!.shopName!
-                      : "محل ميزان التجاري";
+                      profile?.shop?.shopName.isNotEmpty == true
+                      ? profile!.shop!.shopName
+                      : AppStrings.homeDefaultShop;
                   return HomeHeader(userName: userName, shopName: shopName);
                 },
               ),
@@ -205,12 +225,14 @@ class _HomeScreen extends StatelessWidget {
 
               // 2 & 3 & 4. Hero Card + Quick Actions + Monthly Summary Card (Real Statistics Data)
               BlocBuilder<StatisticsCubit, StatisticsState>(
+                buildWhen: (StatisticsState p, StatisticsState c) =>
+                    p.data != c.data,
                 builder: (BuildContext context, StatisticsState statsState) {
                   final StatisticsPageModel? stats = statsState.data;
                   final double totalSales = (stats?.totalSales ?? 0).toDouble();
                   final double totalPurchases = (stats?.totalPurchases ?? 0)
                       .toDouble();
-                  final double totalBalance = totalSales - totalPurchases;
+                  final double totalBalance = (stats?.balance ?? 0).toDouble();
 
                   return Column(
                     children: <Widget>[
@@ -219,7 +241,7 @@ class _HomeScreen extends StatelessWidget {
                         totalBalance: totalBalance,
                         totalDebts: totalSales,
                         totalPayables: totalPurchases,
-                        currency: "ج.م",
+                        currency: AppStrings.currencyEgp,
                         statistics: stats,
                       ),
 
@@ -227,15 +249,6 @@ class _HomeScreen extends StatelessWidget {
 
                       // Quick Financial Actions (بيع، شراء، تحصيل، دفع)
                       const QuickActionsBar(),
-
-                      // SizedBox(height: 14.h),
-
-                      // Monthly Performance & Ring Summary Card
-                      // MonthlySummaryCard(
-                      //   collectedAmount: totalSales,
-                      //   targetAmount: targetAmount,
-                      //   percentage: percentage,
-                      // ),
                     ],
                   );
                 },
@@ -245,6 +258,11 @@ class _HomeScreen extends StatelessWidget {
 
               // 5. Recent Activity & Transactions Section (Real Data from API)
               BlocBuilder<GetListTransactionCubit, GetListTransactionState>(
+                buildWhen:
+                    (GetListTransactionState p, GetListTransactionState c) =>
+                        p.data != c.data ||
+                        (p.flowState is LoadingState) !=
+                            (c.flowState is LoadingState),
                 builder:
                     (BuildContext context, GetListTransactionState txState) {
                       return RecentTransactionsSection(
@@ -261,8 +279,15 @@ class _HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildSmartVoiceFAB(BuildContext context) {
+class _SmartVoiceFAB extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _SmartVoiceFAB({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       height: 44.h,
       decoration: BoxDecoration(
@@ -279,7 +304,7 @@ class _HomeScreen extends StatelessWidget {
       child: Material(
         color: ColorManager.transparent,
         child: InkWell(
-          onTap: () => _openVoiceRecordDialog(context),
+          onTap: onTap,
           borderRadius: BorderRadius.circular(AppRadius.r28.r),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),

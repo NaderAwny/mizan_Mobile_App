@@ -16,5 +16,6 @@ abstract class NotificationsState with _$NotificationsState {
     @Default(0) int unreadCount,
     @Default(1) int currentPage,
     @Default(1) int totalPages,
+    @Default(<Object>[]) List<Object> groupedRows,
   }) = _NotificationsState;
 }

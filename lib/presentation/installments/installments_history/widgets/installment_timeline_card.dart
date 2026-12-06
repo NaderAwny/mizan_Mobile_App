@@ -271,7 +271,7 @@ class InstallmentTimelineCard extends StatelessWidget {
                               flex: 5,
                               child: Align(
                                 alignment: Alignment.centerLeft,
-                                child: _buildDateInfo(statusStyle),
+                                child: _TimelineDateInfo(item: item),
                               ),
                             ),
                           ],
@@ -324,8 +324,15 @@ class InstallmentTimelineCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildDateInfo(InstallmentStatusStyle statusStyle) {
+class _TimelineDateInfo extends StatelessWidget {
+  final InstallmentHistoryItemModel item;
+
+  const _TimelineDateInfo({required this.item});
+
+  @override
+  Widget build(BuildContext context) {
     if (item.isPaid) {
       final String dateToShow = item.paidAt.isNotEmpty
           ? item.paidAt

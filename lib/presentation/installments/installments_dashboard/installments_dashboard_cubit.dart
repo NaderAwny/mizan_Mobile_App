@@ -1,4 +1,4 @@
-﻿import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
@@ -21,7 +21,7 @@ class InstallmentsDashboardCubit extends Cubit<InstallmentsDashboardState> {
     if (state.data == null) {
       emit(
         state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
             message: "جاري جلب لوحة متابعة الأقساط...",
@@ -52,8 +52,8 @@ class InstallmentsDashboardCubit extends Cubit<InstallmentsDashboardState> {
           state.copyWith(
             data: dashboard,
             flowState: dashboard.plans.isEmpty
-                ? EmptyState("لا توجد خطط أقساط نشطة حالياً")
-                : ContentState(),
+                ? const EmptyState("لا توجد خطط أقساط نشطة حالياً")
+                : const ContentState(),
           ),
         );
       },

@@ -1,4 +1,4 @@
-﻿import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
@@ -27,7 +27,7 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
     if (isInitialLoad) {
       emit(
         state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
             message: "جاري جلب سجل الأقساط...",
@@ -68,10 +68,10 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
         emit(
           state.copyWith(
             flowState: page.items.isEmpty
-                ? EmptyState("لا توجد أقساط في هذه الحالة")
-                : ContentState(),
+                ? const EmptyState("لا توجد أقساط في هذه الحالة")
+                : const ContentState(),
             data: page.items,
-            hasMore: page.hasNextPage,
+            hasMore: page.page < page.totalPages,
             totalCount: page.totalCount,
             currentPage: page.page,
             totalPages: page.totalPages,
@@ -117,7 +117,7 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
           state.copyWith(
             data: <InstallmentHistoryItemModel>[...currentItems, ...page.items],
             isLoadingMore: false,
-            hasMore: page.hasNextPage,
+            hasMore: page.page < page.totalPages,
             totalCount: page.totalCount,
             currentPage: page.page,
             totalPages: page.totalPages,

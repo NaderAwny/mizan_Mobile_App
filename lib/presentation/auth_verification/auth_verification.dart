@@ -9,6 +9,7 @@ import 'package:mizan/domain/model/auth_session_model/auth_session_model.dart';
 import 'package:mizan/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart';
 import 'package:mizan/presentation/auth_verification/verify_otp_cubit/verify_otp_state.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -69,7 +70,7 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
 
   // Track validity / state for each box
   // true = digit, false = non-digit (character/letter), null = empty
-  late final List<bool?> _boxStatus;
+  late final List<ValueNotifier<bool?>> _boxStatusNotifiers;
 
   // Screen entrance animations
   late final AnimationController _animController;
@@ -80,7 +81,9 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
   late final AnimationController _shakeController;
   late final Animation<double> _shakeAnim;
 
-  String? _inlineError;
+  final ValueNotifier<String?> _inlineErrorNotifier =
+      ValueNotifier<String?>(null);
+  final ValueNotifier<bool> _isCodeCompleteNotifier = ValueNotifier<bool>(false);
   late String _userEmail;
 
   @override
@@ -93,34 +96,44 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
       (_) => TextEditingController(),
     );
     _focusNodes = List<FocusNode>.generate(_otpLength, (_) => FocusNode());
-    _boxStatus = List<bool?>.generate(_otpLength, (_) => null);
-
-    for (int i = 0; i < _otpLength; i++) {
-      _focusNodes[i].addListener(() {
-        if (mounted) setState(() {});
-      });
-    }
+    _boxStatusNotifiers = List<ValueNotifier<bool?>>.generate(
+      _otpLength,
+      (_) => ValueNotifier<bool?>(null),
+    );
 
     // Screen entrance animation
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 600),
+      duration: AppAnimation.screenEntrance,
     );
-    _fadeAnim = CurvedAnimation(parent: _animController, curve: Curves.easeOut);
+    _fadeAnim = CurvedAnimation(
+      parent: _animController,
+      curve: AppAnimation.easeOut,
+    );
     _slideAnim = Tween<Offset>(
       begin: const Offset(0, 0.08),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
+    ).animate(
+      CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
+    );
     _animController.forward();
 
     // Shake animation setup
     _shakeController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 400),
+      duration: AppAnimation.shakeError,
     );
     _shakeAnim = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _shakeController, curve: Curves.elasticIn),
+      CurvedAnimation(parent: _shakeController, curve: AppAnimation.elasticIn),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _animController.value = 1.0;
+    }
   }
 
   @override
@@ -131,6 +144,11 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
     for (final FocusNode f in _focusNodes) {
       f.dispose();
     }
+    for (final ValueNotifier<bool?> n in _boxStatusNotifiers) {
+      n.dispose();
+    }
+    _inlineErrorNotifier.dispose();
+    _isCodeCompleteNotifier.dispose();
     _animController.dispose();
     _shakeController.dispose();
     super.dispose();
@@ -145,43 +163,52 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
     return code.length == _otpLength && RegExp(r'^\d+$').hasMatch(code);
   }
 
+  void _syncCodeComplete() {
+    final bool complete = _isCodeComplete;
+    if (_isCodeCompleteNotifier.value != complete) {
+      _isCodeCompleteNotifier.value = complete;
+    }
+  }
+
   void _handleBoxChanged(int index, String value) {
-    setState(() {
-      _inlineError = null;
+    _inlineErrorNotifier.value = null;
 
-      if (value.isEmpty) {
-        _boxStatus[index] = null;
-        return;
-      }
+    if (value.isEmpty) {
+      _boxStatusNotifiers[index].value = null;
+      _syncCodeComplete();
+      return;
+    }
 
-      // Handle multi-character paste
-      if (value.length > 1) {
-        _handlePastedCode(value);
-        return;
-      }
+    // Handle multi-character paste
+    if (value.length > 1) {
+      _handlePastedCode(value);
+      return;
+    }
 
-      final String char = value;
-      final bool isDigit = RegExp(r'^[0-9]$').hasMatch(char);
+    final String char = value;
+    final bool isDigit = RegExp(r'^[0-9]$').hasMatch(char);
 
-      if (isDigit) {
-        _boxStatus[index] = true;
-        // Move to next field automatically
-        if (index < _otpLength - 1) {
-          _focusNodes[index + 1].requestFocus();
-        } else {
-          _focusNodes[index].unfocus();
-          // If code is completely 6 digits, auto trigger verification
-          if (_isCodeComplete) {
-            _onVerify();
-          }
-        }
+    if (isDigit) {
+      _boxStatusNotifiers[index].value = true;
+      _syncCodeComplete();
+      // Move to next field automatically
+      if (index < _otpLength - 1) {
+        _focusNodes[index + 1].requestFocus();
       } else {
-        // Non-digit: character/letter entered -> Turn border RED and trigger shake!
-        _boxStatus[index] = false;
-        _inlineError = 'يرجى إدخال أرقام فقط (0-9). الحروف غير مقبولة';
-        _triggerShake();
+        _focusNodes[index].unfocus();
+        // If code is completely 6 digits, auto trigger verification
+        if (_isCodeComplete) {
+          _onVerify();
+        }
       }
-    });
+    } else {
+      // Non-digit: character/letter entered -> Turn border RED and trigger shake!
+      _boxStatusNotifiers[index].value = false;
+      _inlineErrorNotifier.value =
+          'يرجى إدخال أرقام فقط (0-9). الحروف غير مقبولة';
+      _syncCodeComplete();
+      _triggerShake();
+    }
   }
 
   void _handlePastedCode(String pasted) {
@@ -196,19 +223,22 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
         final String char = chars[i];
         _controllers[i].text = char;
         final bool isDigit = RegExp(r'^[0-9]$').hasMatch(char);
-        _boxStatus[i] = isDigit;
+        _boxStatusNotifiers[i].value = isDigit;
         if (!isDigit) hadInvalidChar = true;
       } else {
         _controllers[i].clear();
-        _boxStatus[i] = null;
+        _boxStatusNotifiers[i].value = null;
       }
     }
 
+    _syncCodeComplete();
+
     if (hadInvalidChar) {
-      _inlineError = 'الرمز الملصق يحتوي على حروف أو رموز غير رقمية';
+      _inlineErrorNotifier.value =
+          'الرمز الملصق يحتوي على حروف أو رموز غير رقمية';
       _triggerShake();
     } else {
-      _inlineError = null;
+      _inlineErrorNotifier.value = null;
       final int targetIndex = (chars.length < _otpLength)
           ? chars.length
           : _otpLength - 1;
@@ -229,17 +259,13 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
   void _onVerify() {
     FocusScope.of(context).unfocus();
     if (!_isCodeComplete) {
-      setState(() {
-        _inlineError = 'يرجى إدخال جميع أرقام رمز التحقق الـ 6';
-      });
+      _inlineErrorNotifier.value = 'يرجى إدخال جميع أرقام رمز التحقق الـ 6';
       _triggerShake();
       return;
     }
 
     if (_userEmail.isEmpty) {
-      setState(() {
-        _inlineError = 'يرجى التأكد من البريد الإلكتروني';
-      });
+      _inlineErrorNotifier.value = 'يرجى التأكد من البريد الإلكتروني';
       return;
     }
 
@@ -253,30 +279,23 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
   Widget build(BuildContext context) {
     return BlocConsumer<VerifyOtpCubit, VerifyOtpState>(
       listenWhen: (VerifyOtpState prev, VerifyOtpState curr) =>
-          curr.data != null && prev.data == null,
+          prev.flowState != curr.flowState ||
+          (curr.data != null && prev.data == null),
+      buildWhen: (VerifyOtpState prev, VerifyOtpState curr) =>
+          (prev.flowState is LoadingState) != (curr.flowState is LoadingState),
       listener: (BuildContext ctx, VerifyOtpState state) {
-        // Dismiss any loading dialogs
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Navigator.of(ctx, rootNavigator: true).popUntil((
-            Route<dynamic> route,
-          ) {
-            return route is! PopupRoute;
+        if (state.data != null) {
+          FlowDialog.dismiss(ctx);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (ctx.mounted) {
+              _showSuccessPopDialog(ctx, state.data);
+            }
           });
-
-          // Show Mizan Lottie Success Dialog
-          _showSuccessPopDialog(ctx, state.data);
-        });
+          return;
+        }
+        FlowDialog.handle(ctx, state.flowState);
       },
       builder: (BuildContext ctx, VerifyOtpState state) {
-        final FlowState? flowState = state.flowState;
-        if (flowState is LoadingState || flowState is ErrorState) {
-          final Widget? overlay = flowState!.getScreenWidget(
-            ctx,
-            _buildBody(ctx, state),
-            () => _onVerify(),
-          );
-          if (overlay != null) return _withScaffold(ctx, overlay);
-        }
         return _withScaffold(ctx, _buildBody(ctx, state));
       },
     );
@@ -350,40 +369,55 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
 
                 // ── 6-Digits Animated OTP Input Field ────────────────────────
                 Center(
-                  child: AnimatedBuilder(
-                    animation: _shakeAnim,
-                    builder: (BuildContext context, Widget? child) {
-                      final double offset =
-                          (_shakeAnim.value > 0 && _shakeAnim.value < 1)
-                          ? (5 *
-                                (1 - _shakeAnim.value) *
-                                (1 - 2 * (_shakeAnim.value * 5 % 2)))
-                          : 0.0;
-                      return Transform.translate(
-                        offset: Offset(offset, 0),
-                        child: child,
-                      );
-                    },
-                    child: _buildSixDigitBoxes(),
+                  child: RepaintBoundary(
+                    child: AnimatedBuilder(
+                      animation: _shakeAnim,
+                      builder: (BuildContext context, Widget? child) {
+                        final double offset =
+                            (_shakeAnim.value > 0 && _shakeAnim.value < 1)
+                            ? (5 *
+                                  (1 - _shakeAnim.value) *
+                                  (1 - 2 * (_shakeAnim.value * 5 % 2)))
+                            : 0.0;
+                        return Transform.translate(
+                          offset: Offset(offset, 0),
+                          child: child,
+                        );
+                      },
+                      child: _buildSixDigitBoxes(),
+                    ),
                   ),
                 ),
 
                 // ── Real-time Inline Feedback (Green / Red indicator) ────────
                 SizedBox(height: 10.h),
-                _buildInlineStatusFeedback(),
+                AnimatedBuilder(
+                  animation: Listenable.merge(<Listenable>[
+                    _inlineErrorNotifier,
+                    _isCodeCompleteNotifier,
+                  ]),
+                  builder: (BuildContext context, _) {
+                    return _buildInlineStatusFeedback();
+                  },
+                ),
 
                 SizedBox(height: 20.h),
 
                 // ── Important Notice Card (⚠️ تنبيه مهم) ─────────────────────
-                _ImportantNoticeCard(),
+                const _ImportantNoticeCard(),
 
                 SizedBox(height: 36.h),
 
                 // ── Primary Action Button ("تأكيد ومتابعة ←") ───────────────────
-                _VerifyButton(
-                  isComplete: _isCodeComplete,
-                  isLoading: state.flowState is LoadingState,
-                  onPressed: _onVerify,
+                ValueListenableBuilder<bool>(
+                  valueListenable: _isCodeCompleteNotifier,
+                  builder: (BuildContext context, bool isComplete, _) {
+                    return _VerifyButton(
+                      isComplete: isComplete,
+                      isLoading: state.flowState is LoadingState,
+                      onPressed: _onVerify,
+                    );
+                  },
                 ),
 
                 SizedBox(height: 24.h),
@@ -455,136 +489,146 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
   }
 
   Widget _buildSingleOtpBox(int index) {
-    final bool? status = _boxStatus[index];
-    final bool isFocused = _focusNodes[index].hasFocus;
-    final bool hasValue = _controllers[index].text.isNotEmpty;
+    return AnimatedBuilder(
+      animation: Listenable.merge(<Listenable>[
+        _focusNodes[index],
+        _controllers[index],
+        _boxStatusNotifiers[index],
+      ]),
+      builder: (BuildContext context, _) {
+        final bool? status = _boxStatusNotifiers[index].value;
+        final bool isFocused = _focusNodes[index].hasFocus;
+        final bool hasValue = _controllers[index].text.isNotEmpty;
 
-    // Dynamic border and shadow color based on character type:
-    // Digit => Green, Non-digit => Red, Focused empty => Primary terracotta, Unfocused empty => Border
-    Color borderColor;
-    Color fillColor;
-    List<BoxShadow>? shadows;
-    double borderWidth = 1.2;
+        // Dynamic border and shadow color based on character type:
+        // Digit => Green, Non-digit => Red, Focused empty => Primary terracotta, Unfocused empty => Border
+        Color borderColor;
+        Color fillColor;
+        List<BoxShadow>? shadows;
+        double borderWidth = 1.2;
 
-    if (hasValue) {
-      if (status == true) {
-        // Digit -> Green!
-        borderColor = ColorManager.brandGreen;
-        fillColor = ColorManager.surface;
-        borderWidth = 2.0;
-        shadows = <BoxShadow>[
-          BoxShadow(
-            color: ColorManager.success.withAlpha(35),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ];
-      } else {
-        // Non-digit -> Red!
-        borderColor = ColorManager.error;
-        fillColor = ColorManager.errorContainer;
-        borderWidth = 2.0;
-        shadows = <BoxShadow>[
-          BoxShadow(
-            color: ColorManager.error.withAlpha(45),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ];
-      }
-    } else if (isFocused) {
-      borderColor = ColorManager.primary;
-      fillColor = ColorManager.surface;
-      borderWidth = 1.8;
-      shadows = <BoxShadow>[
-        BoxShadow(
-          color: ColorManager.primary.withAlpha(30),
-          blurRadius: 8,
-          offset: const Offset(0, 2),
-        ),
-      ];
-    } else {
-      borderColor = ColorManager.border;
-      fillColor = ColorManager.surfaceVariant;
-    }
-
-    return AnimatedContainer(
-      duration: AppDuration.d200,
-      width: 46.w,
-      height: 56.h,
-      decoration: BoxDecoration(
-        color: fillColor,
-        borderRadius: BorderRadius.circular(AppRadius.r14.r),
-        border: Border.all(color: borderColor, width: borderWidth),
-        boxShadow: shadows,
-      ),
-      alignment: Alignment.center,
-      child: Focus(
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (event is KeyDownEvent &&
-              event.logicalKey == LogicalKeyboardKey.backspace &&
-              _controllers[index].text.isEmpty &&
-              index > 0) {
-            _focusNodes[index - 1].requestFocus();
-            _controllers[index - 1].clear();
-            _boxStatus[index - 1] = null;
-            setState(() {});
-            return KeyEventResult.handled;
+        if (hasValue) {
+          if (status == true) {
+            // Digit -> Green!
+            borderColor = ColorManager.brandGreen;
+            fillColor = ColorManager.surface;
+            borderWidth = 2.0;
+            shadows = <BoxShadow>[
+              BoxShadow(
+                color: ColorManager.success.withAlpha(35),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ];
+          } else {
+            // Non-digit -> Red!
+            borderColor = ColorManager.error;
+            fillColor = ColorManager.errorContainer;
+            borderWidth = 2.0;
+            shadows = <BoxShadow>[
+              BoxShadow(
+                color: ColorManager.error.withAlpha(45),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ];
           }
-          return KeyEventResult.ignored;
-        },
-        child: Center(
-          child: TextFormField(
-            controller: _controllers[index],
-            focusNode: _focusNodes[index],
-            keyboardType: TextInputType.text,
-            textAlign: TextAlign.center,
-            textAlignVertical: TextAlignVertical.center,
-            inputFormatters: <TextInputFormatter>[
-              LengthLimitingTextInputFormatter(1),
-            ],
-            strutStyle: StrutStyle(
-              fontFamily: FontConstants.montserratFontFamily,
-              fontSize: 24.sp,
-              height: 1.0,
-              forceStrutHeight: true,
+        } else if (isFocused) {
+          borderColor = ColorManager.primary;
+          fillColor = ColorManager.surface;
+          borderWidth = 1.8;
+          shadows = <BoxShadow>[
+            BoxShadow(
+              color: ColorManager.primary.withAlpha(30),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
             ),
-            style: TextStyle(
-              fontFamily: FontConstants.montserratFontFamily,
-              fontSize: 24.sp,
-              fontWeight: FontWeightManager.extraBold,
-              color: (status == false)
-                  ? ColorManager.error
-                  : ColorManager.textPrimary,
-              height: 1.0,
-            ),
-            showCursor: true,
-            cursorColor: ColorManager.primary,
-            cursorWidth: 2.2,
-            cursorHeight: 24.h,
-            cursorRadius: const Radius.circular(2.0),
-            decoration: const InputDecoration(
-              isDense: true,
-              isCollapsed: true,
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              errorBorder: InputBorder.none,
-              focusedErrorBorder: InputBorder.none,
-              contentPadding: EdgeInsets.zero,
-              filled: false,
-            ),
-            onChanged: (String val) {
-              _handleBoxChanged(index, val);
-            },
+          ];
+        } else {
+          borderColor = ColorManager.border;
+          fillColor = ColorManager.surfaceVariant;
+        }
+
+        return AnimatedContainer(
+          duration: AppDuration.d200,
+          width: 46.w,
+          height: 56.h,
+          decoration: BoxDecoration(
+            color: fillColor,
+            borderRadius: BorderRadius.circular(AppRadius.r14.r),
+            border: Border.all(color: borderColor, width: borderWidth),
+            boxShadow: shadows,
           ),
-        ),
-      ),
+          alignment: Alignment.center,
+          child: Focus(
+            onKeyEvent: (FocusNode node, KeyEvent event) {
+              if (event is KeyDownEvent &&
+                  event.logicalKey == LogicalKeyboardKey.backspace &&
+                  _controllers[index].text.isEmpty &&
+                  index > 0) {
+                _focusNodes[index - 1].requestFocus();
+                _controllers[index - 1].clear();
+                _boxStatusNotifiers[index - 1].value = null;
+                _syncCodeComplete();
+                return KeyEventResult.handled;
+              }
+              return KeyEventResult.ignored;
+            },
+            child: Center(
+              child: TextFormField(
+                controller: _controllers[index],
+                focusNode: _focusNodes[index],
+                keyboardType: TextInputType.text,
+                textAlign: TextAlign.center,
+                textAlignVertical: TextAlignVertical.center,
+                inputFormatters: <TextInputFormatter>[
+                  LengthLimitingTextInputFormatter(1),
+                ],
+                strutStyle: StrutStyle(
+                  fontFamily: FontConstants.montserratFontFamily,
+                  fontSize: 24.sp,
+                  height: 1.0,
+                  forceStrutHeight: true,
+                ),
+                style: TextStyle(
+                  fontFamily: FontConstants.montserratFontFamily,
+                  fontSize: 24.sp,
+                  fontWeight: FontWeightManager.extraBold,
+                  color: (status == false)
+                      ? ColorManager.error
+                      : ColorManager.textPrimary,
+                  height: 1.0,
+                ),
+                showCursor: true,
+                cursorColor: ColorManager.primary,
+                cursorWidth: 2.2,
+                cursorHeight: 24.h,
+                cursorRadius: const Radius.circular(2.0),
+                decoration: const InputDecoration(
+                  isDense: true,
+                  isCollapsed: true,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  errorBorder: InputBorder.none,
+                  focusedErrorBorder: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                  filled: false,
+                ),
+                onChanged: (String val) {
+                  _handleBoxChanged(index, val);
+                },
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
   Widget _buildInlineStatusFeedback() {
-    if (_inlineError != null) {
+    final String? inlineError = _inlineErrorNotifier.value;
+    if (inlineError != null) {
       return Row(
         children: <Widget>[
           SvgPicture.asset(
@@ -599,7 +643,7 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
           SizedBox(width: 6.w),
           Expanded(
             child: Text(
-              _inlineError!,
+              inlineError,
               style: getMediumStyle(
                 color: ColorManager.error,
                 fontSize: FontSize.s12,
@@ -610,7 +654,7 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
       );
     }
 
-    if (_isCodeComplete) {
+    if (_isCodeCompleteNotifier.value) {
       return Row(
         children: <Widget>[
           Icon(
@@ -867,6 +911,8 @@ class _HeaderSection extends StatelessWidget {
 // Important Notice Card — matches Figma & SendOtp screen
 // ─────────────────────────────────────────────────────────────────────────────
 class _ImportantNoticeCard extends StatelessWidget {
+  const _ImportantNoticeCard();
+
   @override
   Widget build(BuildContext context) {
     return Container(

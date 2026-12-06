@@ -1,3 +1,7 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'assistant_model.freezed.dart';
+
 enum AssistantReplyType {
   answer,
   question,
@@ -20,28 +24,24 @@ enum AssistantReplyType {
   }
 }
 
-class AssistantSession {
-  final String sessionId;
-  final DateTime? expiresAt;
-
-  const AssistantSession({
-    required this.sessionId,
-    this.expiresAt,
-  });
+@freezed
+abstract class AssistantSession with _$AssistantSession {
+  const factory AssistantSession({
+    @Default('') String sessionId,
+    DateTime? expiresAt,
+  }) = _AssistantSession;
 }
 
-class AssistantPendingAction {
-  final String actionId;
-  final String intent;
-  final String summary;
-  final DateTime? expiresAt;
+@freezed
+abstract class AssistantPendingAction with _$AssistantPendingAction {
+  const AssistantPendingAction._();
 
-  const AssistantPendingAction({
-    required this.actionId,
-    required this.intent,
-    required this.summary,
-    this.expiresAt,
-  });
+  const factory AssistantPendingAction({
+    @Default('') String actionId,
+    @Default('') String intent,
+    @Default('') String summary,
+    DateTime? expiresAt,
+  }) = _AssistantPendingAction;
 
   bool get isExpired {
     if (expiresAt == null) return false;
@@ -49,75 +49,32 @@ class AssistantPendingAction {
   }
 }
 
-class AssistantReply {
-  final String sessionId;
-  final bool sessionReset;
-  final AssistantReplyType type;
-  final String message;
-  final dynamic payload;
-  final List<String> options;
-  final AssistantPendingAction? pendingAction;
-
-  const AssistantReply({
-    required this.sessionId,
-    required this.sessionReset,
-    required this.type,
-    required this.message,
-    this.payload,
-    this.options = const <String>[],
-    this.pendingAction,
-  });
-}
-
-enum ChatSender {
-  user,
-  assistant,
-}
-
-class ChatMessage {
-  final String id;
-  final ChatSender sender;
-  final String text;
-  final AssistantReplyType type;
-  final dynamic payload;
-  final List<String> options;
-  final AssistantPendingAction? pendingAction;
-  final DateTime timestamp;
-  final bool isFailed;
-
-  const ChatMessage({
-    required this.id,
-    required this.sender,
-    required this.text,
-    this.type = AssistantReplyType.answer,
-    this.payload,
-    this.options = const <String>[],
-    this.pendingAction,
-    required this.timestamp,
-    this.isFailed = false,
-  });
-
-  ChatMessage copyWith({
-    String? id,
-    ChatSender? sender,
-    String? text,
-    AssistantReplyType? type,
-    dynamic payload,
-    List<String>? options,
+@freezed
+abstract class AssistantReply with _$AssistantReply {
+  const factory AssistantReply({
+    @Default('') String sessionId,
+    @Default(false) bool sessionReset,
+    @Default(AssistantReplyType.answer) AssistantReplyType type,
+    @Default('') String message,
+    Object? payload,
+    @Default(<String>[]) List<String> options,
     AssistantPendingAction? pendingAction,
-    DateTime? timestamp,
-    bool? isFailed,
-  }) {
-    return ChatMessage(
-      id: id ?? this.id,
-      sender: sender ?? this.sender,
-      text: text ?? this.text,
-      type: type ?? this.type,
-      payload: payload ?? this.payload,
-      options: options ?? this.options,
-      pendingAction: pendingAction ?? this.pendingAction,
-      timestamp: timestamp ?? this.timestamp,
-      isFailed: isFailed ?? this.isFailed,
-    );
-  }
+  }) = _AssistantReply;
+}
+
+enum ChatSender { user, assistant }
+
+@freezed
+abstract class ChatMessage with _$ChatMessage {
+  const factory ChatMessage({
+    required String id,
+    required ChatSender sender,
+    required String text,
+    @Default(AssistantReplyType.answer) AssistantReplyType type,
+    Object? payload,
+    @Default(<String>[]) List<String> options,
+    AssistantPendingAction? pendingAction,
+    required DateTime timestamp,
+    @Default(false) bool isFailed,
+  }) = _ChatMessage;
 }

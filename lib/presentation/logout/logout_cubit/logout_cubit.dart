@@ -14,7 +14,7 @@ class LogoutCubit extends Cubit<LogoutState> {
   Future<void> logout() async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
         ),
       ),
@@ -28,7 +28,7 @@ class LogoutCubit extends Cubit<LogoutState> {
           ),
         ),
       ),
-      (_) => emit(state.copyWith(isLoggedOut: true, flowState: ContentState())),
+      (_) => emit(state.copyWith(isLoggedOut: true, flowState: const ContentState())),
     );
   }
 }

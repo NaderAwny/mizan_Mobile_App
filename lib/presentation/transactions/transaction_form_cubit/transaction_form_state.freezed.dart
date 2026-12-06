@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$TransactionCopyWith<$Res>? get savedTransaction;
 
 }
 /// @nodoc
@@ -80,7 +80,19 @@ as String,firstInstallmentDate: freezed == firstInstallmentDate ? _self.firstIns
 as DateTime?,
   ));
 }
+/// Create a copy of TransactionFormState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TransactionCopyWith<$Res>? get savedTransaction {
+    if (_self.savedTransaction == null) {
+    return null;
+  }
 
+  return $TransactionCopyWith<$Res>(_self.savedTransaction!, (value) {
+    return _then(_self.copyWith(savedTransaction: value));
+  });
+}
 }
 
 
@@ -269,7 +281,7 @@ $Res call({
 });
 
 
-
+@override $TransactionCopyWith<$Res>? get savedTransaction;
 
 }
 /// @nodoc
@@ -301,7 +313,19 @@ as DateTime?,
   ));
 }
 
+/// Create a copy of TransactionFormState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TransactionCopyWith<$Res>? get savedTransaction {
+    if (_self.savedTransaction == null) {
+    return null;
+  }
 
+  return $TransactionCopyWith<$Res>(_self.savedTransaction!, (value) {
+    return _then(_self.copyWith(savedTransaction: value));
+  });
+}
 }
 
 // dart format on

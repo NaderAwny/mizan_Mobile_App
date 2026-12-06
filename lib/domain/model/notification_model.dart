@@ -1,58 +1,48 @@
-class NotificationModel {
-  final String id;
-  final String type; // "InstallmentReminder" (only value in the API contract)
-  final String title;
-  final String message;
-  final String transactionId; // "" when null
-  final String installmentId; // "" when null
-  final bool isRead;
-  final String createdAt; // ISO-8601 UTC
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const NotificationModel({
-    required this.id,
-    required this.type,
-    required this.title,
-    required this.message,
-    required this.transactionId,
-    required this.installmentId,
-    required this.isRead,
-    required this.createdAt,
-  });
+part 'notification_model.freezed.dart';
+
+@freezed
+abstract class NotificationModel with _$NotificationModel {
+  const factory NotificationModel({
+    @Default('') String id,
+    @Default('')
+    String type, // "InstallmentReminder" (only value in the API contract)
+    @Default('') String title,
+    @Default('') String message,
+    @Default('') String transactionId, // "" when null
+    @Default('') String installmentId, // "" when null
+    @Default(false) bool isRead,
+    @Default('') String createdAt, // ISO-8601 UTC
+  }) = _NotificationModel;
 }
 
-class NotificationsPage {
-  final List<NotificationModel> items;
-  final int page;
-  final int pageSize;
-  final int totalCount;
-  final int totalPages;
-  final bool hasNextPage; // derived in mapper: page < totalPages
-
-  const NotificationsPage({
-    required this.items,
-    required this.page,
-    required this.pageSize,
-    required this.totalCount,
-    required this.totalPages,
-    required this.hasNextPage,
-  });
+@freezed
+abstract class NotificationsPage with _$NotificationsPage {
+  const factory NotificationsPage({
+    @Default(<NotificationModel>[]) List<NotificationModel> items,
+    @Default(1) int page,
+    @Default(20) int pageSize,
+    @Default(0) int totalCount,
+    @Default(1) int totalPages,
+    @Default(false) bool hasNextPage, // derived in mapper: page < totalPages
+  }) = _NotificationsPage;
 }
 
 /// نتيجة PATCH /api/notifications/{id}/read
-class NotificationReadStatus {
-  final String id;
-  final bool isRead;
-
-  const NotificationReadStatus({required this.id, required this.isRead});
+@freezed
+abstract class NotificationReadStatus with _$NotificationReadStatus {
+  const factory NotificationReadStatus({
+    @Default('') String id,
+    @Default(false) bool isRead,
+  }) = _NotificationReadStatus;
 }
 
 /// نتيجة POST /api/notifications/run-reminders-scan
-class RemindersScanResult {
-  final int remindersProcessed;
-  final String timestamp;
-
-  const RemindersScanResult({
-    required this.remindersProcessed,
-    required this.timestamp,
-  });
+@freezed
+abstract class RemindersScanResult with _$RemindersScanResult {
+  const factory RemindersScanResult({
+    @Default(0) int remindersProcessed,
+    @Default('') String timestamp,
+  }) = _RemindersScanResult;
 }

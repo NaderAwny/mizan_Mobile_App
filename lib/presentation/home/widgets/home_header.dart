@@ -121,11 +121,12 @@ class HomeHeader extends StatelessWidget {
             ),
             SizedBox(width: 8.w),
             // Notifications Icon with Facebook-style Unread Badge
-            BlocBuilder<NotificationsCubit, NotificationsState>(
-              builder: (BuildContext context, NotificationsState state) {
+            BlocSelector<NotificationsCubit, NotificationsState, int>(
+              selector: (NotificationsState state) => state.unreadCount,
+              builder: (BuildContext context, int unreadCount) {
                 return _HeaderIconButton(
                   icon: IconAssets.bell,
-                  badgeCount: state.unreadCount,
+                  badgeCount: unreadCount,
                   onTap: () {
                     Navigator.pushNamed(context, Routes.notificationsRoute);
                   },

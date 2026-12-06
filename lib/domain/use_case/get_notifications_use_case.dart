@@ -5,7 +5,7 @@ import 'package:mizan/domain/model/notification_model.dart';
 import 'package:mizan/domain/repository/notification_repository.dart';
 import 'package:mizan/domain/use_case/base_usecase.dart';
 
-@lazySingleton
+@injectable
 class GetNotificationsUseCase
     implements BaseUsecase<GetNotificationsParams, NotificationsPage> {
   final NotificationRepository _repository;

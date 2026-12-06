@@ -328,19 +328,28 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
           child: BlocConsumer<GetVoiceNoteByIdCubit, GetVoiceNoteByIdState>(
             listenWhen:
                 (GetVoiceNoteByIdState prev, GetVoiceNoteByIdState curr) =>
-                    curr.isDeleted && !prev.isDeleted,
+                    prev.flowState != curr.flowState ||
+                    (curr.isDeleted && !prev.isDeleted),
+            buildWhen:
+                (GetVoiceNoteByIdState prev, GetVoiceNoteByIdState curr) =>
+                    prev.flowState != curr.flowState || prev.data != curr.data,
             listener: (BuildContext context, GetVoiceNoteByIdState state) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (context.mounted) {
-                  Navigator.of(context).pop(true);
-                }
-              });
+              if (state.isDeleted) {
+                FlowDialog.dismiss(context);
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (context.mounted) {
+                    Navigator.of(context).pop(true);
+                  }
+                });
+                return;
+              }
+              FlowDialog.handle(context, state.flowState);
             },
             builder: (BuildContext context, GetVoiceNoteByIdState state) {
-              return state.flowState?.getScreenWidget(
+              return state.flowState?.renderFullScreen(
                     context,
-                    _buildContent(context, state.data),
-                    () => context
+                    content: _buildContent(context, state.data),
+                    onRetry: () => context
                         .read<GetVoiceNoteByIdCubit>()
                         .getVoiceNoteById(widget.id),
                   ) ??

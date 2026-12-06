@@ -1,5 +1,51 @@
 /// Localized string tokens for Mizan (ميزان) based on the Figma UI/UX Redesign
 class AppStrings {
+  // ── Added by mizan patch ───────────────────────────────
+  static const String homeWelcomeUser = 'مرحباً بك';
+  static const String homeDefaultShop = 'محل ميزان التجاري';
+  static const String currencyEgp = 'ج.م';
+  static const String statsLoadingSummary = 'جاري جلب الإحصائيات العامة...';
+  static const String statsLoadingMonth = 'جاري جلب إحصائيات الشهر...';
+  static String statsLoadingDay(String date) =>
+        'جاري جلب إحصائيات يوم $date...';
+  static const String statsErrorSummary = 'تعذر تحميل الإحصائيات';
+  static const String statsErrorMonth = 'تعذر تحميل إحصائيات الشهر';
+  static const String statsErrorDay = 'تعذر تحميل إحصائيات اليوم';
+  static const String profileLoading = 'جاري تحميل معلومات الملف الشخصي...';
+  static const String profileLoadError = 'خطأ في جلب بيانات الملف الشخصي';
+  static const String txListLoading = 'جاري جلب قائمة المعاملات...';
+  static const String txListLoadError = 'تعذر تحميل قائمة المعاملات';
+  static const String txGroupPrevious = 'معاملات سابقة';
+  static const List<String> daysArabic = <String>[
+      'الإثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ];
+  static const List<String> monthsArabic = <String>[
+      'يناير',
+      'فبراير',
+      'مارس',
+      'أبريل',
+      'مايو',
+      'يونيو',
+      'يوليو',
+      'أغسطس',
+      'سبتمبر',
+      'أكتوبر',
+      'نوفمبر',
+      'ديسمبر',
+    ];
+  static String txGroupToday(String day, int d, String month) =>
+        'اليوم - $day $d $month';
+  static String txGroupYesterday(String day, int d, String month) =>
+        'أمس - $day $d $month';
+  static String txGroupDate(String day, int d, String month, int year) =>
+        '$day $d $month $year';
+
   // --- Branding ---
   static const String appName = "ميزان";
   static const String appNameEn = "MIZAN";
@@ -25,6 +71,7 @@ class AppStrings {
   static const String startNow = "ابدأ الآن";
   static const String submit = "إرسال";
   static const String loading = "جاري التحميل...";
+
   // --- Notifications Feature ---
   static const String notificationsSubtitle =
       "تذكيرات الأقساط وتنبيهات العملاء";
@@ -371,17 +418,23 @@ class AppStrings {
   static const String assistantTitle = "يا ميزان";
   static const String assistantThinking = "جاري التفكير...";
   static const String assistantExecuting = "جاري تنفيذ العملية...";
-  static const String assistantErrorRateLimit = "تم تجاوز حد الطلبات، يرجى الانتظار قليلاً ثم المحاولة مجدداً.";
+  static const String assistantErrorRateLimit =
+      "تم تجاوز حد الطلبات، يرجى الانتظار قليلاً ثم المحاولة مجدداً.";
   static const String assistantEmptyTextError = "لا يمكن إرسال رسالة فارغة.";
-  static const String assistantMaxCharsError = "لا يمكن أن تتجاوز الرسالة 500 حرف.";
-  static const String assistantActionExpired = "انتهت مهلة تأكيد العملية، يرجى إعادة الطلب.";
-  static const String assistantSessionReset = "تم مسح سياق المحادثة وبدأت جلسة جديدة.";
+  static const String assistantMaxCharsError =
+      "لا يمكن أن تتجاوز الرسالة 500 حرف.";
+  static const String assistantActionExpired =
+      "انتهت مهلة تأكيد العملية، يرجى إعادة الطلب.";
+  static const String assistantSessionReset =
+      "تم مسح سياق المحادثة وبدأت جلسة جديدة.";
   static const String assistantRetry = "إعادة المحاولة";
   static const String assistantConfirmSuccess = "تم تنفيذ الإجراء بنجاح.";
   static const String assistantConfirmCancelled = "تم إلغاء الإجراء.";
   static const String assistantMicBusy = "الميكروفون قيد الاستخدام حالياً.";
-  static const String assistantPermissionDenied = "يرجى منح إذن استخدام الميكروفون لاستخدام الإدخال الصوتي.";
-  static const String assistantPermissionPermanentlyDenied = "تم رفض إذن الميكروفون بشكل دائم، يرجى تفعيله من إعدادات الهاتف.";
+  static const String assistantPermissionDenied =
+      "يرجى منح إذن استخدام الميكروفون لاستخدام الإدخال الصوتي.";
+  static const String assistantPermissionPermanentlyDenied =
+      "تم رفض إذن الميكروفون بشكل دائم، يرجى تفعيله من إعدادات الهاتف.";
   static const String assistantSpeechInitError = "تعذر تهيئة التعرف على الصوت.";
   static const String assistantListening = "جاري الاستماع...";
   static const String assistantReviewing = "مراجعة النص الصوتي...";

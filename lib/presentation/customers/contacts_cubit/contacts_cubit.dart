@@ -32,6 +32,22 @@ class ContactsCubit extends Cubit<ContactsState> {
   final int pageSize = 20;
   Timer? _debounceTimer;
 
+  List<Object> _buildFlatRows(List<Contact> contacts) {
+    final Map<String, List<Contact>> map = <String, List<Contact>>{};
+    for (final Contact contact in contacts) {
+      final String name = contact.name.trim();
+      final String letter = name.isNotEmpty ? name.substring(0, 1) : 'أ';
+      map.putIfAbsent(letter, () => <Contact>[]).add(contact);
+    }
+    final List<String> sortedLetters = map.keys.toList()..sort();
+    final List<Object> rows = <Object>[];
+    for (final String letter in sortedLetters) {
+      rows.add(letter);
+      rows.addAll(map[letter]!);
+    }
+    return rows;
+  }
+
   Future<void> getContacts({String? search, bool? isVipOnly}) async {
     currentPage = 1;
     final bool vipFilter = isVipOnly ?? state.isVipOnly;
@@ -42,7 +58,7 @@ class ContactsCubit extends Cubit<ContactsState> {
     if (isInitialLoad) {
       emit(
         state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
             message: "جاري جلب قائمة العملاء...",
@@ -88,9 +104,10 @@ class ContactsCubit extends Cubit<ContactsState> {
         emit(
           state.copyWith(
             data: page.items,
+            flatRows: _buildFlatRows(page.items),
             flowState: page.items.isEmpty
-                ? EmptyState(AppStrings.noContactsYet)
-                : ContentState(),
+                ? const EmptyState(AppStrings.noContactsYet)
+                : const ContentState(),
             hasMore: currentPage < page.totalPages,
           ),
         );
@@ -132,6 +149,7 @@ class ContactsCubit extends Cubit<ContactsState> {
         emit(
           state.copyWith(
             data: updatedItems,
+            flatRows: _buildFlatRows(updatedItems),
             isLoadingMore: false,
             hasMore: currentPage < page.totalPages,
           ),
@@ -160,20 +178,18 @@ class ContactsCubit extends Cubit<ContactsState> {
     if (index == -1) return;
 
     final Contact originalContact = currentList[index];
-    final Contact updatedContact = Contact(
-      id: originalContact.id,
-      name: originalContact.name,
-      phoneNumber: originalContact.phoneNumber,
-      notes: originalContact.notes,
+    final Contact updatedContact = originalContact.copyWith(
       isVip: !originalContact.isVip,
-      contactEmail: originalContact.contactEmail,
-      createdAt: originalContact.createdAt,
-      updatedAt: originalContact.updatedAt,
     );
 
     final List<Contact> optimisticList = List<Contact>.from(currentList);
     optimisticList[index] = updatedContact;
-    emit(state.copyWith(data: optimisticList));
+    emit(
+      state.copyWith(
+        data: optimisticList,
+        flatRows: _buildFlatRows(optimisticList),
+      ),
+    );
 
     final Either<Failure, Contact> result = await _toggleVipContactUseCase
         .execute(contactId);
@@ -194,6 +210,7 @@ class ContactsCubit extends Cubit<ContactsState> {
         emit(
           state.copyWith(
             data: revertedList,
+            flatRows: _buildFlatRows(revertedList),
             flowState: ErrorState(
               StateRendererType.popupErrorStatete,
               failure.message,
@@ -213,7 +230,12 @@ class ContactsCubit extends Cubit<ContactsState> {
         if (confirmedIndex != -1) {
           confirmedList[confirmedIndex] = serverContact;
         }
-        emit(state.copyWith(data: confirmedList));
+        emit(
+          state.copyWith(
+            data: confirmedList,
+            flatRows: _buildFlatRows(confirmedList),
+          ),
+        );
       },
     );
   }
@@ -221,7 +243,7 @@ class ContactsCubit extends Cubit<ContactsState> {
   Future<bool> deleteContact(String contactId) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: "جاري الحذف",
           message: "جاري حذف الطرف...",
@@ -255,9 +277,10 @@ class ContactsCubit extends Cubit<ContactsState> {
         emit(
           state.copyWith(
             data: updatedList,
+            flatRows: _buildFlatRows(updatedList),
             flowState: updatedList.isEmpty
-                ? EmptyState(AppStrings.noContactsYet)
-                : ContentState(),
+                ? const EmptyState(AppStrings.noContactsYet)
+                : const ContentState(),
           ),
         );
         return true;

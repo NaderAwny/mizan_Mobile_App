@@ -9,6 +9,7 @@ abstract class GetListTransactionState with _$GetListTransactionState {
   const factory GetListTransactionState({
     FlowState? flowState,
     List<GetListTransactionsModel>? data,
+    @Default(1) int currentPage,
     @Default(false) bool isLoadingMore,
     @Default(true) bool hasMore,
     @Default('') String searchQuery,
@@ -17,5 +18,6 @@ abstract class GetListTransactionState with _$GetListTransactionState {
     String? dateFrom,
     String? dateTo,
     @Default(0) int selectedFilterIndex,
+    @Default(<Object>[]) List<Object> groupedRows,
   }) = _GetListTransactionState;
 }

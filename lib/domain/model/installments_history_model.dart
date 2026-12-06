@@ -1,47 +1,34 @@
-class InstallmentHistoryItemModel {
-  final String installmentId;
-  final String transactionId;
-  final String contactId;
-  final String contactName;
-  final String phoneNumber;
-  final num amount;
-  final String dueDate;
-  final bool isPaid;
-  final String paidAt; // "" when null
-  final String status; // "Paid" | "Overdue" | "DueToday" | "Upcoming"
-  final int daysOverdue;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const InstallmentHistoryItemModel({
-    required this.installmentId,
-    required this.transactionId,
-    required this.contactId,
-    required this.contactName,
-    required this.phoneNumber,
-    required this.amount,
-    required this.dueDate,
-    required this.isPaid,
-    required this.paidAt,
-    required this.status,
-    required this.daysOverdue,
-  });
+part 'installments_history_model.freezed.dart';
+
+@freezed
+abstract class InstallmentHistoryItemModel with _$InstallmentHistoryItemModel {
+  const factory InstallmentHistoryItemModel({
+    @Default('') String installmentId,
+    @Default('') String transactionId,
+    @Default('') String contactId,
+    @Default('') String contactName,
+    @Default('') String phoneNumber,
+    @Default(0) num amount,
+    @Default('') String dueDate,
+    @Default(false) bool isPaid,
+    @Default('') String paidAt, // "" when null
+    @Default('') String status, // "Paid" | "Overdue" | "DueToday" | "Upcoming"
+    @Default(0) int daysOverdue,
+  }) = _InstallmentHistoryItemModel;
 }
 
-class InstallmentsHistoryPage {
-  final List<InstallmentHistoryItemModel> items;
-  final int page;
-  final int pageSize;
-  final int totalCount;
-  final int totalPages;
-  final bool hasPreviousPage;
-  final bool hasNextPage;
-
-  const InstallmentsHistoryPage({
-    required this.items,
-    required this.page,
-    required this.pageSize,
-    required this.totalCount,
-    required this.totalPages,
-    required this.hasPreviousPage,
-    required this.hasNextPage,
-  });
+@freezed
+abstract class InstallmentsHistoryPage with _$InstallmentsHistoryPage {
+  const factory InstallmentsHistoryPage({
+    @Default(<InstallmentHistoryItemModel>[])
+    List<InstallmentHistoryItemModel> items,
+    @Default(1) int page,
+    @Default(20) int pageSize,
+    @Default(0) int totalCount,
+    @Default(1) int totalPages,
+    @Default(false) bool hasPreviousPage,
+    @Default(false) bool hasNextPage,
+  }) = _InstallmentsHistoryPage;
 }

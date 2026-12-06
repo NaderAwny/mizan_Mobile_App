@@ -21,17 +21,10 @@ class InstallmentSummaryGrid extends StatelessWidget {
   const InstallmentSummaryGrid({super.key, required this.data});
 
   String _getUpcomingSubtitle() {
-    // Find earliest nextDueDate among plans that are not overdue and not due today
-    final List<InstallmentPlanModel> upcomingPlans = data.plans
-        .where(
-          (InstallmentPlanModel p) =>
-              !p.isOverdue && !p.isDueToday && p.nextDueDate.isNotEmpty,
-        )
-        .toList();
-
-    if (upcomingPlans.isNotEmpty) {
-      final String earliest = upcomingPlans.first.nextDueDate;
-      return '${AppStrings.earliestDueDatePrefix} ${InstallmentFormatters.formatArabicDate(earliest)}';
+    for (final InstallmentPlanModel p in data.plans) {
+      if (!p.isOverdue && !p.isDueToday && p.nextDueDate.isNotEmpty) {
+        return '${AppStrings.earliestDueDatePrefix} ${InstallmentFormatters.formatArabicDate(p.nextDueDate)}';
+      }
     }
     return AppStrings.upcomingInstallmentsPeriod;
   }

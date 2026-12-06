@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_orb.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -59,7 +60,7 @@ class CustomBottomNavBar extends StatelessWidget {
                 child: CustomPaint(
                   painter: FloatingPillPainter(
                     fillColor: ColorManager.surface,
-                    borderColor: ColorManager.border.withOpacity(0.7),
+                    borderColor: ColorManager.border.withValues(alpha: 0.7),
                     cornerRadius: AppRadius.r28.r,
                     archRise: archRise,
                     archWidth: 84.w,
@@ -80,18 +81,22 @@ class CustomBottomNavBar extends StatelessWidget {
                       // Right side of center (in RTL):
                       // Destination 0: الرئيسية (Home)
                       Expanded(
-                        child: _buildItem(
+                        child: _NavBarItem(
                           index: 0,
+                          currentIndex: currentIndex,
                           label: AppStrings.home,
                           icon: IconAssets.home,
+                          onTap: () => onTap(0),
                         ),
                       ),
                       // Destination 1: المعاملات (Transactions)
                       Expanded(
-                        child: _buildItem(
+                        child: _NavBarItem(
                           index: 1,
+                          currentIndex: currentIndex,
                           label: AppStrings.transactions,
                           icon: IconAssets.receiptText,
+                          onTap: () => onTap(1),
                         ),
                       ),
 
@@ -101,18 +106,22 @@ class CustomBottomNavBar extends StatelessWidget {
                       // Left side of center (in RTL):
                       // Destination 2: العملاء (Customers)
                       Expanded(
-                        child: _buildItem(
+                        child: _NavBarItem(
                           index: 2,
+                          currentIndex: currentIndex,
                           label: AppStrings.contacts,
                           icon: IconAssets.users,
+                          onTap: () => onTap(2),
                         ),
                       ),
                       // Destination 3: الأقساط (Installments)
                       Expanded(
-                        child: _buildItem(
+                        child: _NavBarItem(
                           index: 3,
+                          currentIndex: currentIndex,
                           label: AppStrings.installments,
                           icon: IconAssets.walletCards,
+                          onTap: () => onTap(3),
                         ),
                       ),
                     ],
@@ -134,20 +143,6 @@ class CustomBottomNavBar extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildItem({
-    required int index,
-    required String label,
-    required String icon,
-  }) {
-    return _NavBarItem(
-      index: index,
-      currentIndex: currentIndex,
-      label: label,
-      icon: icon,
-      onTap: () => onTap(index),
     );
   }
 }
@@ -307,10 +302,13 @@ class _CenterAssistantOrbItemState extends State<_CenterAssistantOrbItem>
     super.initState();
     _bounceController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 140),
+      duration: AppAnimation.bounceTap,
     );
-    _scaleAnim = Tween<double>(begin: 1.0, end: 0.88).animate(
-      CurvedAnimation(parent: _bounceController, curve: Curves.easeInOut),
+    _scaleAnim = Tween<double>(
+      begin: 1.0,
+      end: AppAnimation.navOrbPressed,
+    ).animate(
+      CurvedAnimation(parent: _bounceController, curve: AppAnimation.easeInOut),
     );
   }
 
@@ -321,8 +319,10 @@ class _CenterAssistantOrbItemState extends State<_CenterAssistantOrbItem>
   }
 
   Future<void> _handleTap() async {
-    await _bounceController.forward();
-    await _bounceController.reverse();
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      await _bounceController.forward();
+      await _bounceController.reverse();
+    }
     if (!mounted) return;
     widget.onTap();
   }
@@ -398,10 +398,13 @@ class _NavBarItemState extends State<_NavBarItem>
     super.initState();
     _bounceController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 140),
+      duration: AppAnimation.bounceTap,
     );
-    _scaleAnim = Tween<double>(begin: 1.0, end: 0.90).animate(
-      CurvedAnimation(parent: _bounceController, curve: Curves.easeInOut),
+    _scaleAnim = Tween<double>(
+      begin: 1.0,
+      end: AppAnimation.navItemPressed,
+    ).animate(
+      CurvedAnimation(parent: _bounceController, curve: AppAnimation.easeInOut),
     );
   }
 
@@ -412,8 +415,10 @@ class _NavBarItemState extends State<_NavBarItem>
   }
 
   Future<void> _handleTap() async {
-    await _bounceController.forward();
-    await _bounceController.reverse();
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      await _bounceController.forward();
+      await _bounceController.reverse();
+    }
     if (!mounted) return;
     widget.onTap();
   }
@@ -428,15 +433,15 @@ class _NavBarItemState extends State<_NavBarItem>
       child: ScaleTransition(
         scale: _scaleAnim,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
+          duration: AppAnimation.standardFade,
+          curve: AppAnimation.easeOutCubic,
           padding: EdgeInsets.symmetric(
             horizontal: isSelected ? 4.w : 2.w,
             vertical: 4.h,
           ),
           decoration: BoxDecoration(
             color: isSelected
-                ? ColorManager.lightPrimary.withOpacity(0.85)
+                ? ColorManager.lightPrimary.withValues(alpha: 0.85)
                 : ColorManager.transparent,
             borderRadius: BorderRadius.circular(AppRadius.r14.r),
           ),
@@ -445,7 +450,7 @@ class _NavBarItemState extends State<_NavBarItem>
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
+                duration: AppAnimation.navIndicator,
                 transitionBuilder: (Widget child, Animation<double> animation) {
                   return ScaleTransition(scale: animation, child: child);
                 },
@@ -482,7 +487,7 @@ class _NavBarItemState extends State<_NavBarItem>
               ),
               SizedBox(height: 2.h),
               AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
+                duration: AppAnimation.navIndicator,
                 width: isSelected ? 4.r : 0,
                 height: isSelected ? 4.r : 0,
                 decoration: const BoxDecoration(

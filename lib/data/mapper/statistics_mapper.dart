@@ -26,10 +26,13 @@ extension StatisticsPageMapper on StatisticsResponse {
       date: data?.date?.orEmpty() ?? Constants.empty,
       totalSales: data?.totalSales?.orZeroNum() ?? 0,
       totalPurchases: data?.totalPurchases?.orZeroNum() ?? 0,
-      operationsCount: data?.operationsCount?.orZero() ?? 0,
-      transactions: data?.transactions
-          ?.map((TransactionStatisticsData e) => e.toDomain())
-          .toList(),
+      operationsCount:
+          data?.operationsCount ?? (data?.transactions?.length ?? 0),
+      transactions:
+          data?.transactions
+              ?.map((TransactionStatisticsData e) => e.toDomain())
+              .toList() ??
+          const <TransactionStatisticsModel>[],
     );
   }
 }

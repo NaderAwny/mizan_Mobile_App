@@ -28,7 +28,7 @@ class SelectUserTypeCubit extends Cubit<SelectUserTypeState> {
   }) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: 'جاري الحفظ',
           message: 'جاري حفظ نوع الحساب المختار...',
@@ -51,7 +51,7 @@ class SelectUserTypeCubit extends Cubit<SelectUserTypeState> {
         );
       },
       (AuthSession session) =>
-          emit(state.copyWith(data: session, flowState: ContentState())),
+          emit(state.copyWith(data: session, flowState: const ContentState())),
     );
   }
 }

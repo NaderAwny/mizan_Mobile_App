@@ -47,7 +47,7 @@ class SendOtpCubit extends Cubit<SendOtpState> {
     emit(
       state.copyWith(
         sendOtpSuccess: false,
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: 'جاري المعالجة',
           message: 'جاري إرسال رمز التحقق إلى بريدك الإلكتروني...',
@@ -71,7 +71,7 @@ class SendOtpCubit extends Cubit<SendOtpState> {
       },
       (RegisterModel data) => <void>{
         // right -> data (success)
-        emit(state.copyWith(flowState: ContentState(), sendOtpSuccess: true)),
+        emit(state.copyWith(flowState: const ContentState(), sendOtpSuccess: true)),
         // navigate to sentOtp screen — handled by BlocConsumer listener
       },
     );

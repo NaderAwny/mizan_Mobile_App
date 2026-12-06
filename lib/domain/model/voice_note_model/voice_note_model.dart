@@ -1,29 +1,24 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:mizan/app/constants.dart';
 
-class VoiceNoteModel {
-  final String id;
-  final String audioPath;
-  final String operationType;
-  final String operationTypeLabel;
-  final num amount;
-  final String operationDate;
-  final String contactName;
-  final String contactId;
-  final String notes;
-  final String createdAt;
+part 'voice_note_model.freezed.dart';
 
-  const VoiceNoteModel({
-    required this.id,
-    required this.audioPath,
-    required this.operationType,
-    required this.operationTypeLabel,
-    required this.amount,
-    required this.operationDate,
-    required this.contactName,
-    required this.contactId,
-    required this.notes,
-    required this.createdAt,
-  });
+@freezed
+abstract class VoiceNoteModel with _$VoiceNoteModel {
+  const VoiceNoteModel._();
+
+  const factory VoiceNoteModel({
+    @Default('') String id,
+    @Default('') String audioPath,
+    @Default('') String operationType,
+    @Default('') String operationTypeLabel,
+    @Default(0) num amount,
+    @Default('') String operationDate,
+    @Default('') String contactName,
+    @Default('') String contactId,
+    @Default('') String notes,
+    @Default('') String createdAt,
+  }) = _VoiceNoteModel;
 
   /// الرابط الكامل لملف الصوت (الـ API بيرجّع path نسبي)
   String get audioUrl {
@@ -34,36 +29,28 @@ class VoiceNoteModel {
   }
 }
 
-class VoiceNotesPage {
-  final List<VoiceNoteModel> items;
-  final int totalCount;
-  final int page;
-  final int pageSize;
-  final int totalPages;
+@freezed
+abstract class VoiceNotesPage with _$VoiceNotesPage {
+  const VoiceNotesPage._();
 
-  const VoiceNotesPage({
-    required this.items,
-    required this.totalCount,
-    required this.page,
-    required this.pageSize,
-    required this.totalPages,
-  });
+  const factory VoiceNotesPage({
+    @Default(<VoiceNoteModel>[]) List<VoiceNoteModel> items,
+    @Default(0) int totalCount,
+    @Default(1) int page,
+    @Default(20) int pageSize,
+    @Default(1) int totalPages,
+  }) = _VoiceNotesPage;
 
   bool get hasNextPage => page < totalPages;
 }
 
-class VoiceNoteSummaryModel {
-  final double totalSales;
-  final double totalPurchases;
-  final double net;
-  final int count;
-  final String period;
-
-  const VoiceNoteSummaryModel({
-    required this.totalSales,
-    required this.totalPurchases,
-    required this.net,
-    required this.count,
-    required this.period,
-  });
+@freezed
+abstract class VoiceNoteSummaryModel with _$VoiceNoteSummaryModel {
+  const factory VoiceNoteSummaryModel({
+    @Default(0.0) double totalSales,
+    @Default(0.0) double totalPurchases,
+    @Default(0.0) double net,
+    @Default(0) int count,
+    @Default('') String period,
+  }) = _VoiceNoteSummaryModel;
 }

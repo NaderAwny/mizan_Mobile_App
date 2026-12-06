@@ -5,7 +5,7 @@ import 'package:mizan/domain/model/voice_note_model/voice_note_model.dart';
 import 'package:mizan/domain/repository/voice_note_repository.dart';
 import 'package:mizan/domain/use_case/base_usecase.dart';
 
-@lazySingleton
+@injectable
 class GetListVoiceNotesUseCase
     implements BaseUsecase<GetListVoiceNotesParams, VoiceNotesPage> {
   final VoiceNoteRepository _repository;

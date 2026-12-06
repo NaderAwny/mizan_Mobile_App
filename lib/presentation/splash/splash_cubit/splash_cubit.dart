@@ -31,7 +31,7 @@ class SplashCubit extends Cubit<SplashState> {
   Future<void> preload() async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
           title: AppStrings.loading,
           message: AppStrings.loading,
@@ -47,14 +47,14 @@ class SplashCubit extends Cubit<SplashState> {
       );
       await minDelay;
       if (isClosed) return;
-      emit(state.copyWith(flowState: ContentState(), data: destination));
+      emit(state.copyWith(flowState: const ContentState(), data: destination));
     } on TimeoutException {
       AppLogger.d('splash preload timed out — using cached fallback');
       await minDelay;
       if (isClosed) return;
       emit(
         state.copyWith(
-          flowState: ContentState(),
+          flowState: const ContentState(),
           data: await _fallbackDestination(),
         ),
       );
@@ -63,7 +63,7 @@ class SplashCubit extends Cubit<SplashState> {
       if (isClosed) return;
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.fullScreenErrorState,
             'حدث خطأ، يرجى المحاولة مجدداً',
           ),

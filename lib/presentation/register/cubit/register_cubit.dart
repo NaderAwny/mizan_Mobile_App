@@ -21,7 +21,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   void register() async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: "جاري التسجيل",
           message: "جاري إنشاء الحساب الخاص بك...",
@@ -51,13 +51,13 @@ class RegisterCubit extends Cubit<RegisterState> {
       },
       (RegisterModel data) => <void>{
         // right -> data (success)
-        emit(state.copyWith(flowState: ContentState(), registerSuccess: true)),
+        emit(state.copyWith(flowState: const ContentState(), registerSuccess: true)),
       },
     );
   }
 
   void resetSuccess() {
-    emit(state.copyWith(registerSuccess: false, flowState: ContentState()));
+    emit(state.copyWith(registerSuccess: false, flowState: const ContentState()));
   }
 
   void touchFirstName() {

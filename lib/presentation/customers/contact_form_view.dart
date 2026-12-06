@@ -89,78 +89,74 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
   Widget build(BuildContext context) {
     final bool isEdit = widget.contact != null;
 
-    return BlocConsumer<ContactFormCubit, ContactFormState>(
+    return BlocListener<ContactFormCubit, ContactFormState>(
       listenWhen: (ContactFormState prev, ContactFormState curr) =>
-          curr.isActionSuccess && !prev.isActionSuccess,
+          prev.flowState != curr.flowState ||
+          (curr.isActionSuccess && !prev.isActionSuccess),
       listener: (BuildContext context, ContactFormState state) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Navigator.of(
-            context,
-            rootNavigator: true,
-          ).popUntil((Route<dynamic> route) => route is! PopupRoute);
-          Navigator.of(context).pop(true);
-        });
+        if (state.isActionSuccess) {
+          FlowDialog.dismiss(context);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) {
+              Navigator.of(context).pop(true);
+            }
+          });
+          return;
+        }
+        FlowDialog.handle(context, state.flowState);
       },
-      builder: (BuildContext context, ContactFormState state) {
-        return Scaffold(
-          backgroundColor: ColorManager.background,
-          appBar: AppBar(
-            backgroundColor: ColorManager.surface,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            centerTitle: true,
-            leading: Padding(
-              padding: EdgeInsets.all(8.r),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: ColorManager.surfaceVariant,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: 1),
+      child: Scaffold(
+        backgroundColor: ColorManager.background,
+        appBar: AppBar(
+          backgroundColor: ColorManager.surface,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          centerTitle: true,
+          leading: Padding(
+            padding: EdgeInsets.all(8.r),
+            child: Container(
+              decoration: BoxDecoration(
+                color: ColorManager.surfaceVariant,
+                shape: BoxShape.circle,
+                border: Border.all(color: ColorManager.border, width: 1),
+              ),
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                icon: Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: ColorManager.textPrimary,
+                  size: 16.r,
                 ),
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    color: ColorManager.textPrimary,
-                    size: 16.r,
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
+                onPressed: () => Navigator.of(context).pop(),
               ),
             ),
-            title: Column(
-              children: <Widget>[
-                Text(
-                  isEdit
-                      ? AppStrings.editContact
-                      : AppStrings.addNewContactTitle,
-                  style: getBoldStyle(
-                    color: ColorManager.textPrimary,
-                    fontSize: FontSize.s16,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  isEdit
-                      ? AppStrings.editContactSubtitle
-                      : AppStrings.addContactSubtitle,
-                  style: getRegularStyle(
-                    color: ColorManager.textSecondary,
-                    fontSize: FontSize.s11,
-                  ),
-                ),
-              ],
-            ),
           ),
-          body:
-              state.flowState?.getScreenWidget(
-                context,
-                _buildFormContent(context, isEdit),
-                () {},
-              ) ??
-              _buildFormContent(context, isEdit),
-        );
-      },
+          title: Column(
+            children: <Widget>[
+              Text(
+                isEdit
+                    ? AppStrings.editContact
+                    : AppStrings.addNewContactTitle,
+                style: getBoldStyle(
+                  color: ColorManager.textPrimary,
+                  fontSize: FontSize.s16,
+                ),
+              ),
+              SizedBox(height: 2.h),
+              Text(
+                isEdit
+                    ? AppStrings.editContactSubtitle
+                    : AppStrings.addContactSubtitle,
+                style: getRegularStyle(
+                  color: ColorManager.textSecondary,
+                  fontSize: FontSize.s11,
+                ),
+              ),
+            ],
+          ),
+        ),
+        body: _buildFormContent(context, isEdit),
+      ),
     );
   }
 
@@ -225,12 +221,11 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    BlocBuilder<ContactFormCubit, ContactFormState>(
-                      buildWhen: (ContactFormState p, ContactFormState c) =>
-                          p.isVip != c.isVip,
-                      builder: (BuildContext ctx, ContactFormState s) =>
+                    BlocSelector<ContactFormCubit, ContactFormState, bool>(
+                      selector: (ContactFormState s) => s.isVip,
+                      builder: (BuildContext ctx, bool isVip) =>
                           Switch.adaptive(
-                            value: s.isVip,
+                            value: isVip,
                             activeThumbColor: ColorManager.secondary,
                             activeTrackColor: ColorManager.secondary.withAlpha(
                               120,

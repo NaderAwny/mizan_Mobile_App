@@ -298,7 +298,7 @@ void main() {
       // Simulate sending state
       cubit.emit(
         cubit.state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.popupLoadingState,
           ),
         ),

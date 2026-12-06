@@ -6,9 +6,10 @@ import 'package:mizan/domain/model/register_model.dart';
 extension RegisterResponseMapper on RegisterDataResponse {
   RegisterModel toDomain() {
     return RegisterModel(
-      registerResponse?.otpSent?.orFalse() ?? Constants.isFalse,
-      registerResponse?.expiresInSeconds?.orZero() ?? Constants.zero,
-      registerResponse?.message?.orEmpty() ?? Constants.empty,
+      otpSent: registerResponse?.otpSent?.orFalse() ?? Constants.isFalse,
+      expiresInSeconds:
+          registerResponse?.expiresInSeconds?.orZero() ?? Constants.zero,
+      message: registerResponse?.message?.orEmpty() ?? Constants.empty,
     );
   }
 }

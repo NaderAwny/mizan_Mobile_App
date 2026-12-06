@@ -5,7 +5,7 @@ import 'package:mizan/domain/model/get_list_transactions_model.dart';
 import 'package:mizan/domain/repository/get_list_ transaction_repository.dart';
 import 'package:mizan/domain/use_case/base_usecase.dart';
 
-@lazySingleton
+@injectable
 class GetListTransactionsUseCase
     implements BaseUsecase<GetListTransactionsParams, GetListTransactionsPage> {
   final GetListTransactionsRepository _repository;

@@ -70,6 +70,9 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
     );
 
     if (validationError != null) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
           flowState: ErrorState(
@@ -84,7 +87,7 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: "جاري تسجيل العملية...",
         ),
@@ -114,7 +117,7 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
           state.copyWith(
             savedTransaction: transaction,
             isActionSuccess: true,
-            flowState: ContentState(),
+            flowState: const ContentState(),
           ),
         );
       },

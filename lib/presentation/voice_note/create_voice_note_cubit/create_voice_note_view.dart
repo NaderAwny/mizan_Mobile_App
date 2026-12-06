@@ -15,6 +15,7 @@ import 'package:mizan/app/di.dart';
 import 'package:mizan/data/request/voice_note_request.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
 import 'package:mizan/presentation/operations/widgets/contact_picker_bottom_sheet.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -67,10 +68,13 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
     super.initState();
     _pulseController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1200),
+      duration: AppAnimation.micPulse,
     );
-    _pulseAnimation = Tween<double>(begin: 1.0, end: 1.25).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    _pulseAnimation = Tween<double>(
+      begin: 1.0,
+      end: AppAnimation.micPulseMaxScale,
+    ).animate(
+      CurvedAnimation(parent: _pulseController, curve: AppAnimation.easeInOut),
     );
 
     _audioPlayer.onPositionChanged.listen((Duration pos) {
@@ -338,9 +342,15 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<VoiceNoteFormCubit, VoiceNoteFormState>(
+    return BlocListener<VoiceNoteFormCubit, VoiceNoteFormState>(
+      listenWhen: (VoiceNoteFormState prev, VoiceNoteFormState curr) =>
+          prev.flowState != curr.flowState ||
+          (curr.isActionSuccess &&
+              !prev.isActionSuccess &&
+              curr.savedVoiceNote != null),
       listener: (BuildContext context, VoiceNoteFormState state) {
         if (state.isActionSuccess && state.savedVoiceNote != null) {
+          FlowDialog.dismiss(context);
           if (state.recordedAudioPath != null) {
             unawaited(
               VoiceNoteAudioService.cacheLocalRecording(
@@ -377,33 +387,25 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
           Navigator.of(
             context,
           ).pushReplacementNamed(Routes.voiceNotesListRoute);
+          return;
         }
+        FlowDialog.handle(context, state.flowState);
       },
-      builder: (BuildContext context, VoiceNoteFormState state) {
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: Scaffold(
-            backgroundColor: ColorManager.background,
-            body: SafeArea(
-              child:
-                  state.flowState?.getScreenWidget(
-                    context,
-                    _buildScreenBody(context, state),
-                    () => _submitForm(),
-                  ) ??
-                  _buildScreenBody(context, state),
-            ),
-          ),
-        );
-      },
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          backgroundColor: ColorManager.background,
+          body: SafeArea(child: _buildScreenBody(context)),
+        ),
+      ),
     );
   }
 
-  Widget _buildScreenBody(BuildContext context, VoiceNoteFormState state) {
+  Widget _buildScreenBody(BuildContext context) {
     return Column(
       children: <Widget>[
         // ── Custom AppBar ─────────────────────────────────────────────────────
-        _buildAppBar(context, state),
+        _buildAppBar(context),
 
         // ── Scrollable Form Content ───────────────────────────────────────────
         Expanded(
@@ -416,12 +418,29 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   // 1. Audio Recorder / Player Card
-                  _buildAudioRecorderCard(state),
+                  BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
+                    buildWhen:
+                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                            p.isRecording != c.isRecording ||
+                            p.recordSeconds != c.recordSeconds ||
+                            p.recordedAudioPath != c.recordedAudioPath ||
+                            p.isPlayingPreview != c.isPlayingPreview ||
+                            p.previewProgress != c.previewProgress ||
+                            p.totalAudioDuration != c.totalAudioDuration,
+                    builder: (BuildContext context, VoiceNoteFormState state) =>
+                        _buildAudioRecorderCard(state),
+                  ),
 
                   SizedBox(height: 16.h),
 
                   // 2. Operation Type Selector
-                  _buildOperationTypeSelector(state),
+                  BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
+                    buildWhen:
+                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                            p.operationType != c.operationType,
+                    builder: (BuildContext context, VoiceNoteFormState state) =>
+                        _buildOperationTypeSelector(state),
+                  ),
 
                   SizedBox(height: 16.h),
 
@@ -431,12 +450,26 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
                   SizedBox(height: 16.h),
 
                   // 4. Contact / Party Selection
-                  _buildContactSection(state),
+                  BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
+                    buildWhen:
+                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                            p.contactId != c.contactId ||
+                            p.partyName != c.partyName ||
+                            p.isPartyVip != c.isPartyVip,
+                    builder: (BuildContext context, VoiceNoteFormState state) =>
+                        _buildContactSection(state),
+                  ),
 
                   SizedBox(height: 16.h),
 
                   // 5. Operation Date Picker
-                  _buildDateSection(state),
+                  BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
+                    buildWhen:
+                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                            p.operationDate != c.operationDate,
+                    builder: (BuildContext context, VoiceNoteFormState state) =>
+                        _buildDateSection(state),
+                  ),
 
                   SizedBox(height: 16.h),
 
@@ -459,7 +492,7 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
   }
 
   // ── AppBar ────────────────────────────────────────────────────────────────
-  Widget _buildAppBar(BuildContext context, VoiceNoteFormState state) {
+  Widget _buildAppBar(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       decoration: const BoxDecoration(
@@ -594,39 +627,42 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
             ),
           ] else if (state.isRecording) ...<Widget>[
             // State B: Active Recording
-            AnimatedBuilder(
-              animation: _pulseAnimation,
-              builder: (BuildContext context, Widget? child) {
-                return Transform.scale(
-                  scale: _pulseAnimation.value,
-                  child: Container(
-                    width: 76.r,
-                    height: 76.r,
-                    decoration: BoxDecoration(
-                      color: ColorManager.primary,
-                      shape: BoxShape.circle,
-                      boxShadow: <BoxShadow>[
-                        BoxShadow(
-                          color: ColorManager.primary.withAlpha(120),
-                          blurRadius: 24,
-                          spreadRadius: 4,
-                        ),
-                      ],
-                    ),
-                    child: Center(
-                      child: SvgPicture.asset(
-                        IconAssets.mic,
-                        width: 36.r,
-                        height: 36.r,
-                        colorFilter: const ColorFilter.mode(
-                          ColorManager.white,
-                          BlendMode.srcIn,
-                        ),
+            RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _pulseAnimation,
+                builder: (BuildContext context, Widget? child) {
+                  return Transform.scale(
+                    scale: _pulseAnimation.value,
+                    child: child,
+                  );
+                },
+                child: Container(
+                  width: 76.r,
+                  height: 76.r,
+                  decoration: BoxDecoration(
+                    color: ColorManager.primary,
+                    shape: BoxShape.circle,
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: ColorManager.primary.withAlpha(120),
+                        blurRadius: 24,
+                        spreadRadius: 4,
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: SvgPicture.asset(
+                      IconAssets.mic,
+                      width: 36.r,
+                      height: 36.r,
+                      colorFilter: const ColorFilter.mode(
+                        ColorManager.white,
+                        BlendMode.srcIn,
                       ),
                     ),
                   ),
-                );
-              },
+                ),
+              ),
             ),
             SizedBox(height: 14.h),
             Text(
@@ -889,80 +925,102 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
           ),
         ),
         SizedBox(height: 8.h),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 8.h,
-            crossAxisSpacing: 8.w,
-            childAspectRatio: 2.6,
-          ),
-          itemCount: types.length,
-          itemBuilder: (BuildContext context, int index) {
-            final Map<String, Object> t = types[index];
-            final bool isSelected = state.operationType == t['key'];
-            final Color color = t['color'] as Color;
-            final Color containerColor = t['container'] as Color;
+        Column(
+          children: List<Widget>.generate(2, (int row) {
+            return Padding(
+              padding: EdgeInsets.only(bottom: row == 0 ? 8.h : 0),
+              child: Row(
+                children: List<Widget>.generate(2, (int col) {
+                  final int index = row * 2 + col;
+                  final Map<String, Object> t = types[index];
+                  final bool isSelected = state.operationType == t['key'];
+                  final Color color = t['color'] as Color;
+                  final Color containerColor = t['container'] as Color;
 
-            return GestureDetector(
-              onTap: () => context.read<VoiceNoteFormCubit>().setOperationType(
-                t['key'] as String,
-              ),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
-                decoration: BoxDecoration(
-                  color: isSelected ? containerColor : ColorManager.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.r12.r),
-                  border: Border.all(
-                    color: isSelected ? color : ColorManager.border,
-                    width: isSelected ? 1.5 : 1.0,
-                  ),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: BoxDecoration(
-                        color: isSelected ? color : ColorManager.surfaceVariant,
-                        borderRadius: BorderRadius.circular(AppRadius.r8.r),
+                  return Expanded(
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        end: col == 0 ? 8.w : 0,
                       ),
-                      child: SvgPicture.asset(
-                        t['icon'] as String,
-                        width: 14.r,
-                        height: 14.r,
-                        colorFilter: ColorFilter.mode(
-                          isSelected
-                              ? ColorManager.white
-                              : ColorManager.textSecondary,
-                          BlendMode.srcIn,
+                      child: GestureDetector(
+                        onTap: () => context
+                            .read<VoiceNoteFormCubit>()
+                            .setOperationType(t['key'] as String),
+                        child: AspectRatio(
+                          aspectRatio: 2.6,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10.w,
+                              vertical: 8.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? containerColor
+                                  : ColorManager.surface,
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.r12.r,
+                              ),
+                              border: Border.all(
+                                color: isSelected ? color : ColorManager.border,
+                                width: isSelected ? 1.5 : 1.0,
+                              ),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Container(
+                                  padding: EdgeInsets.all(6.r),
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? color
+                                        : ColorManager.surfaceVariant,
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadius.r8.r,
+                                    ),
+                                  ),
+                                  child: SvgPicture.asset(
+                                    t['icon'] as String,
+                                    width: 14.r,
+                                    height: 14.r,
+                                    colorFilter: ColorFilter.mode(
+                                      isSelected
+                                          ? ColorManager.white
+                                          : ColorManager.textSecondary,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 8.w),
+                                Expanded(
+                                  child: Text(
+                                    t['label'] as String,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: getBoldStyle(
+                                      color: isSelected
+                                          ? color
+                                          : ColorManager.textPrimary,
+                                      fontSize: FontSize.s12,
+                                    ),
+                                  ),
+                                ),
+                                if (isSelected)
+                                  Icon(
+                                    Icons.check_circle_rounded,
+                                    color: color,
+                                    size: 16.r,
+                                  ),
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Text(
-                        t['label'] as String,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: getBoldStyle(
-                          color: isSelected ? color : ColorManager.textPrimary,
-                          fontSize: FontSize.s12,
-                        ),
-                      ),
-                    ),
-                    if (isSelected)
-                      Icon(
-                        Icons.check_circle_rounded,
-                        color: color,
-                        size: 16.r,
-                      ),
-                  ],
-                ),
+                  );
+                }),
               ),
             );
-          },
+          }),
         ),
       ],
     );

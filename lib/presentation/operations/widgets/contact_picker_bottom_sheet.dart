@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -61,10 +62,29 @@ class ContactPickerBottomSheet extends StatefulWidget {
 class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
   final TextEditingController _searchController = TextEditingController();
   final TextEditingController _manualNameController = TextEditingController();
-  bool _isManualEntryOpen = false;
+  final ValueNotifier<bool> _isManualEntryOpenNotifier =
+      ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _hasSearchTextNotifier =
+      ValueNotifier<bool>(false);
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController.addListener(_syncSearchText);
+  }
+
+  void _syncSearchText() {
+    final bool hasText = _searchController.text.isNotEmpty;
+    if (_hasSearchTextNotifier.value != hasText) {
+      _hasSearchTextNotifier.value = hasText;
+    }
+  }
 
   @override
   void dispose() {
+    _searchController.removeListener(_syncSearchText);
+    _isManualEntryOpenNotifier.dispose();
+    _hasSearchTextNotifier.dispose();
     _searchController.dispose();
     _manualNameController.dispose();
     super.dispose();
@@ -155,80 +175,83 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                 // Manual Name Card / Toggle
                 Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 4.h),
-                  child: Container(
-                    padding: EdgeInsets.all(12.r),
-                    decoration: BoxDecoration(
-                      color: ColorManager.surface,
-                      borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                      border: Border.all(
-                        color: _isManualEntryOpen
-                            ? ColorManager.primary
-                            : ColorManager.border,
-                        width: _isManualEntryOpen ? 1.5 : 1.0,
-                      ),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        InkWell(
-                          onTap: () {
-                            setState(() {
-                              _isManualEntryOpen = !_isManualEntryOpen;
-                            });
-                          },
-                          child: Row(
-                            children: <Widget>[
-                              Container(
-                                padding: EdgeInsets.all(8.r),
-                                decoration: BoxDecoration(
-                                  color: ColorManager.lightPrimary,
-                                  borderRadius: BorderRadius.circular(
-                                    AppRadius.r10.r,
-                                  ),
-                                ),
-                                child: SvgPicture.asset(
-                                  IconAssets.user,
-                                  width: 16.r,
-                                  height: 16.r,
-                                  colorFilter: const ColorFilter.mode(
-                                    ColorManager.primary,
-                                    BlendMode.srcIn,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 10.w),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Text(
-                                      "كتابة اسم الطرف يدوياً",
-                                      style: getBoldStyle(
-                                        color: ColorManager.textPrimary,
-                                        fontSize: FontSize.s13,
-                                      ),
-                                    ),
-                                    Text(
-                                      "للتعاملات السريعة دون حفظ الطرف في الدليل",
-                                      style: getRegularStyle(
-                                        color: ColorManager.textSecondary,
-                                        fontSize: FontSize.s11,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Icon(
-                                _isManualEntryOpen
-                                    ? Icons.keyboard_arrow_up_rounded
-                                    : Icons.keyboard_arrow_down_rounded,
-                                color: ColorManager.textSecondary,
-                                size: 20.r,
-                              ),
-                            ],
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: _isManualEntryOpenNotifier,
+                    builder: (BuildContext context, bool isManualEntryOpen, _) {
+                      return Container(
+                        padding: EdgeInsets.all(12.r),
+                        decoration: BoxDecoration(
+                          color: ColorManager.surface,
+                          borderRadius: BorderRadius.circular(AppRadius.r14.r),
+                          border: Border.all(
+                            color: isManualEntryOpen
+                                ? ColorManager.primary
+                                : ColorManager.border,
+                            width: isManualEntryOpen ? 1.5 : 1.0,
                           ),
                         ),
-                        if (_isManualEntryOpen) ...<Widget>[
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            InkWell(
+                              onTap: () {
+                                _isManualEntryOpenNotifier.value =
+                                    !isManualEntryOpen;
+                              },
+                              child: Row(
+                                children: <Widget>[
+                                  Container(
+                                    padding: EdgeInsets.all(8.r),
+                                    decoration: BoxDecoration(
+                                      color: ColorManager.lightPrimary,
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.r10.r,
+                                      ),
+                                    ),
+                                    child: SvgPicture.asset(
+                                      IconAssets.user,
+                                      width: 16.r,
+                                      height: 16.r,
+                                      colorFilter: const ColorFilter.mode(
+                                        ColorManager.primary,
+                                        BlendMode.srcIn,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 10.w),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          "كتابة اسم الطرف يدوياً",
+                                          style: getBoldStyle(
+                                            color: ColorManager.textPrimary,
+                                            fontSize: FontSize.s13,
+                                          ),
+                                        ),
+                                        Text(
+                                          "للتعاملات السريعة دون حفظ الطرف في الدليل",
+                                          style: getRegularStyle(
+                                            color: ColorManager.textSecondary,
+                                            fontSize: FontSize.s11,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Icon(
+                                    isManualEntryOpen
+                                        ? Icons.keyboard_arrow_up_rounded
+                                        : Icons.keyboard_arrow_down_rounded,
+                                    color: ColorManager.textSecondary,
+                                    size: 20.r,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (isManualEntryOpen) ...<Widget>[
                           SizedBox(height: 10.h),
                           Row(
                             children: <Widget>[
@@ -294,10 +317,12 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                         ],
                       ],
                     ),
-                  ),
-                ),
+                  );
+                },
+              ),
+            ),
 
-                // Search & Filter Header
+            // Search & Filter Header
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: 16.w,
@@ -315,66 +340,71 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                             ),
                             border: Border.all(color: ColorManager.border),
                           ),
-                          child: TextField(
-                            style: getRegularStyle(
-                              color: ColorManager.black,
-                              fontSize: FontSize.s13,
-                            ),
-                            controller: _searchController,
-                            onChanged: (String val) {
-                              context.read<ContactsCubit>().searchContacts(val);
-                            },
-                            decoration: InputDecoration(
-                              filled: true,
-                              fillColor: ColorManager.surface,
-
-                              hintText: "ابحث في دليل الأطراف...",
-                              hintStyle: getRegularStyle(
-                                color: ColorManager.textTertiary,
-                                fontSize: FontSize.s13,
-                              ),
-                              prefixIcon: Padding(
-                                padding: EdgeInsets.all(12.r),
-                                child: SvgPicture.asset(
-                                  IconAssets.search,
-                                  width: 16.r,
-                                  height: 16.r,
-                                  colorFilter: const ColorFilter.mode(
-                                    ColorManager.textSecondary,
-                                    BlendMode.srcIn,
+                          child: ValueListenableBuilder<bool>(
+                            valueListenable: _hasSearchTextNotifier,
+                            builder: (BuildContext context, bool hasText, _) {
+                              return TextField(
+                                style: getRegularStyle(
+                                  color: ColorManager.black,
+                                  fontSize: FontSize.s13,
+                                ),
+                                controller: _searchController,
+                                onChanged: (String val) {
+                                  context
+                                      .read<ContactsCubit>()
+                                      .searchContacts(val);
+                                },
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: ColorManager.surface,
+                                  hintText: "ابحث في دليل الأطراف...",
+                                  hintStyle: getRegularStyle(
+                                    color: ColorManager.textTertiary,
+                                    fontSize: FontSize.s13,
+                                  ),
+                                  prefixIcon: Padding(
+                                    padding: EdgeInsets.all(12.r),
+                                    child: SvgPicture.asset(
+                                      IconAssets.search,
+                                      width: 16.r,
+                                      height: 16.r,
+                                      colorFilter: const ColorFilter.mode(
+                                        ColorManager.textSecondary,
+                                        BlendMode.srcIn,
+                                      ),
+                                    ),
+                                  ),
+                                  suffixIcon: hasText
+                                      ? IconButton(
+                                          icon: Icon(
+                                            Icons.clear_rounded,
+                                            size: 16.r,
+                                            color: ColorManager.textSecondary,
+                                          ),
+                                          onPressed: () {
+                                            _searchController.clear();
+                                            context
+                                                .read<ContactsCubit>()
+                                                .searchContacts("");
+                                          },
+                                        )
+                                      : null,
+                                  border: InputBorder.none,
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 12.w,
+                                    vertical: 12.h,
                                   ),
                                 ),
-                              ),
-                              suffixIcon: _searchController.text.isNotEmpty
-                                  ? IconButton(
-                                      icon: Icon(
-                                        Icons.clear_rounded,
-                                        size: 16.r,
-                                        color: ColorManager.textSecondary,
-                                      ),
-                                      onPressed: () {
-                                        _searchController.clear();
-                                        context
-                                            .read<ContactsCubit>()
-                                            .searchContacts("");
-                                        setState(() {});
-                                      },
-                                    )
-                                  : null,
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w,
-                                vertical: 12.h,
-                              ),
-                            ),
+                              );
+                            },
                           ),
                         ),
                       ),
                       SizedBox(width: 8.w),
                       // VIP Filter toggle
-                      BlocBuilder<ContactsCubit, ContactsState>(
-                        builder: (BuildContext ctx, ContactsState state) {
-                          final bool isVip = state.isVipOnly;
+                      BlocSelector<ContactsCubit, ContactsState, bool>(
+                        selector: (ContactsState state) => state.isVipOnly,
+                        builder: (BuildContext ctx, bool isVip) {
                           return GestureDetector(
                             onTap: () {
                               context.read<ContactsCubit>().setVipFilter(
@@ -436,6 +466,9 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                 // Contacts List
                 Expanded(
                   child: BlocBuilder<ContactsCubit, ContactsState>(
+                    buildWhen: (ContactsState prev, ContactsState curr) =>
+                        prev.flowState != curr.flowState ||
+                        prev.data != curr.data,
                     builder: (BuildContext ctx, ContactsState state) {
                       if (state.flowState is LoadingState &&
                           (state.data == null || state.data!.isEmpty)) {
@@ -487,6 +520,7 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                       }
 
                       return ListView.separated(
+                        scrollCacheExtent: const ScrollCacheExtent.pixels(600),
                         physics: const BouncingScrollPhysics(),
                         padding: EdgeInsets.symmetric(
                           horizontal: 16.w,
@@ -501,6 +535,7 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                               widget.selectedContactId == contact.id;
 
                           return _ContactTile(
+                            key: ValueKey<String>(contact.id),
                             contact: contact,
                             isSelected: isSelected,
                             onTap: () {
@@ -534,6 +569,7 @@ class _ContactTile extends StatelessWidget {
   final VoidCallback onTap;
 
   const _ContactTile({
+    super.key,
     required this.contact,
     required this.isSelected,
     required this.onTap,

@@ -19,6 +19,7 @@ class StatisticsCubit extends Cubit<StatisticsState> {
   final MonthlyStatisticsUseCase _monthlyStatisticsUseCase;
   final DataRefreshManager _dataRefreshManager;
   StreamSubscription<void>? _refreshSubscription;
+  int _requestId = 0; // حماية من الـ stale responses
 
   StatisticsCubit(
     this._statisticsUseCase,
@@ -26,160 +27,126 @@ class StatisticsCubit extends Cubit<StatisticsState> {
     this._monthlyStatisticsUseCase,
     this._dataRefreshManager,
   ) : super(const StatisticsState()) {
-    _refreshSubscription = _dataRefreshManager.onTransactionsChanged.listen((
-      _,
-    ) {
-      refreshSilently();
-    });
+    _refreshSubscription = _dataRefreshManager.onTransactionsChangedDebounced
+        .listen((_) => refreshSilently());
   }
 
-  // Selected filter mode: 'summary' | 'daily' | 'monthly'
-  String selectedMode = 'summary';
+  /// 'summary' | 'daily' | 'monthly' — محسوب من الـ State، مش field.
+  String get selectedMode => state.selectedDate != null
+      ? 'daily'
+      : (state.isMonthlyMode ? 'monthly' : 'summary');
 
-  /// Load overall summary statistics (no date filter)
-  Future<void> getSummaryStatistics({bool silent = false}) async {
+  // ── helper واحد لكل التحميلات ───────────────────────────────────────────
+  Future<void> _load({
+    required Future<Either<Failure, StatisticsPageModel>> Function() request,
+    required StatisticsState loadingState,
+    required String errorTitle,
+    required bool silent,
+  }) async {
     if (isClosed) return;
-    selectedMode = 'summary';
-    if (!silent || state.data == null) {
-      emit(
-        state.copyWith(
-          flowState: LoadingState(
-            stateRendererType: StateRendererType.fullScreenLoadingState,
-            title: AppStrings.loading,
-            message: 'جاري جلب الإحصائيات العامة...',
-          ),
-          selectedDate: null,
-          selectedMonthYear: null,
-          isMonthlyMode: false,
-        ),
-      );
-    }
+    final int requestId = ++_requestId;
 
-    final Either<Failure, StatisticsPageModel> result = await _statisticsUseCase
-        .execute(null);
+    if (!silent || state.data == null) emit(loadingState);
+
+    final Either<Failure, StatisticsPageModel> result = await request();
+    if (isClosed || requestId != _requestId) return; // stale → تجاهل
 
     result.fold(
       (Failure failure) {
-        if (isClosed || (silent && state.data != null)) return;
+        if (silent && state.data != null) {
+          if (state.flowState is LoadingState) {
+            emit(state.copyWith(flowState: const ContentState()));
+          }
+          return;
+        }
         emit(
           state.copyWith(
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: 'تعذر تحميل الإحصائيات',
+              title: errorTitle,
             ),
           ),
         );
       },
       (StatisticsPageModel data) {
-        if (isClosed) return;
-        emit(state.copyWith(flowState: ContentState(), data: data));
+        emit(state.copyWith(flowState: const ContentState(), data: data));
       },
+    );
+  }
+
+  Future<void> getSummaryStatistics({bool silent = false}) {
+    return _load(
+      request: () => _statisticsUseCase.execute(null),
+      loadingState: state.copyWith(
+        flowState: const LoadingState(
+          stateRendererType: StateRendererType.fullScreenLoadingState,
+          title: AppStrings.loading,
+          message: AppStrings.statsLoadingSummary,
+        ),
+        selectedDate: null,
+        selectedMonthYear: null,
+        isMonthlyMode: false,
+      ),
+      errorTitle: AppStrings.statsErrorSummary,
+      silent: silent,
+    );
+  }
+
+  /// date format: YYYY-MM-DD
+  Future<void> getDailyStatistics(
+    String date, {
+    int? tabIndex,
+    bool silent = false,
+  }) {
+    return _load(
+      request: () => _dailyStatisticsUseCase.execute(date),
+      loadingState: state.copyWith(
+        flowState: LoadingState(
+          stateRendererType: StateRendererType.fullScreenLoadingState,
+          title: AppStrings.loading,
+          message: AppStrings.statsLoadingDay(date),
+        ),
+        selectedDate: date,
+        selectedMonthYear: null,
+        isMonthlyMode: false,
+        selectedTabIndex: tabIndex ?? state.selectedTabIndex,
+      ),
+      errorTitle: AppStrings.statsErrorDay,
+      silent: silent,
+    );
+  }
+
+  Future<void> getMonthlyStatistics(
+    String year,
+    String month, {
+    int? tabIndex,
+    bool silent = false,
+  }) {
+    final String monthStr = month.padLeft(2, '0');
+    return _load(
+      request: () => _monthlyStatisticsUseCase.execute(
+        MonthlyStatisticsInput(year: year, month: monthStr),
+      ),
+      loadingState: state.copyWith(
+        flowState: const LoadingState(
+          stateRendererType: StateRendererType.fullScreenLoadingState,
+          title: AppStrings.loading,
+          message: AppStrings.statsLoadingMonth,
+        ),
+        isMonthlyMode: true,
+        selectedMonthYear: '$year-$monthStr',
+        selectedDate: null,
+        selectedTabIndex: tabIndex ?? state.selectedTabIndex,
+      ),
+      errorTitle: AppStrings.statsErrorMonth,
+      silent: silent,
     );
   }
 
   void selectTab(int index) {
     if (isClosed) return;
     emit(state.copyWith(selectedTabIndex: index));
-  }
-
-  /// Load daily statistics for a specific date (format: YYYY-MM-DD)
-  Future<void> getDailyStatistics(
-    String date, {
-    int? tabIndex,
-    bool silent = false,
-  }) async {
-    if (isClosed) return;
-    selectedMode = 'daily';
-    if (!silent || state.data == null) {
-      emit(
-        state.copyWith(
-          flowState: LoadingState(
-            stateRendererType: StateRendererType.fullScreenLoadingState,
-            title: AppStrings.loading,
-            message: 'جاري جلب إحصائيات يوم $date...',
-          ),
-          selectedDate: date,
-          selectedMonthYear: null,
-          isMonthlyMode: false,
-          selectedTabIndex: tabIndex ?? state.selectedTabIndex,
-        ),
-      );
-    }
-
-    final Either<Failure, StatisticsPageModel> result =
-        await _dailyStatisticsUseCase.execute(date);
-
-    result.fold(
-      (Failure failure) {
-        if (isClosed || (silent && state.data != null)) return;
-        emit(
-          state.copyWith(
-            flowState: ErrorState(
-              StateRendererType.fullScreenErrorState,
-              failure.message,
-              title: 'تعذر تحميل إحصائيات اليوم',
-            ),
-          ),
-        );
-      },
-      (StatisticsPageModel data) {
-        if (isClosed) return;
-        emit(state.copyWith(flowState: ContentState(), data: data));
-      },
-    );
-  }
-
-  /// Load monthly statistics for a specific month and year
-  Future<void> getMonthlyStatistics(
-    String year,
-    String month, {
-    int? tabIndex,
-    bool silent = false,
-  }) async {
-    if (isClosed) return;
-    final String yearStr = year;
-    final String monthStr = month.padLeft(2, '0');
-    selectedMode = 'monthly';
-    if (!silent || state.data == null) {
-      emit(
-        state.copyWith(
-          flowState: LoadingState(
-            stateRendererType: StateRendererType.fullScreenLoadingState,
-            title: AppStrings.loading,
-            message: 'جاري جلب إحصائيات الشهر...',
-          ),
-          isMonthlyMode: true,
-          selectedMonthYear: '$yearStr-$monthStr',
-          selectedDate: null,
-          selectedTabIndex: tabIndex ?? state.selectedTabIndex,
-        ),
-      );
-    }
-
-    final Either<Failure, StatisticsPageModel> result =
-        await _monthlyStatisticsUseCase.execute(
-          MonthlyStatisticsInput(year: yearStr, month: monthStr),
-        );
-
-    result.fold(
-      (Failure failure) {
-        if (isClosed || (silent && state.data != null)) return;
-        emit(
-          state.copyWith(
-            flowState: ErrorState(
-              StateRendererType.fullScreenErrorState,
-              failure.message,
-              title: 'تعذر تحميل إحصائيات الشهر',
-            ),
-          ),
-        );
-      },
-      (StatisticsPageModel data) {
-        if (isClosed) return;
-        emit(state.copyWith(flowState: ContentState(), data: data));
-      },
-    );
   }
 
   void changeMonthMode(bool isMonthly) {
@@ -191,41 +158,30 @@ class StatisticsCubit extends Cubit<StatisticsState> {
     }
   }
 
-  void changeSelectedDate(String date) {
-    getDailyStatistics(date);
-  }
+  void changeSelectedDate(String date) => getDailyStatistics(date);
 
-  void refreshSilently() {
+  // ── reload بدون تكرار ───────────────────────────────────────────────────
+  void _reload({required bool silent}) {
     if (isClosed) return;
-    if (state.selectedDate != null) {
-      getDailyStatistics(state.selectedDate!, silent: true);
-    } else if (state.isMonthlyMode && state.selectedMonthYear != null) {
-      final List<String> parts = state.selectedMonthYear!.split('-');
-      if (parts.length == 2) {
-        getMonthlyStatistics(parts[0], parts[1], silent: true);
-      } else {
-        getSummaryStatistics(silent: true);
-      }
-    } else {
-      getSummaryStatistics(silent: true);
+    final String? date = state.selectedDate;
+    if (date != null) {
+      getDailyStatistics(date, silent: silent);
+      return;
     }
+    final String? monthYear = state.selectedMonthYear;
+    if (state.isMonthlyMode && monthYear != null) {
+      final List<String> parts = monthYear.split('-');
+      if (parts.length == 2) {
+        getMonthlyStatistics(parts[0], parts[1], silent: silent);
+        return;
+      }
+    }
+    getSummaryStatistics(silent: silent);
   }
 
-  /// Handle retry logic after error
-  void retry() {
-    if (state.selectedDate != null) {
-      getDailyStatistics(state.selectedDate!);
-    } else if (state.isMonthlyMode && state.selectedMonthYear != null) {
-      final List<String> parts = state.selectedMonthYear!.split('-');
-      if (parts.length == 2) {
-        getMonthlyStatistics(parts[0], parts[1]);
-      } else {
-        getSummaryStatistics();
-      }
-    } else {
-      getSummaryStatistics();
-    }
-  }
+  void refreshSilently() => _reload(silent: true);
+
+  void retry() => _reload(silent: false);
 
   @override
   Future<void> close() {

@@ -26,7 +26,7 @@ class GetListVoiceNotesCubit extends Cubit<GetListVoiceNotesState> {
     if (isInitialLoad) {
       emit(
         state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
             message: "جاري جلب المذكرات الصوتية...",
@@ -62,8 +62,8 @@ class GetListVoiceNotesCubit extends Cubit<GetListVoiceNotesState> {
         emit(
           state.copyWith(
             flowState: page.items.isEmpty
-                ? EmptyState("لا توجد مذكرات صوتية بعد")
-                : ContentState(),
+                ? const EmptyState("لا توجد مذكرات صوتية بعد")
+                : const ContentState(),
             data: page.items,
             hasMore: page.hasNextPage,
           ),

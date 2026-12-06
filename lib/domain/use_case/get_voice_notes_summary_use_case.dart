@@ -17,7 +17,7 @@ class GetVoiceNotesSummaryParams {
   });
 }
 
-@lazySingleton
+@injectable
 class GetVoiceNotesSummaryUseCase
     implements BaseUsecase<GetVoiceNotesSummaryParams, VoiceNoteSummaryModel> {
   final VoiceNoteRepository _repository;

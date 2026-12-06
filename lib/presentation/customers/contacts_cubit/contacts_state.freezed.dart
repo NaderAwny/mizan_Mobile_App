@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ContactsState {
 
- FlowState? get flowState; List<Contact>? get data; bool get isLoadingMore; bool get hasMore; bool get isVipOnly; String get searchQuery;
+ FlowState? get flowState; List<Contact>? get data; bool get isLoadingMore; bool get hasMore; bool get isVipOnly; String get searchQuery; List<Object> get flatRows;
 /// Create a copy of ContactsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $ContactsStateCopyWith<ContactsState> get copyWith => _$ContactsStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContactsState&&(identical(other.flowState, flowState) || other.flowState == flowState)&&const DeepCollectionEquality().equals(other.data, data)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isVipOnly, isVipOnly) || other.isVipOnly == isVipOnly)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContactsState&&(identical(other.flowState, flowState) || other.flowState == flowState)&&const DeepCollectionEquality().equals(other.data, data)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isVipOnly, isVipOnly) || other.isVipOnly == isVipOnly)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&const DeepCollectionEquality().equals(other.flatRows, flatRows));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,flowState,const DeepCollectionEquality().hash(data),isLoadingMore,hasMore,isVipOnly,searchQuery);
+int get hashCode => Object.hash(runtimeType,flowState,const DeepCollectionEquality().hash(data),isLoadingMore,hasMore,isVipOnly,searchQuery,const DeepCollectionEquality().hash(flatRows));
 
 @override
 String toString() {
-  return 'ContactsState(flowState: $flowState, data: $data, isLoadingMore: $isLoadingMore, hasMore: $hasMore, isVipOnly: $isVipOnly, searchQuery: $searchQuery)';
+  return 'ContactsState(flowState: $flowState, data: $data, isLoadingMore: $isLoadingMore, hasMore: $hasMore, isVipOnly: $isVipOnly, searchQuery: $searchQuery, flatRows: $flatRows)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $ContactsStateCopyWith<$Res>  {
   factory $ContactsStateCopyWith(ContactsState value, $Res Function(ContactsState) _then) = _$ContactsStateCopyWithImpl;
 @useResult
 $Res call({
- FlowState? flowState, List<Contact>? data, bool isLoadingMore, bool hasMore, bool isVipOnly, String searchQuery
+ FlowState? flowState, List<Contact>? data, bool isLoadingMore, bool hasMore, bool isVipOnly, String searchQuery, List<Object> flatRows
 });
 
 
@@ -62,7 +62,7 @@ class _$ContactsStateCopyWithImpl<$Res>
 
 /// Create a copy of ContactsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? flowState = freezed,Object? data = freezed,Object? isLoadingMore = null,Object? hasMore = null,Object? isVipOnly = null,Object? searchQuery = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? flowState = freezed,Object? data = freezed,Object? isLoadingMore = null,Object? hasMore = null,Object? isVipOnly = null,Object? searchQuery = null,Object? flatRows = null,}) {
   return _then(_self.copyWith(
 flowState: freezed == flowState ? _self.flowState : flowState // ignore: cast_nullable_to_non_nullable
 as FlowState?,data: freezed == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
@@ -70,7 +70,8 @@ as List<Contact>?,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : i
 as bool,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,isVipOnly: null == isVipOnly ? _self.isVipOnly : isVipOnly // ignore: cast_nullable_to_non_nullable
 as bool,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,
+as String,flatRows: null == flatRows ? _self.flatRows : flatRows // ignore: cast_nullable_to_non_nullable
+as List<Object>,
   ));
 }
 
@@ -155,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( FlowState? flowState,  List<Contact>? data,  bool isLoadingMore,  bool hasMore,  bool isVipOnly,  String searchQuery)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( FlowState? flowState,  List<Contact>? data,  bool isLoadingMore,  bool hasMore,  bool isVipOnly,  String searchQuery,  List<Object> flatRows)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ContactsState() when $default != null:
-return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_that.isVipOnly,_that.searchQuery);case _:
+return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_that.isVipOnly,_that.searchQuery,_that.flatRows);case _:
   return orElse();
 
 }
@@ -176,10 +177,10 @@ return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( FlowState? flowState,  List<Contact>? data,  bool isLoadingMore,  bool hasMore,  bool isVipOnly,  String searchQuery)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( FlowState? flowState,  List<Contact>? data,  bool isLoadingMore,  bool hasMore,  bool isVipOnly,  String searchQuery,  List<Object> flatRows)  $default,) {final _that = this;
 switch (_that) {
 case _ContactsState():
-return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_that.isVipOnly,_that.searchQuery);case _:
+return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_that.isVipOnly,_that.searchQuery,_that.flatRows);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +197,10 @@ return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( FlowState? flowState,  List<Contact>? data,  bool isLoadingMore,  bool hasMore,  bool isVipOnly,  String searchQuery)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( FlowState? flowState,  List<Contact>? data,  bool isLoadingMore,  bool hasMore,  bool isVipOnly,  String searchQuery,  List<Object> flatRows)?  $default,) {final _that = this;
 switch (_that) {
 case _ContactsState() when $default != null:
-return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_that.isVipOnly,_that.searchQuery);case _:
+return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_that.isVipOnly,_that.searchQuery,_that.flatRows);case _:
   return null;
 
 }
@@ -211,7 +212,7 @@ return $default(_that.flowState,_that.data,_that.isLoadingMore,_that.hasMore,_th
 
 
 class _ContactsState implements ContactsState {
-  const _ContactsState({this.flowState, final  List<Contact>? data, this.isLoadingMore = false, this.hasMore = true, this.isVipOnly = false, this.searchQuery = ''}): _data = data;
+  const _ContactsState({this.flowState, final  List<Contact>? data, this.isLoadingMore = false, this.hasMore = true, this.isVipOnly = false, this.searchQuery = '', final  List<Object> flatRows = const <Object>[]}): _data = data,_flatRows = flatRows;
   
 
 @override final  FlowState? flowState;
@@ -228,6 +229,13 @@ class _ContactsState implements ContactsState {
 @override@JsonKey() final  bool hasMore;
 @override@JsonKey() final  bool isVipOnly;
 @override@JsonKey() final  String searchQuery;
+ final  List<Object> _flatRows;
+@override@JsonKey() List<Object> get flatRows {
+  if (_flatRows is EqualUnmodifiableListView) return _flatRows;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_flatRows);
+}
+
 
 /// Create a copy of ContactsState
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +247,16 @@ _$ContactsStateCopyWith<_ContactsState> get copyWith => __$ContactsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContactsState&&(identical(other.flowState, flowState) || other.flowState == flowState)&&const DeepCollectionEquality().equals(other._data, _data)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isVipOnly, isVipOnly) || other.isVipOnly == isVipOnly)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ContactsState&&(identical(other.flowState, flowState) || other.flowState == flowState)&&const DeepCollectionEquality().equals(other._data, _data)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.isVipOnly, isVipOnly) || other.isVipOnly == isVipOnly)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&const DeepCollectionEquality().equals(other._flatRows, _flatRows));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,flowState,const DeepCollectionEquality().hash(_data),isLoadingMore,hasMore,isVipOnly,searchQuery);
+int get hashCode => Object.hash(runtimeType,flowState,const DeepCollectionEquality().hash(_data),isLoadingMore,hasMore,isVipOnly,searchQuery,const DeepCollectionEquality().hash(_flatRows));
 
 @override
 String toString() {
-  return 'ContactsState(flowState: $flowState, data: $data, isLoadingMore: $isLoadingMore, hasMore: $hasMore, isVipOnly: $isVipOnly, searchQuery: $searchQuery)';
+  return 'ContactsState(flowState: $flowState, data: $data, isLoadingMore: $isLoadingMore, hasMore: $hasMore, isVipOnly: $isVipOnly, searchQuery: $searchQuery, flatRows: $flatRows)';
 }
 
 
@@ -259,7 +267,7 @@ abstract mixin class _$ContactsStateCopyWith<$Res> implements $ContactsStateCopy
   factory _$ContactsStateCopyWith(_ContactsState value, $Res Function(_ContactsState) _then) = __$ContactsStateCopyWithImpl;
 @override @useResult
 $Res call({
- FlowState? flowState, List<Contact>? data, bool isLoadingMore, bool hasMore, bool isVipOnly, String searchQuery
+ FlowState? flowState, List<Contact>? data, bool isLoadingMore, bool hasMore, bool isVipOnly, String searchQuery, List<Object> flatRows
 });
 
 
@@ -276,7 +284,7 @@ class __$ContactsStateCopyWithImpl<$Res>
 
 /// Create a copy of ContactsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? flowState = freezed,Object? data = freezed,Object? isLoadingMore = null,Object? hasMore = null,Object? isVipOnly = null,Object? searchQuery = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? flowState = freezed,Object? data = freezed,Object? isLoadingMore = null,Object? hasMore = null,Object? isVipOnly = null,Object? searchQuery = null,Object? flatRows = null,}) {
   return _then(_ContactsState(
 flowState: freezed == flowState ? _self.flowState : flowState // ignore: cast_nullable_to_non_nullable
 as FlowState?,data: freezed == data ? _self._data : data // ignore: cast_nullable_to_non_nullable
@@ -284,7 +292,8 @@ as List<Contact>?,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : i
 as bool,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
 as bool,isVipOnly: null == isVipOnly ? _self.isVipOnly : isVipOnly // ignore: cast_nullable_to_non_nullable
 as bool,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,
+as String,flatRows: null == flatRows ? _self._flatRows : flatRows // ignore: cast_nullable_to_non_nullable
+as List<Object>,
   ));
 }
 

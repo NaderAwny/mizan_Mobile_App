@@ -1,40 +1,33 @@
-class GetListTransactionsModel {
-  final String id;
-  final String contactId;
-  final String contactName;
-  final String type;
-  final num amount;
-  final String paymentMethod;
-  final String transactionDate;
-  final bool isInstallment;
-  final String createdAt;
-  GetListTransactionsModel({
-    required this.id,
-    required this.contactId,
-    required this.contactName,
-    required this.type,
-    required this.amount,
-    required this.paymentMethod,
-    required this.transactionDate,
-    required this.isInstallment,
-    required this.createdAt,
-  });
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'get_list_transactions_model.freezed.dart';
+
+@freezed
+abstract class GetListTransactionsModel with _$GetListTransactionsModel {
+  const factory GetListTransactionsModel({
+    @Default('') String id,
+    @Default('') String contactId,
+    @Default('') String contactName,
+    @Default('') String type,
+    @Default(0) num amount,
+    @Default('') String paymentMethod,
+    @Default('') String transactionDate,
+    @Default(false) bool isInstallment,
+    @Default('') String createdAt,
+  }) = _GetListTransactionsModel;
 }
 
-class GetListTransactionsPage {
-  final List<GetListTransactionsModel> items;
-  final int totalCount;
-  final int page;
-  final int pageSize;
-  final int totalPages;
+@freezed
+abstract class GetListTransactionsPage with _$GetListTransactionsPage {
+  const GetListTransactionsPage._();
 
-  GetListTransactionsPage({
-    required this.items,
-    required this.totalCount,
-    required this.page,
-    required this.pageSize,
-    required this.totalPages,
-  });
+  const factory GetListTransactionsPage({
+    @Default(<GetListTransactionsModel>[]) List<GetListTransactionsModel> items,
+    @Default(0) int totalCount,
+    @Default(1) int page,
+    @Default(20) int pageSize,
+    @Default(1) int totalPages,
+  }) = _GetListTransactionsPage;
 
   bool get hasNextPage => page < totalPages;
 }

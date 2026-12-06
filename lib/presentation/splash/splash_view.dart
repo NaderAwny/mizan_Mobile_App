@@ -10,6 +10,7 @@ import 'package:mizan/app/di.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 
 // ملف الألوان المعتمدة في تصميم ميزان
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 
 // ملف الثوابت الزمنية والأبعاد التخطيطية
@@ -102,7 +103,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
 
     // تكبير ناعم للشعار من 0.75 إلى 1.0 مع ارتداد طفيف (EaseOutBack)
     _logoScaleAnimation = Tween<double>(begin: 0.75, end: 1.0).animate(
-      CurvedAnimation(parent: _logoController, curve: Curves.easeOutBack),
+      CurvedAnimation(parent: _logoController, curve: AppAnimation.easeOutBack),
     );
 
     // ظهور شفافية الشعار
@@ -118,7 +119,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
         Tween<Offset>(begin: const Offset(0.0, 0.25), end: Offset.zero).animate(
           CurvedAnimation(
             parent: _logoController,
-            curve: const Interval(0.25, 1.0, curve: Curves.easeOutCubic),
+            curve: const Interval(0.25, 1.0, curve: AppAnimation.easeOutCubic),
           ),
         );
 
@@ -156,7 +157,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
     _progressAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _progressController,
-        curve: Curves.easeInOutCubic,
+        curve: AppAnimation.easeInOutCubic,
       ),
     );
 
@@ -267,100 +268,95 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                 Center(
                   child: RepaintBoundary(
                     // عزل إعادة رسم الشعار أثناء حركة شريط التحميل لضمان 60/120 FPS
-                    child: AnimatedBuilder(
-                      animation: _logoController,
-                      builder: (BuildContext context, Widget? child) {
-                        return FadeTransition(
-                          opacity: _logoFadeAnimation,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              // 1. حاوية الشعار (Logo Box) مع أنيميشن التكبير
-                              ScaleTransition(
-                                scale: _logoScaleAnimation,
-                                child: Container(
-                                  width: AppSize.s110.w,
-                                  height: AppSize.s110.w,
-                                  decoration: BoxDecoration(
-                                    color: ColorManager.surface,
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadius.r28.r,
-                                    ),
-                                    border: Border.all(
-                                      color: ColorManager
-                                          .darkSecondary, // اللون الذهبي المحدد في Figma
-                                      width: AppSize.s1_5.w,
-                                    ),
-                                    boxShadow: const <BoxShadow>[
-                                      AppShadows
-                                          .brandShadow, // ظل ميزان المعتمد
-                                    ],
-                                  ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadius.r28.r,
-                                    ),
-                                    child: Center(
-                                      child: Image.asset(
-                                        ImageAssets.logoScalesFigmaPng,
-                                        width: AppSize.s76.w,
-                                        height: AppSize.s76.w,
-                                        fit: BoxFit.contain,
-                                      ),
-                                    ),
+                    child: FadeTransition(
+                      opacity: _logoFadeAnimation,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          // 1. حاوية الشعار (Logo Box) مع أنيميشن التكبير
+                          ScaleTransition(
+                            scale: _logoScaleAnimation,
+                            child: Container(
+                              width: AppSize.s110.w,
+                              height: AppSize.s110.w,
+                              decoration: BoxDecoration(
+                                color: ColorManager.surface,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.r28.r,
+                                ),
+                                border: Border.all(
+                                  color: ColorManager
+                                      .darkSecondary, // اللون الذهبي المحدد في Figma
+                                  width: AppSize.s1_5.w,
+                                ),
+                                boxShadow: const <BoxShadow>[
+                                  AppShadows
+                                      .brandShadow, // ظل ميزان المعتمد
+                                ],
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.r28.r,
+                                ),
+                                child: Center(
+                                  child: Image.asset(
+                                    ImageAssets.logoScalesFigmaPng,
+                                    width: AppSize.s76.w,
+                                    height: AppSize.s76.w,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
                               ),
-
-                              // مسافة رأسية بين الشعار والعنوان
-                              SizedBox(height: AppSize.s24.h),
-
-                              // 2. مجموعة العناوين مع أنيميشن الانزلاق الرأسي الناعم
-                              SlideTransition(
-                                position: _titleSlideAnimation,
-                                child: FadeTransition(
-                                  opacity: _titleFadeAnimation,
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: <Widget>[
-                                      // الاسم العربي "ميزان" باستخدام StylesManager
-                                      Text(
-                                        AppStrings.appName,
-                                        style: getBlackStyle(
-                                          fontSize: FontSize.s38,
-                                          color: ColorManager.brandGreen,
-                                          height:
-                                              AppConstants.splashTitleHeight,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-
-                                      // مسافة رأسية بين الاسمين
-                                      SizedBox(height: AppSize.s8.h),
-
-                                      // الاسم باللغة الإنجليزية "MIZAN" باستخدام StylesManager
-                                      Text(
-                                        AppStrings.appNameEn,
-                                        style: getExtraBoldStyle(
-                                          fontSize: FontSize.s14,
-                                          color: ColorManager.darkSecondary,
-                                          letterSpacing: AppConstants
-                                              .splashLetterSpacing
-                                              .w,
-                                          height:
-                                              AppConstants.splashSubTitleHeight,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        );
-                      },
+
+                          // مسافة رأسية بين الشعار والعنوان
+                          SizedBox(height: AppSize.s24.h),
+
+                          // 2. مجموعة العناوين مع أنيميشن الانزلاق الرأسي الناعم
+                          SlideTransition(
+                            position: _titleSlideAnimation,
+                            child: FadeTransition(
+                              opacity: _titleFadeAnimation,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  // الاسم العربي "ميزان" باستخدام StylesManager
+                                  Text(
+                                    AppStrings.appName,
+                                    style: getBlackStyle(
+                                      fontSize: FontSize.s38,
+                                      color: ColorManager.brandGreen,
+                                      height:
+                                          AppConstants.splashTitleHeight,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+
+                                  // مسافة رأسية بين الاسمين
+                                  SizedBox(height: AppSize.s8.h),
+
+                                  // الاسم باللغة الإنجليزية "MIZAN" باستخدام StylesManager
+                                  Text(
+                                    AppStrings.appNameEn,
+                                    style: getExtraBoldStyle(
+                                      fontSize: FontSize.s14,
+                                      color: ColorManager.darkSecondary,
+                                      letterSpacing: AppConstants
+                                          .splashLetterSpacing
+                                          .w,
+                                      height:
+                                          AppConstants.splashSubTitleHeight,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -417,35 +413,46 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                             SizedBox(height: AppSize.s16.h),
 
                             // شريط التقدم الديناميكي المتدرج (Gradient Progress Bar)
-                            // نستخدم AnimatedBuilder فقط حول هذا العنصر لعزل الرسم وتوفير أقصى أداء
-                            Container(
-                              width: AppSize.s220.w,
-                              height: AppSize.s5.h,
-                              decoration: BoxDecoration(
-                                color: ColorManager
-                                    .splashTrack, // خلفية المسار من ColorManager
-                                borderRadius: BorderRadius.circular(
-                                  AppRadius.r100.r,
+                            // نستخدم RepaintBoundary و child ثابت لعزل الرسم وتقليل إعادة البناء
+                            RepaintBoundary(
+                              child: Container(
+                                width: AppSize.s220.w,
+                                height: AppSize.s5.h,
+                                decoration: BoxDecoration(
+                                  color: ColorManager
+                                      .splashTrack, // خلفية المسار من ColorManager
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.r100.r,
+                                  ),
                                 ),
-                              ),
-                              alignment: Alignment.centerLeft,
-                              child: AnimatedBuilder(
-                                animation: _progressAnimation,
-                                builder: (BuildContext context, Widget? child) {
-                                  return Container(
-                                    width:
-                                        AppSize.s220.w *
-                                        _progressAnimation.value,
-                                    height: AppSize.s5.h,
-                                    decoration: BoxDecoration(
-                                      // تدرج لوني ممتد من الزيتي الداكن إلى الذهبي من ColorManager
-                                      gradient: ColorManager.brandGradient,
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.r100.r,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.r100.r,
+                                  ),
+                                  child: AnimatedBuilder(
+                                    animation: _progressAnimation,
+                                    builder:
+                                        (BuildContext context, Widget? child) {
+                                          return Align(
+                                            alignment: Alignment.centerLeft,
+                                            widthFactor:
+                                                _progressAnimation.value,
+                                            child: child,
+                                          );
+                                        },
+                                    child: Container(
+                                      width: AppSize.s220.w,
+                                      height: AppSize.s5.h,
+                                      decoration: BoxDecoration(
+                                        // تدرج لوني ممتد من الزيتي الداكن إلى الذهبي من ColorManager
+                                        gradient: ColorManager.brandGradient,
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.r100.r,
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
+                                  ),
+                                ),
                               ),
                             ),
 

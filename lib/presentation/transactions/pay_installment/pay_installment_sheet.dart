@@ -123,12 +123,11 @@ class _PayInstallmentSheetState extends State<_PayInstallmentSheet> {
 
   /// حساب عدد أيام التأخير أو الأيام المتبقية
   int _overdueDays() {
-    if (widget.installment.dueDate == null ||
-        widget.installment.dueDate!.isEmpty) {
+    if (widget.installment.dueDate.isEmpty) {
       return 0;
     }
     try {
-      final DateTime due = parseBusinessDate(widget.installment.dueDate!);
+      final DateTime due = parseBusinessDate(widget.installment.dueDate);
       final DateTime now = DateTime.now();
       final int diff = DateTime(
         now.year,
@@ -236,7 +235,7 @@ class _PayInstallmentSheetState extends State<_PayInstallmentSheet> {
                   Navigator.of(dialogCtx).pop();
                   HapticFeedback.mediumImpact();
                   context.read<PayInstallmentCubit>().pay(
-                    widget.installment.id ?? '',
+                    widget.installment.id,
                   );
                 },
                 child: Text(
@@ -253,7 +252,7 @@ class _PayInstallmentSheetState extends State<_PayInstallmentSheet> {
       );
     } else {
       HapticFeedback.mediumImpact();
-      context.read<PayInstallmentCubit>().pay(widget.installment.id ?? '');
+      context.read<PayInstallmentCubit>().pay(widget.installment.id);
     }
   }
 
@@ -264,10 +263,13 @@ class _PayInstallmentSheetState extends State<_PayInstallmentSheet> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<PayInstallmentCubit, PayInstallmentState>(
+      listenWhen: (PayInstallmentState prev, PayInstallmentState curr) =>
+          (curr.flowState is ErrorState && prev.flowState != curr.flowState) ||
+          (curr.isSuccess && !prev.isSuccess),
+      buildWhen: (PayInstallmentState prev, PayInstallmentState curr) =>
+          (prev.flowState is LoadingState) != (curr.flowState is LoadingState),
       listener: (BuildContext ctx, PayInstallmentState state) {
-        if (state.flowState is ErrorState) {
-          state.flowState?.getScreenWidget(ctx, const SizedBox.shrink(), () {});
-        }
+        FlowDialog.handle(ctx, state.flowState, showLoading: false);
         if (state.isSuccess) {
           Navigator.of(ctx).pop();
           ScaffoldMessenger.of(context).showSnackBar(

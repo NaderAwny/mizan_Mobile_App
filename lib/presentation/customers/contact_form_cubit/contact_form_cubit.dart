@@ -26,7 +26,7 @@ class ContactFormCubit extends Cubit<ContactFormState> {
       state.copyWith(
         isEditMode: contact != null,
         isVip: contact?.isVip ?? false,
-        flowState: ContentState(),
+        flowState: const ContentState(),
       ),
     );
   }
@@ -50,9 +50,12 @@ class ContactFormCubit extends Cubit<ContactFormState> {
     final String trimmedPhone = phoneNumber.trim();
 
     if (trimmedName.isEmpty) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.popupErrorStatete,
             "يرجى إدخال اسم الطرف",
             title: "حقل مطلوب",
@@ -63,9 +66,12 @@ class ContactFormCubit extends Cubit<ContactFormState> {
     }
 
     if (!_isLettersOnly(trimmedName)) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.popupErrorStatete,
             AppStrings.nameLettersOnly,
             title: "خطأ في الاسم",
@@ -76,9 +82,12 @@ class ContactFormCubit extends Cubit<ContactFormState> {
     }
 
     if (trimmedPhone.isEmpty) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
-          flowState: ErrorState(
+          flowState: const ErrorState(
             StateRendererType.popupErrorStatete,
             "يرجى إدخال رقم الهاتف",
             title: "حقل مطلوب",
@@ -132,7 +141,7 @@ class ContactFormCubit extends Cubit<ContactFormState> {
             state.copyWith(
               savedContact: contact,
               isActionSuccess: true,
-              flowState: ContentState(),
+              flowState: const ContentState(),
             ),
           );
         },
@@ -170,7 +179,7 @@ class ContactFormCubit extends Cubit<ContactFormState> {
             state.copyWith(
               savedContact: contact,
               isActionSuccess: true,
-              flowState: ContentState(),
+              flowState: const ContentState(),
             ),
           );
         },

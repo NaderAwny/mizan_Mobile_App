@@ -101,6 +101,9 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
 
     if (validationError != null) {
       if (isClosed) return;
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
           flowState: ErrorState(
@@ -116,7 +119,7 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: "جاري رفع الملاحظة الصوتية...",
         ),
@@ -146,7 +149,7 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
           state.copyWith(
             savedVoiceNote: voiceNote,
             isActionSuccess: true,
-            flowState: ContentState(),
+            flowState: const ContentState(),
           ),
         );
       },

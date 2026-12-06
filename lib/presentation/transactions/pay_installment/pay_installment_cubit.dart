@@ -17,12 +17,12 @@ class PayInstallmentCubit extends Cubit<PayInstallmentState> {
   PayInstallmentCubit(
     this._payInstallmentUseCase, [
     this._dataRefreshManager,
-  ]) : super(PayInstallmentState(flowState: ContentState()));
+  ]) : super(const PayInstallmentState(flowState: ContentState()));
 
   Future<void> pay(String installmentId) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: 'جاري تسجيل سداد القسط...',
         ),
@@ -52,7 +52,7 @@ class PayInstallmentCubit extends Cubit<PayInstallmentState> {
         if (isClosed) return;
         emit(
           state.copyWith(
-            flowState: ContentState(),
+            flowState: const ContentState(),
             isSuccess: true,
             updatedTransaction: transactionModel,
           ),

@@ -25,7 +25,7 @@ class MizanDrawer extends StatelessWidget {
         child: Column(
           children: <Widget>[
             // ── Header / Logo area ───────────────────────────────────────────
-            _DrawerHeader(),
+            const _DrawerHeader(),
 
             const Divider(color: ColorManager.border, height: 1),
 
@@ -62,7 +62,7 @@ class MizanDrawer extends StatelessWidget {
             ),
 
             // ── Footer branding ──────────────────────────────────────────────
-            _DrawerFooter(),
+            const _DrawerFooter(),
           ],
         ),
       ),
@@ -165,6 +165,8 @@ class _DrawerItemModel {
 // Header
 // ─────────────────────────────────────────────────────────────────────────────
 class _DrawerHeader extends StatelessWidget {
+  const _DrawerHeader();
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -281,6 +283,8 @@ class _DrawerItem extends StatelessWidget {
 // Footer
 // ─────────────────────────────────────────────────────────────────────────────
 class _DrawerFooter extends StatelessWidget {
+  const _DrawerFooter();
+
   @override
   Widget build(BuildContext context) {
     return Padding(

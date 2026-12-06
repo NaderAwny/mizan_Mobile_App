@@ -1,7 +1,12 @@
-class SliderObject {
-  final String image;
-  final String title;
-  final String subTitle;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  SliderObject(this.image, this.title, this.subTitle);
+part 'onboarding_model.freezed.dart';
+
+@freezed
+abstract class SliderObject with _$SliderObject {
+  const factory SliderObject({
+    @Default('') String image,
+    @Default('') String title,
+    @Default('') String subTitle,
+  }) = _SliderObject;
 }

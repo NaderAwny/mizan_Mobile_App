@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:mizan/presentation/assistant/ux/comparison.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
@@ -53,7 +54,7 @@ class CountUpNumber extends StatelessWidget {
       child: TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0.0, end: value.toDouble()),
         duration: _duration(value),
-        curve: Curves.easeOutCubic,
+        curve: AppAnimation.easeOutCubic,
         onEnd: onDone,
         builder: (BuildContext context, double v, Widget? child) =>
             Text('${_fmt.format(v.round())}$suffix', style: s),
@@ -86,7 +87,7 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 200),
+      duration: AppAnimation.standardFade,
     );
     if (widget.visible) {
       _controller.value = 1.0;
@@ -136,26 +137,33 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
         break;
     }
 
-    return FadeTransition(
-      opacity: _controller,
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0.0, 0.25), // 6px translation
-          end: Offset.zero,
-        ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic)),
-        child: Container(
-          margin: EdgeInsets.only(top: 4.h),
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
-          decoration: BoxDecoration(
-            color: bgColor,
-            borderRadius: BorderRadius.circular(AppRadius.r12.r),
-            border: Border.fromBorderSide(borderSide),
+    return RepaintBoundary(
+      child: FadeTransition(
+        opacity: _controller,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.0, 0.25), // 6px translation
+            end: Offset.zero,
+          ).animate(
+            CurvedAnimation(
+              parent: _controller,
+              curve: AppAnimation.easeOutCubic,
+            ),
           ),
-          child: Text(
-            widget.data.text,
-            style: getMediumStyle(
-              color: textColor,
-              fontSize: FontSize.s11,
+          child: Container(
+            margin: EdgeInsets.only(top: 4.h),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius: BorderRadius.circular(AppRadius.r12.r),
+              border: Border.fromBorderSide(borderSide),
+            ),
+            child: Text(
+              widget.data.text,
+              style: getMediumStyle(
+                color: textColor,
+                fontSize: FontSize.s11,
+              ),
             ),
           ),
         ),

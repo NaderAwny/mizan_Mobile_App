@@ -30,6 +30,7 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
   TextEditingController? _internalController;
   TextEditingController get _effectiveController =>
       widget.controller ?? _internalController!;
+  late final ValueNotifier<bool> _hasTextNotifier;
 
   @override
   void initState() {
@@ -39,24 +40,50 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
         text: widget.initialValue ?? '',
       );
     }
+    _hasTextNotifier =
+        ValueNotifier<bool>(_effectiveController.text.isNotEmpty);
+    _effectiveController.addListener(_syncHasText);
+  }
+
+  void _syncHasText() {
+    final bool hasText = _effectiveController.text.isNotEmpty;
+    if (_hasTextNotifier.value != hasText) {
+      _hasTextNotifier.value = hasText;
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant ContactsSearchBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      (oldWidget.controller ?? _internalController)
+          ?.removeListener(_syncHasText);
+      if (widget.controller == null && _internalController == null) {
+        _internalController = TextEditingController(
+          text: widget.initialValue ?? '',
+        );
+      }
+      _effectiveController.addListener(_syncHasText);
+      _syncHasText();
+    }
   }
 
   @override
   void dispose() {
+    _effectiveController.removeListener(_syncHasText);
+    _hasTextNotifier.dispose();
     _internalController?.dispose();
     super.dispose();
   }
 
   void _onTextChange(String value) {
     widget.onChanged(value.trim());
-    setState(() {});
   }
 
   void _clear() {
     _effectiveController.clear();
     widget.onChanged('');
     widget.onClear?.call();
-    setState(() {});
   }
 
   @override
@@ -75,54 +102,59 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
           ),
         ],
       ),
-      child: TextField(
-        controller: _effectiveController,
-        onChanged: _onTextChange,
-        style: getMediumStyle(
-          color: ColorManager.textPrimary,
-          fontSize: FontSize.s14,
-        ),
-        textAlignVertical: TextAlignVertical.center,
-        decoration: InputDecoration(
-          isDense: true,
-          filled: true,
-          fillColor: ColorManager.surface,
-          hintText: AppStrings.searchContactsHint,
-          hintStyle: getRegularStyle(
-            color: ColorManager.textTertiary,
-            fontSize: FontSize.s14,
-          ),
-          prefixIcon: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14.w),
-            child: SvgPicture.asset(
-              IconAssets.search,
-              width: 20.r,
-              height: 20.r,
-              colorFilter: const ColorFilter.mode(
-                ColorManager.textTertiary,
-                BlendMode.srcIn,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _hasTextNotifier,
+        builder: (BuildContext context, bool hasText, _) {
+          return TextField(
+            controller: _effectiveController,
+            onChanged: _onTextChange,
+            style: getMediumStyle(
+              color: ColorManager.textPrimary,
+              fontSize: FontSize.s14,
+            ),
+            textAlignVertical: TextAlignVertical.center,
+            decoration: InputDecoration(
+              isDense: true,
+              filled: true,
+              fillColor: ColorManager.surface,
+              hintText: AppStrings.searchContactsHint,
+              hintStyle: getRegularStyle(
+                color: ColorManager.textTertiary,
+                fontSize: FontSize.s14,
+              ),
+              prefixIcon: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 14.w),
+                child: SvgPicture.asset(
+                  IconAssets.search,
+                  width: 20.r,
+                  height: 20.r,
+                  colorFilter: const ColorFilter.mode(
+                    ColorManager.textTertiary,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ),
+              prefixIconConstraints: BoxConstraints(minWidth: 44.w),
+              suffixIcon: hasText
+                  ? IconButton(
+                      icon: Icon(
+                        Icons.close_rounded,
+                        color: ColorManager.textTertiary,
+                        size: 18.r,
+                      ),
+                      onPressed: _clear,
+                    )
+                  : null,
+              border: InputBorder.none,
+              enabledBorder: InputBorder.none,
+              focusedBorder: InputBorder.none,
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 16.w,
+                vertical: 14.h,
               ),
             ),
-          ),
-          prefixIconConstraints: BoxConstraints(minWidth: 44.w),
-          suffixIcon: _effectiveController.text.isNotEmpty
-              ? IconButton(
-                  icon: Icon(
-                    Icons.close_rounded,
-                    color: ColorManager.textTertiary,
-                    size: 18.r,
-                  ),
-                  onPressed: _clear,
-                )
-              : null,
-          border: InputBorder.none,
-          enabledBorder: InputBorder.none,
-          focusedBorder: InputBorder.none,
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 14.h,
-          ),
-        ),
+          );
+        },
       ),
     );
   }

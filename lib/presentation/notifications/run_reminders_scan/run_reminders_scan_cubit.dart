@@ -14,12 +14,12 @@ class RunRemindersScanCubit extends Cubit<RunRemindersScanState> {
   final RunRemindersScanUseCase _runRemindersScanUseCase;
 
   RunRemindersScanCubit(this._runRemindersScanUseCase)
-    : super(RunRemindersScanState(flowState: ContentState()));
+    : super(const RunRemindersScanState(flowState: ContentState()));
 
   Future<void> run() async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           message: AppStrings.runRemindersLoading,
         ),
@@ -48,7 +48,7 @@ class RunRemindersScanCubit extends Cubit<RunRemindersScanState> {
         if (isClosed) return;
         emit(
           state.copyWith(
-            flowState: ContentState(),
+            flowState: const ContentState(),
             isSuccess: true,
             result: scan,
           ),

@@ -23,7 +23,7 @@ class GetVoiceNoteByIdCubit extends Cubit<GetVoiceNoteByIdState> {
   Future<void> getVoiceNoteById(String id) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
           title: AppStrings.loading,
           message: "جاري تحميل المذكرة الصوتية...",
@@ -49,7 +49,7 @@ class GetVoiceNoteByIdCubit extends Cubit<GetVoiceNoteByIdState> {
       },
       (VoiceNoteModel voiceNote) {
         if (isClosed) return;
-        emit(state.copyWith(data: voiceNote, flowState: ContentState()));
+        emit(state.copyWith(data: voiceNote, flowState: const ContentState()));
       },
     );
   }
@@ -75,7 +75,7 @@ class GetVoiceNoteByIdCubit extends Cubit<GetVoiceNoteByIdState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: "جاري الحذف",
           message: "جاري حذف العملية الصوتيه...",
@@ -103,7 +103,7 @@ class GetVoiceNoteByIdCubit extends Cubit<GetVoiceNoteByIdState> {
       },
       (_) {
         if (isClosed) return true;
-        emit(state.copyWith(isDeleted: true, flowState: ContentState()));
+        emit(state.copyWith(isDeleted: true, flowState: const ContentState()));
         return true;
       },
     );

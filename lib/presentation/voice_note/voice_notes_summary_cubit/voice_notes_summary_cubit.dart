@@ -28,7 +28,7 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
         selectedPeriod: targetPeriod,
         customFrom: targetFrom,
         customTo: targetTo,
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
         ),
       ),
@@ -54,7 +54,7 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
       ),
       (summary) => emit(
         state.copyWith(
-          flowState: ContentState(),
+          flowState: const ContentState(),
           summary: summary,
         ),
       ),

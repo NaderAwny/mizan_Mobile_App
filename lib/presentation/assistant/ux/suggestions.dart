@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 
 /// Suggestion item — either sends text to the assistant or routes locally
 class Suggestion {
@@ -139,7 +140,7 @@ class _SuggestionRowState extends State<SuggestionRow>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 520),
+      duration: AppAnimation.staggerEntry,
     );
   }
 

@@ -34,7 +34,7 @@ class GetProfileView extends StatelessWidget {
           create: (BuildContext context) => getIt<LogoutCubit>(),
         ),
       ],
-      child: const _GetProfileScreen(),                                              
+      child: const _GetProfileScreen(),
     );
   }
 }
@@ -45,59 +45,35 @@ class _GetProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<LogoutCubit, LogoutState>(
+      listenWhen: (LogoutState prev, LogoutState curr) =>
+          prev.isLoggedOut != curr.isLoggedOut ||
+          prev.flowState != curr.flowState,
       listener: (BuildContext ctx, LogoutState state) {
         if (state.isLoggedOut == true) {
-          Navigator.of(
-            ctx,
-            rootNavigator: true,
-          ).popUntil((Route<dynamic> route) => route is! PopupRoute);
+          FlowDialog.dismiss(ctx);
           Navigator.of(ctx).pushNamedAndRemoveUntil(
             Routes.sendOtpRoute,
             (Route<dynamic> route) => false,
           );
           return;
         }
-        final FlowState? flowState = state.flowState;
-        if (flowState != null &&
-            (flowState is ErrorState || flowState is LoadingState)) {
-          flowState.getScreenWidget(ctx, const SizedBox.shrink(), () {});
-        }
+        FlowDialog.handle(ctx, state.flowState);
       },
-      child: BlocBuilder<GetProfileCubit, GetProfileState>(
-        builder: (BuildContext ctx, GetProfileState state) {
-          final FlowState? flowState = state.flowState;
-
-          if (flowState is LoadingState) {
-            return Scaffold(
-              backgroundColor: ColorManager.background,
-              body:
-                  flowState.getScreenWidget(
-                    ctx,
-                    const SizedBox.shrink(),
-                    () => ctx.read<GetProfileCubit>().getProfile(),
-                  ) ??
-                  const SizedBox.shrink(),
-            );
-          }
-
-          if (flowState is ErrorState) {
-            return Scaffold(
-              backgroundColor: ColorManager.background,
-              body:
-                  flowState.getScreenWidget(
-                    ctx,
-                    const SizedBox.shrink(),
-                    () => ctx.read<GetProfileCubit>().getProfile(),
-                  ) ??
-                  const SizedBox.shrink(),
-            );
-          }
-
-          return Scaffold(
-            backgroundColor: ColorManager.background,
-            body: _ProfileContent(state: state),
-          );
-        },
+      child: Scaffold(
+        backgroundColor: ColorManager.background,
+        body: BlocBuilder<GetProfileCubit, GetProfileState>(
+          buildWhen: (GetProfileState prev, GetProfileState curr) =>
+              prev.flowState != curr.flowState || prev.data != curr.data,
+          builder: (BuildContext ctx, GetProfileState state) {
+            final FlowState? flowState = state.flowState;
+            return flowState?.renderFullScreen(
+                  ctx,
+                  content: _ProfileContent(state: state),
+                  onRetry: () => ctx.read<GetProfileCubit>().getProfile(),
+                ) ??
+                _ProfileContent(state: state);
+          },
+        ),
       ),
     );
   }
@@ -148,14 +124,14 @@ class _ProfileContent extends StatelessWidget {
                             '${profile?.firstName ?? ''} ${profile?.lastName ?? ''}'
                                 .trim(),
                       ),
-                      _divider(),
+                      const Divider(),
                       _InfoRow(
                         icon: IconAssets.mailPlus,
                         label: AppStrings.profileEmail,
                         value: profile?.email ?? '—',
                         isLtr: true,
                       ),
-                      _divider(),
+                      const Divider(),
                       _InfoRow(
                         icon: IconAssets.shieldCheck,
                         label: AppStrings.profileAccountStatus,
@@ -163,7 +139,7 @@ class _ProfileContent extends StatelessWidget {
                           isActive: profile?.isActive ?? false,
                         ),
                       ),
-                      _divider(),
+                      const _ProfileDivider(),
                       _InfoRow(
                         icon: IconAssets.users,
                         label: AppStrings.profileUserType,
@@ -182,15 +158,16 @@ class _ProfileContent extends StatelessWidget {
                         _InfoRow(
                           icon: IconAssets.store,
                           label: AppStrings.shopNameLabel,
-                          value: profile?.shop?.shopName ?? '—',
+                          value: profile!.shop!.shopName.isNotEmpty
+                              ? profile.shop!.shopName
+                              : '—',
                         ),
-                        if ((profile?.shop?.address ?? '')
-                            .isNotEmpty) ...<Widget>[
-                          _divider(),
+                        if (profile.shop!.address.isNotEmpty) ...<Widget>[
+                          const _ProfileDivider(),
                           _InfoRow(
                             icon: IconAssets.mapPin,
                             label: AppStrings.addressLabel,
-                            value: profile?.shop?.address ?? '—',
+                            value: profile.shop!.address,
                           ),
                         ],
                       ],
@@ -200,7 +177,7 @@ class _ProfileContent extends StatelessWidget {
                   SizedBox(height: 24.h),
 
                   // ── Logout Button ────────────────────────────────────────
-                  _LogoutButton(),
+                  const _LogoutButton(),
 
                   SizedBox(height: 32.h),
                 ],
@@ -212,11 +189,6 @@ class _ProfileContent extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16.w),
-    child: const Divider(color: ColorManager.border, height: 1),
-  );
-
   String _mapUserType(String type) {
     switch (type.toLowerCase()) {
       case 'merchant':
@@ -226,6 +198,18 @@ class _ProfileContent extends StatelessWidget {
       default:
         return type.isEmpty ? '—' : type;
     }
+  }
+}
+
+class _ProfileDivider extends StatelessWidget {
+  const _ProfileDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      child: const Divider(color: ColorManager.border, height: 1),
+    );
   }
 }
 
@@ -536,11 +520,13 @@ class _StatusChip extends StatelessWidget {
 // Logout Button
 // ─────────────────────────────────────────────────────────────────────────────
 class _LogoutButton extends StatelessWidget {
+  const _LogoutButton();
+
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LogoutCubit, LogoutState>(
-      builder: (BuildContext ctx, LogoutState state) {
-        final bool isLoading = state.flowState is LoadingState;
+    return BlocSelector<LogoutCubit, LogoutState, bool>(
+      selector: (LogoutState state) => state.flowState is LoadingState,
+      builder: (BuildContext ctx, bool isLoading) {
         return SizedBox(
           width: double.infinity,
           height: 52.h,

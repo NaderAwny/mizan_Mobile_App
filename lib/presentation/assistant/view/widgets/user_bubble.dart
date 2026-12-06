@@ -11,6 +11,8 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 /// UserBubble — Chat bubble for user messages (Right-aligned in RTL)
 /// ─────────────────────────────────────────────────────────────────────────────
 class UserBubble extends StatelessWidget {
+  static final intl.DateFormat _timeFormat = intl.DateFormat('hh:mm a', 'ar');
+
   final ChatMessage message;
   final VoidCallback? onRetry;
 
@@ -22,7 +24,7 @@ class UserBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String timeStr = intl.DateFormat('hh:mm a', 'ar').format(message.timestamp);
+    final String timeStr = _timeFormat.format(message.timestamp);
 
     return Align(
       alignment: AlignmentDirectional.centerEnd,

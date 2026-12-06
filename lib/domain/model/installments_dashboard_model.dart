@@ -1,55 +1,41 @@
-class DashboardInstallmentModel {
-  final String installmentId;
-  final num amount;
-  final String dueDate;
-  final bool isPaid;
-  final String paidAt; // "" when null
-  final String status; // "Paid" | "Pending" | "Overdue" ...
-  final int daysOverdue;
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const DashboardInstallmentModel({
-    required this.installmentId,
-    required this.amount,
-    required this.dueDate,
-    required this.isPaid,
-    required this.paidAt,
-    required this.status,
-    required this.daysOverdue,
-  });
+part 'installments_dashboard_model.freezed.dart';
+
+@freezed
+abstract class DashboardInstallmentModel with _$DashboardInstallmentModel {
+  const factory DashboardInstallmentModel({
+    @Default('') String installmentId,
+    @Default(0) num amount,
+    @Default('') String dueDate,
+    @Default(false) bool isPaid,
+    @Default('') String paidAt, // "" when null
+    @Default('') String status, // "Paid" | "Pending" | "Overdue" ...
+    @Default(0) int daysOverdue,
+  }) = _DashboardInstallmentModel;
 }
 
-class InstallmentPlanModel {
-  final String transactionId;
-  final String contactId;
-  final String contactName;
-  final String phoneNumber;
-  final num totalAmount;
-  final num remainingAmount;
-  final int totalInstallmentsCount;
-  final int paidInstallmentsCount;
-  final String nextDueDate; // "" when all paid
-  final String status; // "Overdue" | "DueToday" | "Upcoming" ...
-  final bool isOverdue;
-  final bool isDueToday;
-  final int daysOverdue;
-  final List<DashboardInstallmentModel> installments;
+@freezed
+abstract class InstallmentPlanModel with _$InstallmentPlanModel {
+  const InstallmentPlanModel._();
 
-  const InstallmentPlanModel({
-    required this.transactionId,
-    required this.contactId,
-    required this.contactName,
-    required this.phoneNumber,
-    required this.totalAmount,
-    required this.remainingAmount,
-    required this.totalInstallmentsCount,
-    required this.paidInstallmentsCount,
-    required this.nextDueDate,
-    required this.status,
-    required this.isOverdue,
-    required this.isDueToday,
-    required this.daysOverdue,
-    required this.installments,
-  });
+  const factory InstallmentPlanModel({
+    @Default('') String transactionId,
+    @Default('') String contactId,
+    @Default('') String contactName,
+    @Default('') String phoneNumber,
+    @Default(0) num totalAmount,
+    @Default(0) num remainingAmount,
+    @Default(0) int totalInstallmentsCount,
+    @Default(0) int paidInstallmentsCount,
+    @Default('') String nextDueDate, // "" when all paid
+    @Default('') String status, // "Overdue" | "DueToday" | "Upcoming" ...
+    @Default(false) bool isOverdue,
+    @Default(false) bool isDueToday,
+    @Default(0) int daysOverdue,
+    @Default(<DashboardInstallmentModel>[])
+    List<DashboardInstallmentModel> installments,
+  }) = _InstallmentPlanModel;
 
   /// المبلغ المسدد فعلياً (للعرض بجانب "مسدد")
   num get paidAmount => totalAmount - remainingAmount;
@@ -61,20 +47,14 @@ class InstallmentPlanModel {
   }
 }
 
-class InstallmentsDashboardModel {
-  final num totalOverdueAmount;
-  final num totalDueTodayAmount;
-  final num totalUpcomingAmount;
-  final num totalPaidAmount;
-  final int totalDebtsCount;
-  final List<InstallmentPlanModel> plans;
-
-  const InstallmentsDashboardModel({
-    required this.totalOverdueAmount,
-    required this.totalDueTodayAmount,
-    required this.totalUpcomingAmount,
-    required this.totalPaidAmount,
-    required this.totalDebtsCount,
-    required this.plans,
-  });
+@freezed
+abstract class InstallmentsDashboardModel with _$InstallmentsDashboardModel {
+  const factory InstallmentsDashboardModel({
+    @Default(0) num totalOverdueAmount,
+    @Default(0) num totalDueTodayAmount,
+    @Default(0) num totalUpcomingAmount,
+    @Default(0) num totalPaidAmount,
+    @Default(0) int totalDebtsCount,
+    @Default(<InstallmentPlanModel>[]) List<InstallmentPlanModel> plans,
+  }) = _InstallmentsDashboardModel;
 }

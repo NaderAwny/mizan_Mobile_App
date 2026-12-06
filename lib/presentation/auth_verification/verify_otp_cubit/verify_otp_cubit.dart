@@ -16,7 +16,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   Future<void> verify({required String email, required String code}) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
           title: 'جاري التحقق',
           message: 'جاري مطابقة رمز التحقق المدخل...',
@@ -37,7 +37,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
         );
       },
       (AuthSession session) =>
-          emit(state.copyWith(data: session, flowState: ContentState())),
+          emit(state.copyWith(data: session, flowState: const ContentState())),
     );
   }
 }

@@ -1,9 +1,10 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/app/di.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -53,14 +54,27 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
     super.initState();
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 600),
+      duration: AppAnimation.screenEntrance,
     );
-    _fadeAnim = CurvedAnimation(parent: _animController, curve: Curves.easeOut);
+    _fadeAnim = CurvedAnimation(
+      parent: _animController,
+      curve: AppAnimation.easeOut,
+    );
     _slideAnim = Tween<Offset>(
       begin: const Offset(0, 0.08),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
+    ).animate(
+      CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
+    );
     _animController.forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _animController.value = 1.0;
+    }
   }
 
   @override
@@ -122,52 +136,32 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<SelectUserTypeCubit, SelectUserTypeState>(
+    return BlocListener<SelectUserTypeCubit, SelectUserTypeState>(
       listenWhen: (SelectUserTypeState prev, SelectUserTypeState curr) =>
-          curr.data != null && prev.data == null,
+          prev.flowState != curr.flowState ||
+          (curr.data != null && prev.data == null),
       listener: (BuildContext ctx, SelectUserTypeState state) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          // Dismiss any open loading dialog
-          Navigator.of(ctx, rootNavigator: true).popUntil((
-            Route<dynamic> route,
-          ) {
-            return route is! PopupRoute;
-          });
-
-          // Navigate to Onboarding, clearing auth stack
-          Navigator.of(ctx).pushNamedAndRemoveUntil(
-            Routes.homeRoute,
-            (Route<dynamic> route) => false,
-          );
-        });
-      },
-      builder: (BuildContext ctx, SelectUserTypeState state) {
-        final FlowState? flowState = state.flowState;
-        if (flowState is LoadingState || flowState is ErrorState) {
-          final Widget? overlay = flowState!.getScreenWidget(
-            ctx,
-            _buildBody(ctx, state),
-            () => _onConfirm(ctx, state),
-          );
-          if (overlay != null) {
-            return Scaffold(
-              backgroundColor: ColorManager.background,
-              body: overlay,
+        if (state.data != null) {
+          FlowDialog.dismiss(ctx);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!ctx.mounted) return;
+            Navigator.of(ctx).pushNamedAndRemoveUntil(
+              Routes.homeRoute,
+              (Route<dynamic> route) => false,
             );
-          }
+          });
+          return;
         }
-
-        return Scaffold(
-          backgroundColor: ColorManager.background,
-          body: _buildBody(ctx, state),
-        );
+        FlowDialog.handle(ctx, state.flowState);
       },
+      child: Scaffold(
+        backgroundColor: ColorManager.background,
+        body: _buildBody(context),
+      ),
     );
   }
 
-  Widget _buildBody(BuildContext context, SelectUserTypeState state) {
-    final bool isLoading = state.flowState is LoadingState;
-
+  Widget _buildBody(BuildContext context) {
     return SafeArea(
       child: FadeTransition(
         opacity: _fadeAnim,
@@ -193,21 +187,46 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                 SizedBox(height: 28.h),
 
                 // ── Account Types Selection (Figma Node #2025:32) ───────────
-                _buildAccountTypesSection(),
+                BlocSelector<
+                  SelectUserTypeCubit,
+                  SelectUserTypeState,
+                  String?
+                >(
+                  selector: (SelectUserTypeState s) => s.selectedType,
+                  builder: (BuildContext ctx, String? selectedType) =>
+                      _buildAccountTypesSection(ctx, selectedType),
+                ),
 
                 // ── Dynamic Business Form for Shop Owner (Figma Node #2025:50)
-                AnimatedSize(
-                  duration: AppDuration.d300,
-                  curve: Curves.easeInOut,
-                  child: state.selectedType == 'shop_owner'
-                      ? _buildShopOwnerForm(state)
-                      : const SizedBox.shrink(),
+                BlocBuilder<SelectUserTypeCubit, SelectUserTypeState>(
+                  buildWhen:
+                      (SelectUserTypeState p, SelectUserTypeState c) =>
+                          p.selectedType != c.selectedType ||
+                          p.shopNameTouched != c.shopNameTouched,
+                  builder: (BuildContext ctx, SelectUserTypeState s) {
+                    return AnimatedSize(
+                      duration: AppDuration.d300,
+                      curve: Curves.easeInOut,
+                      child: s.selectedType == 'shop_owner'
+                          ? _buildShopOwnerForm(s)
+                          : const SizedBox.shrink(),
+                    );
+                  },
                 ),
 
                 SizedBox(height: 32.h),
 
                 // ── Primary Action Button ("تأكيد ومتابعة") ──────────────────
-                _buildActionButton(context, state, isLoading),
+                BlocBuilder<SelectUserTypeCubit, SelectUserTypeState>(
+                  buildWhen:
+                      (SelectUserTypeState p, SelectUserTypeState c) =>
+                          p.selectedType != c.selectedType ||
+                          p.shopNameTouched != c.shopNameTouched ||
+                          (p.flowState is LoadingState) !=
+                              (c.flowState is LoadingState),
+                  builder: (BuildContext ctx, SelectUserTypeState s) =>
+                      _buildActionButton(ctx, s, s.flowState is LoadingState),
+                ),
 
                 SizedBox(height: 24.h),
               ],
@@ -316,7 +335,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
   }
 
   /// Account Types Section ("نوع الحساب" + Merchant & Customer Cards)
-  Widget _buildAccountTypesSection() {
+  Widget _buildAccountTypesSection(BuildContext context, String? selectedType) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -334,10 +353,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           title: AppStrings.merchantTypeTitle,
           subtitle: AppStrings.merchantTypeSubtitle,
           icon: IconAssets.store,
-
-          isSelected:
-              context.read<SelectUserTypeCubit>().state.selectedType ==
-              'shop_owner',
+          isSelected: selectedType == 'shop_owner',
           onTap: () {
             context.read<SelectUserTypeCubit>().setSelectedType('shop_owner');
           },
@@ -350,9 +366,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           title: AppStrings.customerTypeTitle,
           subtitle: AppStrings.customerTypeSubtitle,
           icon: IconAssets.user,
-          isSelected:
-              context.read<SelectUserTypeCubit>().state.selectedType ==
-              'customer',
+          isSelected: selectedType == 'customer',
           onTap: () {
             context.read<SelectUserTypeCubit>().setSelectedType('customer');
           },

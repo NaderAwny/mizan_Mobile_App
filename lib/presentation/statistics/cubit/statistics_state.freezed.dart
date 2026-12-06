@@ -51,7 +51,7 @@ $Res call({
 });
 
 
-
+$StatisticsPageModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -75,7 +75,19 @@ as String?,selectedTabIndex: null == selectedTabIndex ? _self.selectedTabIndex :
 as int,
   ));
 }
+/// Create a copy of StatisticsState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$StatisticsPageModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $StatisticsPageModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 
@@ -259,7 +271,7 @@ $Res call({
 });
 
 
-
+@override $StatisticsPageModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -284,7 +296,19 @@ as int,
   ));
 }
 
+/// Create a copy of StatisticsState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$StatisticsPageModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $StatisticsPageModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 // dart format on

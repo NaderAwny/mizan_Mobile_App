@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mizan/app/di.dart';
 import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -62,9 +63,9 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
   final TextEditingController _emailController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
-  late AnimationController _animController;
-  late Animation<double> _fadeAnim;
-  late Animation<Offset> _slideAnim;
+  late final AnimationController _animController;
+  late final Animation<double> _fadeAnim;
+  late final Animation<Offset> _slideAnim;
 
   @override
   void initState() {
@@ -76,14 +77,27 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
 
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 650),
+      duration: AppAnimation.otpEntrance,
     );
-    _fadeAnim = CurvedAnimation(parent: _animController, curve: Curves.easeOut);
+    _fadeAnim = CurvedAnimation(
+      parent: _animController,
+      curve: AppAnimation.easeOut,
+    );
     _slideAnim = Tween<Offset>(
       begin: const Offset(0, 0.10),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
+    ).animate(
+      CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
+    );
     _animController.forward();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _animController.value = 1.0;
+    }
   }
 
   @override
@@ -95,42 +109,25 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<SendOtpCubit, SendOtpState>(
+    return BlocListener<SendOtpCubit, SendOtpState>(
       listenWhen: (SendOtpState prev, SendOtpState curr) =>
-          curr.sendOtpSuccess && !prev.sendOtpSuccess,
+          prev.flowState != curr.flowState ||
+          (curr.sendOtpSuccess && !prev.sendOtpSuccess),
       listener: (BuildContext ctx, SendOtpState state) {
-        // Start 120-second countdown via Cubit (no more _startTimer in view)
-        ctx.read<SendOtpCubit>().startTimer(120);
-
-        // Ensure loading popup is dismissed before showing success popup
-        WidgetsBinding.instance.addPostFrameCallback((Duration _) {
-          // Pop any loading dialog if currently showing
-          Navigator.of(ctx, rootNavigator: true).popUntil((
-            Route<dynamic> route,
-          ) {
-            return route is! PopupRoute;
+        if (state.sendOtpSuccess) {
+          // Start 120-second countdown via Cubit
+          ctx.read<SendOtpCubit>().startTimer(120);
+          FlowDialog.dismiss(ctx);
+          WidgetsBinding.instance.addPostFrameCallback((Duration _) {
+            if (ctx.mounted) {
+              _showSuccessPopDialog(ctx, state.email);
+            }
           });
-
-          // Show modern Lottie success popdialog
-          _showSuccessPopDialog(ctx, state.email);
-        });
-      },
-      // The outer builder only reacts to flowState (loading / error overlay).
-      // Every widget that reads other state fields has its OWN BlocBuilder below.
-      buildWhen: (SendOtpState p, SendOtpState c) => p.flowState != c.flowState,
-      builder: (BuildContext ctx, SendOtpState state) {
-        // Show loading/error overlay only when state is LoadingState or ErrorState
-        final FlowState? flowState = state.flowState;
-        if (flowState is LoadingState || flowState is ErrorState) {
-          final Widget? overlay = flowState!.getScreenWidget(
-            ctx,
-            _buildBody(ctx, state),
-            () => ctx.read<SendOtpCubit>().sendOtp(),
-          );
-          if (overlay != null) return _withScaffold(overlay);
+          return;
         }
-        return _withScaffold(_buildBody(ctx, state));
+        FlowDialog.handle(ctx, state.flowState);
       },
+      child: _withScaffold(_buildBody(context)),
     );
   }
 
@@ -138,7 +135,7 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
     return Scaffold(backgroundColor: ColorManager.background, body: body);
   }
 
-  Widget _buildBody(BuildContext context, SendOtpState state) {
+  Widget _buildBody(BuildContext context) {
     return SafeArea(
       child: FadeTransition(
         opacity: _fadeAnim,
@@ -155,7 +152,7 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
                   SizedBox(height: 16.h),
 
                   // ── Header (Back button + Logo) ───────────────────────────
-                  _HeaderSection(),
+                  const _HeaderSection(),
 
                   SizedBox(height: 28.h),
 
@@ -204,7 +201,7 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
                   SizedBox(height: 24.h),
 
                   // ── Important Notice Card (⚠️ تنبيه مهم) ─────────────────
-                  _ImportantNoticeCard(),
+                  const _ImportantNoticeCard(),
 
                   SizedBox(height: 24.h),
 
@@ -435,6 +432,8 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
 // Header Section — matches Figma & Register screen
 // ─────────────────────────────────────────────────────────────────────────────
 class _HeaderSection extends StatelessWidget {
+  const _HeaderSection();
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -690,6 +689,8 @@ class _MizanEmailField extends StatelessWidget {
 // Important Notice Card — Figma Node #2131:101
 // ─────────────────────────────────────────────────────────────────────────────
 class _ImportantNoticeCard extends StatelessWidget {
+  const _ImportantNoticeCard();
+
   @override
   Widget build(BuildContext context) {
     return Container(
