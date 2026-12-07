@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
@@ -228,7 +229,7 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
                   Center(
                     child: TextButton(
                       onPressed: () {
-                        context.push(Routes.registerRoute);
+                        context.popOrGo(Routes.registerRoute);
                       },
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.symmetric(

@@ -105,8 +105,8 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
       _onFilterTabChanged(0);
       return;
     }
-    if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (context.canPop()) {
+      context.pop();
       return;
     }
     const SwitchHomeTabNotification(0).dispatch(context);

@@ -33,6 +33,14 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   // ── Badge helper ─────────────────────────────────────────────────────────
   void _syncBadge(int count) => AppBadgeService.updateCount(count);
 
+  void reset() {
+    _listRequestId++;
+    if (!isClosed) {
+      emit(const NotificationsState());
+    }
+    _syncBadge(0);
+  }
+
   List<Object> _buildGroupedRows(List<NotificationModel> items) {
     final Map<String, List<NotificationModel>> grouped =
         <String, List<NotificationModel>>{};

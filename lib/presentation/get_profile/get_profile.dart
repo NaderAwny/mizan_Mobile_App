@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/domain/model/get_profile_model/get_profile_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/get_profile/cubit/get_profile_cubit.dart';
@@ -51,11 +52,7 @@ class _GetProfileScreen extends StatelessWidget {
           prev.flowState != curr.flowState,
       listener: (BuildContext ctx, LogoutState state) {
         if (state.isLoggedOut == true) {
-          FlowDialog.dismiss(ctx);
-          Navigator.of(ctx).pushNamedAndRemoveUntil(
-            Routes.sendOtpRoute,
-            (Route<dynamic> route) => false,
-          );
+          AppRouter.goToLoginAndResetSession(ctx);
           return;
         }
         FlowDialog.handle(ctx, state.flowState);
@@ -252,7 +249,7 @@ class _ProfileHeroHeader extends StatelessWidget {
             Row(
               children: <Widget>[
                 GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
+                  onTap: () => context.popOrGo(Routes.homeRoute),
                   child: Container(
                     width: 36.r,
                     height: 36.r,

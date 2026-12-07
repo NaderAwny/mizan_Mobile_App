@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/services/session_manager.dart';
 import 'package:mizan/presentation/resources/constants_manager.dart';
 import 'package:mizan/presentation/resources/theme_manager.dart';
 
@@ -17,6 +21,26 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
+  StreamSubscription<void>? _sessionSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    if (getIt.isRegistered<SessionManager>()) {
+      _sessionSubscription = getIt<SessionManager>().onSessionExpired.listen((
+        _,
+      ) {
+        AppRouter.goToLoginAndResetSession();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_sessionSubscription?.cancel());
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(

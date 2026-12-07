@@ -305,8 +305,8 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
   }
 
   void _handleBack(BuildContext context) {
-    if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (context.canPop()) {
+      context.pop();
     } else {
       if (widget.isFromRegistration) {
         context.go(Routes.registerRoute);
@@ -318,7 +318,7 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
 
   Widget _withScaffold(BuildContext context, Widget body) {
     return PopScope(
-      canPop: Navigator.of(context).canPop(),
+      canPop: context.canPop(),
       onPopInvokedWithResult: (bool didPop, Object? result) {
         if (didPop) return;
         _handleBack(context);
@@ -782,24 +782,15 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
                     child: ElevatedButton(
                       onPressed: () {
                         Navigator.of(dialogCtx).pop();
+                        if (!context.mounted) return;
 
                         // ── Navigation Contract based on session.isNewUser ───
                         // Server is the single source of truth:
                         // isNewUser == true  → Select-User-Type screen
                         // isNewUser == false → Home screen directly
                         final bool isNewUser = session?.isNewUser ?? false;
-
-                        if (isNewUser) {
-                          Navigator.of(context).pushNamedAndRemoveUntil(
-                            Routes.selectUserRoute,
-                            (Route<dynamic> route) => false,
-                          );
-                          return;
-                        }
-
-                        Navigator.of(context).pushNamedAndRemoveUntil(
-                          Routes.homeRoute,
-                          (Route<dynamic> route) => false,
+                        context.go(
+                          isNewUser ? Routes.selectUserRoute : Routes.homeRoute,
                         );
                       },
                       style: ElevatedButton.styleFrom(

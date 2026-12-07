@@ -224,8 +224,11 @@ class NotificationService {
   }
 
   void _navigateToNotificationsScreen() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      AppRouter.router.push(Routes.notificationsRoute);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final bool isAuthenticated = await _tokenLocalDataSource
+          .hasValidSession();
+      if (!isAuthenticated) return;
+      unawaited(AppRouter.router.push(Routes.notificationsRoute));
     });
   }
 

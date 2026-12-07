@@ -1,17 +1,24 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:mizan/app/router/routes.dart';
+import 'package:mizan/app/services/app_badge_service.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/analytics/analytics_view.dart';
 import 'package:mizan/presentation/assistant/view/assistant_chat_view.dart';
 import 'package:mizan/presentation/auth_verification/auth_verification.dart';
+import 'package:mizan/presentation/common/state_renderer/flow_dialog.dart';
 import 'package:mizan/presentation/customers/contact_form_view.dart';
 import 'package:mizan/presentation/customers/contact_profile_view.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
+import 'package:mizan/presentation/get_profile/cubit/get_profile_cubit.dart';
 import 'package:mizan/presentation/get_profile/get_profile.dart';
 import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_view.dart';
 import 'package:mizan/presentation/installments/installments_view.dart';
+import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/notifications_view.dart';
 import 'package:mizan/presentation/onboarding/onboarding_view.dart';
 import 'package:mizan/presentation/operations/quick_collect_view.dart';
@@ -180,4 +187,34 @@ class AppRouter {
       body: const Center(child: Text(AppStrings.noRouteFound)),
     ),
   );
+
+  /// Clears active modal dialogs and user-scoped singleton state, then routes
+  /// cleanly to the login screen so no stale user data or stack remains.
+  static void goToLoginAndResetSession([BuildContext? context]) {
+    final BuildContext? dialogContext =
+        context ?? Routes.navigatorKey.currentContext;
+    if (dialogContext != null && dialogContext.mounted) {
+      FlowDialog.dismiss(dialogContext);
+    }
+    if (getIt.isRegistered<GetProfileCubit>()) {
+      getIt<GetProfileCubit>().reset();
+    }
+    if (getIt.isRegistered<NotificationsCubit>()) {
+      getIt<NotificationsCubit>().reset();
+    }
+    unawaited(AppBadgeService.clearBadge());
+    router.go(Routes.sendOtpRoute);
+  }
+}
+
+extension MizanRouterNavigation on BuildContext {
+  /// Pops the current route when possible; otherwise navigates declaratively
+  /// to [fallbackRoute] so back actions never crash on a root/empty stack.
+  void popOrGo(String fallbackRoute, [Object? result]) {
+    if (canPop()) {
+      pop(result);
+    } else {
+      go(fallbackRoute);
+    }
+  }
 }

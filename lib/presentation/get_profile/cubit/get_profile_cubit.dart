@@ -16,6 +16,12 @@ class GetProfileCubit extends Cubit<GetProfileState> {
 
   GetProfileCubit(this._getProfileUsecase) : super(const GetProfileState());
 
+  void reset() {
+    if (!isClosed) {
+      emit(const GetProfileState());
+    }
+  }
+
   Future<void> getProfile({bool silent = false}) {
     if (isClosed) return Future<void>.value();
     return _inFlight ??= _fetch(

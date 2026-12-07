@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/app/services/voice_note_audio_service.dart';
 import 'package:mizan/domain/model/voice_note_model/voice_note_model.dart';
@@ -335,7 +336,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                 FlowDialog.dismiss(context);
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (context.mounted) {
-                    Navigator.of(context).pop(true);
+                    context.popOrGo(Routes.voiceNotesListRoute, true);
                   }
                 });
                 return;
@@ -429,7 +430,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
       child: Row(
         children: <Widget>[
           IconButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => context.popOrGo(Routes.voiceNotesListRoute),
             style: IconButton.styleFrom(
               backgroundColor: ColorManager.surfaceVariant,
               shape: const CircleBorder(),

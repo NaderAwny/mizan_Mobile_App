@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -26,7 +28,7 @@ class QuickPayView extends StatelessWidget {
             color: ColorManager.textPrimary,
             size: AppSize.s18.r,
           ),
-          onPressed: () => Navigator.maybePop(context),
+          onPressed: () => context.popOrGo(Routes.homeRoute),
         ),
         title: Text(
           AppStrings.quickPayViewText1,

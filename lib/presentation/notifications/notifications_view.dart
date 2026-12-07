@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_state.dart';
@@ -64,7 +66,7 @@ class _NotificationsScreen extends StatelessWidget {
                     color: ColorManager.textPrimary,
                     size: AppSize.s16.r,
                   ),
-                  onPressed: () => Navigator.maybePop(context),
+                  onPressed: () => context.popOrGo(Routes.homeRoute),
                 ),
               ),
             ),

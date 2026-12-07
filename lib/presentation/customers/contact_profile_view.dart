@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart';
@@ -246,7 +247,7 @@ class _ContactProfileScreen extends StatelessWidget {
           FlowDialog.dismiss(context);
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) {
-              Navigator.of(context).pop(true);
+              context.popOrGo(Routes.customersRoute, true);
             }
           });
           return;
@@ -283,7 +284,7 @@ class _ContactProfileScreen extends StatelessWidget {
                     color: ColorManager.textPrimary,
                     size: AppSize.s16.r,
                   ),
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () => context.popOrGo(Routes.customersRoute),
                 ),
               ),
             ),

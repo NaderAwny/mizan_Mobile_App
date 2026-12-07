@@ -13,6 +13,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/data/request/voice_note_request/voice_note_request.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/operations/widgets/contact_picker_bottom_sheet.dart';
@@ -384,7 +385,17 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
               behavior: SnackBarBehavior.floating,
             ),
           );
-          context.go(Routes.voiceNotesListRoute);
+          final List<RouteMatchBase> matches =
+              GoRouter.of(context).routerDelegate.currentConfiguration.matches;
+          final bool cameFromVoiceNotesList =
+              matches.length >= 2 &&
+              matches[matches.length - 2].matchedLocation ==
+                  Routes.voiceNotesListRoute;
+          if (cameFromVoiceNotesList) {
+            context.pop(true);
+          } else {
+            context.pushReplacement(Routes.voiceNotesListRoute);
+          }
           return;
         }
         FlowDialog.handle(context, state.flowState);
@@ -504,7 +515,7 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
       child: Row(
         children: <Widget>[
           IconButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => context.popOrGo(Routes.homeRoute),
             style: IconButton.styleFrom(
               backgroundColor: ColorManager.surfaceVariant,
               shape: const CircleBorder(),

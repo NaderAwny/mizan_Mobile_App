@@ -39,8 +39,8 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
   const _InstallmentsDashboardScreen();
 
   void _handleBack(BuildContext context) {
-    if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (context.canPop()) {
+      context.pop();
       return;
     }
     const SwitchHomeTabNotification(0).dispatch(context);

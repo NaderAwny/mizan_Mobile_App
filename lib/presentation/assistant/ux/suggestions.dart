@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -105,7 +106,7 @@ List<Suggestion> suggestionsFor({
     ];
   } else if (m != null && m.containsKey('unreadOnly')) {
     out = <Suggestion>[
-      Suggestion.go(AppStrings.suggestionsText9, '/notifications'),
+      Suggestion.go(AppStrings.suggestionsText9, Routes.notificationsRoute),
     ];
   } else {
     out = const <Suggestion>[];

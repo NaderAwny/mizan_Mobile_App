@@ -14,6 +14,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/app/services/voice_note_audio_service.dart';
@@ -524,11 +525,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
       child: Row(
         children: <Widget>[
           IconButton(
-            onPressed: () {
-              if (Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              }
-            },
+            onPressed: () => context.popOrGo(Routes.homeRoute),
             style: IconButton.styleFrom(
               backgroundColor: ColorManager.surfaceVariant,
               shape: const CircleBorder(),

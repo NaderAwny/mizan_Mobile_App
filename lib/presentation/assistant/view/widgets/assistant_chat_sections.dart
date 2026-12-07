@@ -3,6 +3,8 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
@@ -45,7 +47,7 @@ class AssistantChatAppBar extends StatelessWidget
           color: ColorManager.textPrimary,
           size: AppSize.s20,
         ),
-        onPressed: () => Navigator.of(context).pop(),
+        onPressed: () => context.popOrGo(Routes.homeRoute),
       ),
       title: Column(
         mainAxisSize: MainAxisSize.min,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/animation_manager.dart';
@@ -127,10 +128,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
   // ignore: unused_element
   void _onSkip(BuildContext context) {
     FocusScope.of(context).unfocus();
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      Routes.onBoardingRoute,
-      (Route<dynamic> route) => false,
-    );
+    context.go(Routes.onBoardingRoute);
   }
 
   @override
@@ -144,10 +142,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           FlowDialog.dismiss(ctx);
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!ctx.mounted) return;
-            Navigator.of(ctx).pushNamedAndRemoveUntil(
-              Routes.homeRoute,
-              (Route<dynamic> route) => false,
-            );
+            ctx.go(Routes.homeRoute);
           });
           return;
         }

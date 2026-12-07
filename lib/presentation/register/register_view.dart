@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -280,7 +279,12 @@ class _RegisterScreenState extends State<_RegisterScreen>
                   // ── Already have account ──────────────────────────────────
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.of(context).pop(),
+                      onPressed: () {
+                        context.push(
+                          Routes.sendOtpRoute,
+                          extra: _emailController.text.trim(),
+                        );
+                      },
                       child: RichText(
                         text: TextSpan(
                           text: AppStrings.registerViewText7,
@@ -290,13 +294,6 @@ class _RegisterScreenState extends State<_RegisterScreen>
                           ),
                           children: <InlineSpan>[
                             TextSpan(
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                  context.push(
-                                    Routes.sendOtpRoute,
-                                    extra: _emailController.text,
-                                  );
-                                },
                               text: AppStrings.loginTitle,
                               style: getBoldStyle(
                                 color: ColorManager.primary,

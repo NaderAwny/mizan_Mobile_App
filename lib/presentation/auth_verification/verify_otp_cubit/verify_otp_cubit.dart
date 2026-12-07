@@ -26,6 +26,7 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
     );
     (await _usecase.execute(VerifyOtpInput(email, code))).fold(
       (Failure failure) {
+        if (isClosed) return;
         AppLogger.e('verifyOtp failure', error: failure.message);
         emit(
           state.copyWith(
@@ -37,8 +38,10 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
           ),
         );
       },
-      (AuthSession session) =>
-          emit(state.copyWith(data: session, flowState: const ContentState())),
+      (AuthSession session) {
+        if (isClosed) return;
+        emit(state.copyWith(data: session, flowState: const ContentState()));
+      },
     );
   }
 }

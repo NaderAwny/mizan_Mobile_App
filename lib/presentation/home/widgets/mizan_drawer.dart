@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/home/widgets/drawer_header.dart' as mizan;
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -76,18 +77,19 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.home,
           label: AppStrings.home,
           onTap: () {
-            Navigator.of(context).pop();
-            Navigator.of(context).pushNamedAndRemoveUntil(
-              Routes.homeRoute,
-              (Route<dynamic> route) => false,
-            );
+            Scaffold.of(context).closeDrawer();
+            if (GoRouterState.of(context).uri.path != Routes.homeRoute) {
+              context.go(Routes.homeRoute);
+            } else {
+              const SwitchHomeTabNotification(0).dispatch(context);
+            }
           },
         ),
         _DrawerItemModel(
           icon: IconAssets.mic,
           label: AppStrings.assistantTitle,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.assistantRoute);
           },
         ),
@@ -95,7 +97,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.receiptText,
           label: AppStrings.transactions,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.transactionsRoute);
           },
         ),
@@ -103,7 +105,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.users,
           label: AppStrings.contacts,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.customersRoute);
           },
         ),
@@ -111,7 +113,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.walletCards,
           label: AppStrings.installments,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.installmentsRoute);
           },
         ),
@@ -119,7 +121,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.chartNetwork,
           label: AppStrings.analytics,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.analyticsRoute);
           },
         ),
@@ -127,7 +129,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.mic,
           label: AppStrings.voiceNotesTitle,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.voiceNotesListRoute);
           },
         ),
@@ -135,7 +137,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.user,
           label: AppStrings.profile,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.profileRoute);
           },
         ),
@@ -143,7 +145,7 @@ class MizanDrawer extends StatelessWidget {
           icon: IconAssets.bell,
           label: AppStrings.notifications,
           onTap: () {
-            Navigator.of(context).pop();
+            Scaffold.of(context).closeDrawer();
             context.push(Routes.notificationsRoute);
           },
         ),

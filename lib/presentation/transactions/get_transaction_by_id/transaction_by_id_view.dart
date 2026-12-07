@@ -10,6 +10,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
@@ -67,7 +69,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                 FlowDialog.dismiss(context);
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (context.mounted) {
-                    Navigator.of(context).pop(true);
+                    context.popOrGo(Routes.transactionsRoute, true);
                   }
                 });
                 return;
@@ -197,7 +199,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
               width: AppSize.s42.w,
               height: AppSize.s42.w,
               child: InkWell(
-                onTap: () => Navigator.of(context).pop(),
+                onTap: () => context.popOrGo(Routes.transactionsRoute),
                 borderRadius: BorderRadius.circular(AppRadius.r21.r),
                 child: Container(
                   decoration: BoxDecoration(

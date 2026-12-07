@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_form_cubit/contact_form_cubit.dart';
@@ -98,7 +100,7 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
           FlowDialog.dismiss(context);
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) {
-              Navigator.of(context).pop(true);
+              context.popOrGo(Routes.customersRoute, true);
             }
           });
           return;
@@ -130,7 +132,7 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
                   color: ColorManager.textPrimary,
                   size: AppSize.s16.r,
                 ),
-                onPressed: () => Navigator.of(context).pop(),
+                onPressed: () => context.popOrGo(Routes.customersRoute),
               ),
             ),
           ),

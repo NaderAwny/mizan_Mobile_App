@@ -20,17 +20,23 @@ class LogoutCubit extends Cubit<LogoutState> {
       ),
     );
     (await _usecase.execute(null)).fold(
-      (Failure failure) => emit(
-        state.copyWith(
-          flowState: ErrorState(
-            StateRendererType.popupErrorState,
-            failure.message,
+      (Failure failure) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(
+            flowState: ErrorState(
+              StateRendererType.popupErrorState,
+              failure.message,
+            ),
           ),
-        ),
-      ),
-      (_) => emit(
-        state.copyWith(isLoggedOut: true, flowState: const ContentState()),
-      ),
+        );
+      },
+      (_) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(isLoggedOut: true, flowState: const ContentState()),
+        );
+      },
     );
   }
 }

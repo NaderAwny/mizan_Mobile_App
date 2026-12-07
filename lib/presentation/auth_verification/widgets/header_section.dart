@@ -28,8 +28,8 @@ class HeaderSection extends StatelessWidget {
           onTap: () {
             if (onBack != null) {
               onBack!();
-            } else if (Navigator.of(context).canPop()) {
-              Navigator.of(context).pop();
+            } else if (context.canPop()) {
+              context.pop();
             } else {
               context.go(Routes.registerRoute);
             }

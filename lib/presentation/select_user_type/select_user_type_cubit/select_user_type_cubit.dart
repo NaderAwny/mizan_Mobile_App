@@ -40,6 +40,7 @@ class SelectUserTypeCubit extends Cubit<SelectUserTypeState> {
       SelectUserTypeInput(userType, shopName: shopName, address: address),
     )).fold(
       (Failure failure) {
+        if (isClosed) return;
         AppLogger.e('selectUserType failure', error: failure.message);
         emit(
           state.copyWith(
@@ -51,8 +52,10 @@ class SelectUserTypeCubit extends Cubit<SelectUserTypeState> {
           ),
         );
       },
-      (AuthSession session) =>
-          emit(state.copyWith(data: session, flowState: const ContentState())),
+      (AuthSession session) {
+        if (isClosed) return;
+        emit(state.copyWith(data: session, flowState: const ContentState()));
+      },
     );
   }
 }

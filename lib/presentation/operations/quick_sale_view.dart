@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/data/request/transaction_request/transaction_request.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/operations/quick_transaction_args.dart';
@@ -327,7 +329,7 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                 ),
               ),
             );
-            Navigator.of(context).pop(true);
+            context.popOrGo(Routes.homeRoute, true);
           });
           return;
         }
@@ -360,7 +362,7 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                 color: ColorManager.textPrimary,
                 size: AppSize.s16.r,
               ),
-              onPressed: () => Navigator.maybePop(context),
+              onPressed: () => context.popOrGo(Routes.homeRoute),
             ),
           ),
         ),

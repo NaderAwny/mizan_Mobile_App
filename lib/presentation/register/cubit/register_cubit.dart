@@ -37,7 +37,8 @@ class RegisterCubit extends Cubit<RegisterState> {
         lastName: state.lastName,
       ),
     )).fold(
-      (Failure failure) => <void>{
+      (Failure failure) {
+        if (isClosed) return;
         // left -> failure
         emit(
           state.copyWith(
@@ -47,17 +48,18 @@ class RegisterCubit extends Cubit<RegisterState> {
               title: AppStrings.registerCubitText3,
             ),
           ),
-        ),
-        AppLogger.e('register failure', error: failure.message),
+        );
+        AppLogger.e('register failure', error: failure.message);
       },
-      (RegisterModel data) => <void>{
+      (RegisterModel data) {
+        if (isClosed) return;
         // right -> data (success)
         emit(
           state.copyWith(
             flowState: const ContentState(),
             registerSuccess: true,
           ),
-        ),
+        );
       },
     );
   }

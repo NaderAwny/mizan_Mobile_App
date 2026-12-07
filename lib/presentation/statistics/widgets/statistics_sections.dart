@@ -73,7 +73,7 @@ class StatisticsAppBar extends StatelessWidget {
       subtitle = AppStrings.statisticsSectionsText3;
     }
 
-    final bool canPop = Navigator.canPop(context);
+    final bool canPop = context.canPop();
 
     return AppBar(
       backgroundColor: ColorManager.surface,
@@ -100,7 +100,7 @@ class StatisticsAppBar extends StatelessWidget {
             ),
             onPressed: () {
               if (canPop) {
-                Navigator.pop(context);
+                context.pop();
               } else {
                 context.push(Routes.notificationsRoute);
               }

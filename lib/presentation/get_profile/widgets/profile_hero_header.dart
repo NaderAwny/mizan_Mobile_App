@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -50,7 +52,7 @@ class ProfileHeroHeader extends StatelessWidget {
             Row(
               children: <Widget>[
                 GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
+                  onTap: () => context.popOrGo(Routes.homeRoute),
                   child: Container(
                     width: AppSize.s36.r,
                     height: AppSize.s36.r,

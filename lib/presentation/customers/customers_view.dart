@@ -89,8 +89,8 @@ class _CustomersScreenState extends State<_CustomersScreen> {
       return;
     }
     // If pushed as a separate route, pop it
-    if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (context.canPop()) {
+      context.pop();
       return;
     }
     // If embedded in HomeView, switch back to Home dashboard (tab 0)
