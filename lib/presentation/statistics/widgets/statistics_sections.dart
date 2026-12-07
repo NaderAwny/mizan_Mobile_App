@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/statistics/cubit/statistics_state.dart';
@@ -101,7 +102,7 @@ class StatisticsAppBar extends StatelessWidget {
               if (canPop) {
                 Navigator.pop(context);
               } else {
-                Navigator.pushNamed(context, Routes.notificationsRoute);
+                context.push(Routes.notificationsRoute);
               }
             },
           ),
@@ -812,11 +813,7 @@ class StatisticsActivePartnersSliver extends StatelessWidget {
                     onTap: () {
                       final String id = tx.id;
                       if (id.isNotEmpty) {
-                        Navigator.pushNamed(
-                          context,
-                          Routes.transactionDetailsRoute,
-                          arguments: id,
-                        );
+                        context.push(Routes.transactionDetailsRoute, extra: id);
                       }
                     },
                   );

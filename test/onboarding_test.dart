@@ -1,21 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mizan/app/router/routes.dart';
+import 'package:mizan/presentation/onboarding/onboarding_view.dart';
 import 'package:mizan/presentation/resources/constants_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/theme_manager.dart';
 
 Widget createOnboardingScreen() {
+  final GoRouter router = GoRouter(
+    initialLocation: Routes.onBoardingRoute,
+    routes: <RouteBase>[
+      GoRoute(
+        path: Routes.onBoardingRoute,
+        builder: (BuildContext context, GoRouterState state) =>
+            const OnBoardingView(),
+      ),
+      GoRoute(
+        path: Routes.registerRoute,
+        builder: (BuildContext context, GoRouterState state) => const Scaffold(
+          body: Center(child: Text(AppStrings.registerViewText1)),
+        ),
+      ),
+    ],
+  );
+
   return ScreenUtilInit(
     designSize: AppConstants.designSize,
     minTextAdapt: true,
     splitScreenMode: true,
     builder: (BuildContext context, Widget? child) {
-      return MaterialApp(
+      return MaterialApp.router(
         theme: getApplicationTheme(),
-        initialRoute: Routes.onBoardingRoute,
-        onGenerateRoute: RouteGenerator.getRoute,
+        routerConfig: router,
       );
     },
   );
@@ -57,7 +75,7 @@ void main() {
   );
 
   testWidgets(
-    'Next button advances pages one by one to slide 3 and navigates to login',
+    'Next button advances pages one by one to slide 3 and navigates to register',
     (WidgetTester tester) async {
       await tester.pumpWidget(createOnboardingScreen());
       await tester.pumpAndSettle();
@@ -76,10 +94,10 @@ void main() {
       expect(find.text(AppStrings.onBoardingTitle3), findsOneWidget);
       expect(find.text(AppStrings.startNow), findsOneWidget);
 
-      // Tap "ابدأ الآن" navigates to loginRoute
+      // Tap "ابدأ الآن" navigates to registerRoute
       await tester.tap(find.text(AppStrings.startNow));
       await tester.pumpAndSettle();
-      expect(find.text(AppStrings.loginTitle), findsWidgets);
+      expect(find.text(AppStrings.registerViewText1), findsOneWidget);
     },
   );
 

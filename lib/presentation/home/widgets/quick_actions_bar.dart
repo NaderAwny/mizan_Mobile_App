@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/home/widgets/quick_action_button.dart';
 
@@ -21,7 +22,7 @@ class QuickActionsBar extends StatelessWidget {
             bgColor: ColorManager.successContainer,
             accentColor: ColorManager.success,
             onTap: () {
-              Navigator.pushNamed(context, Routes.quickSaleRoute);
+              context.push(Routes.quickSaleRoute);
             },
           ),
         ),
@@ -34,7 +35,7 @@ class QuickActionsBar extends StatelessWidget {
             bgColor: ColorManager.errorContainer,
             accentColor: ColorManager.error,
             onTap: () {
-              Navigator.pushNamed(context, Routes.quickPurchaseRoute);
+              context.push(Routes.quickPurchaseRoute);
             },
           ),
         ),
@@ -47,7 +48,7 @@ class QuickActionsBar extends StatelessWidget {
             bgColor: ColorManager.lightSecondary,
             accentColor: ColorManager.secondary,
             onTap: () {
-              Navigator.of(context).pushNamed(Routes.voiceNotesListRoute);
+              context.push(Routes.voiceNotesListRoute);
             },
           ),
         ),
@@ -60,7 +61,7 @@ class QuickActionsBar extends StatelessWidget {
             bgColor: ColorManager.lightPrimary,
             accentColor: ColorManager.primary,
             onTap: () {
-              Navigator.pushNamed(context, Routes.installmentsHistoryRoute);
+              context.push(Routes.installmentsHistoryRoute);
             },
           ),
         ),

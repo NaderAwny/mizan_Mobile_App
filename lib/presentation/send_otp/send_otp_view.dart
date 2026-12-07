@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
@@ -8,7 +9,7 @@ import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -227,7 +228,7 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
                   Center(
                     child: TextButton(
                       onPressed: () {
-                        Navigator.of(context).pushNamed(Routes.registerRoute);
+                        context.push(Routes.registerRoute);
                       },
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.symmetric(
@@ -372,9 +373,9 @@ class _SendOtpScreenState extends State<_SendOtpScreen>
                       onPressed: () {
                         Navigator.of(dialogCtx).pop();
                         context.read<SendOtpCubit>().resetSuccess();
-                        Navigator.of(context).pushNamed(
+                        context.push(
                           Routes.authVerificationRoute,
-                          arguments: email.isNotEmpty
+                          extra: email.isNotEmpty
                               ? email
                               : _emailController.text.trim(),
                         );

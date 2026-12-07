@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
 import 'package:mizan/presentation/home/services/insights_service.dart';
 import 'package:mizan/presentation/home/widgets/sparkline_widget.dart';
@@ -10,7 +11,7 @@ import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -234,10 +235,9 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
         _insights.isNotEmpty && insightIndex < _insights.length
         ? _insights[insightIndex]
         : null;
-    Navigator.pushNamed(
-      context,
+    context.push(
       activeInsight?.route ?? Routes.analyticsRoute,
-      arguments: activeInsight?.arguments,
+      extra: activeInsight?.arguments,
     );
   }
 

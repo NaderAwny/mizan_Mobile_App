@@ -4,10 +4,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/presentation/home/widgets/drawer_header.dart' as mizan;
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/home/widgets/drawer_footer.dart';
@@ -87,7 +88,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.assistantTitle,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.assistantRoute);
+            context.push(Routes.assistantRoute);
           },
         ),
         _DrawerItemModel(
@@ -95,7 +96,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.transactions,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.transactionsRoute);
+            context.push(Routes.transactionsRoute);
           },
         ),
         _DrawerItemModel(
@@ -103,7 +104,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.contacts,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.customersRoute);
+            context.push(Routes.customersRoute);
           },
         ),
         _DrawerItemModel(
@@ -111,7 +112,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.installments,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.installmentsRoute);
+            context.push(Routes.installmentsRoute);
           },
         ),
         _DrawerItemModel(
@@ -119,7 +120,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.analytics,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.analyticsRoute);
+            context.push(Routes.analyticsRoute);
           },
         ),
         _DrawerItemModel(
@@ -127,7 +128,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.voiceNotesTitle,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.voiceNotesListRoute);
+            context.push(Routes.voiceNotesListRoute);
           },
         ),
         _DrawerItemModel(
@@ -135,7 +136,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.profile,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.profileRoute);
+            context.push(Routes.profileRoute);
           },
         ),
         _DrawerItemModel(
@@ -143,7 +144,7 @@ class MizanDrawer extends StatelessWidget {
           label: AppStrings.notifications,
           onTap: () {
             Navigator.of(context).pop();
-            Navigator.of(context).pushNamed(Routes.notificationsRoute);
+            context.push(Routes.notificationsRoute);
           },
         ),
       ];

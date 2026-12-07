@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/domain/model/get_list_transactions_model/get_list_transactions_model.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
@@ -12,7 +14,6 @@ import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart';
-import 'package:mizan/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart';
 
 class TransactionCardItem extends StatelessWidget {
   final GetListTransactionsModel transaction;
@@ -101,14 +102,9 @@ class TransactionCardItem extends StatelessWidget {
         color: ColorManager.transparent,
         child: InkWell(
           onTap: () async {
-            final Object? result = await Navigator.push(
-              context,
-              MaterialPageRoute<Object>(
-                builder: (BuildContext context) => TransactionDetailsView(
-                  transactionId: transaction.id,
-                  id: transaction.id,
-                ),
-              ),
+            final Object? result = await context.push(
+              Routes.transactionDetailsRoute,
+              extra: transaction.id,
             );
             if (result == true && context.mounted) {
               context.read<GetListTransactionCubit>().getListTransactions();

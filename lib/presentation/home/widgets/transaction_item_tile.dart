@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/domain/model/get_list_transactions_model/get_list_transactions_model.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -10,7 +12,6 @@ import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/app/utils/date_utils.dart';
-import 'package:mizan/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart';
 
 class TransactionItemTile extends StatelessWidget {
   static final NumberFormat _amountFormat = NumberFormat('#,##0.##');
@@ -149,15 +150,7 @@ class TransactionItemTile extends StatelessWidget {
         color: ColorManager.transparent,
         child: InkWell(
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (BuildContext context) => TransactionDetailsView(
-                  transactionId: transaction.id,
-                  id: transaction.id,
-                ),
-              ),
-            );
+            context.push(Routes.transactionDetailsRoute, extra: transaction.id);
           },
           borderRadius: BorderRadius.circular(AppRadius.r14.r),
           child: Padding(

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/app/utils/date_utils.dart';
@@ -18,7 +19,7 @@ import 'package:mizan/presentation/operations/quick_transaction_args.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -195,23 +196,21 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
 
     switch (data.operationType.toLowerCase()) {
       case 'sale':
-        Navigator.of(context).pushNamed(Routes.quickSaleRoute, arguments: args);
+        context.push(Routes.quickSaleRoute, extra: args);
         break;
       case 'purchase':
-        Navigator.of(
-          context,
-        ).pushNamed(Routes.quickPurchaseRoute, arguments: args);
+        context.push(Routes.quickPurchaseRoute, extra: args);
         break;
       case 'installmentcollection':
       case 'collection':
-        Navigator.of(context).pushNamed(Routes.quickCollectRoute);
+        context.push(Routes.quickCollectRoute);
         break;
       case 'installmentpayment':
       case 'payment':
-        Navigator.of(context).pushNamed(Routes.quickPayRoute);
+        context.push(Routes.quickPayRoute);
         break;
       default:
-        Navigator.of(context).pushNamed(Routes.quickSaleRoute, arguments: args);
+        context.push(Routes.quickSaleRoute, extra: args);
         break;
     }
   }
@@ -835,9 +834,9 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             hasNavigation: data.contactId.isNotEmpty,
             onTap: data.contactId.isNotEmpty
                 ? () {
-                    Navigator.of(context).pushNamed(
+                    context.push(
                       Routes.contactProfileRoute,
-                      arguments: data.contactId,
+                      extra: data.contactId,
                     );
                   }
                 : null,

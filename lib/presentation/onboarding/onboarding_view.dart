@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/domain/model/onboarding_model/onboarding_model.dart';
 import 'package:mizan/presentation/onboarding/cubit/onboarding_cubit.dart';
 import 'package:mizan/presentation/onboarding/cubit/onboarding_state.dart';
@@ -10,7 +11,7 @@ import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -48,7 +49,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
             c.completed && !p.completed,
         listener: (BuildContext context, OnBoardingState state) {
           if (state.completed) {
-            Navigator.pushReplacementNamed(context, Routes.registerRoute);
+            context.go(Routes.registerRoute);
           }
         },
         buildWhen: (OnBoardingState p, OnBoardingState c) =>

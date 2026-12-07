@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 // مكتبة ScreenUtil لضبط وتكييف جميع المقاسات والأبعاد مع جميع مقاسات الشاشات (Responsive)
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:mizan/app/di/di.dart';
 // ملف الصور والأصول الخاصة بالتطبيق
@@ -20,7 +21,7 @@ import 'package:mizan/presentation/resources/constants_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 
 // ملف مسارات التنقل بين الشاشات
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 
 // ملف النصوص المترجمة والمسميات
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -190,7 +191,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
       SplashDestination.login => Routes.sendOtpRoute,
       SplashDestination.onboarding => Routes.onBoardingRoute,
     };
-    Navigator.of(context).pushReplacementNamed(route);
+    context.go(route);
   }
 
   @override

@@ -1,15 +1,21 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'auth_request.g.dart';
+
+@JsonSerializable(includeIfNull: false)
 class VerifyOtpRequest {
   final String email;
   final String code;
 
   const VerifyOtpRequest({required this.email, required this.code});
 
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'email': email,
-    'code': code,
-  };
+  factory VerifyOtpRequest.fromJson(Map<String, dynamic> json) =>
+      _$VerifyOtpRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$VerifyOtpRequestToJson(this);
 }
 
+@JsonSerializable(includeIfNull: false)
 class SelectUserTypeRequest {
   final String userType;
   final String? shopName;
@@ -21,21 +27,21 @@ class SelectUserTypeRequest {
     this.address,
   });
 
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'userType': userType,
-    if (shopName != null) 'shopName': shopName,
-    if (address != null) 'address': address,
-  };
+  factory SelectUserTypeRequest.fromJson(Map<String, dynamic> json) =>
+      _$SelectUserTypeRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SelectUserTypeRequestToJson(this);
 }
 
+@JsonSerializable(includeIfNull: false)
 class LogoutRequest {
   final String refreshToken;
   final String? deviceToken;
 
   const LogoutRequest({required this.refreshToken, this.deviceToken});
 
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'refreshToken': refreshToken,
-    if (deviceToken != null) 'deviceToken': deviceToken,
-  };
+  factory LogoutRequest.fromJson(Map<String, dynamic> json) =>
+      _$LogoutRequestFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LogoutRequestToJson(this);
 }

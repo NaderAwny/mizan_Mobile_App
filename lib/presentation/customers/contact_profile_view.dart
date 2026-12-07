@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
@@ -17,7 +18,7 @@ import 'package:mizan/presentation/operations/quick_transaction_args.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -52,10 +53,9 @@ class _ContactProfileScreen extends StatelessWidget {
       createdAt: '',
       updatedAt: '',
     );
-    final Object? result = await Navigator.pushNamed(
-      context,
+    final Object? result = await context.push(
       Routes.contactFormRoute,
-      arguments: contact,
+      extra: contact,
     );
     if (result == true && context.mounted) {
       context.read<ContactProfileCubit>().getProfile(contactId);
@@ -162,10 +162,9 @@ class _ContactProfileScreen extends StatelessWidget {
               ),
               onTap: () async {
                 Navigator.pop(ctx);
-                final Object? res = await Navigator.pushNamed(
-                  context,
+                final Object? res = await context.push(
                   Routes.quickSaleRoute,
-                  arguments: QuickTransactionArgs(
+                  extra: QuickTransactionArgs(
                     contactId: profile.contactId,
                     contactName: profile.contactName,
                     isVip: profile.isVip,
@@ -215,10 +214,9 @@ class _ContactProfileScreen extends StatelessWidget {
               ),
               onTap: () async {
                 Navigator.pop(ctx);
-                final Object? res = await Navigator.pushNamed(
-                  context,
+                final Object? res = await context.push(
                   Routes.quickPurchaseRoute,
-                  arguments: QuickTransactionArgs(
+                  extra: QuickTransactionArgs(
                     contactId: profile.contactId,
                     contactName: profile.contactName,
                     isVip: profile.isVip,

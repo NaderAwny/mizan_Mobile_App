@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/register/cubit/register_cubit.dart';
@@ -10,7 +11,7 @@ import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -100,9 +101,9 @@ class _RegisterScreenState extends State<_RegisterScreen>
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!ctx.mounted) return;
             ctx.read<RegisterCubit>().resetSuccess();
-            Navigator.of(ctx).pushNamed(
+            ctx.push(
               Routes.authVerificationRoute,
-              arguments: AuthVerificationArgs(
+              extra: AuthVerificationArgs(
                 email: state.email,
                 isFromRegistration: true,
               ),
@@ -291,10 +292,9 @@ class _RegisterScreenState extends State<_RegisterScreen>
                             TextSpan(
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
-                                  Navigator.pushNamed(
-                                    context,
+                                  context.push(
                                     Routes.sendOtpRoute,
-                                    arguments: _emailController.text,
+                                    extra: _emailController.text,
                                   );
                                 },
                               text: AppStrings.loginTitle,

@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
@@ -17,7 +18,7 @@ import 'package:mizan/presentation/customers/widgets/vip_filter_tabs.dart';
 import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -248,7 +249,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
           elevation: AppElevation.e4,
           shape: const CircleBorder(),
           onPressed: () async {
-            await Navigator.pushNamed(context, Routes.contactFormRoute);
+            await context.push(Routes.contactFormRoute);
             if (context.mounted) {
               _searchController.clear();
               context.read<ContactsCubit>().getContacts(search: '');
@@ -268,11 +269,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
     BuildContext context,
     String contactId,
   ) async {
-    await Navigator.pushNamed(
-      context,
-      Routes.contactProfileRoute,
-      arguments: contactId,
-    );
+    await context.push(Routes.contactProfileRoute, extra: contactId);
     if (context.mounted) {
       _searchController.clear();
       context.read<ContactsCubit>().getContacts(search: '');

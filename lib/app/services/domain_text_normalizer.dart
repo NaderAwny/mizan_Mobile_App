@@ -140,8 +140,9 @@ class DomainTextNormalizer {
     String text,
     List<String> knownCustomers,
   ) {
-    if (text.isEmpty || knownCustomers.isEmpty)
+    if (text.isEmpty || knownCustomers.isEmpty) {
       return const <String, List<String>>{};
+    }
 
     final Map<String, List<String>> suggestions = <String, List<String>>{};
     final List<String> words = text.split(RegExp(r'\s+'));

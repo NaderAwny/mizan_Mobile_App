@@ -5,13 +5,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -172,7 +173,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
               bgColor: ColorManager.lightPrimary,
               onTap: () {
                 Navigator.pop(ctx);
-                Navigator.pushNamed(context, Routes.quickSaleRoute).then((_) {
+                context.push(Routes.quickSaleRoute).then((_) {
                   if (context.mounted) {
                     context
                         .read<GetListTransactionCubit>()
@@ -190,9 +191,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
               bgColor: ColorManager.lightSecondary,
               onTap: () {
                 Navigator.pop(ctx);
-                Navigator.pushNamed(context, Routes.quickPurchaseRoute).then((
-                  _,
-                ) {
+                context.push(Routes.quickPurchaseRoute).then((_) {
                   if (context.mounted) {
                     context
                         .read<GetListTransactionCubit>()
@@ -279,7 +278,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                   size: AppSize.s20.r,
                 ),
                 onPressed: () {
-                  Navigator.pushNamed(context, Routes.notificationsRoute);
+                  context.push(Routes.notificationsRoute);
                 },
               ),
             ),

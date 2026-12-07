@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:injectable/injectable.dart';
+import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/app/services/app_badge_service.dart';
 import 'package:mizan/app/utils/app_logger.dart';
 import 'package:mizan/app/di/di.dart';
@@ -12,7 +13,7 @@ import 'package:mizan/data/local/token_local_data_source.dart';
 import 'package:mizan/domain/use_case/notification/register_device_use_case.dart';
 import 'package:mizan/domain/use_case/notification/unregister_device_use_case.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -224,10 +225,7 @@ class NotificationService {
 
   void _navigateToNotificationsScreen() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final NavigatorState? navState = Routes.navigatorKey.currentState;
-      if (navState != null) {
-        navState.pushNamed(Routes.notificationsRoute);
-      }
+      AppRouter.router.push(Routes.notificationsRoute);
     });
   }
 

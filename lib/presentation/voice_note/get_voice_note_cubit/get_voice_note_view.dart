@@ -11,8 +11,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/app/services/voice_note_audio_service.dart';
 import 'package:mizan/data/request/voice_note_request/voice_note_request.dart';
@@ -25,8 +27,6 @@ import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
-import 'package:mizan/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart';
-import 'package:mizan/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_cubit/get_voice_note_state.dart';
 import 'package:mizan/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart';
@@ -209,9 +209,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   }
 
   Future<void> _navigateToCreate() async {
-    final bool? result = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(builder: (_) => const CreateVoiceNoteView()),
-    );
+    final bool? result = await context.push<bool>(Routes.createVoiceNoteRoute);
     if (result == true && mounted) {
       context.read<GetListVoiceNotesCubit>().getListVoiceNotes();
       context.read<VoiceNotesSummaryCubit>().getSummary();
@@ -219,8 +217,9 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   }
 
   void _navigateToDetails(String id) async {
-    final bool? result = await Navigator.of(context).push<bool>(
-      MaterialPageRoute<bool>(builder: (_) => GetVoiceNoteByIdView(id: id)),
+    final bool? result = await context.push<bool>(
+      Routes.voiceNoteDetailsRoute,
+      extra: id,
     );
     if (result == true && mounted) {
       context.read<GetListVoiceNotesCubit>().getListVoiceNotes();

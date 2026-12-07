@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/domain/model/notification_model/notification_model.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/widgets/notification_formatters.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 
@@ -28,10 +29,9 @@ class NotificationCard extends StatelessWidget {
     if (!context.mounted) return;
 
     if (item.transactionId.isNotEmpty) {
-      await Navigator.pushNamed(
-        context,
+      await context.push(
         Routes.transactionDetailsRoute,
-        arguments: item.transactionId,
+        extra: item.transactionId,
       );
       // Note: no getNotifications() on return — the optimistic update
       // in markAsRead() already reflects the read state. A full reload

@@ -199,14 +199,16 @@ String translatePaymentMethod(String? method) {
 DateTime effectiveTransactionTime(String transactionDate, String createdAt) {
   final DateTime? tx = tryParseServerTime(transactionDate);
   final DateTime? created = tryParseServerTime(createdAt);
-  if (tx == null && created == null)
+  if (tx == null && created == null) {
     return DateTime.fromMillisecondsSinceEpoch(0);
+  }
   if (tx == null) return created!;
   if (created == null) return tx;
   // A business date in the future (bad/legacy data) can't be a real time of
   // an already-created transaction; fall back to the creation time.
-  if (tx.isAfter(DateTime.now().add(const Duration(minutes: 5))))
+  if (tx.isAfter(DateTime.now().add(const Duration(minutes: 5)))) {
     return created;
+  }
   final bool sameDay =
       tx.year == created.year &&
       tx.month == created.month &&

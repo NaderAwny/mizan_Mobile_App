@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
 import 'package:mizan/presentation/home/home_tab_cubit.dart';
@@ -7,7 +8,7 @@ import 'package:mizan/presentation/home/widgets/custom_bottom_nav_bar.dart';
 import 'package:mizan/presentation/installments/installments_view.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/transactions/transactions_view.dart';
 import 'package:mizan/presentation/home/widgets/mizan_drawer.dart';
 import 'package:mizan/presentation/home/widgets/home_dashboard_tab.dart';
@@ -73,7 +74,7 @@ class _HomeScreen extends StatelessWidget {
   const _HomeScreen();
 
   void _openVoiceRecordDialog(BuildContext context) {
-    Navigator.of(context).pushNamed(Routes.createVoiceNoteRoute);
+    context.push(Routes.createVoiceNoteRoute);
   }
 
   @override
@@ -127,7 +128,7 @@ class _HomeScreen extends StatelessWidget {
                 currentIndex: currentIndex,
                 onTap: tabs.selectTab,
                 onAssistantTap: () {
-                  Navigator.of(context).pushNamed(Routes.assistantRoute);
+                  context.push(Routes.assistantRoute);
                 },
               );
             },

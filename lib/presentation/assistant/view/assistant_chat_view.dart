@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
@@ -233,7 +234,7 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
                             if (s.sendText != null) {
                               _sendPrompt(context, s.sendText!);
                             } else if (s.route != null) {
-                              Navigator.of(context).pushNamed(s.route!);
+                              context.push(s.route!);
                             }
                           },
                         );

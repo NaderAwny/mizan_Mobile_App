@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mizan/domain/model/installments_history_model/installments_history_model.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_cubit.dart';
@@ -14,7 +15,7 @@ import 'package:mizan/presentation/installments/widgets/installment_status_style
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -35,15 +36,13 @@ class InstallmentTimelineCard extends StatelessWidget {
 
   void _onCardTap(BuildContext context) {
     if (item.transactionId.isNotEmpty) {
-      Navigator.pushNamed(
-        context,
-        Routes.transactionDetailsRoute,
-        arguments: item.transactionId,
-      ).then((_) {
-        if (context.mounted) {
-          context.read<InstallmentsHistoryCubit>().getInstallmentsHistory();
-        }
-      });
+      context
+          .push(Routes.transactionDetailsRoute, extra: item.transactionId)
+          .then((_) {
+            if (context.mounted) {
+              context.read<InstallmentsHistoryCubit>().getInstallmentsHistory();
+            }
+          });
     }
   }
 

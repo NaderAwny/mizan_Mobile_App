@@ -1210,37 +1210,47 @@ class _TransactionDetailsScreen extends StatelessWidget {
   // ─────────────────────────────────────────────────────────────
 
   String _getBadgeText(String? type) {
-    if (type == null || type.isEmpty)
+    if (type == null || type.isEmpty) {
       return AppStrings.transactionByIdViewText8;
+    }
     final String lower = type.toLowerCase();
-    if (lower == "sale" || lower == AppStrings.quickSale)
+    if (lower == "sale" || lower == AppStrings.quickSale) {
       return AppStrings.transactionByIdViewText9;
-    if (lower == "purchase" || lower == AppStrings.quickPurchase)
+    }
+    if (lower == "purchase" || lower == AppStrings.quickPurchase) {
       return AppStrings.purchaseSupplier;
-    if (lower == "collect" || lower == AppStrings.quickCollect)
+    }
+    if (lower == "collect" || lower == AppStrings.quickCollect) {
       return AppStrings.quickCollect;
-    if (lower == "pay" || lower == AppStrings.quickPay)
+    }
+    if (lower == "pay" || lower == AppStrings.quickPay) {
       return AppStrings.quickPay;
+    }
     return type;
   }
 
   String _getAmountSubtitle(TransactionbyidModel data) {
     final String lower = data.type.toLowerCase();
-    if (lower == "sale" || lower == AppStrings.quickSale)
+    if (lower == "sale" || lower == AppStrings.quickSale) {
       return AppStrings.transactionByIdViewText10;
-    if (lower == "purchase" || lower == AppStrings.quickPurchase)
+    }
+    if (lower == "purchase" || lower == AppStrings.quickPurchase) {
       return AppStrings.transactionByIdViewText11;
-    if (lower == "collect" || lower == AppStrings.quickCollect)
+    }
+    if (lower == "collect" || lower == AppStrings.quickCollect) {
       return AppStrings.transactionByIdViewText12;
-    if (lower == "pay" || lower == AppStrings.quickPay)
+    }
+    if (lower == "pay" || lower == AppStrings.quickPay) {
       return AppStrings.transactionByIdViewText13;
+    }
     return AppStrings.transactionByIdViewText14;
   }
 
   String _getPartyLabel(String? type) {
     final String lower = type?.toLowerCase() ?? "";
-    if (lower == "purchase" || lower == AppStrings.quickPurchase)
+    if (lower == "purchase" || lower == AppStrings.quickPurchase) {
       return AppStrings.transactionByIdViewText15;
+    }
     return AppStrings.transactionByIdViewText16;
   }
 

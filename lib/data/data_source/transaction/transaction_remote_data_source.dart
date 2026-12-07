@@ -23,7 +23,7 @@ class TransactionRemoteDataSourceImpl implements TransactionRemoteDataSource {
   Future<TransactionResponse> createTransaction(
     CreateTransactionRequest request,
   ) {
-    return _appServiceClient.createTransaction(request.toBody());
+    return _appServiceClient.createTransaction(request.toJson());
   }
 
   @override
