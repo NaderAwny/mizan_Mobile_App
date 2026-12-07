@@ -158,11 +158,7 @@ class VoiceNoteSummaryResponse extends BaseResponse {
   @JsonKey(name: 'data')
   VoiceNoteSummaryData? data;
 
-  VoiceNoteSummaryResponse({
-    super.success,
-    super.message,
-    this.data,
-  });
+  VoiceNoteSummaryResponse({super.success, super.message, this.data});
 
   factory VoiceNoteSummaryResponse.fromJson(Map<String, dynamic> json) {
     final base = _$VoiceNoteSummaryResponseFromJson(json);

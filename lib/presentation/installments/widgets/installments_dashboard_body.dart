@@ -43,7 +43,12 @@ class InstallmentsDashboardBody extends StatelessWidget {
         ),
         slivers: <Widget>[
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p14.h, AppPadding.p16.w, 0),
+            padding: EdgeInsets.fromLTRB(
+              AppPadding.p16.w,
+              AppPadding.p14.h,
+              AppPadding.p16.w,
+              0,
+            ),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

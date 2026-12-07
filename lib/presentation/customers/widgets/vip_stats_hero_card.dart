@@ -21,7 +21,10 @@ class VipStatsHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p18.w, vertical: AppPadding.p16.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p18.w,
+        vertical: AppPadding.p16.h,
+      ),
       margin: EdgeInsets.only(bottom: AppMargin.m16.h),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -48,7 +51,10 @@ class VipStatsHeroCard extends StatelessWidget {
             children: <Widget>[
               // Badge: كبار العملاء
               Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p4.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p10.w,
+                  vertical: AppPadding.p4.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.white.withAlpha(50),
                   borderRadius: BorderRadius.circular(AppRadius.r10.r),

@@ -47,13 +47,17 @@ class SpeechRecognitionServiceImpl implements SpeechRecognitionService {
     if (ok && _cachedArabicLocale == null) {
       // Cache locale during preWarm with short timeout so tap-to-listen NEVER blocks on locales()
       try {
-        _cachedArabicLocale = await selectBestArabicLocale()
-            .timeout(const Duration(milliseconds: 700), onTimeout: () => 'ar_EG');
+        _cachedArabicLocale = await selectBestArabicLocale().timeout(
+          const Duration(milliseconds: 700),
+          onTimeout: () => 'ar_EG',
+        );
       } catch (_) {
         _cachedArabicLocale = 'ar_EG';
       }
     }
-    debugPrint('[Perf] STT preWarm ok=$ok locale=$_cachedArabicLocale in ${sw.elapsedMilliseconds}ms');
+    debugPrint(
+      '[Perf] STT preWarm ok=$ok locale=$_cachedArabicLocale in ${sw.elapsedMilliseconds}ms',
+    );
   }
 
   @override
@@ -112,9 +116,10 @@ class SpeechRecognitionServiceImpl implements SpeechRecognitionService {
       await initialize();
     }
     try {
-      final List<LocaleName> locales = await _speech
-          .locales()
-          .timeout(const Duration(milliseconds: 700), onTimeout: () => <LocaleName>[]);
+      final List<LocaleName> locales = await _speech.locales().timeout(
+        const Duration(milliseconds: 700),
+        onTimeout: () => <LocaleName>[],
+      );
       return locales.map((LocaleName l) => l.localeId).toList();
     } catch (_) {
       return <String>['ar_EG', 'ar_SA'];
@@ -169,9 +174,12 @@ class SpeechRecognitionServiceImpl implements SpeechRecognitionService {
         onResult: (SpeechRecognitionResult result) {
           if (!_firstPartialLogged && _listenStartTime != null) {
             _firstPartialLogged = true;
-            final int latency =
-                DateTime.now().difference(_listenStartTime!).inMilliseconds;
-            debugPrint('[Perf] Listen start -> First partial result: ${latency}ms ("${result.recognizedWords}")');
+            final int latency = DateTime.now()
+                .difference(_listenStartTime!)
+                .inMilliseconds;
+            debugPrint(
+              '[Perf] Listen start -> First partial result: ${latency}ms ("${result.recognizedWords}")',
+            );
           }
           onResult(result.recognizedWords);
         },
@@ -183,7 +191,9 @@ class SpeechRecognitionServiceImpl implements SpeechRecognitionService {
           localeId: targetLocale,
         ),
       );
-      debugPrint('[Perf] STT _speech.listen($targetLocale) called in ${sw.elapsedMilliseconds}ms');
+      debugPrint(
+        '[Perf] STT _speech.listen($targetLocale) called in ${sw.elapsedMilliseconds}ms',
+      );
       return true;
     } catch (e) {
       debugPrint('[SpeechToText Listen Exception]: $e');

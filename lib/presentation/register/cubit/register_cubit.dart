@@ -52,13 +52,20 @@ class RegisterCubit extends Cubit<RegisterState> {
       },
       (RegisterModel data) => <void>{
         // right -> data (success)
-        emit(state.copyWith(flowState: const ContentState(), registerSuccess: true)),
+        emit(
+          state.copyWith(
+            flowState: const ContentState(),
+            registerSuccess: true,
+          ),
+        ),
       },
     );
   }
 
   void resetSuccess() {
-    emit(state.copyWith(registerSuccess: false, flowState: const ContentState()));
+    emit(
+      state.copyWith(registerSuccess: false, flowState: const ContentState()),
+    );
   }
 
   void touchFirstName() {

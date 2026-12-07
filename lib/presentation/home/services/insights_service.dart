@@ -8,11 +8,7 @@ class InsightItem {
   final String? route;
   final Object? arguments;
 
-  const InsightItem({
-    required this.text,
-    this.route,
-    this.arguments,
-  });
+  const InsightItem({required this.text, this.route, this.arguments});
 
   @override
   bool operator ==(Object other) =>
@@ -51,9 +47,11 @@ class InsightsService {
 
     for (final TransactionStatisticsModel t in txns) {
       final String opType = t.operationType.toLowerCase();
-      final bool isSale = opType.contains('sale') || opType.contains(AppStrings.quickSale);
+      final bool isSale =
+          opType.contains('sale') || opType.contains(AppStrings.quickSale);
       final bool isPurchase =
-          opType.contains('purchase') || opType.contains(AppStrings.quickPurchase);
+          opType.contains('purchase') ||
+          opType.contains(AppStrings.quickPurchase);
       final double amt = t.amount.toDouble();
 
       // Check date
@@ -88,11 +86,7 @@ class InsightsService {
     if (hasTodayTxn) {
       final double todayNet = todaySales - todayPurchases;
       final String formattedNet = _currencyFormat.format(todayNet);
-      results.add(
-        InsightItem(
-          text: '💰 صافي النهارده $formattedNet ج.م',
-        ),
-      );
+      results.add(InsightItem(text: '💰 صافي النهارده $formattedNet ج.م'));
     }
 
     // 2. Top customer insight
@@ -106,11 +100,7 @@ class InsightsService {
         }
       });
       if (topCustomer != null && topCustomer!.isNotEmpty) {
-        results.add(
-          InsightItem(
-            text: '🏆 أكتر عميل عندك: $topCustomer',
-          ),
-        );
+        results.add(InsightItem(text: '🏆 أكتر عميل عندك: $topCustomer'));
       }
     }
 
@@ -121,32 +111,24 @@ class InsightsService {
       final double ratio = (totalSales / (totalSales + totalPurchases)) * 100;
       if (ratio >= 60) {
         results.add(
-          InsightItem(
-            text: AppStrings.insightsServiceText2(ratio.toInt()),
-          ),
+          InsightItem(text: AppStrings.insightsServiceText2(ratio.toInt())),
         );
       } else if (totalPurchases > totalSales) {
-        results.add(
-          const InsightItem(
-            text: AppStrings.insightsServiceText3,
-          ),
-        );
+        results.add(const InsightItem(text: AppStrings.insightsServiceText3));
       }
     } else if (totalSales > 0) {
       results.add(
         InsightItem(
-          text: AppStrings.insightsServiceText4(_currencyFormat.format(totalSales)),
+          text: AppStrings.insightsServiceText4(
+            _currencyFormat.format(totalSales),
+          ),
         ),
       );
     }
 
     // 4. Operations count insight
     if (opCount > 0 && results.length < 3) {
-      results.add(
-        InsightItem(
-          text: '⚡ سجّلت $opCount معاملة مالية هذا الشهر',
-        ),
-      );
+      results.add(InsightItem(text: '⚡ سجّلت $opCount معاملة مالية هذا الشهر'));
     }
 
     return results;
@@ -182,7 +164,8 @@ class InsightsService {
         if (day >= 1 && day <= currentDay) {
           distinctDays.add(day);
           final String opType = t.operationType.toLowerCase();
-          final bool isSale = opType.contains('sale') || opType.contains(AppStrings.quickSale);
+          final bool isSale =
+              opType.contains('sale') || opType.contains(AppStrings.quickSale);
           final double amt = t.amount.toDouble();
           dailyDelta[day] = (dailyDelta[day] ?? 0.0) + (isSale ? amt : -amt);
         }

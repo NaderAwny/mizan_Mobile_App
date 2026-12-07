@@ -22,8 +22,8 @@ class AssistantRepositoryImpl implements AssistantRepository {
   Future<Either<Failure, AssistantSession>> startSession() async {
     if (await _networkInfo.isConnected) {
       try {
-        final AssistantSessionResponse response =
-            await _remoteDataSource.startSession();
+        final AssistantSessionResponse response = await _remoteDataSource
+            .startSession();
         if (response.success == true && response.data != null) {
           return Right<Failure, AssistantSession>(response.data.toDomain());
         } else {
@@ -35,7 +35,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
           );
         }
       } catch (error) {
-        return Left<Failure, AssistantSession>(ErrorHandler.handle(error).failure);
+        return Left<Failure, AssistantSession>(
+          ErrorHandler.handle(error).failure,
+        );
       }
     } else {
       return Left<Failure, AssistantSession>(
@@ -52,7 +54,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
     if (await _networkInfo.isConnected) {
       try {
         final AssistantCommandResponse response = await _remoteDataSource
-            .sendCommand(AssistantCommandRequest(sessionId: sessionId, text: text));
+            .sendCommand(
+              AssistantCommandRequest(sessionId: sessionId, text: text),
+            );
         if (response.success == true && response.data != null) {
           return Right<Failure, AssistantReply>(response.data.toDomain());
         } else {
@@ -64,7 +68,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
           );
         }
       } catch (error) {
-        return Left<Failure, AssistantReply>(ErrorHandler.handle(error).failure);
+        return Left<Failure, AssistantReply>(
+          ErrorHandler.handle(error).failure,
+        );
       }
     } else {
       return Left<Failure, AssistantReply>(
@@ -80,8 +86,8 @@ class AssistantRepositoryImpl implements AssistantRepository {
   ) async {
     if (await _networkInfo.isConnected) {
       try {
-        final AssistantCommandResponse response =
-            await _remoteDataSource.confirmAction(sessionId, actionId);
+        final AssistantCommandResponse response = await _remoteDataSource
+            .confirmAction(sessionId, actionId);
         if (response.success == true && response.data != null) {
           return Right<Failure, AssistantReply>(response.data.toDomain());
         } else {
@@ -93,7 +99,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
           );
         }
       } catch (error) {
-        return Left<Failure, AssistantReply>(ErrorHandler.handle(error).failure);
+        return Left<Failure, AssistantReply>(
+          ErrorHandler.handle(error).failure,
+        );
       }
     } else {
       return Left<Failure, AssistantReply>(
@@ -109,8 +117,8 @@ class AssistantRepositoryImpl implements AssistantRepository {
   ) async {
     if (await _networkInfo.isConnected) {
       try {
-        final AssistantCommandResponse response =
-            await _remoteDataSource.cancelAction(sessionId, actionId);
+        final AssistantCommandResponse response = await _remoteDataSource
+            .cancelAction(sessionId, actionId);
         if (response.success == true && response.data != null) {
           return Right<Failure, AssistantReply>(response.data.toDomain());
         } else {
@@ -122,7 +130,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
           );
         }
       } catch (error) {
-        return Left<Failure, AssistantReply>(ErrorHandler.handle(error).failure);
+        return Left<Failure, AssistantReply>(
+          ErrorHandler.handle(error).failure,
+        );
       }
     } else {
       return Left<Failure, AssistantReply>(
@@ -135,8 +145,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
   Future<Either<Failure, void>> endSession(String sessionId) async {
     if (await _networkInfo.isConnected) {
       try {
-        final BaseResponse response =
-            await _remoteDataSource.endSession(sessionId);
+        final BaseResponse response = await _remoteDataSource.endSession(
+          sessionId,
+        );
         if (response.success == true) {
           return const Right<Failure, void>(null);
         } else {

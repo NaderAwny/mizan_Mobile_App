@@ -1,4 +1,5 @@
 import '../resources/strings_manager.dart';
+
 class QuickTransactionArgs {
   final String? contactId;
   final String? contactName;

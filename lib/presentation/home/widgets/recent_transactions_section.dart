@@ -85,8 +85,9 @@ class RecentTransactionsSection extends StatelessWidget {
             children: list
                 .take(5)
                 .map(
-                  (GetListTransactionsModel tx) =>
-                      TransactionItemTile(transaction: tx),
+                  (GetListTransactionsModel tx) => RepaintBoundary(
+                    child: TransactionItemTile(transaction: tx),
+                  ),
                 )
                 .toList(),
           ),

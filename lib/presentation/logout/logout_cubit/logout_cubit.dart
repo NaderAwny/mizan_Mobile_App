@@ -28,7 +28,9 @@ class LogoutCubit extends Cubit<LogoutState> {
           ),
         ),
       ),
-      (_) => emit(state.copyWith(isLoggedOut: true, flowState: const ContentState())),
+      (_) => emit(
+        state.copyWith(isLoggedOut: true, flowState: const ContentState()),
+      ),
     );
   }
 }

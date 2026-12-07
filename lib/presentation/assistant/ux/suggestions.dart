@@ -6,8 +6,8 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 /// Suggestion item — either sends text to the assistant or routes locally
 class Suggestion {
   Suggestion.send(this.label, [String? text])
-      : sendText = text ?? label,
-        route = null;
+    : sendText = text ?? label,
+      route = null;
   Suggestion.go(this.label, this.route) : sendText = null;
 
   final String label;
@@ -49,42 +49,42 @@ List<Suggestion> suggestionsFor({
     final String? metric = m['metric']?.toString();
     out = switch (period) {
       'today' => <Suggestion>[
-          Suggestion.send(AppStrings.suggestionsText3),
-          if (metric == 'sales')
-            Suggestion.send(AppStrings.suggestionsText4)
-          else
-            Suggestion.send(AppStrings.suggestionsText1),
-          Suggestion.send(AppStrings.suggestionsText2),
-        ],
-      'yesterday' => <Suggestion>[
+        Suggestion.send(AppStrings.suggestionsText3),
+        if (metric == 'sales')
+          Suggestion.send(AppStrings.suggestionsText4)
+        else
           Suggestion.send(AppStrings.suggestionsText1),
-          Suggestion.send(AppStrings.suggestionsText5),
-        ],
+        Suggestion.send(AppStrings.suggestionsText2),
+      ],
+      'yesterday' => <Suggestion>[
+        Suggestion.send(AppStrings.suggestionsText1),
+        Suggestion.send(AppStrings.suggestionsText5),
+      ],
       'this_month' => <Suggestion>[
-          Suggestion.send(AppStrings.suggestionsText6),
-          Suggestion.send(AppStrings.suggestionsText2),
-          Suggestion.send(AppStrings.suggestionsText7),
-        ],
+        Suggestion.send(AppStrings.suggestionsText6),
+        Suggestion.send(AppStrings.suggestionsText2),
+        Suggestion.send(AppStrings.suggestionsText7),
+      ],
       'last_month' => <Suggestion>[
-          Suggestion.send(AppStrings.suggestionsText5),
-          Suggestion.send(AppStrings.suggestionsText7),
-        ],
+        Suggestion.send(AppStrings.suggestionsText5),
+        Suggestion.send(AppStrings.suggestionsText7),
+      ],
       'this_week' => <Suggestion>[
-          Suggestion.send(AppStrings.suggestionsText3),
-          Suggestion.send(AppStrings.suggestionsText2),
-        ],
+        Suggestion.send(AppStrings.suggestionsText3),
+        Suggestion.send(AppStrings.suggestionsText2),
+      ],
       _ => const <Suggestion>[],
     };
-  } else if (m != null && m.containsKey('items') && m.containsKey('totalCount')) {
+  } else if (m != null &&
+      m.containsKey('items') &&
+      m.containsKey('totalCount')) {
     final int n = (m['totalCount'] as num?)?.toInt() ?? 0;
     out = n > 0
         ? <Suggestion>[
             Suggestion.send(AppStrings.suggestionsText7),
             Suggestion.send(AppStrings.suggestionsText8),
           ]
-        : <Suggestion>[
-            Suggestion.send(AppStrings.suggestionsText8),
-          ];
+        : <Suggestion>[Suggestion.send(AppStrings.suggestionsText8)];
   } else if (m != null &&
       (m.containsKey('remainingDebt') || m.containsKey('balance'))) {
     final Map<String, dynamic> bal = m['balance'] is Map
@@ -201,10 +201,8 @@ class _SuggestionRowState extends State<SuggestionRow>
 }
 
 class _Staggered extends AnimatedWidget {
-  const _Staggered({
-    required Animation<double> animation,
-    required this.child,
-  }) : super(listenable: animation);
+  const _Staggered({required Animation<double> animation, required this.child})
+    : super(listenable: animation);
 
   final Widget child;
 

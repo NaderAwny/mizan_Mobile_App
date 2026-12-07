@@ -14,8 +14,7 @@ class ComparisonFetcher {
 
   final DailyStatisticsUseCase _dailyUseCase;
   final MonthlyStatisticsUseCase _monthlyUseCase;
-  final Map<String, (DateTime, double)> _cache =
-      <String, (DateTime, double)>{};
+  final Map<String, (DateTime, double)> _cache = <String, (DateTime, double)>{};
 
   ComparisonFetcher(this._dailyUseCase, this._monthlyUseCase);
 
@@ -44,16 +43,13 @@ class ComparisonFetcher {
       if (source.date != null) {
         final String dateStr = _apiDateFormat.format(source.date!);
         final res = await _dailyUseCase.execute(dateStr);
-        return res.fold(
-          (_) => null,
-          (StatisticsPageModel stats) {
-            final double val = isPurchases
-                ? stats.totalPurchases.toDouble()
-                : stats.totalSales.toDouble();
-            _putCache(cacheKey, now, val);
-            return val;
-          },
-        );
+        return res.fold((_) => null, (StatisticsPageModel stats) {
+          final double val = isPurchases
+              ? stats.totalPurchases.toDouble()
+              : stats.totalSales.toDouble();
+          _putCache(cacheKey, now, val);
+          return val;
+        });
       } else if (source.year != null && source.month != null) {
         final res = await _monthlyUseCase.execute(
           MonthlyStatisticsInput(
@@ -61,16 +57,13 @@ class ComparisonFetcher {
             month: source.month.toString(),
           ),
         );
-        return res.fold(
-          (_) => null,
-          (StatisticsPageModel stats) {
-            final double val = isPurchases
-                ? stats.totalPurchases.toDouble()
-                : stats.totalSales.toDouble();
-            _putCache(cacheKey, now, val);
-            return val;
-          },
-        );
+        return res.fold((_) => null, (StatisticsPageModel stats) {
+          final double val = isPurchases
+              ? stats.totalPurchases.toDouble()
+              : stats.totalSales.toDouble();
+          _putCache(cacheKey, now, val);
+          return val;
+        });
       }
     } catch (_) {
       return null;

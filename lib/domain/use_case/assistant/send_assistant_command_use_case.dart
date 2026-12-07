@@ -9,10 +9,7 @@ class SendAssistantCommandParams {
   final String? sessionId;
   final String text;
 
-  const SendAssistantCommandParams({
-    this.sessionId,
-    required this.text,
-  });
+  const SendAssistantCommandParams({this.sessionId, required this.text});
 }
 
 @injectable

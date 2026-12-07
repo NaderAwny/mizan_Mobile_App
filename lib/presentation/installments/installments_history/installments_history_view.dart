@@ -52,7 +52,10 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
+                ),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -91,7 +94,12 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
             // ── Pinned Horizontal Filters ──
             Container(
               color: ColorManager.surface,
-              padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p8.h, AppPadding.p16.w, AppPadding.p12.h),
+              padding: EdgeInsets.fromLTRB(
+                AppPadding.p16.w,
+                AppPadding.p8.h,
+                AppPadding.p16.w,
+                AppPadding.p12.h,
+              ),
               child: Column(
                 children: <Widget>[
                   BlocSelector<

@@ -70,7 +70,10 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
+                ),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -100,7 +103,10 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: ColorManager.surfaceVariant,
                   shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                  border: Border.all(
+                    color: ColorManager.border,
+                    width: AppSize.s1,
+                  ),
                 ),
                 child: IconButton(
                   padding: EdgeInsets.zero,
@@ -127,7 +133,9 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
                   (
                     InstallmentsDashboardState prev,
                     InstallmentsDashboardState curr,
-                  ) => prev.flowState != curr.flowState || prev.data != curr.data,
+                  ) =>
+                      prev.flowState != curr.flowState ||
+                      prev.data != curr.data,
               builder:
                   (BuildContext context, InstallmentsDashboardState state) {
                     final Widget content = InstallmentsDashboardBody(

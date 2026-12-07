@@ -18,8 +18,7 @@ abstract final class FlowDialog {
   static int _generation = 0;
 
   /// Returns whether a [FlowDialog] route is currently active in the navigator.
-  static bool get isShowing =>
-      _activeRoute != null && _activeRoute!.isActive;
+  static bool get isShowing => _activeRoute != null && _activeRoute!.isActive;
 
   /// Handles popup transitions and loading-dialog dismissal for a [FlowState].
   static void handle(

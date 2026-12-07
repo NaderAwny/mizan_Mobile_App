@@ -10,6 +10,5 @@ class LogoutUseCase extends BaseUsecase<void, void> {
   LogoutUseCase(this._authRepository);
 
   @override
-  Future<Either<Failure, void>> execute(void input) =>
-      _authRepository.logout();
+  Future<Either<Failure, void>> execute(void input) => _authRepository.logout();
 }

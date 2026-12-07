@@ -27,7 +27,8 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   int get currentPage => state.currentPage;
   final int pageSize = 20;
-  int _listRequestId = 0; // stale-response protection (getNotifications vs loadMore)
+  int _listRequestId =
+      0; // stale-response protection (getNotifications vs loadMore)
 
   // ── Badge helper ─────────────────────────────────────────────────────────
   void _syncBadge(int count) => AppBadgeService.updateCount(count);

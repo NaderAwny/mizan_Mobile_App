@@ -30,16 +30,12 @@ class GetProfileView extends StatefulWidget {
 class _GetProfileViewState extends State<GetProfileView> {
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: <BlocProvider<StateStreamableSource<Object?>>>[
-        BlocProvider<GetProfileCubit>.value(
-          value: getIt<GetProfileCubit>()..getProfile(),
-        ),
-        BlocProvider<LogoutCubit>(
-          create: (BuildContext context) => getIt<LogoutCubit>(),
-        ),
-      ],
-      child: const _GetProfileScreen(),
+    return BlocProvider<GetProfileCubit>.value(
+      value: getIt<GetProfileCubit>()..getProfile(),
+      child: BlocProvider<LogoutCubit>(
+        create: (BuildContext context) => getIt<LogoutCubit>(),
+        child: const _GetProfileScreen(),
+      ),
     );
   }
 }

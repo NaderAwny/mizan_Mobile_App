@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
-import 'package:mizan/presentation/get_profile/cubit/get_profile_cubit.dart';
 import 'package:mizan/presentation/home/home_tab_cubit.dart';
 import 'package:mizan/presentation/home/widgets/custom_bottom_nav_bar.dart';
 import 'package:mizan/presentation/installments/installments_view.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/routes_manager.dart';
-import 'package:mizan/presentation/statistics/cubit/statistics_cubit.dart';
-import 'package:mizan/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart';
 import 'package:mizan/presentation/transactions/transactions_view.dart';
 import 'package:mizan/presentation/home/widgets/mizan_drawer.dart';
 import 'package:mizan/presentation/home/widgets/home_dashboard_tab.dart';
@@ -34,7 +31,6 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
   late final NotificationsCubit _notificationsCubit;
-  late final GetProfileCubit _profileCubit;
 
   @override
   void initState() {
@@ -43,9 +39,6 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     _notificationsCubit = getIt<NotificationsCubit>();
     // جلب العدد فور بناء الصفحة
     _notificationsCubit.fetchUnreadCount();
-    // لو الـ splash ما جابش البروفايل (فشل/timeout) نجيبه هنا تلقائياً.
-    _profileCubit = getIt<GetProfileCubit>();
-    if (_profileCubit.state.data == null) _profileCubit.getProfile();
   }
 
   @override
@@ -64,23 +57,14 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final DateTime now = DateTime.now();
-    return MultiBlocProvider(
-      providers: <BlocProvider<StateStreamableSource<Object?>>>[
-        // GetProfileCubit lazySingleton: .value عشان الـ widget ما يقفلوش.
-        BlocProvider<GetProfileCubit>.value(value: _profileCubit),
-        BlocProvider<StatisticsCubit>(
-          create: (_) => getIt<StatisticsCubit>()
-            ..getMonthlyStatistics(now.year.toString(), now.month.toString()),
-        ),
-        BlocProvider<GetListTransactionCubit>(
-          create: (_) =>
-              getIt<GetListTransactionCubit>()..getListTransactions(),
-        ),
-        BlocProvider<HomeTabCubit>(create: (_) => HomeTabCubit()),
-        BlocProvider<NotificationsCubit>.value(value: _notificationsCubit),
-      ],
-      child: const _HomeScreen(),
+    // كل Cubit له نطاق واضح داخل Home.
+    // HomeTabCubit يخص التنقل فقط، والإشعارات مطلوبة في Header والـ Drawer.
+    return BlocProvider<NotificationsCubit>.value(
+      value: _notificationsCubit,
+      child: BlocProvider<HomeTabCubit>(
+        create: (_) => HomeTabCubit(),
+        child: const _HomeScreen(),
+      ),
     );
   }
 }

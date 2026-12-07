@@ -21,10 +21,7 @@ class SparklineWidget extends StatelessWidget {
 
     return RepaintBoundary(
       child: CustomPaint(
-        painter: _SparklinePainter(
-          points: points,
-          progress: progress,
-        ),
+        painter: _SparklinePainter(points: points, progress: progress),
       ),
     );
   }
@@ -34,10 +31,7 @@ class _SparklinePainter extends CustomPainter {
   final List<double> points;
   final double progress;
 
-  _SparklinePainter({
-    required this.points,
-    required this.progress,
-  });
+  _SparklinePainter({required this.points, required this.progress});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -59,8 +53,9 @@ class _SparklinePainter extends CustomPainter {
     final double dx = n > 1 ? width / (n - 1) : width;
 
     for (int i = 0; i < n; i++) {
-      final double normalized =
-          valRange > 0.0001 ? (points[i] - minVal) / valRange : 0.5;
+      final double normalized = valRange > 0.0001
+          ? (points[i] - minVal) / valRange
+          : 0.5;
       // Invert Y so higher values are higher up visually
       final double y = height - paddingY - (normalized * usableHeight);
       final double x = i * dx;

@@ -7,8 +7,6 @@ enum SplashDestination { home, login, onboarding }
 
 @freezed
 abstract class SplashState with _$SplashState {
-  const factory SplashState({
-    FlowState? flowState,
-    SplashDestination? data,
-  }) = _SplashState;
+  const factory SplashState({FlowState? flowState, SplashDestination? data}) =
+      _SplashState;
 }

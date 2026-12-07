@@ -33,8 +33,9 @@ enum VoiceUiState {
 
 /// AssistantUiSignals — Lightweight ValueNotifier bridge between voice/chat layers and the UI
 class AssistantUiSignals {
-  final ValueNotifier<VoiceUiState> voiceState =
-      ValueNotifier<VoiceUiState>(VoiceUiState.idle);
+  final ValueNotifier<VoiceUiState> voiceState = ValueNotifier<VoiceUiState>(
+    VoiceUiState.idle,
+  );
 
   /// Normalized sound level 0.0 .. 1.0 (throttled to <= 30 updates/sec)
   final ValueNotifier<double> soundLevel = ValueNotifier<double>(0.0);

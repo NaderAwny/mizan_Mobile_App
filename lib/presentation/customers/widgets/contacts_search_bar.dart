@@ -40,8 +40,9 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
         text: widget.initialValue ?? '',
       );
     }
-    _hasTextNotifier =
-        ValueNotifier<bool>(_effectiveController.text.isNotEmpty);
+    _hasTextNotifier = ValueNotifier<bool>(
+      _effectiveController.text.isNotEmpty,
+    );
     _effectiveController.addListener(_syncHasText);
   }
 
@@ -56,8 +57,9 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
   void didUpdateWidget(covariant ContactsSearchBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      (oldWidget.controller ?? _internalController)
-          ?.removeListener(_syncHasText);
+      (oldWidget.controller ?? _internalController)?.removeListener(
+        _syncHasText,
+      );
       if (widget.controller == null && _internalController == null) {
         _internalController = TextEditingController(
           text: widget.initialValue ?? '',

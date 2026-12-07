@@ -61,12 +61,10 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
       parent: _animController,
       curve: AppAnimation.easeOut,
     );
-    _slideAnim = Tween<Offset>(
-      begin: const Offset(0, 0.08),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
-    );
+    _slideAnim = Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero)
+        .animate(
+          CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
+        );
     _animController.forward();
   }
 
@@ -188,11 +186,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                 SizedBox(height: AppSize.s28.h),
 
                 // ── Account Types Selection (Figma Node #2025:32) ───────────
-                BlocSelector<
-                  SelectUserTypeCubit,
-                  SelectUserTypeState,
-                  String?
-                >(
+                BlocSelector<SelectUserTypeCubit, SelectUserTypeState, String?>(
                   selector: (SelectUserTypeState s) => s.selectedType,
                   builder: (BuildContext ctx, String? selectedType) =>
                       _buildAccountTypesSection(ctx, selectedType),
@@ -200,10 +194,9 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
 
                 // ── Dynamic Business Form for Shop Owner (Figma Node #2025:50)
                 BlocBuilder<SelectUserTypeCubit, SelectUserTypeState>(
-                  buildWhen:
-                      (SelectUserTypeState p, SelectUserTypeState c) =>
-                          p.selectedType != c.selectedType ||
-                          p.shopNameTouched != c.shopNameTouched,
+                  buildWhen: (SelectUserTypeState p, SelectUserTypeState c) =>
+                      p.selectedType != c.selectedType ||
+                      p.shopNameTouched != c.shopNameTouched,
                   builder: (BuildContext ctx, SelectUserTypeState s) {
                     return AnimatedSize(
                       duration: AppDuration.d300,
@@ -219,12 +212,11 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
 
                 // ── Primary Action Button ("تأكيد ومتابعة") ──────────────────
                 BlocBuilder<SelectUserTypeCubit, SelectUserTypeState>(
-                  buildWhen:
-                      (SelectUserTypeState p, SelectUserTypeState c) =>
-                          p.selectedType != c.selectedType ||
-                          p.shopNameTouched != c.shopNameTouched ||
-                          (p.flowState is LoadingState) !=
-                              (c.flowState is LoadingState),
+                  buildWhen: (SelectUserTypeState p, SelectUserTypeState c) =>
+                      p.selectedType != c.selectedType ||
+                      p.shopNameTouched != c.shopNameTouched ||
+                      (p.flowState is LoadingState) !=
+                          (c.flowState is LoadingState),
                   builder: (BuildContext ctx, SelectUserTypeState s) =>
                       _buildActionButton(ctx, s, s.flowState is LoadingState),
                 ),
@@ -535,16 +527,23 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             ),
             // Map Location Link Button (Figma Node #2025:59)
             suffixIcon: Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p8.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p10.w,
+                vertical: AppPadding.p8.h,
+              ),
               child: InkWell(
                 onTap: () {
                   if (_addressController.text.trim().isEmpty) {
-                    _addressController.text = AppStrings.selectUserTypeViewText1;
+                    _addressController.text =
+                        AppStrings.selectUserTypeViewText1;
                   }
                 },
                 borderRadius: BorderRadius.circular(AppRadius.r8.r),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w, vertical: AppPadding.p4.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppPadding.p8.w,
+                    vertical: AppPadding.p4.h,
+                  ),
                   decoration: BoxDecoration(
                     color: ColorManager.lightPrimary,
                     borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -656,4 +655,3 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
     );
   }
 }
-

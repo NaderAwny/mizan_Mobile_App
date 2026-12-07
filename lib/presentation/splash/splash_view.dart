@@ -291,8 +291,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                                   width: AppSize.s1_5.w,
                                 ),
                                 boxShadow: const <BoxShadow>[
-                                  AppShadows
-                                      .brandShadow, // ظل ميزان المعتمد
+                                  AppShadows.brandShadow, // ظل ميزان المعتمد
                                 ],
                               ),
                               child: ClipRRect(
@@ -328,8 +327,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                                     style: getBlackStyle(
                                       fontSize: FontSize.s38,
                                       color: ColorManager.brandGreen,
-                                      height:
-                                          AppConstants.splashTitleHeight,
+                                      height: AppConstants.splashTitleHeight,
                                     ),
                                     textAlign: TextAlign.center,
                                   ),
@@ -343,11 +341,9 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
                                     style: getExtraBoldStyle(
                                       fontSize: FontSize.s14,
                                       color: ColorManager.darkSecondary,
-                                      letterSpacing: AppConstants
-                                          .splashLetterSpacing
-                                          .w,
-                                      height:
-                                          AppConstants.splashSubTitleHeight,
+                                      letterSpacing:
+                                          AppConstants.splashLetterSpacing.w,
+                                      height: AppConstants.splashSubTitleHeight,
                                     ),
                                     textAlign: TextAlign.center,
                                   ),

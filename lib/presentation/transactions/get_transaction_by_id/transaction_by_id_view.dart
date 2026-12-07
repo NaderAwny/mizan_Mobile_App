@@ -109,7 +109,12 @@ class _TransactionDetailsScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             slivers: <Widget>[
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p4.h, AppPadding.p16.w, 0),
+                padding: EdgeInsets.fromLTRB(
+                  AppPadding.p16.w,
+                  AppPadding.p4.h,
+                  AppPadding.p16.w,
+                  0,
+                ),
                 sliver: SliverToBoxAdapter(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -129,12 +134,22 @@ class _TransactionDetailsScreen extends StatelessWidget {
               // Installments Tracking Section (lazy sliver list)
               if (data.isInstallment || data.installments.isNotEmpty)
                 SliverPadding(
-                  padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p14.h, AppPadding.p16.w, 0),
+                  padding: EdgeInsets.fromLTRB(
+                    AppPadding.p16.w,
+                    AppPadding.p14.h,
+                    AppPadding.p16.w,
+                    0,
+                  ),
                   sliver: _buildInstallmentTrackingSliver(context, data),
                 ),
 
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, 0, AppPadding.p16.w, AppPadding.p24.h),
+                padding: EdgeInsets.fromLTRB(
+                  AppPadding.p16.w,
+                  0,
+                  AppPadding.p16.w,
+                  AppPadding.p24.h,
+                ),
                 sliver: SliverToBoxAdapter(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -167,7 +182,12 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, TransactionbyidModel data) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p10.h, AppPadding.p16.w, AppPadding.p6.h),
+      padding: EdgeInsets.fromLTRB(
+        AppPadding.p16.w,
+        AppPadding.p10.h,
+        AppPadding.p16.w,
+        AppPadding.p6.h,
+      ),
       child: SizedBox(
         height: AppSize.s56.h,
         child: Row(
@@ -183,7 +203,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: ColorManager.surface,
                     shape: BoxShape.circle,
-                    border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                    border: Border.all(
+                      color: ColorManager.border,
+                      width: AppSize.s1,
+                    ),
                   ),
                   alignment: Alignment.center,
                   child: Icon(
@@ -223,7 +246,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildAmountCard(TransactionbyidModel data) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p18.w, vertical: AppPadding.p16.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p18.w,
+        vertical: AppPadding.p16.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -271,7 +297,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
           // Type badge
           Container(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p8.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p8.h,
+            ),
             decoration: BoxDecoration(
               color: data.type.typeStyle.background,
               borderRadius: BorderRadius.circular(AppRadius.r100.r),
@@ -300,7 +329,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p4.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p4.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -339,7 +371,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
           _buildMetaRow(
             label: AppStrings.txDetailsPaymentPlan,
             value: data.isInstallment
-                ? AppStrings.transactionByIdViewText1(_getInstallmentPlanModeLabel(data.installmentPlanMode), data.installments.length)
+                ? AppStrings.transactionByIdViewText1(
+                    _getInstallmentPlanModeLabel(data.installmentPlanMode),
+                    data.installments.length,
+                  )
                 : AppStrings.txDetailsFullPayment,
             isLast: true,
           ),
@@ -538,7 +573,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w, vertical: AppPadding.p4.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p8.w,
+                  vertical: AppPadding.p4.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.lightPrimary,
                   borderRadius: BorderRadius.circular(AppRadius.r100.r),
@@ -628,7 +666,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
     final int installmentNumber = inst.installmentNumber ?? (index + 1);
     final String statusStr = inst.status.toLowerCase();
     final bool isPaid =
-        inst.isPaid || statusStr == 'paid' || statusStr == AppStrings.txDetailsStatusPaid;
+        inst.isPaid ||
+        statusStr == 'paid' ||
+        statusStr == AppStrings.txDetailsStatusPaid;
 
     final String partyName = txData.effectivePartyName;
 
@@ -651,7 +691,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppDuration.d200,
         width: double.infinity,
-        padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p12.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p14.w,
+          vertical: AppPadding.p12.h,
+        ),
         decoration: BoxDecoration(
           color: isPaid ? ColorManager.background : ColorManager.surface,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -697,7 +740,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
             SizedBox(height: AppSize.s10.h),
 
             // Divider
-            Container(height: AppSize.s1, color: ColorManager.border.withAlpha(120)),
+            Container(
+              height: AppSize.s1,
+              color: ColorManager.border.withAlpha(120),
+            ),
 
             SizedBox(height: AppSize.s10.h),
 
@@ -729,7 +775,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
             if (isPaid && inst.paidAt.isNotEmpty) ...<Widget>[
               SizedBox(height: AppSize.s8.h),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p6.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p10.w,
+                  vertical: AppPadding.p6.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.successContainer,
                   borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -744,7 +793,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
                     SizedBox(width: AppSize.s6.w),
                     Expanded(
                       child: Text(
-                        AppStrings.transactionByIdViewText3(_formatDateTime(inst.paidAt)),
+                        AppStrings.transactionByIdViewText3(
+                          _formatDateTime(inst.paidAt),
+                        ),
                         style: getSemiBoldStyle(
                           color: ColorManager.success,
                           fontSize: FontSize.s11.sp,
@@ -760,7 +811,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
             if (!isPaid) ...<Widget>[
               SizedBox(height: AppSize.s10.h),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p6.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p10.w,
+                  vertical: AppPadding.p6.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.lightPrimary,
                   borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -843,9 +897,12 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildInstallmentStatusBadge(InstallmentbyidModel inst) {
     final String statusStr = inst.status.toLowerCase();
     final bool isPaid =
-        inst.isPaid || statusStr == "paid" || statusStr == AppStrings.txDetailsStatusPaid;
+        inst.isPaid ||
+        statusStr == "paid" ||
+        statusStr == AppStrings.txDetailsStatusPaid;
 
-    bool isOverdue = statusStr == "overdue" || statusStr == AppStrings.txDetailsOverdue;
+    bool isOverdue =
+        statusStr == "overdue" || statusStr == AppStrings.txDetailsOverdue;
 
     if (!isPaid && !isOverdue && inst.dueDate.isNotEmpty) {
       try {
@@ -876,7 +933,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
     return Container(
       constraints: BoxConstraints(minWidth: AppSize.s52.w),
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p4.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p10.w,
+        vertical: AppPadding.p4.h,
+      ),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(AppRadius.r100.r),
@@ -964,7 +1024,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
           if (data.hasVoiceNote) ...<Widget>[
             SizedBox(height: AppSize.s10.h),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p8.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p12.w,
+                vertical: AppPadding.p8.h,
+              ),
               decoration: BoxDecoration(
                 color: ColorManager.lightPrimary,
                 borderRadius: BorderRadius.circular(AppRadius.r10.r),
@@ -1091,7 +1154,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: AppPadding.p12.h,
+                        ),
                       ),
                       child: Text(
                         AppStrings.cancel,
@@ -1118,7 +1183,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: AppPadding.p12.h,
+                        ),
                       ),
                       child: Text(
                         AppStrings.delete,
@@ -1143,27 +1210,37 @@ class _TransactionDetailsScreen extends StatelessWidget {
   // ─────────────────────────────────────────────────────────────
 
   String _getBadgeText(String? type) {
-    if (type == null || type.isEmpty) return AppStrings.transactionByIdViewText8;
+    if (type == null || type.isEmpty)
+      return AppStrings.transactionByIdViewText8;
     final String lower = type.toLowerCase();
-    if (lower == "sale" || lower == AppStrings.quickSale) return AppStrings.transactionByIdViewText9;
-    if (lower == "purchase" || lower == AppStrings.quickPurchase) return AppStrings.purchaseSupplier;
-    if (lower == "collect" || lower == AppStrings.quickCollect) return AppStrings.quickCollect;
-    if (lower == "pay" || lower == AppStrings.quickPay) return AppStrings.quickPay;
+    if (lower == "sale" || lower == AppStrings.quickSale)
+      return AppStrings.transactionByIdViewText9;
+    if (lower == "purchase" || lower == AppStrings.quickPurchase)
+      return AppStrings.purchaseSupplier;
+    if (lower == "collect" || lower == AppStrings.quickCollect)
+      return AppStrings.quickCollect;
+    if (lower == "pay" || lower == AppStrings.quickPay)
+      return AppStrings.quickPay;
     return type;
   }
 
   String _getAmountSubtitle(TransactionbyidModel data) {
     final String lower = data.type.toLowerCase();
-    if (lower == "sale" || lower == AppStrings.quickSale) return AppStrings.transactionByIdViewText10;
-    if (lower == "purchase" || lower == AppStrings.quickPurchase) return AppStrings.transactionByIdViewText11;
-    if (lower == "collect" || lower == AppStrings.quickCollect) return AppStrings.transactionByIdViewText12;
-    if (lower == "pay" || lower == AppStrings.quickPay) return AppStrings.transactionByIdViewText13;
+    if (lower == "sale" || lower == AppStrings.quickSale)
+      return AppStrings.transactionByIdViewText10;
+    if (lower == "purchase" || lower == AppStrings.quickPurchase)
+      return AppStrings.transactionByIdViewText11;
+    if (lower == "collect" || lower == AppStrings.quickCollect)
+      return AppStrings.transactionByIdViewText12;
+    if (lower == "pay" || lower == AppStrings.quickPay)
+      return AppStrings.transactionByIdViewText13;
     return AppStrings.transactionByIdViewText14;
   }
 
   String _getPartyLabel(String? type) {
     final String lower = type?.toLowerCase() ?? "";
-    if (lower == "purchase" || lower == AppStrings.quickPurchase) return AppStrings.transactionByIdViewText15;
+    if (lower == "purchase" || lower == AppStrings.quickPurchase)
+      return AppStrings.transactionByIdViewText15;
     return AppStrings.transactionByIdViewText16;
   }
 
@@ -1236,7 +1313,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
       final String month = _arabicMonths[(dt.month - 1).clamp(0, 11)];
       final int hour = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
       final String minute = dt.minute.toString().padLeft(2, '0');
-      final String period = dt.hour >= 12 ? AppStrings.transactionItemTileText7 : AppStrings.transactionItemTileText8;
+      final String period = dt.hour >= 12
+          ? AppStrings.transactionItemTileText7
+          : AppStrings.transactionItemTileText8;
       return '${dt.day} $month ${dt.year} - $hour:$minute $period';
     } catch (_) {
       return raw;

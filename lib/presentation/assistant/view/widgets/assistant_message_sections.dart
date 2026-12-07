@@ -64,15 +64,14 @@ class AssistantSuggestionsRow extends StatelessWidget {
 }
 
 class AssistantPayloadItemsList extends StatelessWidget {
-  static final intl.DateFormat _dateFormat =
-      intl.DateFormat('d MMMM yyyy', 'ar');
+  static final intl.DateFormat _dateFormat = intl.DateFormat(
+    'd MMMM yyyy',
+    'ar',
+  );
 
   final List<dynamic> items;
 
-  const AssistantPayloadItemsList({
-    super.key,
-    required this.items,
-  });
+  const AssistantPayloadItemsList({super.key, required this.items});
 
   String _formatDate(String isoStr) {
     try {
@@ -94,14 +93,18 @@ class AssistantPayloadItemsList extends StatelessWidget {
       child: Column(
         children: items.take(5).map((dynamic raw) {
           if (raw is! Map<String, dynamic>) return const SizedBox.shrink();
-          final String name = raw['contactName']?.toString() ??
+          final String name =
+              raw['contactName']?.toString() ??
               raw['partyName']?.toString() ??
               AppStrings.client;
           final dynamic amount = raw['amount'] ?? 0;
           final String? dueDateStr = raw['dueDate']?.toString();
 
           return Container(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p10.h,
+            ),
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
@@ -115,7 +118,9 @@ class AssistantPayloadItemsList extends StatelessWidget {
                   radius: AppRadius.r16.r,
                   backgroundColor: ColorManager.lightSecondary,
                   child: Text(
-                    name.isNotEmpty ? name[0] : AppStrings.assistantMessageSectionsText1,
+                    name.isNotEmpty
+                        ? name[0]
+                        : AppStrings.assistantMessageSectionsText1,
                     style: getBoldStyle(
                       color: ColorManager.darkSecondary,
                       fontSize: FontSize.s12,
@@ -136,7 +141,9 @@ class AssistantPayloadItemsList extends StatelessWidget {
                       ),
                       if (dueDateStr != null) ...<Widget>[
                         Text(
-                          AppStrings.assistantMessageSectionsText2(_formatDate(dueDateStr)),
+                          AppStrings.assistantMessageSectionsText2(
+                            _formatDate(dueDateStr),
+                          ),
                           style: getRegularStyle(
                             color: ColorManager.textSecondary,
                             fontSize: FontSize.s10,
@@ -147,7 +154,10 @@ class AssistantPayloadItemsList extends StatelessWidget {
                   ),
                 ),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w, vertical: AppPadding.p4.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppPadding.p8.w,
+                    vertical: AppPadding.p4.h,
+                  ),
                   decoration: BoxDecoration(
                     color: ColorManager.lightPrimary,
                     borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -313,7 +323,10 @@ class AssistantConfirmationCard extends StatelessWidget {
             ),
           ] else ...<Widget>[
             Container(
-              padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p6.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p10.w,
+                vertical: AppPadding.p6.h,
+              ),
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -377,7 +390,10 @@ class _ConfirmationCountdownState extends State<ConfirmationCountdown> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p6.w, vertical: AppPadding.p2.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p6.w,
+        vertical: AppPadding.p2.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.lightSecondary,
         borderRadius: BorderRadius.circular(AppRadius.r8.r),

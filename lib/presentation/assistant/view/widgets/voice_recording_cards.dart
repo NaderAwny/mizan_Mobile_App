@@ -22,11 +22,15 @@ class VoiceListeningCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p14.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p14.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.r24.r)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.r24.r),
+        ),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.black.withValues(alpha: 0.12),
@@ -60,7 +64,10 @@ class VoiceListeningCard extends StatelessWidget {
               GestureDetector(
                 onTap: onCancel,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p4.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppPadding.p10.w,
+                    vertical: AppPadding.p4.h,
+                  ),
                   decoration: BoxDecoration(
                     color: ColorManager.lightError,
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -91,7 +98,10 @@ class VoiceListeningCard extends StatelessWidget {
           Container(
             width: double.infinity,
             constraints: BoxConstraints(minHeight: AppSize.s52.h),
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p10.h,
+            ),
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -146,11 +156,15 @@ class VoiceReviewingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p14.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p14.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.r24.r)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.r24.r),
+        ),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.black.withValues(alpha: 0.12),
@@ -195,14 +209,14 @@ class VoiceReviewingCard extends StatelessWidget {
           SizedBox(height: AppSize.s10.h),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p4.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p12.w,
+              vertical: AppPadding.p4.h,
+            ),
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
-              border: Border.all(
-                color: ColorManager.border,
-                width: AppSize.s1,
-              ),
+              border: Border.all(color: ColorManager.border, width: AppSize.s1),
             ),
             child: TextField(
               controller: editController,
@@ -232,11 +246,8 @@ class VoiceReviewingCard extends StatelessWidget {
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: editController,
             builder: (BuildContext context, TextEditingValue editValue, _) {
-              final Map<String, List<String>> customerSuggestions =
-                  normalizer.findCustomerSuggestions(
-                editValue.text,
-                knownCustomers,
-              );
+              final Map<String, List<String>> customerSuggestions = normalizer
+                  .findCustomerSuggestions(editValue.text, knownCustomers);
               if (customerSuggestions.isEmpty) {
                 return const SizedBox.shrink();
               }
@@ -245,8 +256,9 @@ class VoiceReviewingCard extends StatelessWidget {
                 child: Wrap(
                   spacing: AppSize.s6.w,
                   runSpacing: AppSize.s4.h,
-                  children: customerSuggestions.entries
-                      .expand((MapEntry<String, List<String>> e) {
+                  children: customerSuggestions.entries.expand((
+                    MapEntry<String, List<String>> e,
+                  ) {
                     return e.value.map((String candidate) {
                       return ActionChip(
                         avatar: Icon(
@@ -267,8 +279,8 @@ class VoiceReviewingCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                         ),
                         onPressed: () {
-                          final String replaced =
-                              editController.text.replaceAll(e.key, candidate);
+                          final String replaced = editController.text
+                              .replaceAll(e.key, candidate);
                           editController.text = replaced;
                           onTextEdited?.call(replaced);
                         },
@@ -294,7 +306,10 @@ class VoiceReviewingCard extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ColorManager.primary,
-                  side: const BorderSide(color: ColorManager.primary, width: AppSize.s1),
+                  side: const BorderSide(
+                    color: ColorManager.primary,
+                    width: AppSize.s1,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
                   ),
@@ -317,7 +332,10 @@ class VoiceReviewingCard extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ColorManager.textSecondary,
-                  side: const BorderSide(color: ColorManager.border, width: AppSize.s1),
+                  side: const BorderSide(
+                    color: ColorManager.border,
+                    width: AppSize.s1,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
                   ),
@@ -375,8 +393,9 @@ class VoicePermissionCard extends StatelessWidget {
       padding: EdgeInsets.all(AppPadding.p16.w),
       decoration: BoxDecoration(
         color: ColorManager.surface,
-        borderRadius:
-            BorderRadius.vertical(top: Radius.circular(AppRadius.r24.r)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.r24.r),
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -419,7 +438,9 @@ class VoicePermissionCard extends StatelessWidget {
               ),
             ),
             child: Text(
-              isPermanent ? AppStrings.voiceRecordingCardsText7 : AppStrings.voiceRecordingCardsText8,
+              isPermanent
+                  ? AppStrings.voiceRecordingCardsText7
+                  : AppStrings.voiceRecordingCardsText8,
               style: getBoldStyle(
                 color: ColorManager.white,
                 fontSize: FontSize.s12,

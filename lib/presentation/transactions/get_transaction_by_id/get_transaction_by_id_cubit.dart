@@ -52,7 +52,9 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
       },
       (TransactionbyidModel transaction) {
         if (isClosed) return;
-        emit(state.copyWith(data: transaction, flowState: const ContentState()));
+        emit(
+          state.copyWith(data: transaction, flowState: const ContentState()),
+        );
       },
     );
   }

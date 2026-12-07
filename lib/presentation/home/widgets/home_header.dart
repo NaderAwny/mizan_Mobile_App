@@ -141,4 +141,3 @@ class HomeHeader extends StatelessWidget {
     );
   }
 }
-

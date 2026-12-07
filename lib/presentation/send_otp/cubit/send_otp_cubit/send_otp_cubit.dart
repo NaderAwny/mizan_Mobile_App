@@ -72,7 +72,9 @@ class SendOtpCubit extends Cubit<SendOtpState> {
       },
       (RegisterModel data) => <void>{
         // right -> data (success)
-        emit(state.copyWith(flowState: const ContentState(), sendOtpSuccess: true)),
+        emit(
+          state.copyWith(flowState: const ContentState(), sendOtpSuccess: true),
+        ),
         // navigate to sentOtp screen — handled by BlocConsumer listener
       },
     );

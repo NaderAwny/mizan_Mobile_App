@@ -131,7 +131,8 @@ class VoiceNotesSummaryCard extends StatelessWidget {
       );
     }
 
-    final data = summary ??
+    final data =
+        summary ??
         VoiceNoteSummaryModel(
           totalSales: 0,
           totalPurchases: 0,
@@ -299,4 +300,3 @@ class VoiceNotesSummaryCard extends StatelessWidget {
     );
   }
 }
-

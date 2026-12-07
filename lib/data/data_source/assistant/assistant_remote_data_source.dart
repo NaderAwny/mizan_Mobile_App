@@ -7,8 +7,14 @@ import 'package:mizan/data/response/base_responses/base_responses.dart';
 abstract class AssistantRemoteDataSource {
   Future<AssistantSessionResponse> startSession();
   Future<AssistantCommandResponse> sendCommand(AssistantCommandRequest request);
-  Future<AssistantCommandResponse> confirmAction(String sessionId, String actionId);
-  Future<AssistantCommandResponse> cancelAction(String sessionId, String actionId);
+  Future<AssistantCommandResponse> confirmAction(
+    String sessionId,
+    String actionId,
+  );
+  Future<AssistantCommandResponse> cancelAction(
+    String sessionId,
+    String actionId,
+  );
   Future<BaseResponse> endSession(String sessionId);
 }
 
@@ -24,17 +30,25 @@ class AssistantRemoteDataSourceImpl implements AssistantRemoteDataSource {
   }
 
   @override
-  Future<AssistantCommandResponse> sendCommand(AssistantCommandRequest request) {
+  Future<AssistantCommandResponse> sendCommand(
+    AssistantCommandRequest request,
+  ) {
     return _appServiceClient.sendAssistantCommand(request.toJson());
   }
 
   @override
-  Future<AssistantCommandResponse> confirmAction(String sessionId, String actionId) {
+  Future<AssistantCommandResponse> confirmAction(
+    String sessionId,
+    String actionId,
+  ) {
     return _appServiceClient.confirmAssistantAction(sessionId, actionId);
   }
 
   @override
-  Future<AssistantCommandResponse> cancelAction(String sessionId, String actionId) {
+  Future<AssistantCommandResponse> cancelAction(
+    String sessionId,
+    String actionId,
+  ) {
     return _appServiceClient.cancelAssistantAction(sessionId, actionId);
   }
 

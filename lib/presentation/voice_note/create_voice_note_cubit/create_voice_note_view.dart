@@ -70,12 +70,13 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
       vsync: this,
       duration: AppAnimation.micPulse,
     );
-    _pulseAnimation = Tween<double>(
-      begin: 1.0,
-      end: AppAnimation.micPulseMaxScale,
-    ).animate(
-      CurvedAnimation(parent: _pulseController, curve: AppAnimation.easeInOut),
-    );
+    _pulseAnimation =
+        Tween<double>(begin: 1.0, end: AppAnimation.micPulseMaxScale).animate(
+          CurvedAnimation(
+            parent: _pulseController,
+            curve: AppAnimation.easeInOut,
+          ),
+        );
 
     _audioPlayer.onPositionChanged.listen((Duration pos) {
       if (mounted) {
@@ -150,9 +151,7 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(AppStrings.createVoiceNoteViewText1),
-            ),
+            const SnackBar(content: Text(AppStrings.createVoiceNoteViewText1)),
           );
         }
       }
@@ -411,7 +410,10 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
         Expanded(
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p16.w,
+              vertical: AppPadding.p12.h,
+            ),
             child: Form(
               key: _formKey,
               child: Column(
@@ -419,14 +421,13 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
                 children: <Widget>[
                   // 1. Audio Recorder / Player Card
                   BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
-                    buildWhen:
-                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
-                            p.isRecording != c.isRecording ||
-                            p.recordSeconds != c.recordSeconds ||
-                            p.recordedAudioPath != c.recordedAudioPath ||
-                            p.isPlayingPreview != c.isPlayingPreview ||
-                            p.previewProgress != c.previewProgress ||
-                            p.totalAudioDuration != c.totalAudioDuration,
+                    buildWhen: (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                        p.isRecording != c.isRecording ||
+                        p.recordSeconds != c.recordSeconds ||
+                        p.recordedAudioPath != c.recordedAudioPath ||
+                        p.isPlayingPreview != c.isPlayingPreview ||
+                        p.previewProgress != c.previewProgress ||
+                        p.totalAudioDuration != c.totalAudioDuration,
                     builder: (BuildContext context, VoiceNoteFormState state) =>
                         _buildAudioRecorderCard(state),
                   ),
@@ -435,9 +436,8 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
 
                   // 2. Operation Type Selector
                   BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
-                    buildWhen:
-                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
-                            p.operationType != c.operationType,
+                    buildWhen: (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                        p.operationType != c.operationType,
                     builder: (BuildContext context, VoiceNoteFormState state) =>
                         _buildOperationTypeSelector(state),
                   ),
@@ -451,11 +451,10 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
 
                   // 4. Contact / Party Selection
                   BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
-                    buildWhen:
-                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
-                            p.contactId != c.contactId ||
-                            p.partyName != c.partyName ||
-                            p.isPartyVip != c.isPartyVip,
+                    buildWhen: (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                        p.contactId != c.contactId ||
+                        p.partyName != c.partyName ||
+                        p.isPartyVip != c.isPartyVip,
                     builder: (BuildContext context, VoiceNoteFormState state) =>
                         _buildContactSection(state),
                   ),
@@ -464,9 +463,8 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
 
                   // 5. Operation Date Picker
                   BlocBuilder<VoiceNoteFormCubit, VoiceNoteFormState>(
-                    buildWhen:
-                        (VoiceNoteFormState p, VoiceNoteFormState c) =>
-                            p.operationDate != c.operationDate,
+                    buildWhen: (VoiceNoteFormState p, VoiceNoteFormState c) =>
+                        p.operationDate != c.operationDate,
                     builder: (BuildContext context, VoiceNoteFormState state) =>
                         _buildDateSection(state),
                   ),
@@ -494,7 +492,10 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
   // ── AppBar ────────────────────────────────────────────────────────────────
   Widget _buildAppBar(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p12.h,
+      ),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(
@@ -1049,7 +1050,10 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w, vertical: AppPadding.p2.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p8.w,
+                  vertical: AppPadding.p2.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.lightPrimary,
                   borderRadius: BorderRadius.circular(AppRadius.r6.r),
@@ -1204,7 +1208,10 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
             onTap: _pickContact,
             borderRadius: BorderRadius.circular(AppRadius.r10.r),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p12.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p12.w,
+                vertical: AppPadding.p12.h,
+              ),
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 borderRadius: BorderRadius.circular(AppRadius.r10.r),
@@ -1238,7 +1245,8 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
                             children: <Widget>[
                               Flexible(
                                 child: Text(
-                                  state.partyName ?? AppStrings.createVoiceNoteViewText10,
+                                  state.partyName ??
+                                      AppStrings.createVoiceNoteViewText10,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: getBoldStyle(
@@ -1322,7 +1330,10 @@ class _CreateVoiceNoteScreenState extends State<_CreateVoiceNoteScreen>
             onTap: _selectDate,
             borderRadius: BorderRadius.circular(AppRadius.r10.r),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p12.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p12.w,
+                vertical: AppPadding.p12.h,
+              ),
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 borderRadius: BorderRadius.circular(AppRadius.r10.r),

@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/domain/model/get_profile_model/get_profile_model.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
@@ -18,8 +20,41 @@ import 'package:mizan/presentation/statistics/cubit/statistics_state.dart';
 import 'package:mizan/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart';
 import 'package:mizan/presentation/transactions/get_list_transaction/get_list_transaction_state.dart';
 
-class HomeDashboardTab extends StatelessWidget {
+class HomeDashboardTab extends StatefulWidget {
   const HomeDashboardTab({super.key});
+
+  @override
+  State<HomeDashboardTab> createState() => _HomeDashboardTabState();
+}
+
+class _HomeDashboardTabState extends State<HomeDashboardTab> {
+  late final GetProfileCubit _profileCubit;
+  late final StatisticsCubit _statisticsCubit;
+  late final GetListTransactionCubit _transactionsCubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _profileCubit = getIt<GetProfileCubit>();
+    _statisticsCubit = getIt<StatisticsCubit>();
+    _transactionsCubit = getIt<GetListTransactionCubit>();
+
+    if (_profileCubit.state.data == null) _profileCubit.getProfile();
+    final DateTime now = DateTime.now();
+    _statisticsCubit.getMonthlyStatistics(
+      now.year.toString(),
+      now.month.toString(),
+    );
+    _transactionsCubit.getListTransactions();
+  }
+
+  @override
+  void dispose() {
+    // الـ ProfileCubit singleton تابع للتطبيق ولا يتم إغلاقه هنا.
+    unawaited(_statisticsCubit.close());
+    unawaited(_transactionsCubit.close());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,15 +65,13 @@ class HomeDashboardTab extends StatelessWidget {
         onRefresh: () async {
           final DateTime now = DateTime.now();
           await Future.wait(<Future<void>>[
-            context.read<GetProfileCubit>().getProfile(silent: true),
-            context.read<StatisticsCubit>().getMonthlyStatistics(
+            _profileCubit.getProfile(silent: true),
+            _statisticsCubit.getMonthlyStatistics(
               now.year.toString(),
               now.month.toString(),
               silent: true,
             ),
-            context.read<GetListTransactionCubit>().getListTransactions(
-              silent: true,
-            ),
+            _transactionsCubit.getListTransactions(silent: true),
           ]);
         },
         child: SingleChildScrollView(
@@ -53,72 +86,97 @@ class HomeDashboardTab extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               // 1. Top Header Bar (Real Profile & Shop data)
-              BlocBuilder<GetProfileCubit, GetProfileState>(
-                buildWhen: (GetProfileState p, GetProfileState c) =>
-                    p.data != c.data,
-                builder: (BuildContext context, GetProfileState profileState) {
-                  final GetProfileModel? profile = profileState.data;
-                  final String userName =
-                      (profile != null && profile.firstName.isNotEmpty)
-                      ? "${profile.firstName} ${profile.lastName}".trim()
-                      : AppStrings.homeWelcomeUser;
-                  final String shopName =
-                      profile?.shop?.shopName.isNotEmpty == true
-                      ? profile!.shop!.shopName
-                      : AppStrings.homeDefaultShop;
-                  return HomeHeader(userName: userName, shopName: shopName);
-                },
+              BlocProvider<GetProfileCubit>.value(
+                value: _profileCubit,
+                child: BlocBuilder<GetProfileCubit, GetProfileState>(
+                  buildWhen: (GetProfileState p, GetProfileState c) =>
+                      p.data != c.data,
+                  builder:
+                      (BuildContext context, GetProfileState profileState) {
+                        final GetProfileModel? profile = profileState.data;
+                        final String userName =
+                            (profile != null && profile.firstName.isNotEmpty)
+                            ? "${profile.firstName} ${profile.lastName}".trim()
+                            : AppStrings.homeWelcomeUser;
+                        final String shopName =
+                            profile?.shop?.shopName.isNotEmpty == true
+                            ? profile!.shop!.shopName
+                            : AppStrings.homeDefaultShop;
+                        return HomeHeader(
+                          userName: userName,
+                          shopName: shopName,
+                        );
+                      },
+                ),
               ),
 
               SizedBox(height: AppSize.s14.h),
 
               // 2 & 3 & 4. Hero Card + Quick Actions + Monthly Summary Card (Real Statistics Data)
-              BlocBuilder<StatisticsCubit, StatisticsState>(
-                buildWhen: (StatisticsState p, StatisticsState c) =>
-                    p.data != c.data,
-                builder: (BuildContext context, StatisticsState statsState) {
-                  final StatisticsPageModel? stats = statsState.data;
-                  final double totalSales = (stats?.totalSales ?? 0).toDouble();
-                  final double totalPurchases = (stats?.totalPurchases ?? 0)
-                      .toDouble();
-                  final double totalBalance = (stats?.balance ?? 0).toDouble();
+              BlocProvider<StatisticsCubit>.value(
+                value: _statisticsCubit,
+                child: BlocBuilder<StatisticsCubit, StatisticsState>(
+                  buildWhen: (StatisticsState p, StatisticsState c) =>
+                      p.data != c.data,
+                  builder: (BuildContext context, StatisticsState statsState) {
+                    final StatisticsPageModel? stats = statsState.data;
+                    final double totalSales = (stats?.totalSales ?? 0)
+                        .toDouble();
+                    final double totalPurchases = (stats?.totalPurchases ?? 0)
+                        .toDouble();
+                    final double totalBalance = (stats?.balance ?? 0)
+                        .toDouble();
 
-                  return Column(
-                    children: <Widget>[
-                      // Hero Financial Balance Card (Compact & Fitted)
-                      HeroBalanceCard(
-                        totalBalance: totalBalance,
-                        totalDebts: totalSales,
-                        totalPayables: totalPurchases,
-                        currency: AppStrings.currencyEgp,
-                        statistics: stats,
-                      ),
+                    return Column(
+                      children: <Widget>[
+                        // Hero Financial Balance Card (Compact & Fitted)
+                        HeroBalanceCard(
+                          totalBalance: totalBalance,
+                          totalDebts: totalSales,
+                          totalPayables: totalPurchases,
+                          currency: AppStrings.currencyEgp,
+                          statistics: stats,
+                        ),
 
-                      SizedBox(height: AppSize.s14.h),
+                        SizedBox(height: AppSize.s14.h),
 
-                      // Quick Financial Actions (بيع، شراء، تحصيل، دفع)
-                      const QuickActionsBar(),
-                    ],
-                  );
-                },
+                        // Quick Financial Actions (بيع، شراء، تحصيل، دفع)
+                        const QuickActionsBar(),
+                      ],
+                    );
+                  },
+                ),
               ),
 
               SizedBox(height: AppSize.s14.h),
 
               // 5. Recent Activity & Transactions Section (Real Data from API)
-              BlocBuilder<GetListTransactionCubit, GetListTransactionState>(
-                buildWhen:
-                    (GetListTransactionState p, GetListTransactionState c) =>
-                        p.data != c.data ||
-                        (p.flowState is LoadingState) !=
-                            (c.flowState is LoadingState),
-                builder:
-                    (BuildContext context, GetListTransactionState txState) {
-                      return RecentTransactionsSection(
-                        transactions: txState.data,
-                        isLoading: txState.flowState is LoadingState,
-                      );
-                    },
+              BlocProvider<GetListTransactionCubit>.value(
+                value: _transactionsCubit,
+                child:
+                    BlocBuilder<
+                      GetListTransactionCubit,
+                      GetListTransactionState
+                    >(
+                      buildWhen:
+                          (
+                            GetListTransactionState p,
+                            GetListTransactionState c,
+                          ) =>
+                              p.data != c.data ||
+                              (p.flowState is LoadingState) !=
+                                  (c.flowState is LoadingState),
+                      builder:
+                          (
+                            BuildContext context,
+                            GetListTransactionState txState,
+                          ) {
+                            return RecentTransactionsSection(
+                              transactions: txState.data,
+                              isLoading: txState.flowState is LoadingState,
+                            );
+                          },
+                    ),
               ),
 
               SizedBox(height: AppSize.s64.h),

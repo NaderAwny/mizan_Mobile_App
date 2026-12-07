@@ -277,7 +277,9 @@ class OnboardingFooter extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppPadding.p16.w,
+                        ),
                         child: Text(
                           isLast ? AppStrings.startNow : AppStrings.next,
                           maxLines: 1,

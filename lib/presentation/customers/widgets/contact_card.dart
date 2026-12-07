@@ -88,7 +88,10 @@ class ContactCard extends StatelessWidget {
           onLongPress: onDelete,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p12.h,
+            ),
             child: Row(
               children: <Widget>[
                 // Left Column: Email info & VIP Badge

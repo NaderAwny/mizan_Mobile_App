@@ -14,7 +14,8 @@ enum AssistantVoiceErrorKind {
 @freezed
 abstract class AssistantVoiceState with _$AssistantVoiceState {
   const factory AssistantVoiceState.idle() = _Idle;
-  const factory AssistantVoiceState.requestingPermission() = _RequestingPermission;
+  const factory AssistantVoiceState.requestingPermission() =
+      _RequestingPermission;
   const factory AssistantVoiceState.permissionDenied({
     @Default(false) bool isPermanent,
   }) = _PermissionDenied;

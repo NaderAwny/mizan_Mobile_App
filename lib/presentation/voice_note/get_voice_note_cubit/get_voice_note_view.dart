@@ -39,16 +39,12 @@ class GetVoiceNoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<GetListVoiceNotesCubit>(
-          create: (_) => getIt<GetListVoiceNotesCubit>()..getListVoiceNotes(),
-        ),
-        BlocProvider<VoiceNotesSummaryCubit>(
-          create: (_) => getIt<VoiceNotesSummaryCubit>()..getSummary(),
-        ),
-      ],
-      child: const _GetVoiceNoteScreen(),
+    return BlocProvider<GetListVoiceNotesCubit>(
+      create: (_) => getIt<GetListVoiceNotesCubit>()..getListVoiceNotes(),
+      child: BlocProvider<VoiceNotesSummaryCubit>(
+        create: (_) => getIt<VoiceNotesSummaryCubit>()..getSummary(),
+        child: const _GetVoiceNoteScreen(),
+      ),
     );
   }
 }
@@ -179,11 +175,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                AppStrings.getVoiceNoteByIdViewText2,
-              ),
-            ),
+            const SnackBar(content: Text(AppStrings.getVoiceNoteByIdViewText2)),
           );
           cubit.updatePlayback(clearPlayingId: true, playbackProgress: 0.0);
         }
@@ -294,7 +286,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   Widget _buildSummaryCardSliver() {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.only(top: AppPadding.p12.h, bottom: AppPadding.p12.h),
+        padding: EdgeInsets.only(
+          top: AppPadding.p12.h,
+          bottom: AppPadding.p12.h,
+        ),
         child: BlocBuilder<VoiceNotesSummaryCubit, VoiceNotesSummaryState>(
           buildWhen:
               (VoiceNotesSummaryState prev, VoiceNotesSummaryState curr) =>
@@ -517,7 +512,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   // ── Header ────────────────────────────────────────────────────────────────
   Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p12.h,
+      ),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(
@@ -571,7 +569,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p6.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p10.w,
+              vertical: AppPadding.p6.h,
+            ),
             decoration: BoxDecoration(
               color: ColorManager.lightPrimary,
               borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -618,7 +619,12 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   Widget _buildSearchAndFilters() {
     return Container(
       color: ColorManager.surface,
-      padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p4.h, AppPadding.p16.w, AppPadding.p12.h),
+      padding: EdgeInsets.fromLTRB(
+        AppPadding.p16.w,
+        AppPadding.p4.h,
+        AppPadding.p16.w,
+        AppPadding.p12.h,
+      ),
       child: Column(
         children: <Widget>[
           // Search Field
@@ -657,7 +663,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                 ),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.clear_rounded, size: AppSize.s16),
+                        icon: const Icon(
+                          Icons.clear_rounded,
+                          size: AppSize.s16,
+                        ),
                         onPressed: () {
                           _searchController.clear();
                           context
@@ -757,7 +766,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
           onTap: _navigateToCreate,
           borderRadius: BorderRadius.circular(AppRadius.r28.r),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p18.w, vertical: AppPadding.p12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p18.w,
+              vertical: AppPadding.p12.h,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -844,7 +856,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: ColorManager.primary,
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p20.w, vertical: AppPadding.p12.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p20.w,
+                  vertical: AppPadding.p12.h,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.r12.r),
                 ),
@@ -1272,7 +1287,9 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                             SizedBox(height: AppSize.s3.h),
                             // Progress bar
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(AppRadius.r3.r),
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.r3.r,
+                              ),
                               child: LinearProgressIndicator(
                                 value: widget.isPlaying
                                     ? widget.playbackProgress

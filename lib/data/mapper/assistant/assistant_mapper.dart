@@ -6,7 +6,9 @@ DateTime? parseIsoDateSafe(String? dateStr) {
   if (dateStr == null || dateStr.trim().isEmpty) return null;
   try {
     final String trimmed = dateStr.trim();
-    if (!trimmed.endsWith('Z') && !trimmed.contains('+') && !RegExp(r'-\d\d:\d\d').hasMatch(trimmed)) {
+    if (!trimmed.endsWith('Z') &&
+        !trimmed.contains('+') &&
+        !RegExp(r'-\d\d:\d\d').hasMatch(trimmed)) {
       return DateTime.parse('${trimmed}Z').toLocal();
     }
     return DateTime.parse(trimmed).toLocal();
@@ -41,14 +43,18 @@ extension PendingActionMapper on PendingActionData? {
 
 extension AssistantResponseMapper on AssistantResponseData? {
   AssistantReply toDomain() {
-    final AssistantReplyType parsedType = AssistantReplyType.fromString(this?.type);
+    final AssistantReplyType parsedType = AssistantReplyType.fromString(
+      this?.type,
+    );
     return AssistantReply(
       sessionId: this?.sessionId.orEmpty() ?? '',
       sessionReset: this?.sessionReset.orFalse() ?? false,
       type: parsedType,
       message: this?.message.orEmpty() ?? '',
       payload: this?.data,
-      options: (this?.options ?? const <String>[]).where((String o) => o.trim().isNotEmpty).toList(),
+      options: (this?.options ?? const <String>[])
+          .where((String o) => o.trim().isNotEmpty)
+          .toList(),
       pendingAction: this?.pendingAction.toDomain(),
     );
   }

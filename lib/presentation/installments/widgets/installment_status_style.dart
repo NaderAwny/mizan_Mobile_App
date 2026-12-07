@@ -146,7 +146,8 @@ class InstallmentFormatters {
 
   /// Extracts 1 or 2 initials from a contact's name
   static String getInitials(String? name) {
-    if (name == null || name.trim().isEmpty) return AppStrings.transactionItemTileText7;
+    if (name == null || name.trim().isEmpty)
+      return AppStrings.transactionItemTileText7;
     final List<String> parts = name.trim().split(RegExp(r'\s+'));
     if (parts.length >= 2 && parts[0].isNotEmpty && parts[1].isNotEmpty) {
       final String first = parts[0].characters.first;

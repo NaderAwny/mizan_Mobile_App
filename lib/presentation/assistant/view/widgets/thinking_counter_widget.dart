@@ -15,10 +15,7 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 class ThinkingCounterWidget extends StatefulWidget {
   final VoidCallback? onTimeoutRetry;
 
-  const ThinkingCounterWidget({
-    super.key,
-    this.onTimeoutRetry,
-  });
+  const ThinkingCounterWidget({super.key, this.onTimeoutRetry});
 
   @override
   State<ThinkingCounterWidget> createState() => _ThinkingCounterWidgetState();
@@ -56,8 +53,16 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Container(
-        margin: EdgeInsets.only(top: AppMargin.m8.h, bottom: AppMargin.m8.h, left: AppMargin.m16.w, right: AppMargin.m60.w),
-        padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
+        margin: EdgeInsets.only(
+          top: AppMargin.m8.h,
+          bottom: AppMargin.m8.h,
+          left: AppMargin.m16.w,
+          right: AppMargin.m60.w,
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p14.w,
+          vertical: AppPadding.p10.h,
+        ),
         decoration: BoxDecoration(
           color: ColorManager.surface,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -97,7 +102,10 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
                     ),
                     SizedBox(width: AppSize.s8.w),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: AppPadding.p6.w, vertical: AppPadding.p2.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppPadding.p6.w,
+                        vertical: AppPadding.p2.h,
+                      ),
                       decoration: BoxDecoration(
                         color: ColorManager.surfaceVariant,
                         borderRadius: BorderRadius.circular(AppRadius.r8.r),

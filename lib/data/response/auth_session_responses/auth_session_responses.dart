@@ -5,16 +5,26 @@ part 'auth_session_responses.g.dart';
 
 @JsonSerializable()
 class AuthSessionData {
-  @JsonKey(name: "token") String? token;
-  @JsonKey(name: "refreshToken") String? refreshToken;
-  @JsonKey(name: "expiresInSeconds") int? expiresInSeconds;
-  @JsonKey(name: "isNewUser") bool? isNewUser;
-  @JsonKey(name: "userId") String? userId;
-  @JsonKey(name: "firstName") String? firstName;
-  @JsonKey(name: "lastName") String? lastName;
-  @JsonKey(name: "email") String? email;
-  @JsonKey(name: "userType") String? userType;
-  @JsonKey(name: "shopName") String? shopName;
+  @JsonKey(name: "token")
+  String? token;
+  @JsonKey(name: "refreshToken")
+  String? refreshToken;
+  @JsonKey(name: "expiresInSeconds")
+  int? expiresInSeconds;
+  @JsonKey(name: "isNewUser")
+  bool? isNewUser;
+  @JsonKey(name: "userId")
+  String? userId;
+  @JsonKey(name: "firstName")
+  String? firstName;
+  @JsonKey(name: "lastName")
+  String? lastName;
+  @JsonKey(name: "email")
+  String? email;
+  @JsonKey(name: "userType")
+  String? userType;
+  @JsonKey(name: "shopName")
+  String? shopName;
 
   AuthSessionData(
     this.token,
@@ -36,7 +46,8 @@ class AuthSessionData {
 
 @JsonSerializable()
 class AuthSessionResponse extends BaseResponse {
-  @JsonKey(name: "data") AuthSessionData? data;
+  @JsonKey(name: "data")
+  AuthSessionData? data;
   AuthSessionResponse({this.data, super.success, super.message});
   factory AuthSessionResponse.fromJson(Map<String, dynamic> json) =>
       _$AuthSessionResponseFromJson(json);

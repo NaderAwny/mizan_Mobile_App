@@ -33,7 +33,11 @@ class DeviceRepositoryImpl implements DeviceRepository {
     String? deviceId,
   }) => _guard(() async {
     final BaseResponse r = await _remote.registerDevice(
-      RegisterDeviceRequest(token: token, platform: platform, deviceId: deviceId),
+      RegisterDeviceRequest(
+        token: token,
+        platform: platform,
+        deviceId: deviceId,
+      ),
     );
     if (r.success != true) {
       throw Exception(r.message ?? ResponseMessage.DEAFULT);
@@ -41,14 +45,13 @@ class DeviceRepositoryImpl implements DeviceRepository {
   });
 
   @override
-  Future<Either<Failure, void>> unregisterDevice({
-    required String token,
-  }) => _guard(() async {
-    final BaseResponse r = await _remote.unregisterDevice(
-      UnregisterDeviceRequest(token: token),
-    );
-    if (r.success != true) {
-      throw Exception(r.message ?? ResponseMessage.DEAFULT);
-    }
-  });
+  Future<Either<Failure, void>> unregisterDevice({required String token}) =>
+      _guard(() async {
+        final BaseResponse r = await _remote.unregisterDevice(
+          UnregisterDeviceRequest(token: token),
+        );
+        if (r.success != true) {
+          throw Exception(r.message ?? ResponseMessage.DEAFULT);
+        }
+      });
 }

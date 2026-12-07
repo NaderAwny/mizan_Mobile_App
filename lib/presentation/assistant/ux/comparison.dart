@@ -1,4 +1,5 @@
 import '../../resources/strings_manager.dart';
+
 /// Available tones for comparison chips
 enum ComparisonTone { up, down, neutral }
 
@@ -10,9 +11,7 @@ class ComparisonChipData {
 
 /// Defines what statistical period to query for comparison. null = no comparison.
 class ComparisonSource {
-  const ComparisonSource.daily(this.date)
-      : year = null,
-        month = null;
+  const ComparisonSource.daily(this.date) : year = null, month = null;
   const ComparisonSource.monthly(this.year, this.month) : date = null;
 
   final DateTime? date;
@@ -70,12 +69,18 @@ ComparisonChipData? buildComparison({
   if (previous == 0) {
     return current == 0
         ? null
-        : const ComparisonChipData(AppStrings.comparisonText2, ComparisonTone.neutral);
+        : const ComparisonChipData(
+            AppStrings.comparisonText2,
+            ComparisonTone.neutral,
+          );
   }
 
   final double pct = (current - previous) / previous * 100.0;
   if (pct.abs() < 1.0) {
-    return const ComparisonChipData(AppStrings.comparisonText3, ComparisonTone.neutral);
+    return const ComparisonChipData(
+      AppStrings.comparisonText3,
+      ComparisonTone.neutral,
+    );
   }
 
   final bool up = pct > 0;
@@ -84,8 +89,9 @@ ComparisonChipData? buildComparison({
       ? ComparisonTone.neutral
       : (up ? ComparisonTone.up : ComparisonTone.down);
 
-  final String label =
-      period == 'yesterday' ? AppStrings.comparisonText4 : AppStrings.comparisonText5;
+  final String label = period == 'yesterday'
+      ? AppStrings.comparisonText4
+      : AppStrings.comparisonText5;
   return ComparisonChipData(
     '${up ? '▲' : '▼'} ${pct.abs().round()}% $label',
     tone,

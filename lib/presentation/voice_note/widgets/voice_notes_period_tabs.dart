@@ -10,10 +10,7 @@ class VoiceNotePeriodOption {
   final String key;
   final String label;
 
-  const VoiceNotePeriodOption({
-    required this.key,
-    required this.label,
-  });
+  const VoiceNotePeriodOption({required this.key, required this.label});
 }
 
 const List<VoiceNotePeriodOption> voiceNotePeriodOptions = [
@@ -79,47 +76,49 @@ class VoiceNotesPeriodTabs extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         child: Row(
-          children: voiceNotePeriodOptions.map((option) {
-            final isSelected = option.key == selectedPeriod;
-            return GestureDetector(
-              onTap: () => onPeriodSelected(option.key),
-              child: AnimatedContainer(
-                duration: AppDuration.d200,
-                curve: Curves.easeOutCubic,
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppPadding.p14.w,
-                  vertical: AppPadding.p8.h,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? ColorManager.surface
-                      : ColorManager.transparent,
-                  borderRadius: BorderRadius.circular(AppRadius.r12.r),
-                  boxShadow: isSelected
-                      ? [
-                          const BoxShadow(
-                            color: ColorManager.shadowMedium,
-                            blurRadius: AppSize.s8,
-                            offset: Offset(0, 2),
-                          ),
-                        ]
-                      : null,
-                ),
-                child: Text(
-                  option.label,
-                  style: isSelected
-                      ? getBoldStyle(
-                          fontSize: FontSize.s12,
-                          color: ColorManager.brandGreen,
-                        )
-                      : getMediumStyle(
-                          fontSize: FontSize.s12,
-                          color: ColorManager.textSecondary,
-                        ),
-                ),
-              ),
-            );
-          }).toList(growable: false),
+          children: voiceNotePeriodOptions
+              .map((option) {
+                final isSelected = option.key == selectedPeriod;
+                return GestureDetector(
+                  onTap: () => onPeriodSelected(option.key),
+                  child: AnimatedContainer(
+                    duration: AppDuration.d200,
+                    curve: Curves.easeOutCubic,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppPadding.p14.w,
+                      vertical: AppPadding.p8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? ColorManager.surface
+                          : ColorManager.transparent,
+                      borderRadius: BorderRadius.circular(AppRadius.r12.r),
+                      boxShadow: isSelected
+                          ? [
+                              const BoxShadow(
+                                color: ColorManager.shadowMedium,
+                                blurRadius: AppSize.s8,
+                                offset: Offset(0, 2),
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Text(
+                      option.label,
+                      style: isSelected
+                          ? getBoldStyle(
+                              fontSize: FontSize.s12,
+                              color: ColorManager.brandGreen,
+                            )
+                          : getMediumStyle(
+                              fontSize: FontSize.s12,
+                              color: ColorManager.textSecondary,
+                            ),
+                    ),
+                  ),
+                );
+              })
+              .toList(growable: false),
         ),
       ),
     );

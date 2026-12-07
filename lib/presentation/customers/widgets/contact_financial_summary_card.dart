@@ -22,7 +22,10 @@ class ContactFinancialSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p16.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p16.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -63,7 +66,11 @@ class ContactFinancialSummaryCard extends StatelessWidget {
           ),
 
           // Middle Vertical Divider
-          Container(height: AppSize.s38.h, width: AppSize.s1_2, color: ColorManager.divider),
+          Container(
+            height: AppSize.s38.h,
+            width: AppSize.s1_2,
+            color: ColorManager.divider,
+          ),
 
           // Right Column: Total Transactions
           Expanded(

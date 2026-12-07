@@ -19,11 +19,7 @@ class RegisterDeviceRequest {
 class UnregisterDeviceRequest {
   final String token;
 
-  const UnregisterDeviceRequest({
-    required this.token,
-  });
+  const UnregisterDeviceRequest({required this.token});
 
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'token': token,
-  };
+  Map<String, dynamic> toJson() => <String, dynamic>{'token': token};
 }

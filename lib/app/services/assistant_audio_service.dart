@@ -84,7 +84,9 @@ class AssistantAudioServiceImpl implements AssistantAudioService {
       ]);
 
       _isPreloaded = true;
-      debugPrint('[Perf] Audio preload completed in ${sw.elapsedMilliseconds}ms');
+      debugPrint(
+        '[Perf] Audio preload completed in ${sw.elapsedMilliseconds}ms',
+      );
     } catch (e) {
       debugPrint('[Audio preload error]: $e');
       _preloadFuture = null;
@@ -104,7 +106,9 @@ class AssistantAudioServiceImpl implements AssistantAudioService {
     _welcomeCompleteSub = null;
 
     if (!_soundsEnabled) {
-      debugPrint('[Perf] Sounds disabled -> welcome skipped in ${sw.elapsedMilliseconds}ms');
+      debugPrint(
+        '[Perf] Sounds disabled -> welcome skipped in ${sw.elapsedMilliseconds}ms',
+      );
       onComplete?.call();
       return;
     }
@@ -131,11 +135,15 @@ class AssistantAudioServiceImpl implements AssistantAudioService {
           await _welcomePlayer.stop();
         }
         await _welcomePlayer.resume();
-        debugPrint('[Perf] Welcome audio resume() started in ${sw.elapsedMilliseconds}ms');
+        debugPrint(
+          '[Perf] Welcome audio resume() started in ${sw.elapsedMilliseconds}ms',
+        );
       } else {
         await _welcomePlayer.play(AssetSource('audio/welcome.mp3'));
         _welcomePrepared = true;
-        debugPrint('[Perf] Welcome audio fallback play() started in ${sw.elapsedMilliseconds}ms');
+        debugPrint(
+          '[Perf] Welcome audio fallback play() started in ${sw.elapsedMilliseconds}ms',
+        );
       }
     } catch (e) {
       debugPrint('[Audio playWelcome error]: $e');

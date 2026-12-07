@@ -1,0 +1,450 @@
+# Mizan Logic Review Tasks
+
+الملاحظات التالية مرشحات للمراجعة وليست إثباتاً أن كل سطر Business Logic. انقل كل حالة بعد تتبع المدخلات والمخرجات والحالات والأخطاء؛ لا تنقل UI formatting أو navigation أو animation lifecycle إلى Cubit.
+
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:52`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:66`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:79`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:110`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:135`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:150`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:158`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:169`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:310`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:337`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:388`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:403`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:453`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:459`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:474`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:481`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:58`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:113`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:116`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:189`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:196`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:292`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:358`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:365`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:423`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:430`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:67`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:139`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:173`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:200`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:205`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:341`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart:407`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:49`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:53`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:59`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:66`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:74`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:83`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:98`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:100`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:103`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:112`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:121`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:126`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:133`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:134`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:141`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:153`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:156`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:165`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:185`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:246`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:289`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:291`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:300`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:318`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:320`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:327`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:330`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:337`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:339`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:361`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:391`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:394`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:397`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:262`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:36`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart:40`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/comparison_fetcher.dart:32`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/comparison_fetcher.dart:46`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/comparison_fetcher.dart:58`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/comparison_fetcher.dart:35`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/comparison_fetcher.dart:47`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/comparison_fetcher.dart:64`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/orb_reactive.dart:49`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/orb_reactive.dart:82`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/orb_reactive.dart:107`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/suggestions.dart:115`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/ux/suggestions.dart:115`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/assistant_chat_view.dart:133`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/assistant_chat_view.dart:28`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/assistant_chat_view.dart:30`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_chat_sections.dart:142`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_chat_sections.dart:159`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_card.dart:167`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_card.dart:185`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_sections.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_sections.dart:353`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_sections.dart:356`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_sections.dart:95`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/assistant_message_sections.dart:166`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/metric_summary_card.dart:56`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/metric_summary_card.dart:71`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/metric_summary_card.dart:61`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/thinking_counter_widget.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/voice_recording_cards.dart:250`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/assistant/view/widgets/voice_recording_cards.dart:277`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/auth_verification/auth_verification.dart:43`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/auth_verification/auth_verification.dart:161`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart:17`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart:27`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart:27`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart:48`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart:114`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart:151`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart:125`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart:163`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_form_view.dart:27`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:27`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:39`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:76`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:86`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:121`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:135`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:41`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:57`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:89`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart:139`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:44`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:55`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:160`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:162`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:210`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:212`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contact_profile_view.dart:33`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:2`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:51`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:78`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:81`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:118`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:125`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:128`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:173`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:194`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:243`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:254`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:42`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:42`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:89`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:136`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:197`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:258`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:275`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/contacts_cubit/contacts_cubit.dart:276`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/customers_view.dart:241`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/customers_view.dart:242`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/customers_view.dart:261`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/customers_view.dart:262`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/customers/customers_view.dart:31`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/get_profile/cubit/get_profile_cubit.dart:26`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/get_profile/cubit/get_profile_cubit.dart:39`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/get_profile/cubit/get_profile_cubit.dart:43`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/get_profile/get_profile.dart:34`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/get_profile/get_profile.dart:36`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/home_view.dart:39`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/services/insights_service.dart:44`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/services/insights_service.dart:162`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/center_assistant_orb_item.dart:50`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/center_assistant_orb_item.dart:52`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/center_assistant_orb_item.dart:53`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/drawer_footer.dart:20`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/hero_balance_card.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/hero_balance_card.dart:180`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/hero_balance_card.dart:185`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/hero_balance_card.dart:215`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:62`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:64`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:43`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:63`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:38`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:39`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/home_dashboard_tab.dart:40`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/nav_bar_item.dart:60`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/nav_bar_item.dart:62`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/nav_bar_item.dart:63`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/recent_transactions_section.dart:87`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/recent_transactions_section.dart:92`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/sparkline_widget.dart:46`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/sparkline_widget.dart:47`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/home/widgets/transaction_item_tile.dart:57`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart:19`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart:34`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart:36`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_cubit.dart:22`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_cubit.dart:44`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_cubit.dart:91`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_cubit.dart:98`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_cubit.dart:52`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_cubit.dart:106`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_history/installments_history_view.dart:29`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/installments_view.dart:31`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/installments/widgets/installment_status_style.dart:144`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/logout/logout_cubit/logout_cubit.dart:14`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/logout/logout_cubit/logout_cubit.dart:22`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/logout/logout_cubit/logout_cubit.dart:22`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:53`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:56`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:68`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:98`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:159`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:167`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:205`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:234`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:284`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:321`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:324`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:325`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:343`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:348`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:59`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:107`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:124`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:176`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:236`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:296`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:297`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_cubit/notifications_cubit.dart:324`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/notifications_view.dart:22`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart:19`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart:31`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart:33`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/run_reminders_scan/run_reminders_sheet.dart:18`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/widgets/notification_card.dart:20`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/widgets/notification_card.dart:24`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/widgets/notification_card.dart:27`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/widgets/notification_card.dart:31`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/notifications/widgets/notification_formatters.dart:15`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/onboarding/cubit/onboarding_cubit.dart:40`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/onboarding/cubit/onboarding_cubit.dart:46`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/onboarding/cubit/onboarding_cubit.dart:44`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:186`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:187`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:210`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:211`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:234`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:237`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1386`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1388`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:76`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:84`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:122`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:126`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:214`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1300`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1391`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:35`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:56`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:173`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:261`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:269`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:555`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:584`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1082`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1104`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1265`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1325`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_purchase_view.dart:1450`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:185`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:186`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:209`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:210`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:233`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:236`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1387`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1389`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:76`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:84`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:122`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:126`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:213`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1305`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1392`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:35`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:56`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:172`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:260`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:268`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:553`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:582`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1086`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1108`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1270`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1330`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/quick_sale_view.dart:1451`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/operations/widgets/contact_picker_bottom_sheet.dart:98`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/register/cubit/register_cubit.dart:22`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/register/cubit/register_cubit.dart:33`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/register/cubit/register_cubit.dart:39`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/register/register_view.dart:32`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart:29`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart:39`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart:41`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/select_user_type/select_user_type_view.dart:30`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart:2`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart:47`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart:59`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart:59`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/send_otp/send_otp_view.dart:42`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:31`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:45`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:48`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:53`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:58`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:75`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:76`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:80`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:92`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:93`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_cubit/splash_cubit.dart:97`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/splash/splash_view.dart:87`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/cubit/statistics_cubit.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/cubit/statistics_cubit.dart:45`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/cubit/statistics_cubit.dart:51`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/cubit/statistics_cubit.dart:154`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/cubit/statistics_cubit.dart:54`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:40`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:50`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:81`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:95`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:130`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:133`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:138`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:141`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:148`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:24`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:43`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:54`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:84`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:85`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:125`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:140`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:147`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/statistics/statistics_view.dart:27`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:115`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:145`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:219`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:227`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:90`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:42`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:59`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:157`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart:239`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart:26`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart:38`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart:60`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart:75`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart:40`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart:78`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart:853`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart:39`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/pay_installment/pay_installment_cubit.dart:23`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/pay_installment/pay_installment_cubit.dart:35`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/pay_installment/pay_installment_cubit.dart:37`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/pay_installment/pay_installment_sheet.dart:35`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/pay_installment/widgets/pay_installment_sheet.dart:91`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/pay_installment/widgets/pay_installment_sheet.dart:488`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart:62`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart:98`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart:101`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/transactions_view.dart:31`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/widgets/transaction_card_item.dart:103`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/transactions/widgets/transaction_card_item.dart:104`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:1`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:83`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:84`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:100`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:101`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:131`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart:134`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:6`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:130`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:132`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:133`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:137`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:164`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:169`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:181`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:185`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:189`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:196`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:201`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:209`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:223`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:225`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:241`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:243`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:135`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:245`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:247`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:332`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:1298`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:38`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:1121`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart:1149`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart:23`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart:35`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart:71`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart:86`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart:37`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart:90`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:103`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:105`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:117`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:119`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:124`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:141`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:146`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart:36`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart:22`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart:42`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart:75`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart:82`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart:46`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart:86`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:6`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:137`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:141`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:150`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:169`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:174`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:215`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:216`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:225`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:226`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:235`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:238`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:243`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:265`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:347`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:348`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:242`: `DateTime.now` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:43`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:45`: `getIt` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:196`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart:212`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart:19`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart:37`: `async/await` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart:46`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/widgets/voice_notes_period_tabs.dart:82`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.
+- `lib/presentation/voice_note/widgets/voice_notes_period_tabs.dart:122`: `data transform` — مراجعة بشرية مطلوبة؛ لا أنقلها آلياً بدون فهم السلوك.

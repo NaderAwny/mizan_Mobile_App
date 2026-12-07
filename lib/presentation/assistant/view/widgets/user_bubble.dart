@@ -17,11 +17,7 @@ class UserBubble extends StatelessWidget {
   final ChatMessage message;
   final VoidCallback? onRetry;
 
-  const UserBubble({
-    super.key,
-    required this.message,
-    this.onRetry,
-  });
+  const UserBubble({super.key, required this.message, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +36,10 @@ class UserBubble extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p16.w,
+                vertical: AppPadding.p12.h,
+              ),
               decoration: BoxDecoration(
                 color: message.isFailed
                     ? ColorManager.lightError

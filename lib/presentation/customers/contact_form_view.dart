@@ -118,7 +118,10 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
+                ),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -134,9 +137,7 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
           title: Column(
             children: <Widget>[
               Text(
-                isEdit
-                    ? AppStrings.editContact
-                    : AppStrings.addNewContactTitle,
+                isEdit ? AppStrings.editContact : AppStrings.addNewContactTitle,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s16,
@@ -163,7 +164,10 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
   Widget _buildFormContent(BuildContext context, bool isEdit) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p20.w, vertical: AppPadding.p20.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p20.w,
+        vertical: AppPadding.p20.h,
+      ),
       child: Form(
         key: _formKey,
         child: Column(
@@ -209,7 +213,10 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
             // Field 5: VIP Toggle Card (Figma Node #2175:14)
             if (isEdit) ...<Widget>[
               Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p16.w,
+                  vertical: AppPadding.p12.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.lightSecondary,
                   borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -351,10 +358,16 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
         children: <Widget>[
           // Country Code Prefix
           Container(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p15.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p15.h,
+            ),
             decoration: const BoxDecoration(
               border: Border(
-                right: BorderSide(color: ColorManager.border, width: AppSize.s1_2),
+                right: BorderSide(
+                  color: ColorManager.border,
+                  width: AppSize.s1_2,
+                ),
               ),
             ),
             child: Text(

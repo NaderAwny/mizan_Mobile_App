@@ -10,7 +10,12 @@ class AppLogger {
     }
   }
 
-  static void e(String message, {Object? error, StackTrace? stackTrace, String tag = 'Mizan'}) {
+  static void e(
+    String message, {
+    Object? error,
+    StackTrace? stackTrace,
+    String tag = 'Mizan',
+  }) {
     if (kDebugMode) {
       developer.log(message, name: tag, error: error, stackTrace: stackTrace);
     }

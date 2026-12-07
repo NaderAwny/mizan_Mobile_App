@@ -111,7 +111,12 @@ class InstallmentPlanCard extends StatelessWidget {
             children: <Widget>[
               // ── 1. Header: Avatar + Contact Info + Status Badge ──
               Padding(
-                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p16.h, AppPadding.p16.w, AppPadding.p12.h),
+                padding: EdgeInsets.fromLTRB(
+                  AppPadding.p16.w,
+                  AppPadding.p16.h,
+                  AppPadding.p16.w,
+                  AppPadding.p12.h,
+                ),
                 child: Row(
                   children: <Widget>[
                     // Initials Avatar
@@ -199,7 +204,10 @@ class InstallmentPlanCard extends StatelessWidget {
 
               // ── 2. Amounts Summary & Progress Bar ──
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p16.w,
+                  vertical: AppPadding.p12.h,
+                ),
                 child: Column(
                   children: <Widget>[
                     // 3 Financial metrics
@@ -385,31 +393,32 @@ class InstallmentPlanCard extends StatelessWidget {
                           ),
                         ),
                         child: Column(
-                          children: List<Widget>.generate(plan.installments.length, (
-                            int index,
-                          ) {
-                            final DashboardInstallmentModel inst =
-                                plan.installments[index];
-                            final bool isLast =
-                                index == plan.installments.length - 1;
-                            return Column(
-                              children: <Widget>[
-                                InstallmentRow(
-                                  ordinal: InstallmentFormatters.getOrdinal(
-                                    index,
+                          children: List<Widget>.generate(
+                            plan.installments.length,
+                            (int index) {
+                              final DashboardInstallmentModel inst =
+                                  plan.installments[index];
+                              final bool isLast =
+                                  index == plan.installments.length - 1;
+                              return Column(
+                                children: <Widget>[
+                                  InstallmentRow(
+                                    ordinal: InstallmentFormatters.getOrdinal(
+                                      index,
+                                    ),
+                                    installment: inst,
                                   ),
-                                  installment: inst,
-                                ),
-                                if (!isLast)
-                                  Divider(
-                                    color: ColorManager.border,
-                                    height: AppSize.s1.h,
-                                    indent: AppSize.s12.w,
-                                    endIndent: AppSize.s12.w,
-                                  ),
-                              ],
-                            );
-                          }),
+                                  if (!isLast)
+                                    Divider(
+                                      color: ColorManager.border,
+                                      height: AppSize.s1.h,
+                                      indent: AppSize.s12.w,
+                                      endIndent: AppSize.s12.w,
+                                    ),
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ],
@@ -420,7 +429,12 @@ class InstallmentPlanCard extends StatelessWidget {
 
               // ── 5. Action Buttons ──
               Padding(
-                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, 0, AppPadding.p16.w, AppPadding.p16.h),
+                padding: EdgeInsets.fromLTRB(
+                  AppPadding.p16.w,
+                  0,
+                  AppPadding.p16.w,
+                  AppPadding.p16.h,
+                ),
                 child: Row(
                   children: <Widget>[
                     // Record Payment Button
@@ -438,7 +452,9 @@ class InstallmentPlanCard extends StatelessWidget {
                                   AppRadius.r12.r,
                                 ),
                               ),
-                              padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: AppPadding.p12.w,
+                              ),
                             ),
                             icon: SvgPicture.asset(
                               IconAssets.checkCircle,
@@ -480,7 +496,9 @@ class InstallmentPlanCard extends StatelessWidget {
                               AppRadius.r12.r,
                             ),
                           ),
-                          padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppPadding.p14.w,
+                          ),
                         ),
                         icon: SvgPicture.asset(
                           IconAssets.phone,
@@ -510,4 +528,3 @@ class InstallmentPlanCard extends StatelessWidget {
     );
   }
 }
-

@@ -29,7 +29,12 @@ class NotificationsLoadMore extends StatelessWidget {
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p8.h, AppPadding.p16.w, AppPadding.p32.h),
+      padding: EdgeInsets.fromLTRB(
+        AppPadding.p16.w,
+        AppPadding.p8.h,
+        AppPadding.p16.w,
+        AppPadding.p32.h,
+      ),
       child: Column(
         children: <Widget>[
           if (hasMore)

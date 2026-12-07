@@ -8,7 +8,5 @@ abstract class DeviceRepository {
     String? deviceId,
   });
 
-  Future<Either<Failure, void>> unregisterDevice({
-    required String token,
-  });
+  Future<Either<Failure, void>> unregisterDevice({required String token});
 }

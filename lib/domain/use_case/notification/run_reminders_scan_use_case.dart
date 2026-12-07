@@ -6,7 +6,8 @@ import 'package:mizan/domain/repository/notification/notification_repository.dar
 import 'package:mizan/domain/use_case/base_usecase.dart';
 
 @injectable
-class RunRemindersScanUseCase implements BaseUsecase<void, RemindersScanResult> {
+class RunRemindersScanUseCase
+    implements BaseUsecase<void, RemindersScanResult> {
   final NotificationRepository _repository;
 
   RunRemindersScanUseCase(this._repository);

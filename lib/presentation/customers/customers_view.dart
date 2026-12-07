@@ -115,143 +115,152 @@ class _CustomersScreenState extends State<_CustomersScreen> {
         FlowDialog.handle(context, state.flowState);
       },
       child: Scaffold(
-      backgroundColor: ColorManager.background,
-      appBar: AppBar(
-        backgroundColor: ColorManager.surface,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: true,
-        leading: Padding(
-          padding: EdgeInsets.all(AppPadding.p8.r),
-          child: Container(
-            decoration: BoxDecoration(
-              color: ColorManager.surfaceVariant,
-              shape: BoxShape.circle,
-              border: Border.all(color: ColorManager.border, width: AppSize.s1),
-            ),
-            child: IconButton(
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-              icon: Icon(
-                Icons.arrow_forward_ios_rounded,
-                color: ColorManager.textPrimary,
-                size: AppSize.s16.r,
+        backgroundColor: ColorManager.background,
+        appBar: AppBar(
+          backgroundColor: ColorManager.surface,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          centerTitle: true,
+          leading: Padding(
+            padding: EdgeInsets.all(AppPadding.p8.r),
+            child: Container(
+              decoration: BoxDecoration(
+                color: ColorManager.surfaceVariant,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
+                ),
               ),
-              onPressed: _handleBack,
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                icon: Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: ColorManager.textPrimary,
+                  size: AppSize.s16.r,
+                ),
+                onPressed: _handleBack,
+              ),
             ),
           ),
-        ),
-        title: BlocSelector<ContactsCubit, ContactsState, bool>(
-          selector: (ContactsState s) => s.isVipOnly,
-          builder: (BuildContext context, bool isVipOnly) {
-            return Column(
-              children: <Widget>[
-                Text(
-                  isVipOnly
-                      ? AppStrings.vipContacts
-                      : AppStrings.contactsDirectory,
-                  style: getBoldStyle(
-                    color: ColorManager.textPrimary,
-                    fontSize: FontSize.s16,
+          title: BlocSelector<ContactsCubit, ContactsState, bool>(
+            selector: (ContactsState s) => s.isVipOnly,
+            builder: (BuildContext context, bool isVipOnly) {
+              return Column(
+                children: <Widget>[
+                  Text(
+                    isVipOnly
+                        ? AppStrings.vipContacts
+                        : AppStrings.contactsDirectory,
+                    style: getBoldStyle(
+                      color: ColorManager.textPrimary,
+                      fontSize: FontSize.s16,
+                    ),
                   ),
-                ),
-                SizedBox(height: AppSize.s2.h),
-                Text(
-                  isVipOnly
-                      ? AppStrings.vipSubtitle
-                      : AppStrings.contactsSubtitle,
-                  style: getRegularStyle(
-                    color: ColorManager.textSecondary,
-                    fontSize: FontSize.s11,
+                  SizedBox(height: AppSize.s2.h),
+                  Text(
+                    isVipOnly
+                        ? AppStrings.vipSubtitle
+                        : AppStrings.contactsSubtitle,
+                    style: getRegularStyle(
+                      color: ColorManager.textSecondary,
+                      fontSize: FontSize.s11,
+                    ),
                   ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-      body: Column(
-        children: <Widget>[
-          // Pinned Search and Filter Bar (Never disappears on state changes)
-          Padding(
-            padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p12.h, AppPadding.p16.w, AppPadding.p8.h),
-            child: Column(
-              children: <Widget>[
-                ContactsSearchBar(
-                  controller: _searchController,
-                  onChanged: (String query) {
-                    context.read<ContactsCubit>().searchContacts(query);
-                  },
-                  onClear: () {
-                    context.read<ContactsCubit>().getContacts(search: '');
-                  },
-                ),
-                SizedBox(height: AppSize.s8.h),
-                BlocSelector<ContactsCubit, ContactsState, bool>(
-                  selector: (ContactsState s) => s.isVipOnly,
-                  builder: (BuildContext context, bool isVipOnly) {
-                    return VipFilterTabs(
-                      tabs: const <String>[
-                        AppStrings.allContacts,
-                        AppStrings.vipContacts,
-                      ],
-                      selectedIndex: isVipOnly ? 1 : 0,
-                      onTabSelected: _onTabChanged,
-                    );
-                  },
-                ),
-              ],
-            ),
+                ],
+              );
+            },
           ),
+        ),
+        body: Column(
+          children: <Widget>[
+            // Pinned Search and Filter Bar (Never disappears on state changes)
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppPadding.p16.w,
+                AppPadding.p12.h,
+                AppPadding.p16.w,
+                AppPadding.p8.h,
+              ),
+              child: Column(
+                children: <Widget>[
+                  ContactsSearchBar(
+                    controller: _searchController,
+                    onChanged: (String query) {
+                      context.read<ContactsCubit>().searchContacts(query);
+                    },
+                    onClear: () {
+                      context.read<ContactsCubit>().getContacts(search: '');
+                    },
+                  ),
+                  SizedBox(height: AppSize.s8.h),
+                  BlocSelector<ContactsCubit, ContactsState, bool>(
+                    selector: (ContactsState s) => s.isVipOnly,
+                    builder: (BuildContext context, bool isVipOnly) {
+                      return VipFilterTabs(
+                        tabs: const <String>[
+                          AppStrings.allContacts,
+                          AppStrings.vipContacts,
+                        ],
+                        selectedIndex: isVipOnly ? 1 : 0,
+                        onTabSelected: _onTabChanged,
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
 
-          // Dynamic Contacts List with Loading / Error / Content states
-          Expanded(
-            child: BlocBuilder<ContactsCubit, ContactsState>(
-              buildWhen: (ContactsState prev, ContactsState curr) =>
-                  prev.flowState != curr.flowState ||
-                  prev.data != curr.data ||
-                  prev.flatRows != curr.flatRows ||
-                  prev.isLoadingMore != curr.isLoadingMore ||
-                  prev.isVipOnly != curr.isVipOnly,
-              builder: (BuildContext context, ContactsState state) {
-                final Widget content = CustomersListBody(
-                  scrollController: _scrollController,
-                  state: state,
-                  onNavigateToProfile: (String contactId) =>
-                      _navigateToProfile(context, contactId),
-                  onConfirmDelete: (Contact contact) =>
-                      _confirmDelete(context, contact),
-                );
-                return state.flowState?.renderFullScreen(
-                      context,
-                      content: content,
-                      onRetry: () => context.read<ContactsCubit>().getContacts(),
-                    ) ??
-                    content;
-              },
+            // Dynamic Contacts List with Loading / Error / Content states
+            Expanded(
+              child: BlocBuilder<ContactsCubit, ContactsState>(
+                buildWhen: (ContactsState prev, ContactsState curr) =>
+                    prev.flowState != curr.flowState ||
+                    prev.data != curr.data ||
+                    prev.flatRows != curr.flatRows ||
+                    prev.isLoadingMore != curr.isLoadingMore ||
+                    prev.isVipOnly != curr.isVipOnly,
+                builder: (BuildContext context, ContactsState state) {
+                  final Widget content = CustomersListBody(
+                    scrollController: _scrollController,
+                    state: state,
+                    onNavigateToProfile: (String contactId) =>
+                        _navigateToProfile(context, contactId),
+                    onConfirmDelete: (Contact contact) =>
+                        _confirmDelete(context, contact),
+                  );
+                  return state.flowState?.renderFullScreen(
+                        context,
+                        content: content,
+                        onRetry: () =>
+                            context.read<ContactsCubit>().getContacts(),
+                      ) ??
+                      content;
+                },
+              ),
             ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          heroTag: 'customers_fab',
+          backgroundColor: ColorManager.primary,
+          elevation: AppElevation.e4,
+          shape: const CircleBorder(),
+          onPressed: () async {
+            await Navigator.pushNamed(context, Routes.contactFormRoute);
+            if (context.mounted) {
+              _searchController.clear();
+              context.read<ContactsCubit>().getContacts(search: '');
+            }
+          },
+          child: const Icon(
+            Icons.add_rounded,
+            color: ColorManager.white,
+            size: AppSize.s28,
           ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        heroTag: 'customers_fab',
-        backgroundColor: ColorManager.primary,
-        elevation: AppElevation.e4,
-        shape: const CircleBorder(),
-        onPressed: () async {
-          await Navigator.pushNamed(context, Routes.contactFormRoute);
-          if (context.mounted) {
-            _searchController.clear();
-            context.read<ContactsCubit>().getContacts(search: '');
-          }
-        },
-        child: const Icon(
-          Icons.add_rounded,
-          color: ColorManager.white,
-          size: AppSize.s28,
         ),
       ),
-    ),
     );
   }
 

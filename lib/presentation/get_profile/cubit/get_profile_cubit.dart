@@ -18,9 +18,9 @@ class GetProfileCubit extends Cubit<GetProfileState> {
 
   Future<void> getProfile({bool silent = false}) {
     if (isClosed) return Future<void>.value();
-    return _inFlight ??= _fetch(silent: silent).whenComplete(
-      () => _inFlight = null,
-    );
+    return _inFlight ??= _fetch(
+      silent: silent,
+    ).whenComplete(() => _inFlight = null);
   }
 
   Future<void> _fetch({required bool silent}) async {

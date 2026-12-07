@@ -122,45 +122,51 @@ void main() {
       expect(cubit.state.flowState, isA<ErrorState>());
     });
 
-    test('Validates text > 500 characters locally without calling API', () async {
-      final String longText = 'أ' * 501;
-      await cubit.sendText(longText);
-      expect(fakeRepo.sendCommandCallCount, 0);
-      expect(cubit.state.flowState, isA<ErrorState>());
-    });
+    test(
+      'Validates text > 500 characters locally without calling API',
+      () async {
+        final String longText = 'أ' * 501;
+        await cubit.sendText(longText);
+        expect(fakeRepo.sendCommandCallCount, 0);
+        expect(cubit.state.flowState, isA<ErrorState>());
+      },
+    );
 
-    test('Flow: ensureSession -> send command -> confirmation -> confirm -> success', () async {
-      // Step 1: Send command returning confirmation
-      fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
-        AssistantReply(
-          sessionId: 'sess-100',
-          sessionReset: false,
-          type: AssistantReplyType.confirmation,
-          message: 'هل أنت متأكد من تسجيل بيع بمبلغ 500؟',
-          pendingAction: AssistantPendingAction(
-            actionId: 'act-1',
-            intent: 'create_sale',
-            summary: 'تسجيل بيع 500',
-            expiresAt: DateTime.now().add(const Duration(minutes: 5)),
+    test(
+      'Flow: ensureSession -> send command -> confirmation -> confirm -> success',
+      () async {
+        // Step 1: Send command returning confirmation
+        fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
+          AssistantReply(
+            sessionId: 'sess-100',
+            sessionReset: false,
+            type: AssistantReplyType.confirmation,
+            message: 'هل أنت متأكد من تسجيل بيع بمبلغ 500؟',
+            pendingAction: AssistantPendingAction(
+              actionId: 'act-1',
+              intent: 'create_sale',
+              summary: 'تسجيل بيع 500',
+              expiresAt: DateTime.now().add(const Duration(minutes: 5)),
+            ),
           ),
-        ),
-      );
+        );
 
-      await cubit.sendText('سجل بيع 500 ج');
+        await cubit.sendText('سجل بيع 500 ج');
 
-      expect(cubit.state.messages.length, 2); // user + assistant
-      expect(cubit.state.pendingAction, isNotNull);
-      expect(cubit.state.pendingAction?.actionId, 'act-1');
-      expect(cubit.state.currentSessionId, 'sess-100');
+        expect(cubit.state.messages.length, 2); // user + assistant
+        expect(cubit.state.pendingAction, isNotNull);
+        expect(cubit.state.pendingAction?.actionId, 'act-1');
+        expect(cubit.state.currentSessionId, 'sess-100');
 
-      // Step 2: Confirm
-      await cubit.confirm();
+        // Step 2: Confirm
+        await cubit.confirm();
 
-      expect(fakeRepo.confirmActionCallCount, 1);
-      expect(cubit.state.pendingAction, isNull);
-      expect(cubit.state.messages.length, 3);
-      expect(cubit.state.messages.last.type, AssistantReplyType.success);
-    });
+        expect(fakeRepo.confirmActionCallCount, 1);
+        expect(cubit.state.pendingAction, isNull);
+        expect(cubit.state.messages.length, 3);
+        expect(cubit.state.messages.last.type, AssistantReplyType.success);
+      },
+    );
 
     test('Prevents double-calling confirm when already executing', () async {
       fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
@@ -188,28 +194,31 @@ void main() {
       expect(fakeRepo.confirmActionCallCount, 1);
     });
 
-    test('Does not send confirm if action is already expired locally', () async {
-      fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
-        AssistantReply(
-          sessionId: 'sess-100',
-          sessionReset: false,
-          type: AssistantReplyType.confirmation,
-          message: 'تأكيد منتهي؟',
-          pendingAction: AssistantPendingAction(
-            actionId: 'act-expired',
-            intent: 'sale',
-            summary: 'ملخص',
-            expiresAt: DateTime.now().subtract(const Duration(seconds: 10)),
+    test(
+      'Does not send confirm if action is already expired locally',
+      () async {
+        fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
+          AssistantReply(
+            sessionId: 'sess-100',
+            sessionReset: false,
+            type: AssistantReplyType.confirmation,
+            message: 'تأكيد منتهي؟',
+            pendingAction: AssistantPendingAction(
+              actionId: 'act-expired',
+              intent: 'sale',
+              summary: 'ملخص',
+              expiresAt: DateTime.now().subtract(const Duration(seconds: 10)),
+            ),
           ),
-        ),
-      );
+        );
 
-      await cubit.sendText('أمر');
-      await cubit.confirm();
+        await cubit.sendText('أمر');
+        await cubit.confirm();
 
-      expect(fakeRepo.confirmActionCallCount, 0);
-      expect(cubit.state.flowState, isA<ErrorState>());
-    });
+        expect(fakeRepo.confirmActionCallCount, 0);
+        expect(cubit.state.flowState, isA<ErrorState>());
+      },
+    );
 
     test('Handles 429 rate limit correctly', () async {
       fakeRepo.sendCommandResult = Left<Failure, AssistantReply>(
@@ -270,29 +279,32 @@ void main() {
       expect(cubit.state.sessionResetNotice, false);
     });
 
-    test('Cancel action cancels pending action and adds cancelled message', () async {
-      fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
-        AssistantReply(
-          sessionId: 'sess-100',
-          sessionReset: false,
-          type: AssistantReplyType.confirmation,
-          message: 'تأكيد؟',
-          pendingAction: AssistantPendingAction(
-            actionId: 'act-4',
-            intent: 'sale',
-            summary: 'ملخص',
-            expiresAt: DateTime.now().add(const Duration(minutes: 5)),
+    test(
+      'Cancel action cancels pending action and adds cancelled message',
+      () async {
+        fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
+          AssistantReply(
+            sessionId: 'sess-100',
+            sessionReset: false,
+            type: AssistantReplyType.confirmation,
+            message: 'تأكيد؟',
+            pendingAction: AssistantPendingAction(
+              actionId: 'act-4',
+              intent: 'sale',
+              summary: 'ملخص',
+              expiresAt: DateTime.now().add(const Duration(minutes: 5)),
+            ),
           ),
-        ),
-      );
+        );
 
-      await cubit.sendText('أمر');
-      await cubit.cancel();
+        await cubit.sendText('أمر');
+        await cubit.cancel();
 
-      expect(fakeRepo.cancelActionCallCount, 1);
-      expect(cubit.state.pendingAction, isNull);
-      expect(cubit.state.messages.last.type, AssistantReplyType.cancelled);
-    });
+        expect(fakeRepo.cancelActionCallCount, 1);
+        expect(cubit.state.pendingAction, isNull);
+        expect(cubit.state.messages.last.type, AssistantReplyType.cancelled);
+      },
+    );
 
     test('sendText ignores if already sending', () async {
       // Simulate sending state
@@ -308,34 +320,37 @@ void main() {
       expect(fakeRepo.sendCommandCallCount, 0);
     });
 
-    test('retryLast does not duplicate user message and clears isFailed flag on success', () async {
-      // 1. Initial send that fails
-      fakeRepo.sendCommandResult = Left<Failure, AssistantReply>(
-        Failure(500, 'Server down'),
-      );
+    test(
+      'retryLast does not duplicate user message and clears isFailed flag on success',
+      () async {
+        // 1. Initial send that fails
+        fakeRepo.sendCommandResult = Left<Failure, AssistantReply>(
+          Failure(500, 'Server down'),
+        );
 
-      await cubit.sendText('أمر تجريبي للـ retry');
-      expect(cubit.state.messages.length, 1);
-      expect(cubit.state.messages.first.isFailed, true);
-      expect(cubit.state.lastFailedText, 'أمر تجريبي للـ retry');
+        await cubit.sendText('أمر تجريبي للـ retry');
+        expect(cubit.state.messages.length, 1);
+        expect(cubit.state.messages.first.isFailed, true);
+        expect(cubit.state.lastFailedText, 'أمر تجريبي للـ retry');
 
-      // 2. Retry with success
-      fakeRepo.sendCommandResult = const Right<Failure, AssistantReply>(
-        AssistantReply(
-          sessionId: 'sess-100',
-          sessionReset: false,
-          type: AssistantReplyType.answer,
-          message: 'تم بنجاح بعد المحاولة',
-        ),
-      );
+        // 2. Retry with success
+        fakeRepo.sendCommandResult = const Right<Failure, AssistantReply>(
+          AssistantReply(
+            sessionId: 'sess-100',
+            sessionReset: false,
+            type: AssistantReplyType.answer,
+            message: 'تم بنجاح بعد المحاولة',
+          ),
+        );
 
-      await cubit.retryLast();
+        await cubit.retryLast();
 
-      // Total messages should be 2 (1 user message not duplicated + 1 assistant reply)
-      expect(cubit.state.messages.length, 2);
-      expect(cubit.state.messages.first.isFailed, false);
-      expect(cubit.state.lastFailedText, isNull);
-    });
+        // Total messages should be 2 (1 user message not duplicated + 1 assistant reply)
+        expect(cubit.state.messages.length, 2);
+        expect(cubit.state.messages.first.isFailed, false);
+        expect(cubit.state.lastFailedText, isNull);
+      },
+    );
 
     test('isRateLimited resets on next successful send', () async {
       // 1. Send triggers 429
@@ -359,51 +374,56 @@ void main() {
       expect(cubit.state.rateLimitMessage, isNull);
     });
 
-    test('pendingAction expiration timer fires and emits state received by listener', () async {
-      final List<AssistantChatState> emitted = <AssistantChatState>[];
-      final subscription = cubit.stream.listen(emitted.add);
+    test(
+      'pendingAction expiration timer fires and emits state received by listener',
+      () async {
+        final List<AssistantChatState> emitted = <AssistantChatState>[];
+        final subscription = cubit.stream.listen(emitted.add);
 
-      // Send command returning confirmation that expires in 50ms
-      fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
-        AssistantReply(
-          sessionId: 'sess-100',
-          sessionReset: false,
-          type: AssistantReplyType.confirmation,
-          message: 'تأكيد سريع؟',
-          pendingAction: AssistantPendingAction(
-            actionId: 'act-fast-expire',
-            intent: 'test',
-            summary: 'سريع',
-            expiresAt: DateTime.now().add(const Duration(milliseconds: 50)),
+        // Send command returning confirmation that expires in 50ms
+        fakeRepo.sendCommandResult = Right<Failure, AssistantReply>(
+          AssistantReply(
+            sessionId: 'sess-100',
+            sessionReset: false,
+            type: AssistantReplyType.confirmation,
+            message: 'تأكيد سريع؟',
+            pendingAction: AssistantPendingAction(
+              actionId: 'act-fast-expire',
+              intent: 'test',
+              summary: 'سريع',
+              expiresAt: DateTime.now().add(const Duration(milliseconds: 50)),
+            ),
           ),
-        ),
-      );
+        );
 
-      await cubit.sendText('أمر تأكيد سريع');
-      expect(cubit.state.isActionExpired, false);
-      expect(cubit.state.isPendingExpired, false);
+        await cubit.sendText('أمر تأكيد سريع');
+        expect(cubit.state.isActionExpired, false);
+        expect(cubit.state.isPendingExpired, false);
 
-      // Wait 100ms for expiration timer to fire
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+        // Wait 100ms for expiration timer to fire
+        await Future<void>.delayed(const Duration(milliseconds: 100));
 
-      expect(cubit.state.isActionExpired, true);
-      expect(cubit.state.expiredActionId, 'act-fast-expire');
-      expect(cubit.state.isPendingExpired, true);
-      // Verify that the listener actually received the state with isActionExpired and expiredActionId
-      expect(
-        emitted.any(
-          (AssistantChatState s) =>
-              s.isActionExpired == true &&
-              s.expiredActionId == 'act-fast-expire',
-        ),
-        true,
-      );
+        expect(cubit.state.isActionExpired, true);
+        expect(cubit.state.expiredActionId, 'act-fast-expire');
+        expect(cubit.state.isPendingExpired, true);
+        // Verify that the listener actually received the state with isActionExpired and expiredActionId
+        expect(
+          emitted.any(
+            (AssistantChatState s) =>
+                s.isActionExpired == true &&
+                s.expiredActionId == 'act-fast-expire',
+          ),
+          true,
+        );
 
-      await subscription.cancel();
-    });
+        await subscription.cancel();
+      },
+    );
 
     test('copyWith(rateLimitMessage: null) clears rateLimitMessage value', () {
-      AssistantChatState state = const AssistantChatState(rateLimitMessage: 'تم التجاوز');
+      AssistantChatState state = const AssistantChatState(
+        rateLimitMessage: 'تم التجاوز',
+      );
       expect(state.rateLimitMessage, 'تم التجاوز');
 
       state = state.copyWith(rateLimitMessage: null);

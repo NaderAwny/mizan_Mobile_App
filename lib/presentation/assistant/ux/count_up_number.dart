@@ -32,8 +32,7 @@ class CountUpNumber extends StatelessWidget {
   static final NumberFormat _fmt = NumberFormat.decimalPattern('en');
 
   static Duration _duration(num v) {
-    final double digits =
-        v.abs() < 10 ? 1.0 : (math.log(v.abs()) / math.ln10);
+    final double digits = v.abs() < 10 ? 1.0 : (math.log(v.abs()) / math.ln10);
     return Duration(
       milliseconds: (400 + 120 * digits).clamp(400.0, 900.0).round(),
     );
@@ -41,8 +40,9 @@ class CountUpNumber extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle s =
-        style.copyWith(fontFeatures: const <FontFeature>[FontFeature.tabularFigures()]);
+    final TextStyle s = style.copyWith(
+      fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+    );
     final bool reduce = MediaQuery.disableAnimationsOf(context);
 
     if (!animate || reduce) {
@@ -123,7 +123,9 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
       case ComparisonTone.up:
         textColor = ColorManager.success;
         bgColor = ColorManager.successContainer;
-        borderSide = BorderSide(color: ColorManager.success.withValues(alpha: 0.3));
+        borderSide = BorderSide(
+          color: ColorManager.success.withValues(alpha: 0.3),
+        );
         break;
       case ComparisonTone.down:
         // Amber / warm warning (not harsh red)
@@ -142,18 +144,22 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
       child: FadeTransition(
         opacity: _controller,
         child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0.0, 0.25), // 6px translation
-            end: Offset.zero,
-          ).animate(
-            CurvedAnimation(
-              parent: _controller,
-              curve: AppAnimation.easeOutCubic,
-            ),
-          ),
+          position:
+              Tween<Offset>(
+                begin: const Offset(0.0, 0.25), // 6px translation
+                end: Offset.zero,
+              ).animate(
+                CurvedAnimation(
+                  parent: _controller,
+                  curve: AppAnimation.easeOutCubic,
+                ),
+              ),
           child: Container(
             margin: EdgeInsets.only(top: AppMargin.m4.h),
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p3.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p10.w,
+              vertical: AppPadding.p3.h,
+            ),
             decoration: BoxDecoration(
               color: bgColor,
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -161,10 +167,7 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
             ),
             child: Text(
               widget.data.text,
-              style: getMediumStyle(
-                color: textColor,
-                fontSize: FontSize.s11,
-              ),
+              style: getMediumStyle(color: textColor, fontSize: FontSize.s11),
             ),
           ),
         ),

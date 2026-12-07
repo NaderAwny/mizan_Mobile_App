@@ -10,11 +10,7 @@ class GetVoiceNotesSummaryParams {
   final String? from;
   final String? to;
 
-  const GetVoiceNotesSummaryParams({
-    required this.period,
-    this.from,
-    this.to,
-  });
+  const GetVoiceNotesSummaryParams({required this.period, this.from, this.to});
 }
 
 @injectable

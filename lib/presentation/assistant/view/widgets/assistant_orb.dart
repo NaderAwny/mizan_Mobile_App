@@ -5,14 +5,7 @@ import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 
 /// Available states for the Assistant Orb
-enum OrbState {
-  idle,
-  listening,
-  thinking,
-  speaking,
-  success,
-  error,
-}
+enum OrbState { idle, listening, thinking, speaking, success, error }
 
 /// Available sizes for the Assistant Orb
 enum OrbSize {
@@ -121,7 +114,8 @@ class _AssistantOrbState extends State<AssistantOrb>
   @override
   Widget build(BuildContext context) {
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
-    final double targetDiameter = widget.diameter ??
+    final double targetDiameter =
+        widget.diameter ??
         (widget.size == OrbSize.small ? AppSize.s48.r : AppSize.s172.r);
 
     Widget content = SizedBox(
@@ -147,10 +141,7 @@ class _AssistantOrbState extends State<AssistantOrb>
     );
 
     if (widget.heroTag != null) {
-      content = Hero(
-        tag: widget.heroTag!,
-        child: content,
-      );
+      content = Hero(tag: widget.heroTag!, child: content);
     }
 
     if (widget.onTap != null) {
@@ -207,14 +198,19 @@ class _OrbPainter extends CustomPainter {
 
   void _paintAtmosphereGlow(Canvas canvas, Offset center, double sphereRadius) {
     final double pulse = 0.5 + 0.5 * math.sin(progress * 2 * math.pi);
-    final double soundFactor = (state == OrbState.listening) ? (soundLevel * 0.35) : 0.0;
-    final double glowRadius = sphereRadius * (1.45 + 0.15 * pulse + soundFactor);
+    final double soundFactor = (state == OrbState.listening)
+        ? (soundLevel * 0.35)
+        : 0.0;
+    final double glowRadius =
+        sphereRadius * (1.45 + 0.15 * pulse + soundFactor);
 
     Color glowColor;
     if (state == OrbState.error) {
       glowColor = ColorManager.error.withValues(alpha: 0.28);
     } else {
-      glowColor = ColorManager.primary.withValues(alpha: 0.25 + 0.10 * pulse + soundFactor * 0.2);
+      glowColor = ColorManager.primary.withValues(
+        alpha: 0.25 + 0.10 * pulse + soundFactor * 0.2,
+      );
     }
 
     final Paint glowPaint = Paint()
@@ -230,9 +226,15 @@ class _OrbPainter extends CustomPainter {
     canvas.drawCircle(center, glowRadius, glowPaint);
   }
 
-  void _paintConcentricRings(Canvas canvas, Offset center, double sphereRadius) {
+  void _paintConcentricRings(
+    Canvas canvas,
+    Offset center,
+    double sphereRadius,
+  ) {
     // 3 Concentric rings expanding with speech amplitude (sound level)
-    final double soundFactor = (state == OrbState.listening) ? (soundLevel * 0.40) : 0.0;
+    final double soundFactor = (state == OrbState.listening)
+        ? (soundLevel * 0.40)
+        : 0.0;
     final double ringBase = sphereRadius * (1.0 + soundFactor * 0.25);
     final List<double> radii = <double>[
       ringBase * 1.15,
@@ -296,9 +298,11 @@ class _OrbPainter extends CustomPainter {
         colors: <Color>[
           ColorManager.transparent,
           ColorManager.transparent,
-          ColorManager.cFF35684E.withValues(alpha: 0.75), // Soft blend into terracotta
-          ColorManager.cFF24543C,                        // Rich emerald deep green
-          ColorManager.cFF163C2A,                        // Dark forest edge
+          ColorManager.cFF35684E.withValues(
+            alpha: 0.75,
+          ), // Soft blend into terracotta
+          ColorManager.cFF24543C, // Rich emerald deep green
+          ColorManager.cFF163C2A, // Dark forest edge
         ],
       ).createShader(sphereRect);
 
@@ -311,14 +315,19 @@ class _OrbPainter extends CustomPainter {
       center.dy + radius * 0.55,
     );
     final Paint specPaint = Paint()
-      ..shader = RadialGradient(
-        colors: <Color>[
-          ColorManager.cFF90DFC6.withValues(alpha: 0.60), // Luminous mint reflection
-          ColorManager.cFF35684E.withValues(alpha: 0.20),
-          ColorManager.transparent,
-        ],
-        stops: const <double>[0.0, 0.50, 1.0],
-      ).createShader(Rect.fromCircle(center: specCenter, radius: radius * 0.50));
+      ..shader =
+          RadialGradient(
+            colors: <Color>[
+              ColorManager.cFF90DFC6.withValues(
+                alpha: 0.60,
+              ), // Luminous mint reflection
+              ColorManager.cFF35684E.withValues(alpha: 0.20),
+              ColorManager.transparent,
+            ],
+            stops: const <double>[0.0, 0.50, 1.0],
+          ).createShader(
+            Rect.fromCircle(center: specCenter, radius: radius * 0.50),
+          );
 
     canvas.drawCircle(center, radius, specPaint);
 
@@ -328,14 +337,17 @@ class _OrbPainter extends CustomPainter {
       center.dy - radius * 0.35,
     );
     final Paint ambientPaint = Paint()
-      ..shader = RadialGradient(
-        colors: <Color>[
-          ColorManager.surface.withValues(alpha: 0.30),
-          ColorManager.surface.withValues(alpha: 0.08),
-          ColorManager.transparent,
-        ],
-        stops: const <double>[0.0, 0.45, 1.0],
-      ).createShader(Rect.fromCircle(center: ambientCenter, radius: radius * 0.70));
+      ..shader =
+          RadialGradient(
+            colors: <Color>[
+              ColorManager.surface.withValues(alpha: 0.30),
+              ColorManager.surface.withValues(alpha: 0.08),
+              ColorManager.transparent,
+            ],
+            stops: const <double>[0.0, 0.45, 1.0],
+          ).createShader(
+            Rect.fromCircle(center: ambientCenter, radius: radius * 0.70),
+          );
 
     canvas.drawCircle(center, radius, ambientPaint);
 
@@ -367,8 +379,16 @@ class _OrbPainter extends CustomPainter {
       center.dy + orbitRadius * math.sin(angle2) * 0.85,
     );
 
-    _drawGlowingDot(canvas, dot1, size == OrbSize.small ? AppSize.s2_2.r : AppSize.s4.r);
-    _drawGlowingDot(canvas, dot2, size == OrbSize.small ? AppSize.s2_2.r : AppSize.s4.r);
+    _drawGlowingDot(
+      canvas,
+      dot1,
+      size == OrbSize.small ? AppSize.s2_2.r : AppSize.s4.r,
+    );
+    _drawGlowingDot(
+      canvas,
+      dot2,
+      size == OrbSize.small ? AppSize.s2_2.r : AppSize.s4.r,
+    );
   }
 
   void _drawGlowingDot(Canvas canvas, Offset position, double dotRadius) {
@@ -416,8 +436,14 @@ class _OrbPainter extends CustomPainter {
     final Path checkPath = Path();
     final double checkScale = radius * 0.45;
     checkPath.moveTo(center.dx - checkScale * 0.7, center.dy);
-    checkPath.lineTo(center.dx - checkScale * 0.1, center.dy + checkScale * 0.6);
-    checkPath.lineTo(center.dx + checkScale * 0.8, center.dy - checkScale * 0.5);
+    checkPath.lineTo(
+      center.dx - checkScale * 0.1,
+      center.dy + checkScale * 0.6,
+    );
+    checkPath.lineTo(
+      center.dx + checkScale * 0.8,
+      center.dy - checkScale * 0.5,
+    );
 
     canvas.drawPath(checkPath, checkPaint);
   }

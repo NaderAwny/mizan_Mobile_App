@@ -26,7 +26,10 @@ class NotificationsListBody extends StatelessWidget {
       backgroundColor: ColorManager.surface,
       child: ListView.builder(
         scrollCacheExtent: const ScrollCacheExtent.pixels(600),
-        padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p8.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p16.w,
+          vertical: AppPadding.p8.h,
+        ),
         itemCount: rows.length + 1,
         itemBuilder: (BuildContext context, int index) {
           if (index == rows.length) {
@@ -50,10 +53,7 @@ class NotificationsListBody extends StatelessWidget {
           }
 
           final NotificationModel item = entry as NotificationModel;
-          return NotificationCard(
-            key: ValueKey<String>(item.id),
-            item: item,
-          );
+          return NotificationCard(key: ValueKey<String>(item.id), item: item);
         },
       ),
     );

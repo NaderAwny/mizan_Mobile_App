@@ -93,12 +93,11 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
   @override
   void initState() {
     super.initState();
-    _partyNotifier =
-        ValueNotifier<({String? id, String? name, bool isVip})>((
-          id: widget.args?.contactId,
-          name: widget.args?.contactName,
-          isVip: widget.args?.isVip ?? false,
-        ));
+    _partyNotifier = ValueNotifier<({String? id, String? name, bool isVip})>((
+      id: widget.args?.contactId,
+      name: widget.args?.contactName,
+      isVip: widget.args?.isVip ?? false,
+    ));
     _amountController.addListener(_onAmountControllerChanged);
     _initCustomInstallments();
   }
@@ -374,7 +373,10 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
         ),
         actions: <Widget>[
           Container(
-            margin: EdgeInsets.symmetric(horizontal: AppMargin.m12.w, vertical: AppMargin.m10.h),
+            margin: EdgeInsets.symmetric(
+              horizontal: AppMargin.m12.w,
+              vertical: AppMargin.m10.h,
+            ),
             padding: EdgeInsets.all(AppPadding.p6.r),
             decoration: BoxDecoration(
               color: ColorManager.lightPrimary,
@@ -399,7 +401,10 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
   Widget _buildContent(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p16.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p16.h,
+      ),
       child: Form(
         key: _formKey,
         child: Column(
@@ -460,7 +465,10 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
   // ── Amount Section ─────────────────────────────────────────────────────────
   Widget _buildAmountSection() {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: AppPadding.p20.h, horizontal: AppPadding.p16.w),
+      padding: EdgeInsets.symmetric(
+        vertical: AppPadding.p20.h,
+        horizontal: AppPadding.p16.w,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -590,146 +598,153 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
   Widget _buildCustomerField() {
     return ValueListenableBuilder<({String? id, String? name, bool isVip})>(
       valueListenable: _partyNotifier,
-      builder: (
-        BuildContext context,
-        ({String? id, String? name, bool isVip}) party,
-        _,
-      ) {
-        final bool hasSelection =
-            (party.id != null && party.id!.isNotEmpty) ||
-            (party.name != null && party.name!.isNotEmpty);
+      builder:
+          (
+            BuildContext context,
+            ({String? id, String? name, bool isVip}) party,
+            _,
+          ) {
+            final bool hasSelection =
+                (party.id != null && party.id!.isNotEmpty) ||
+                (party.name != null && party.name!.isNotEmpty);
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              AppStrings.quickSaleViewText3,
-              style: getBoldStyle(
-                color: ColorManager.textPrimary,
-                fontSize: FontSize.s13,
-              ),
-            ),
-            SizedBox(height: AppSize.s6.h),
-            InkWell(
-              onTap: _pickContact,
-              borderRadius: BorderRadius.circular(AppRadius.r14.r),
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p14.h),
-                decoration: BoxDecoration(
-                  color: ColorManager.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                  border: Border.all(
-                    color: hasSelection
-                        ? ColorManager.primary
-                        : ColorManager.border,
-                    width: hasSelection ? 1.5 : 1.0,
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  AppStrings.quickSaleViewText3,
+                  style: getBoldStyle(
+                    color: ColorManager.textPrimary,
+                    fontSize: FontSize.s13,
                   ),
                 ),
-                child: Row(
-                  children: <Widget>[
-                    Container(
-                      padding: EdgeInsets.all(AppPadding.p8.r),
-                      decoration: BoxDecoration(
-                        color: party.isVip
-                            ? ColorManager.lightSecondary
-                            : ColorManager.lightPrimary,
-                        borderRadius: BorderRadius.circular(AppRadius.r10.r),
-                      ),
-                      child: SvgPicture.asset(
-                        IconAssets.user,
-                        width: AppSize.s16.r,
-                        height: AppSize.s16.r,
-                        colorFilter: ColorFilter.mode(
-                          party.isVip
-                              ? ColorManager.secondary
-                              : ColorManager.primary,
-                          BlendMode.srcIn,
-                        ),
+                SizedBox(height: AppSize.s6.h),
+                InkWell(
+                  onTap: _pickContact,
+                  borderRadius: BorderRadius.circular(AppRadius.r14.r),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppPadding.p14.w,
+                      vertical: AppPadding.p14.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: ColorManager.surface,
+                      borderRadius: BorderRadius.circular(AppRadius.r14.r),
+                      border: Border.all(
+                        color: hasSelection
+                            ? ColorManager.primary
+                            : ColorManager.border,
+                        width: hasSelection ? 1.5 : 1.0,
                       ),
                     ),
-                    SizedBox(width: AppSize.s10.w),
-                    Expanded(
-                      child: hasSelection
-                          ? Row(
-                              children: <Widget>[
-                                Flexible(
-                                  child: Text(
-                                    party.name ?? AppStrings.quickSaleViewText4,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: getBoldStyle(
-                                      color: ColorManager.textPrimary,
-                                      fontSize: FontSize.s14,
-                                    ),
-                                  ),
-                                ),
-                                if (party.isVip) ...<Widget>[
-                                  SizedBox(width: AppSize.s6.w),
-                                  Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: AppPadding.p6.w,
-                                      vertical: AppPadding.p2.h,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: ColorManager.lightSecondary,
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.r4.r,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      AppStrings.vipClientBadge,
-                                      style: getBoldStyle(
-                                        color: ColorManager.darkSecondary,
-                                        fontSize: FontSize.s9,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            )
-                          : Text(
-                              AppStrings.quickSaleViewText5,
-                              style: getRegularStyle(
-                                color: ColorManager.textTertiary,
-                                fontSize: FontSize.s13,
-                              ),
+                    child: Row(
+                      children: <Widget>[
+                        Container(
+                          padding: EdgeInsets.all(AppPadding.p8.r),
+                          decoration: BoxDecoration(
+                            color: party.isVip
+                                ? ColorManager.lightSecondary
+                                : ColorManager.lightPrimary,
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.r10.r,
                             ),
-                    ),
-                    if (hasSelection)
-                      GestureDetector(
-                        onTap: () {
-                          _partyNotifier.value = (
-                            id: null,
-                            name: null,
-                            isVip: false,
-                          );
-                        },
-                        child: Padding(
-                          padding: EdgeInsets.all(AppPadding.p4.r),
-                          child: Icon(
-                            Icons.close_rounded,
-                            color: ColorManager.textSecondary,
-                            size: AppSize.s16.r,
+                          ),
+                          child: SvgPicture.asset(
+                            IconAssets.user,
+                            width: AppSize.s16.r,
+                            height: AppSize.s16.r,
+                            colorFilter: ColorFilter.mode(
+                              party.isVip
+                                  ? ColorManager.secondary
+                                  : ColorManager.primary,
+                              BlendMode.srcIn,
+                            ),
                           ),
                         ),
-                      )
-                    else
-                      SvgPicture.asset(
-                        IconAssets.chevronDown,
-                        width: AppSize.s16.r,
-                        height: AppSize.s16.r,
-                        colorFilter: const ColorFilter.mode(
-                          ColorManager.textSecondary,
-                          BlendMode.srcIn,
+                        SizedBox(width: AppSize.s10.w),
+                        Expanded(
+                          child: hasSelection
+                              ? Row(
+                                  children: <Widget>[
+                                    Flexible(
+                                      child: Text(
+                                        party.name ??
+                                            AppStrings.quickSaleViewText4,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: getBoldStyle(
+                                          color: ColorManager.textPrimary,
+                                          fontSize: FontSize.s14,
+                                        ),
+                                      ),
+                                    ),
+                                    if (party.isVip) ...<Widget>[
+                                      SizedBox(width: AppSize.s6.w),
+                                      Container(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: AppPadding.p6.w,
+                                          vertical: AppPadding.p2.h,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: ColorManager.lightSecondary,
+                                          borderRadius: BorderRadius.circular(
+                                            AppRadius.r4.r,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          AppStrings.vipClientBadge,
+                                          style: getBoldStyle(
+                                            color: ColorManager.darkSecondary,
+                                            fontSize: FontSize.s9,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                )
+                              : Text(
+                                  AppStrings.quickSaleViewText5,
+                                  style: getRegularStyle(
+                                    color: ColorManager.textTertiary,
+                                    fontSize: FontSize.s13,
+                                  ),
+                                ),
                         ),
-                      ),
-                  ],
+                        if (hasSelection)
+                          GestureDetector(
+                            onTap: () {
+                              _partyNotifier.value = (
+                                id: null,
+                                name: null,
+                                isVip: false,
+                              );
+                            },
+                            child: Padding(
+                              padding: EdgeInsets.all(AppPadding.p4.r),
+                              child: Icon(
+                                Icons.close_rounded,
+                                color: ColorManager.textSecondary,
+                                size: AppSize.s16.r,
+                              ),
+                            ),
+                          )
+                        else
+                          SvgPicture.asset(
+                            IconAssets.chevronDown,
+                            width: AppSize.s16.r,
+                            height: AppSize.s16.r,
+                            colorFilter: const ColorFilter.mode(
+                              ColorManager.textSecondary,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ],
-        );
-      },
+              ],
+            );
+          },
     );
   }
 
@@ -778,21 +793,22 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                       Expanded(
                         child: ValueListenableBuilder<DateTime>(
                           valueListenable: _transactionDateNotifier,
-                          builder: (
-                            BuildContext context,
-                            DateTime transactionDate,
-                            _,
-                          ) {
-                            return Text(
-                              formatArabicDate(transactionDate),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: getMediumStyle(
-                                color: ColorManager.textPrimary,
-                                fontSize: FontSize.s12,
-                              ),
-                            );
-                          },
+                          builder:
+                              (
+                                BuildContext context,
+                                DateTime transactionDate,
+                                _,
+                              ) {
+                                return Text(
+                                  formatArabicDate(transactionDate),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: getMediumStyle(
+                                    color: ColorManager.textPrimary,
+                                    fontSize: FontSize.s12,
+                                  ),
+                                );
+                              },
                         ),
                       ),
                     ],
@@ -904,7 +920,10 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
       valueListenable: _isInstallmentNotifier,
       builder: (BuildContext context, bool isInstallment, Widget? headerChild) {
         return Container(
-          padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppPadding.p14.w,
+            vertical: AppPadding.p10.h,
+          ),
           decoration: BoxDecoration(
             color: ColorManager.surface,
             borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -1003,7 +1022,9 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                       onTap: () =>
                           _installmentPlanModeNotifier.value = "Automatic",
                       child: Container(
-                        padding: EdgeInsets.symmetric(vertical: AppPadding.p8.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: AppPadding.p8.h,
+                        ),
                         decoration: BoxDecoration(
                           color: planMode == "Automatic"
                               ? ColorManager.lightSecondary
@@ -1036,7 +1057,9 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                         _recalculateCustomInstallments(_amountNotifier.value);
                       },
                       child: Container(
-                        padding: EdgeInsets.symmetric(vertical: AppPadding.p8.h),
+                        padding: EdgeInsets.symmetric(
+                          vertical: AppPadding.p8.h,
+                        ),
                         decoration: BoxDecoration(
                           color: planMode == "Custom"
                               ? ColorManager.lightSecondary
@@ -1195,7 +1218,9 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                             onTap: _pickFirstInstallmentDate,
                             child: Container(
                               height: AppSize.s48.h,
-                              padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: AppPadding.p8.w,
+                              ),
                               decoration: BoxDecoration(
                                 color: ColorManager.surfaceVariant,
                                 borderRadius: BorderRadius.circular(
@@ -1214,19 +1239,20 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                                     child: ValueListenableBuilder<DateTime>(
                                       valueListenable:
                                           _firstInstallmentDateNotifier,
-                                      builder: (
-                                        BuildContext context,
-                                        DateTime firstDate,
-                                        _,
-                                      ) {
-                                        return Text(
-                                          formatNumericDate(firstDate),
-                                          style: getMediumStyle(
-                                            color: ColorManager.textPrimary,
-                                            fontSize: FontSize.s11,
-                                          ),
-                                        );
-                                      },
+                                      builder:
+                                          (
+                                            BuildContext context,
+                                            DateTime firstDate,
+                                            _,
+                                          ) {
+                                            return Text(
+                                              formatNumericDate(firstDate),
+                                              style: getMediumStyle(
+                                                color: ColorManager.textPrimary,
+                                                fontSize: FontSize.s11,
+                                              ),
+                                            );
+                                          },
                                     ),
                                   ),
                                 ],
@@ -1267,7 +1293,12 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
                             SizedBox(width: AppSize.s8.w),
                             Expanded(
                               child: Text(
-                                AppStrings.quickPurchaseViewText17((totalAmount / installmentCount).toStringAsFixed(1), AppConstants.defaultCurrency, installmentCount),
+                                AppStrings.quickPurchaseViewText17(
+                                  (totalAmount / installmentCount)
+                                      .toStringAsFixed(1),
+                                  AppConstants.defaultCurrency,
+                                  installmentCount,
+                                ),
                                 style: getBoldStyle(
                                   color: ColorManager.darkSecondary,
                                   fontSize: FontSize.s11,
@@ -1321,136 +1352,142 @@ class _QuickSaleScreenState extends State<_QuickSaleScreen> {
 
                 ValueListenableBuilder<List<_CustomInstallmentEntry>>(
                   valueListenable: _customEntriesNotifier,
-                  builder: (
-                    BuildContext context,
-                    List<_CustomInstallmentEntry> entries,
-                    _,
-                  ) {
-                    return Column(
-                      children: entries.asMap().entries.map((
-                        MapEntry<int, _CustomInstallmentEntry> entry,
+                  builder:
+                      (
+                        BuildContext context,
+                        List<_CustomInstallmentEntry> entries,
+                        _,
                       ) {
-                        final int idx = entry.key;
-                        final _CustomInstallmentEntry item = entry.value;
+                        return Column(
+                          children: entries.asMap().entries.map((
+                            MapEntry<int, _CustomInstallmentEntry> entry,
+                          ) {
+                            final int idx = entry.key;
+                            final _CustomInstallmentEntry item = entry.value;
 
-                        return Container(
-                          margin: EdgeInsets.only(bottom: AppMargin.m8.h),
-                          padding: EdgeInsets.all(AppPadding.p8.r),
-                          decoration: BoxDecoration(
-                            color: ColorManager.surfaceVariant,
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.r10.r,
-                            ),
-                          ),
-                          child: Row(
-                            children: <Widget>[
-                              CircleAvatar(
-                                radius: AppRadius.r12.r,
-                                backgroundColor: ColorManager.lightSecondary,
-                                child: Text(
-                                  "${idx + 1}",
-                                  style: getBoldStyle(
-                                    color: ColorManager.darkSecondary,
-                                    fontSize: FontSize.s10,
-                                  ),
+                            return Container(
+                              margin: EdgeInsets.only(bottom: AppMargin.m8.h),
+                              padding: EdgeInsets.all(AppPadding.p8.r),
+                              decoration: BoxDecoration(
+                                color: ColorManager.surfaceVariant,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.r10.r,
                                 ),
                               ),
-                              SizedBox(width: AppSize.s8.w),
-                              Expanded(
-                                flex: 4,
-                                child: TextField(
-                                  controller: item.amountController,
-                                  keyboardType: TextInputType.number,
-                                  decoration: InputDecoration(
-                                    hintText: AppStrings.txDetailsInstallmentAmount,
-                                    isDense: true,
-                                    contentPadding: EdgeInsets.symmetric(
-                                      horizontal: AppPadding.p8.w,
-                                      vertical: AppPadding.p8.h,
-                                    ),
-                                    filled: true,
-                                    fillColor: ColorManager.surface,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.r8.r,
+                              child: Row(
+                                children: <Widget>[
+                                  CircleAvatar(
+                                    radius: AppRadius.r12.r,
+                                    backgroundColor:
+                                        ColorManager.lightSecondary,
+                                    child: Text(
+                                      "${idx + 1}",
+                                      style: getBoldStyle(
+                                        color: ColorManager.darkSecondary,
+                                        fontSize: FontSize.s10,
                                       ),
-                                      borderSide: BorderSide.none,
                                     ),
                                   ),
-                                  onChanged: (_) => _refreshCustomSum(),
-                                ),
-                              ),
-                              SizedBox(width: AppSize.s6.w),
-                              Expanded(
-                                flex: 4,
-                                child: InkWell(
-                                  onTap: () async {
-                                    final DateTime? picked =
-                                        await showDatePicker(
-                                          context: context,
-                                          initialDate: item.dueDateNotifier.value,
-                                          firstDate: DateTime.now(),
-                                          lastDate: DateTime(2035),
-                                        );
-                                    if (picked != null && mounted) {
-                                      item.dueDateNotifier.value = picked;
-                                    }
-                                  },
-                                  child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: AppPadding.p6.w,
-                                      vertical: AppPadding.p8.h,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: ColorManager.surface,
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.r8.r,
-                                      ),
-                                    ),
-                                    child: ValueListenableBuilder<DateTime>(
-                                      valueListenable: item.dueDateNotifier,
-                                      builder: (
-                                        BuildContext context,
-                                        DateTime dueDate,
-                                        _,
-                                      ) {
-                                        return Text(
-                                          formatNumericDate(dueDate),
-                                          style: getMediumStyle(
-                                            color: ColorManager.textPrimary,
-                                            fontSize: FontSize.s11,
+                                  SizedBox(width: AppSize.s8.w),
+                                  Expanded(
+                                    flex: 4,
+                                    child: TextField(
+                                      controller: item.amountController,
+                                      keyboardType: TextInputType.number,
+                                      decoration: InputDecoration(
+                                        hintText: AppStrings
+                                            .txDetailsInstallmentAmount,
+                                        isDense: true,
+                                        contentPadding: EdgeInsets.symmetric(
+                                          horizontal: AppPadding.p8.w,
+                                          vertical: AppPadding.p8.h,
+                                        ),
+                                        filled: true,
+                                        fillColor: ColorManager.surface,
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            AppRadius.r8.r,
                                           ),
-                                        );
-                                      },
+                                          borderSide: BorderSide.none,
+                                        ),
+                                      ),
+                                      onChanged: (_) => _refreshCustomSum(),
                                     ),
                                   ),
-                                ),
-                              ),
-                              if (entries.length > 1)
-                                IconButton(
-                                  icon: Icon(
-                                    Icons.delete_outline_rounded,
-                                    size: AppSize.s18.r,
-                                    color: ColorManager.error,
+                                  SizedBox(width: AppSize.s6.w),
+                                  Expanded(
+                                    flex: 4,
+                                    child: InkWell(
+                                      onTap: () async {
+                                        final DateTime? picked =
+                                            await showDatePicker(
+                                              context: context,
+                                              initialDate:
+                                                  item.dueDateNotifier.value,
+                                              firstDate: DateTime.now(),
+                                              lastDate: DateTime(2035),
+                                            );
+                                        if (picked != null && mounted) {
+                                          item.dueDateNotifier.value = picked;
+                                        }
+                                      },
+                                      child: Container(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: AppPadding.p6.w,
+                                          vertical: AppPadding.p8.h,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: ColorManager.surface,
+                                          borderRadius: BorderRadius.circular(
+                                            AppRadius.r8.r,
+                                          ),
+                                        ),
+                                        child: ValueListenableBuilder<DateTime>(
+                                          valueListenable: item.dueDateNotifier,
+                                          builder:
+                                              (
+                                                BuildContext context,
+                                                DateTime dueDate,
+                                                _,
+                                              ) {
+                                                return Text(
+                                                  formatNumericDate(dueDate),
+                                                  style: getMediumStyle(
+                                                    color: ColorManager
+                                                        .textPrimary,
+                                                    fontSize: FontSize.s11,
+                                                  ),
+                                                );
+                                              },
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  onPressed: () {
-                                    final List<_CustomInstallmentEntry> next =
-                                        List<_CustomInstallmentEntry>.of(
+                                  if (entries.length > 1)
+                                    IconButton(
+                                      icon: Icon(
+                                        Icons.delete_outline_rounded,
+                                        size: AppSize.s18.r,
+                                        color: ColorManager.error,
+                                      ),
+                                      onPressed: () {
+                                        final List<_CustomInstallmentEntry>
+                                        next = List<_CustomInstallmentEntry>.of(
                                           entries,
                                         );
-                                    final _CustomInstallmentEntry removed =
-                                        next.removeAt(idx);
-                                    removed.dispose();
-                                    _customEntriesNotifier.value = next;
-                                    _refreshCustomSum();
-                                  },
-                                ),
-                            ],
-                          ),
+                                        final _CustomInstallmentEntry removed =
+                                            next.removeAt(idx);
+                                        removed.dispose();
+                                        _customEntriesNotifier.value = next;
+                                        _refreshCustomSum();
+                                      },
+                                    ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
                         );
-                      }).toList(),
-                    );
-                  },
+                      },
                 ),
 
                 // Sum Check

@@ -2,10 +2,7 @@ class VerifyOtpRequest {
   final String email;
   final String code;
 
-  const VerifyOtpRequest({
-    required this.email,
-    required this.code,
-  });
+  const VerifyOtpRequest({required this.email, required this.code});
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'email': email,
@@ -35,10 +32,7 @@ class LogoutRequest {
   final String refreshToken;
   final String? deviceToken;
 
-  const LogoutRequest({
-    required this.refreshToken,
-    this.deviceToken,
-  });
+  const LogoutRequest({required this.refreshToken, this.deviceToken});
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     'refreshToken': refreshToken,

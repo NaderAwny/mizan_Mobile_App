@@ -64,10 +64,10 @@ class ContactPickerBottomSheet extends StatefulWidget {
 class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
   final TextEditingController _searchController = TextEditingController();
   final TextEditingController _manualNameController = TextEditingController();
-  final ValueNotifier<bool> _isManualEntryOpenNotifier =
-      ValueNotifier<bool>(false);
-  final ValueNotifier<bool> _hasSearchTextNotifier =
-      ValueNotifier<bool>(false);
+  final ValueNotifier<bool> _isManualEntryOpenNotifier = ValueNotifier<bool>(
+    false,
+  );
+  final ValueNotifier<bool> _hasSearchTextNotifier = ValueNotifier<bool>(false);
 
   @override
   void initState() {
@@ -176,7 +176,12 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
 
                 // Manual Name Card / Toggle
                 Padding(
-                  padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p12.h, AppPadding.p16.w, AppPadding.p4.h),
+                  padding: EdgeInsets.fromLTRB(
+                    AppPadding.p16.w,
+                    AppPadding.p12.h,
+                    AppPadding.p16.w,
+                    AppPadding.p4.h,
+                  ),
                   child: ValueListenableBuilder<bool>(
                     valueListenable: _isManualEntryOpenNotifier,
                     builder: (BuildContext context, bool isManualEntryOpen, _) {
@@ -227,14 +232,16 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                                           CrossAxisAlignment.start,
                                       children: <Widget>[
                                         Text(
-                                          AppStrings.contactPickerBottomSheetText3,
+                                          AppStrings
+                                              .contactPickerBottomSheetText3,
                                           style: getBoldStyle(
                                             color: ColorManager.textPrimary,
                                             fontSize: FontSize.s13,
                                           ),
                                         ),
                                         Text(
-                                          AppStrings.contactPickerBottomSheetText4,
+                                          AppStrings
+                                              .contactPickerBottomSheetText4,
                                           style: getRegularStyle(
                                             color: ColorManager.textSecondary,
                                             fontSize: FontSize.s11,
@@ -254,77 +261,79 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                               ),
                             ),
                             if (isManualEntryOpen) ...<Widget>[
-                          SizedBox(height: AppSize.s10.h),
-                          Row(
-                            children: <Widget>[
-                              Expanded(
-                                child: TextField(
-                                  controller: _manualNameController,
-                                  decoration: InputDecoration(
-                                    hintText: AppStrings.contactPickerBottomSheetText5,
-                                    hintStyle: getRegularStyle(
-                                      color: ColorManager.textTertiary,
-                                      fontSize: FontSize.s13,
-                                    ),
-                                    filled: true,
-                                    fillColor: ColorManager.surfaceVariant,
-                                    contentPadding: EdgeInsets.symmetric(
-                                      horizontal: AppPadding.p12.w,
-                                      vertical: AppPadding.p10.h,
-                                    ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.r10.r,
+                              SizedBox(height: AppSize.s10.h),
+                              Row(
+                                children: <Widget>[
+                                  Expanded(
+                                    child: TextField(
+                                      controller: _manualNameController,
+                                      decoration: InputDecoration(
+                                        hintText: AppStrings
+                                            .contactPickerBottomSheetText5,
+                                        hintStyle: getRegularStyle(
+                                          color: ColorManager.textTertiary,
+                                          fontSize: FontSize.s13,
+                                        ),
+                                        filled: true,
+                                        fillColor: ColorManager.surfaceVariant,
+                                        contentPadding: EdgeInsets.symmetric(
+                                          horizontal: AppPadding.p12.w,
+                                          vertical: AppPadding.p10.h,
+                                        ),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            AppRadius.r10.r,
+                                          ),
+                                          borderSide: BorderSide.none,
+                                        ),
                                       ),
-                                      borderSide: BorderSide.none,
                                     ),
                                   ),
-                                ),
-                              ),
-                              SizedBox(width: AppSize.s8.w),
-                              ElevatedButton(
-                                onPressed: () {
-                                  final String name = _manualNameController.text
-                                      .trim();
-                                  if (name.isNotEmpty) {
-                                    Navigator.pop(
-                                      context,
-                                      ContactPickerResult(name: name),
-                                    );
-                                  }
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: ColorManager.primary,
-                                  foregroundColor: ColorManager.white,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: AppPadding.p16.w,
-                                    vertical: AppPadding.p12.h,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadius.r10.r,
+                                  SizedBox(width: AppSize.s8.w),
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      final String name = _manualNameController
+                                          .text
+                                          .trim();
+                                      if (name.isNotEmpty) {
+                                        Navigator.pop(
+                                          context,
+                                          ContactPickerResult(name: name),
+                                        );
+                                      }
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: ColorManager.primary,
+                                      foregroundColor: ColorManager.white,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: AppPadding.p16.w,
+                                        vertical: AppPadding.p12.h,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          AppRadius.r10.r,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      AppStrings.contactPickerBottomSheetText6,
+                                      style: getBoldStyle(
+                                        color: ColorManager.white,
+                                        fontSize: FontSize.s12,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                child: Text(
-                                  AppStrings.contactPickerBottomSheetText6,
-                                  style: getBoldStyle(
-                                    color: ColorManager.white,
-                                    fontSize: FontSize.s12,
-                                  ),
-                                ),
+                                ],
                               ),
                             ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
 
-            // Search & Filter Header
+                // Search & Filter Header
                 Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: AppPadding.p16.w,
@@ -352,14 +361,15 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
                                 ),
                                 controller: _searchController,
                                 onChanged: (String val) {
-                                  context
-                                      .read<ContactsCubit>()
-                                      .searchContacts(val);
+                                  context.read<ContactsCubit>().searchContacts(
+                                    val,
+                                  );
                                 },
                                 decoration: InputDecoration(
                                   filled: true,
                                   fillColor: ColorManager.surface,
-                                  hintText: AppStrings.contactPickerBottomSheetText7,
+                                  hintText:
+                                      AppStrings.contactPickerBottomSheetText7,
                                   hintStyle: getRegularStyle(
                                     color: ColorManager.textTertiary,
                                     fontSize: FontSize.s13,
@@ -564,4 +574,3 @@ class _ContactPickerBottomSheetState extends State<ContactPickerBottomSheet> {
     );
   }
 }
-

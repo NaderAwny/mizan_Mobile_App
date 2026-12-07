@@ -156,7 +156,10 @@ class _ContactProfileScreen extends StatelessWidget {
                   fontSize: FontSize.s12,
                 ),
               ),
-              trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: AppSize.s14),
+              trailing: const Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: AppSize.s14,
+              ),
               onTap: () async {
                 Navigator.pop(ctx);
                 final Object? res = await Navigator.pushNamed(
@@ -206,7 +209,10 @@ class _ContactProfileScreen extends StatelessWidget {
                   fontSize: FontSize.s12,
                 ),
               ),
-              trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: AppSize.s14),
+              trailing: const Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: AppSize.s14,
+              ),
               onTap: () async {
                 Navigator.pop(ctx);
                 final Object? res = await Navigator.pushNamed(
@@ -267,7 +273,10 @@ class _ContactProfileScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: ColorManager.surfaceVariant,
                   shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                  border: Border.all(
+                    color: ColorManager.border,
+                    width: AppSize.s1,
+                  ),
                 ),
                 child: IconButton(
                   padding: EdgeInsets.zero,

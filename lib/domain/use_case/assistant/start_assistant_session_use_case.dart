@@ -6,7 +6,8 @@ import 'package:mizan/domain/repository/assistant/assistant_repository.dart';
 import 'package:mizan/domain/use_case/base_usecase.dart';
 
 @injectable
-class StartAssistantSessionUseCase implements BaseUsecase<void, AssistantSession> {
+class StartAssistantSessionUseCase
+    implements BaseUsecase<void, AssistantSession> {
   final AssistantRepository _repository;
 
   StartAssistantSessionUseCase(this._repository);

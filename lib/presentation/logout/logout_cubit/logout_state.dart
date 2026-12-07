@@ -5,8 +5,6 @@ part 'logout_state.freezed.dart';
 
 @freezed
 abstract class LogoutState with _$LogoutState {
-  const factory LogoutState({
-    FlowState? flowState,
-    bool? isLoggedOut,
-  }) = _LogoutState;
+  const factory LogoutState({FlowState? flowState, bool? isLoggedOut}) =
+      _LogoutState;
 }

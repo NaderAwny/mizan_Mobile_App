@@ -84,7 +84,9 @@ class StateRenderer extends StatelessWidget {
       case StateRendererType.fullScreenEmptyState:
         return _getItemsColumn(<Widget>[
           _getAnimatedImage(JsonAssets.empty),
-          _getMessage(message.isNotEmpty ? message : AppStrings.stateRendererText4),
+          _getMessage(
+            message.isNotEmpty ? message : AppStrings.stateRendererText4,
+          ),
         ]);
 
       case StateRendererType.successScreenState:
@@ -189,8 +191,7 @@ class StateRenderer extends StatelessWidget {
                       : Icons.hourglass_top_rounded,
                   size: AppSize.s60,
                   color:
-                      stateRendererType ==
-                              StateRendererType.popupErrorState ||
+                      stateRendererType == StateRendererType.popupErrorState ||
                           stateRendererType ==
                               StateRendererType.fullScreenErrorState
                       ? ColorManager.error

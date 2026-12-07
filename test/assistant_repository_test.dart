@@ -119,8 +119,8 @@ void main() {
 
   group('AssistantRepositoryImpl Tests', () {
     test('startSession returns Right on success', () async {
-      final Either<Failure, AssistantSession> result =
-          await repository.startSession();
+      final Either<Failure, AssistantSession> result = await repository
+          .startSession();
       expect(result.isRight(), true);
       result.fold(
         (Failure f) => fail('Expected right'),
@@ -130,8 +130,8 @@ void main() {
 
     test('sendCommand returns Left when no internet', () async {
       fakeNetworkInfo.connected = false;
-      final Either<Failure, AssistantReply> result =
-          await repository.sendCommand('sess-1', 'نص');
+      final Either<Failure, AssistantReply> result = await repository
+          .sendCommand('sess-1', 'نص');
       expect(result.isLeft(), true);
       result.fold(
         (Failure f) => expect(f.code, ResponseCode.NO_INTERNET_CONNECTION),
@@ -151,8 +151,8 @@ void main() {
         type: DioExceptionType.badResponse,
       );
 
-      final Either<Failure, AssistantReply> result =
-          await repository.confirmAction('sess-1', 'act-1');
+      final Either<Failure, AssistantReply> result = await repository
+          .confirmAction('sess-1', 'act-1');
       expect(result.isLeft(), true);
       result.fold(
         (Failure f) => expect(f.code, 429),
@@ -161,8 +161,8 @@ void main() {
     });
 
     test('cancelAction returns Right on success', () async {
-      final Either<Failure, AssistantReply> result =
-          await repository.cancelAction('sess-1', 'act-1');
+      final Either<Failure, AssistantReply> result = await repository
+          .cancelAction('sess-1', 'act-1');
       expect(result.isRight(), true);
       result.fold(
         (Failure f) => fail('Expected right'),
@@ -171,8 +171,9 @@ void main() {
     });
 
     test('endSession returns Right on success', () async {
-      final Either<Failure, void> result =
-          await repository.endSession('sess-1');
+      final Either<Failure, void> result = await repository.endSession(
+        'sess-1',
+      );
       expect(result.isRight(), true);
     });
   });

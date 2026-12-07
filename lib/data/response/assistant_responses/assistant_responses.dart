@@ -43,12 +43,7 @@ class PendingActionData {
   @JsonKey(name: 'expiresAt')
   String? expiresAt;
 
-  PendingActionData({
-    this.actionId,
-    this.intent,
-    this.summary,
-    this.expiresAt,
-  });
+  PendingActionData({this.actionId, this.intent, this.summary, this.expiresAt});
 
   factory PendingActionData.fromJson(Map<String, dynamic> json) =>
       _$PendingActionDataFromJson(json);

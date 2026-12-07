@@ -13,7 +13,8 @@ class SelectUserTypeInput {
 }
 
 @injectable
-class SelectUserTypeUseCase extends BaseUsecase<SelectUserTypeInput, AuthSession> {
+class SelectUserTypeUseCase
+    extends BaseUsecase<SelectUserTypeInput, AuthSession> {
   final AuthRepository _authRepository;
   SelectUserTypeUseCase(this._authRepository);
 

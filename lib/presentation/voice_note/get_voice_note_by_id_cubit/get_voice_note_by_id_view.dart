@@ -126,9 +126,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(AppStrings.getVoiceNoteByIdViewText2),
-            ),
+            const SnackBar(content: Text(AppStrings.getVoiceNoteByIdViewText2)),
           );
           context.read<GetVoiceNoteByIdCubit>().updatePlayback(
             isPlaying: false,
@@ -375,7 +373,12 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
         Expanded(
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p12.h, AppPadding.p16.w, AppPadding.p24.h),
+            padding: EdgeInsets.fromLTRB(
+              AppPadding.p16.w,
+              AppPadding.p12.h,
+              AppPadding.p16.w,
+              AppPadding.p24.h,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
@@ -414,7 +417,10 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
   // ── Header ────────────────────────────────────────────────────────────────
   Widget _buildHeader(BuildContext context, VoiceNoteModel data) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p12.h,
+      ),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(
@@ -454,7 +460,9 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                 ),
                 SizedBox(height: AppSize.s2.h),
                 Text(
-                  AppStrings.getVoiceNoteByIdViewText4(data.id.length > 8 ? data.id.substring(0, 8) : data.id),
+                  AppStrings.getVoiceNoteByIdViewText4(
+                    data.id.length > 8 ? data.id.substring(0, 8) : data.id,
+                  ),
                   style: getRegularStyle(
                     color: ColorManager.textSecondary,
                     fontSize: FontSize.s11,
@@ -514,7 +522,10 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
               Container(
                 height: AppSize.s64.h,
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p8.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p12.w,
+                  vertical: AppPadding.p8.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.surfaceVariant,
                   borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -575,8 +586,12 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                   inactiveTrackColor: ColorManager.borderDark,
                   thumbColor: ColorManager.primary,
                   trackHeight: AppSize.s4.h,
-                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: AppSize.s6.r),
-                  overlayShape: RoundSliderOverlayShape(overlayRadius: AppSize.s14.r),
+                  thumbShape: RoundSliderThumbShape(
+                    enabledThumbRadius: AppSize.s6.r,
+                  ),
+                  overlayShape: RoundSliderOverlayShape(
+                    overlayRadius: AppSize.s14.r,
+                  ),
                 ),
                 child: Slider(
                   value: playbackPosition,
@@ -771,7 +786,10 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             ],
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p6.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p12.w,
+              vertical: AppPadding.p6.h,
+            ),
             decoration: BoxDecoration(
               color: typeBg,
               borderRadius: BorderRadius.circular(AppRadius.r10.r),

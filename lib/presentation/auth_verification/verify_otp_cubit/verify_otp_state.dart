@@ -6,8 +6,6 @@ part 'verify_otp_state.freezed.dart';
 
 @freezed
 abstract class VerifyOtpState with _$VerifyOtpState {
-  const factory VerifyOtpState({
-    FlowState? flowState,
-    AuthSession? data,
-  }) = _VerifyOtpState;
+  const factory VerifyOtpState({FlowState? flowState, AuthSession? data}) =
+      _VerifyOtpState;
 }

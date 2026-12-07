@@ -16,4 +16,3 @@ abstract class TokenLocalDataSource {
 
   Future<void> clear();
 }
-

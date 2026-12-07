@@ -36,7 +36,9 @@ class ContactsCubit extends Cubit<ContactsState> {
     final Map<String, List<Contact>> map = <String, List<Contact>>{};
     for (final Contact contact in contacts) {
       final String name = contact.name.trim();
-      final String letter = name.isNotEmpty ? name.substring(0, 1) : AppStrings.contactsCubitText1;
+      final String letter = name.isNotEmpty
+          ? name.substring(0, 1)
+          : AppStrings.contactsCubitText1;
       map.putIfAbsent(letter, () => <Contact>[]).add(contact);
     }
     final List<String> sortedLetters = map.keys.toList()..sort();

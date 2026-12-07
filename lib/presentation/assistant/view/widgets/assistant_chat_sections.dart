@@ -28,10 +28,7 @@ class AssistantChatAppBar extends StatelessWidget
     implements PreferredSizeWidget {
   final ValueNotifier<VoiceUiState> voiceStateListenable;
 
-  const AssistantChatAppBar({
-    super.key,
-    required this.voiceStateListenable,
-  });
+  const AssistantChatAppBar({super.key, required this.voiceStateListenable});
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -87,8 +84,14 @@ class AssistantTrustNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: AppMargin.m24.w, vertical: AppMargin.m4.h),
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p6.h),
+      margin: EdgeInsets.symmetric(
+        horizontal: AppMargin.m24.w,
+        vertical: AppMargin.m4.h,
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p14.w,
+        vertical: AppPadding.p6.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -228,9 +231,7 @@ class AssistantEmptyWelcomeState extends StatelessWidget {
             ),
             SizedBox(height: AppSize.s20.h),
             if (isThinking) ...<Widget>[
-              ThinkingCounterWidget(
-                onTimeoutRetry: onRetryLast,
-              ),
+              ThinkingCounterWidget(onTimeoutRetry: onRetryLast),
             ] else ...<Widget>[
               AssistantQuickSuggestions(
                 onSuggestionSelected: onSuggestionSelected,
@@ -347,7 +348,10 @@ class AssistantChatBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p10.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p10.h,
+      ),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(top: BorderSide(color: ColorManager.border)),
@@ -399,7 +403,9 @@ class AssistantChatBottomBar extends StatelessWidget {
                   hintText: AppStrings.assistantChatSectionsText5,
                   border: InputBorder.none,
                   isDense: true,
-                  contentPadding: EdgeInsets.symmetric(vertical: AppPadding.p10),
+                  contentPadding: EdgeInsets.symmetric(
+                    vertical: AppPadding.p10,
+                  ),
                 ),
                 onSubmitted: (String value) {
                   final String text = value.trim();

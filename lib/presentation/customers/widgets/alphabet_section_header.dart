@@ -9,16 +9,16 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 class AlphabetSectionHeader extends StatelessWidget {
   final String letter;
 
-  const AlphabetSectionHeader({
-    super.key,
-    required this.letter,
-  });
+  const AlphabetSectionHeader({super.key, required this.letter});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p6.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p6.h,
+      ),
       margin: EdgeInsets.only(top: AppMargin.m14.h, bottom: AppMargin.m8.h),
       decoration: BoxDecoration(
         color: ColorManager.surfaceVariant,

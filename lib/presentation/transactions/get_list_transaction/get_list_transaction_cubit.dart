@@ -38,14 +38,15 @@ class GetListTransactionCubit extends Cubit<GetListTransactionState> {
     List<GetListTransactionsModel> items,
   ) {
     final List<GetListTransactionsModel> sorted =
-        List<GetListTransactionsModel>.from(items)
-          ..sort(
-            (GetListTransactionsModel a, GetListTransactionsModel b) =>
-                effectiveTransactionTime(b.transactionDate, b.createdAt)
-                    .compareTo(
-                      effectiveTransactionTime(a.transactionDate, a.createdAt),
-                    ),
-          );
+        List<GetListTransactionsModel>.from(items)..sort(
+          (GetListTransactionsModel a, GetListTransactionsModel b) =>
+              effectiveTransactionTime(
+                b.transactionDate,
+                b.createdAt,
+              ).compareTo(
+                effectiveTransactionTime(a.transactionDate, a.createdAt),
+              ),
+        );
     return sorted;
   }
 

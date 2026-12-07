@@ -49,52 +49,61 @@ void main() {
       expect(domain.summary, 'تسجيل عملية بيع بمبلغ 500');
     });
 
-    test('AssistantResponseMapper handles all types and case insensitivity', () {
-      final List<String> types = <String>[
-        'answer',
-        'ANSWER',
-        'question',
-        'Question',
-        'clarification',
-        'confirmation',
-        'CONFIRMATION',
-        'success',
-        'cancelled',
-        'error',
-        'something_new_from_server',
-      ];
+    test(
+      'AssistantResponseMapper handles all types and case insensitivity',
+      () {
+        final List<String> types = <String>[
+          'answer',
+          'ANSWER',
+          'question',
+          'Question',
+          'clarification',
+          'confirmation',
+          'CONFIRMATION',
+          'success',
+          'cancelled',
+          'error',
+          'something_new_from_server',
+        ];
 
-      for (final String typeStr in types) {
-        final AssistantResponseData data = AssistantResponseData(
-          sessionId: 'session-1',
-          type: typeStr,
-          message: 'Hello',
-        );
-        final AssistantReply domain = data.toDomain();
-        expect(domain.message, 'Hello');
-        if (typeStr == 'something_new_from_server') {
-          expect(domain.type, AssistantReplyType.unknown);
-        } else {
-          expect(domain.type.name.toLowerCase(), typeStr.toLowerCase());
+        for (final String typeStr in types) {
+          final AssistantResponseData data = AssistantResponseData(
+            sessionId: 'session-1',
+            type: typeStr,
+            message: 'Hello',
+          );
+          final AssistantReply domain = data.toDomain();
+          expect(domain.message, 'Hello');
+          if (typeStr == 'something_new_from_server') {
+            expect(domain.type, AssistantReplyType.unknown);
+          } else {
+            expect(domain.type.name.toLowerCase(), typeStr.toLowerCase());
+          }
         }
-      }
-    });
+      },
+    );
 
-    test('AssistantResponseMapper handles null and raw payload preservation', () {
-      final AssistantResponseData data = AssistantResponseData(
-        sessionId: 'session-xyz',
-        sessionReset: true,
-        type: 'answer',
-        message: 'إليك كشف الحساب',
-        data: <String, dynamic>{'balance': 1500, 'transactions': <dynamic>[1, 2]},
-        options: <String>['خيار 1', '', '  ', 'خيار 2'],
-      );
+    test(
+      'AssistantResponseMapper handles null and raw payload preservation',
+      () {
+        final AssistantResponseData data = AssistantResponseData(
+          sessionId: 'session-xyz',
+          sessionReset: true,
+          type: 'answer',
+          message: 'إليك كشف الحساب',
+          data: <String, dynamic>{
+            'balance': 1500,
+            'transactions': <dynamic>[1, 2],
+          },
+          options: <String>['خيار 1', '', '  ', 'خيار 2'],
+        );
 
-      final AssistantReply domain = data.toDomain();
-      expect(domain.sessionReset, true);
-      expect(domain.payload, isA<Map<String, dynamic>>());
-      expect((domain.payload as Map<String, dynamic>)['balance'], 1500);
-      expect(domain.options, <String>['خيار 1', 'خيار 2']);
-    });
+        final AssistantReply domain = data.toDomain();
+        expect(domain.sessionReset, true);
+        expect(domain.payload, isA<Map<String, dynamic>>());
+        expect((domain.payload as Map<String, dynamic>)['balance'], 1500);
+        expect(domain.options, <String>['خيار 1', 'خيار 2']);
+      },
+    );
   });
 }

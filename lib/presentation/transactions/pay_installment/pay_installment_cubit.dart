@@ -15,10 +15,8 @@ class PayInstallmentCubit extends Cubit<PayInstallmentState> {
   final PayInstallmentUseCase _payInstallmentUseCase;
   final DataRefreshManager? _dataRefreshManager;
 
-  PayInstallmentCubit(
-    this._payInstallmentUseCase, [
-    this._dataRefreshManager,
-  ]) : super(const PayInstallmentState(flowState: ContentState()));
+  PayInstallmentCubit(this._payInstallmentUseCase, [this._dataRefreshManager])
+    : super(const PayInstallmentState(flowState: ContentState()));
 
   Future<void> pay(String installmentId) async {
     emit(

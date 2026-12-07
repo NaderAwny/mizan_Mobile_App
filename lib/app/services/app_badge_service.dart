@@ -49,4 +49,3 @@ class AppBadgeService {
   /// Clears the badge (sets it to 0).
   static Future<void> clearBadge() => updateCount(0);
 }
-

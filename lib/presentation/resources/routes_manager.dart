@@ -97,7 +97,9 @@ class RouteGenerator {
         final String? email = settings.arguments is String
             ? settings.arguments as String
             : null;
-        return MaterialPageRoute<void>(builder: (_) => SendOtp(initialEmail: email));
+        return MaterialPageRoute<void>(
+          builder: (_) => SendOtp(initialEmail: email),
+        );
       case Routes.authVerificationRoute:
         // Accept either a plain String (legacy/login path) or AuthVerificationArgs
         final Object? args = settings.arguments;
@@ -120,7 +122,9 @@ class RouteGenerator {
           ),
         );
       case Routes.selectUserRoute:
-        return MaterialPageRoute<void>(builder: (_) => const SelectUserTypeView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const SelectUserTypeView(),
+        );
       case Routes.homeRoute:
         return MaterialPageRoute<void>(builder: (_) => const HomeView());
       case Routes.customersRoute:
@@ -140,9 +144,13 @@ class RouteGenerator {
           builder: (_) => ContactProfileView(contactId: contactId),
         );
       case Routes.transactionsRoute:
-        return MaterialPageRoute<void>(builder: (_) => const TransactionsView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const TransactionsView(),
+        );
       case Routes.installmentsRoute:
-        return MaterialPageRoute<void>(builder: (_) => const InstallmentsView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const InstallmentsView(),
+        );
       case Routes.installmentsHistoryRoute:
         return MaterialPageRoute<void>(
           builder: (_) => const InstallmentsHistoryView(),
@@ -150,21 +158,29 @@ class RouteGenerator {
       case Routes.analyticsRoute:
         return MaterialPageRoute<void>(builder: (_) => const AnalyticsView());
       case Routes.notificationsRoute:
-        return MaterialPageRoute<void>(builder: (_) => const NotificationsView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const NotificationsView(),
+        );
       case Routes.quickSaleRoute:
         final QuickTransactionArgs? args =
             settings.arguments is QuickTransactionArgs
             ? settings.arguments as QuickTransactionArgs
             : null;
-        return MaterialPageRoute<void>(builder: (_) => QuickSaleView(args: args));
+        return MaterialPageRoute<void>(
+          builder: (_) => QuickSaleView(args: args),
+        );
       case Routes.quickPurchaseRoute:
         final QuickTransactionArgs? args =
             settings.arguments is QuickTransactionArgs
             ? settings.arguments as QuickTransactionArgs
             : null;
-        return MaterialPageRoute<void>(builder: (_) => QuickPurchaseView(args: args));
+        return MaterialPageRoute<void>(
+          builder: (_) => QuickPurchaseView(args: args),
+        );
       case Routes.quickCollectRoute:
-        return MaterialPageRoute<void>(builder: (_) => const QuickCollectView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const QuickCollectView(),
+        );
       case Routes.quickPayRoute:
         return MaterialPageRoute<void>(builder: (_) => const QuickPayView());
       case Routes.profileRoute:
@@ -181,16 +197,24 @@ class RouteGenerator {
               TransactionDetailsView(transactionId: transactionId, id: id),
         );
       case Routes.voiceNotesListRoute:
-        return MaterialPageRoute<void>(builder: (_) => const GetVoiceNoteView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const GetVoiceNoteView(),
+        );
       case Routes.createVoiceNoteRoute:
-        return MaterialPageRoute<void>(builder: (_) => const CreateVoiceNoteView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const CreateVoiceNoteView(),
+        );
       case Routes.voiceNoteDetailsRoute:
         final String id = settings.arguments is String
             ? settings.arguments as String
             : "";
-        return MaterialPageRoute<void>(builder: (_) => GetVoiceNoteByIdView(id: id));
+        return MaterialPageRoute<void>(
+          builder: (_) => GetVoiceNoteByIdView(id: id),
+        );
       case Routes.assistantRoute:
-        return MaterialPageRoute<void>(builder: (_) => const AssistantChatView());
+        return MaterialPageRoute<void>(
+          builder: (_) => const AssistantChatView(),
+        );
       default:
         return unDefinedRoute();
     }

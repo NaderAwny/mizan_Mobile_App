@@ -168,18 +168,16 @@ extension FlowStateExtension on FlowState {
     required VoidCallback onRetry,
   }) {
     return switch (this) {
-      LoadingState(
-        :final StateRendererType stateRendererType,
-      ) when stateRendererType != StateRendererType.popupLoadingState =>
+      LoadingState(:final StateRendererType stateRendererType)
+          when stateRendererType != StateRendererType.popupLoadingState =>
         StateRenderer(
           stateRendererType: stateRendererType,
           message: getMessage(),
           title: (this as LoadingState).getTitle(),
           retryAction: onRetry,
         ),
-      ErrorState(
-        :final StateRendererType stateRendererType,
-      ) when stateRendererType != StateRendererType.popupErrorState =>
+      ErrorState(:final StateRendererType stateRendererType)
+          when stateRendererType != StateRendererType.popupErrorState =>
         StateRenderer(
           stateRendererType: stateRendererType,
           message: getMessage(),

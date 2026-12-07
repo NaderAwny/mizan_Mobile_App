@@ -31,17 +31,19 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
     this._speechService, {
     AssistantAudioService? audioService,
     DomainTextNormalizer? normalizer,
-  })  : _audioService = audioService ??
-            (getIt.isRegistered<AssistantAudioService>()
-                ? getIt<AssistantAudioService>()
-                : null),
-        _normalizer = normalizer ??
-            (getIt.isRegistered<DomainTextNormalizer>()
-                ? getIt<DomainTextNormalizer>()
-                : DomainTextNormalizer()),
-        autoSendDuration = const Duration(milliseconds: 1500),
-        autoSendEnabled = false,
-        super(const AssistantVoiceState.idle());
+  }) : _audioService =
+           audioService ??
+           (getIt.isRegistered<AssistantAudioService>()
+               ? getIt<AssistantAudioService>()
+               : null),
+       _normalizer =
+           normalizer ??
+           (getIt.isRegistered<DomainTextNormalizer>()
+               ? getIt<DomainTextNormalizer>()
+               : DomainTextNormalizer()),
+       autoSendDuration = const Duration(milliseconds: 1500),
+       autoSendEnabled = false,
+       super(const AssistantVoiceState.idle());
 
   DateTime _lastLevelAt = DateTime.fromMillisecondsSinceEpoch(0);
 
@@ -108,12 +110,16 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
       final int token = ++_flowToken;
       emit(const AssistantVoiceState.greeting());
 
-      debugPrint('[Perf] Tap -> playWelcome call: ${tapSw.elapsedMilliseconds}ms');
+      debugPrint(
+        '[Perf] Tap -> playWelcome call: ${tapSw.elapsedMilliseconds}ms',
+      );
       await _audioService?.playWelcome(
         onComplete: () {
           final Stopwatch handoffSw = Stopwatch()..start();
           if (isClosed || _flowToken != token) return;
-          debugPrint('[Perf] Welcome onComplete -> starting STT (handoff ${handoffSw.elapsedMilliseconds}ms)');
+          debugPrint(
+            '[Perf] Welcome onComplete -> starting STT (handoff ${handoffSw.elapsedMilliseconds}ms)',
+          );
           _startActualListening(isMicBusyChecker: isMicBusyChecker);
         },
       );
@@ -198,7 +204,8 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
       onError: (dynamic error) {
         if (isClosed) return;
         final String msg = error?.toString() ?? '';
-        if (msg.contains('error_no_match') || msg.contains('error_speech_timeout')) {
+        if (msg.contains('error_no_match') ||
+            msg.contains('error_speech_timeout')) {
           final bool stillListening = state.maybeWhen(
             listening: (_, _) => true,
             orElse: () => false,
@@ -251,11 +258,7 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
             ? processed
             : '$_prefixText $processed'.trim();
         _latestRecognizedText = combined;
-        emit(
-          AssistantVoiceState.listening(
-            partialText: combined,
-          ),
-        );
+        emit(AssistantVoiceState.listening(partialText: combined));
       },
       onSoundLevel: (double level) {
         if (isClosed) return;
@@ -296,8 +299,8 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
     }
 
     if (!status.isGranted) {
-      final PermissionStatus requestResult =
-          await Permission.microphone.request();
+      final PermissionStatus requestResult = await Permission.microphone
+          .request();
       if (requestResult.isPermanentlyDenied) {
         _audioService?.playError();
         emit(const AssistantVoiceState.permissionDenied(isPermanent: true));
@@ -317,20 +320,14 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
   /// Appends to current text instead of clearing
   Future<void> appendSpeech({bool Function()? isMicBusyChecker}) async {
     _prefixText = _latestRecognizedText.trim();
-    await startListening(
-      isMicBusyChecker: isMicBusyChecker,
-      isAppend: true,
-    );
+    await startListening(isMicBusyChecker: isMicBusyChecker, isAppend: true);
   }
 
   /// Clears text and re-records from scratch
   Future<void> reRecord({bool Function()? isMicBusyChecker}) async {
     _prefixText = '';
     _latestRecognizedText = '';
-    await startListening(
-      isMicBusyChecker: isMicBusyChecker,
-      isAppend: false,
-    );
+    await startListening(isMicBusyChecker: isMicBusyChecker, isAppend: false);
   }
 
   /// Stops speech listening and enters reviewing
@@ -356,14 +353,10 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
   }
 
   /// Toggles between listening and stopping/reviewing
-  Future<void> toggleListening({
-    bool Function()? isMicBusyChecker,
-  }) async {
+  Future<void> toggleListening({bool Function()? isMicBusyChecker}) async {
     state.maybeWhen(
       listening: (_, _) => stopListening(),
-      orElse: () => onMicTap(
-        isMicBusyChecker: isMicBusyChecker,
-      ),
+      orElse: () => onMicTap(isMicBusyChecker: isMicBusyChecker),
     );
   }
 

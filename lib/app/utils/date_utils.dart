@@ -12,7 +12,8 @@ DateTime parseServerTime(String s) {
       return DateTime.parse(trimmed).toLocal();
     }
     // Check if there is an offset (+HH:MM or -HH:MM after date part)
-    final bool hasOffset = trimmed.contains('+') ||
+    final bool hasOffset =
+        trimmed.contains('+') ||
         (trimmed.length > 19 && trimmed.substring(19).contains('-'));
     if (hasOffset) {
       return DateTime.parse(trimmed).toLocal();
@@ -93,7 +94,10 @@ String formatDate(DateTime date, [String format = 'dd-MM-yyyy']) {
 
 /// Formats a [DateTime] as date & time string using intl with Arabic locale.
 /// Default format: 'dd-MM-yyyy hh:mm a'.
-String formatDateTime(DateTime dateTime, [String format = 'dd-MM-yyyy hh:mm a']) {
+String formatDateTime(
+  DateTime dateTime, [
+  String format = 'dd-MM-yyyy hh:mm a',
+]) {
   try {
     final String formatted = DateFormat(format, 'ar').format(dateTime);
     return formatted.replaceAll('AM', 'ص').replaceAll('PM', 'م');
@@ -109,8 +113,8 @@ String formatTimeAr(DateTime date) {
   final int hour = date.hour > 12
       ? date.hour - 12
       : date.hour == 0
-          ? 12
-          : date.hour;
+      ? 12
+      : date.hour;
   final String minute = date.minute.toString().padLeft(2, '0');
   final String period = date.hour >= 12 ? 'م' : 'ص';
   return '$hour:$minute $period';
@@ -189,24 +193,26 @@ String translatePaymentMethod(String? method) {
   }
 }
 
-
 /// The moment a transaction actually happened, used for DISPLAY and SORTING.
 /// If the business date is the same calendar day as [createdAt], the creation
 /// time is used (it carries the real time of day); otherwise the business date.
 DateTime effectiveTransactionTime(String transactionDate, String createdAt) {
   final DateTime? tx = tryParseServerTime(transactionDate);
   final DateTime? created = tryParseServerTime(createdAt);
-  if (tx == null && created == null) return DateTime.fromMillisecondsSinceEpoch(0);
+  if (tx == null && created == null)
+    return DateTime.fromMillisecondsSinceEpoch(0);
   if (tx == null) return created!;
   if (created == null) return tx;
   // A business date in the future (bad/legacy data) can't be a real time of
   // an already-created transaction; fall back to the creation time.
-  if (tx.isAfter(DateTime.now().add(const Duration(minutes: 5)))) return created;
+  if (tx.isAfter(DateTime.now().add(const Duration(minutes: 5))))
+    return created;
   final bool sameDay =
-      tx.year == created.year && tx.month == created.month && tx.day == created.day;
+      tx.year == created.year &&
+      tx.month == created.month &&
+      tx.day == created.day;
   return sameDay ? created : tx;
 }
-
 
 /// Builds the transactionDate sent to the API: the picked calendar day combined
 /// with the CURRENT time of day, as an explicit UTC instant (with 'Z').

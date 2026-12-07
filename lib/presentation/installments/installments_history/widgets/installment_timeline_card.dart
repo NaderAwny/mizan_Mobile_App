@@ -92,7 +92,10 @@ class InstallmentTimelineCard extends StatelessWidget {
                   top: isFirst ? AppSize.s18.h : 0,
                   bottom: isLast ? null : 0,
                   height: isLast ? AppSize.s18.h : null,
-                  child: Container(width: AppSize.s2.w, color: ColorManager.border),
+                  child: Container(
+                    width: AppSize.s2.w,
+                    color: ColorManager.border,
+                  ),
                 ),
 
                 // Dot
@@ -131,7 +134,10 @@ class InstallmentTimelineCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: ColorManager.surface,
                 borderRadius: BorderRadius.circular(AppRadius.r16.r),
-                border: Border.all(color: ColorManager.border, width: AppSize.s1),
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
+                ),
                 boxShadow: const <BoxShadow>[
                   BoxShadow(
                     color: ColorManager.shadowWarm,
@@ -245,7 +251,10 @@ class InstallmentTimelineCard extends StatelessWidget {
                         ),
 
                         SizedBox(height: AppSize.s10.h),
-                        Divider(color: ColorManager.border, height: AppSize.s1.h),
+                        Divider(
+                          color: ColorManager.border,
+                          height: AppSize.s1.h,
+                        ),
                         SizedBox(height: AppSize.s10.h),
 
                         // ── 2. Middle Row: Amount & Date Info ──
@@ -293,7 +302,9 @@ class InstallmentTimelineCard extends StatelessWidget {
                                     AppRadius.r10.r,
                                   ),
                                 ),
-                                padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: AppPadding.p12.w,
+                                ),
                               ),
                               icon: SvgPicture.asset(
                                 IconAssets.checkCircle,
@@ -326,4 +337,3 @@ class InstallmentTimelineCard extends StatelessWidget {
     );
   }
 }
-

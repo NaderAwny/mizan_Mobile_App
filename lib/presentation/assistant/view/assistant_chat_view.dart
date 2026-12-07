@@ -24,16 +24,12 @@ class AssistantChatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: <BlocProvider<dynamic>>[
-        BlocProvider<AssistantChatCubit>(
-          create: (_) => getIt<AssistantChatCubit>()..ensureSession(),
-        ),
-        BlocProvider<AssistantVoiceCubit>(
-          create: (_) => getIt<AssistantVoiceCubit>(),
-        ),
-      ],
-      child: const _AssistantChatScreen(),
+    return BlocProvider<AssistantChatCubit>(
+      create: (_) => getIt<AssistantChatCubit>()..ensureSession(),
+      child: BlocProvider<AssistantVoiceCubit>(
+        create: (_) => getIt<AssistantVoiceCubit>(),
+        child: const _AssistantChatScreen(),
+      ),
     );
   }
 }

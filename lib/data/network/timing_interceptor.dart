@@ -13,7 +13,10 @@ class TimingInterceptor extends Interceptor {
   }
 
   @override
-  void onResponse(Response<dynamic> response, ResponseInterceptorHandler handler) {
+  void onResponse(
+    Response<dynamic> response,
+    ResponseInterceptorHandler handler,
+  ) {
     _log(response.requestOptions, response.statusCode);
     handler.next(response);
   }
@@ -31,7 +34,9 @@ class TimingInterceptor extends Interceptor {
   void _log(RequestOptions o, Object? status) {
     final Object? sw = o.extra[_key];
     if (sw is Stopwatch) {
-      debugPrint('⏱ ${o.method} ${o.path} -> $status in ${sw.elapsedMilliseconds} ms');
+      debugPrint(
+        '⏱ ${o.method} ${o.path} -> $status in ${sw.elapsedMilliseconds} ms',
+      );
     }
   }
 }

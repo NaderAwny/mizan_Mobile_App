@@ -95,10 +95,9 @@ class AuthRepositoryImpl implements AuthRepository {
       // إلغاء تسجيل الجهاز من الـ backend قبل مسح الـ session
       await _notificationService.unregisterDeviceToken();
       if (refreshToken != null) {
-        await _remote.logout(LogoutRequest(
-          refreshToken: refreshToken,
-          deviceToken: fcmToken,
-        ));
+        await _remote.logout(
+          LogoutRequest(refreshToken: refreshToken, deviceToken: fcmToken),
+        );
       }
     } catch (_) {
       // حتى لو السيرفر رفض، لا نمنع عملية الخروج

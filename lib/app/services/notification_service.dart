@@ -24,12 +24,12 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
   // عرض الإشعار بالوقت الحالي عند وصوله والهاتف مغلق أو التطبيق في الخلفية
   try {
-    final String title = message.notification?.title ??
+    final String title =
+        message.notification?.title ??
         message.data['title'] as String? ??
         'تنبيه ميزان';
-    final String body = message.notification?.body ??
-        message.data['body'] as String? ??
-        '';
+    final String body =
+        message.notification?.body ?? message.data['body'] as String? ?? '';
 
     if (title.isNotEmpty || body.isNotEmpty) {
       final FlutterLocalNotificationsPlugin localNotifications =
@@ -66,8 +66,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
         android: androidDetails,
       );
 
-      final int notificationId =
-          (message.messageId ?? now.toString()).hashCode;
+      final int notificationId = (message.messageId ?? now.toString()).hashCode;
 
       await localNotifications.show(
         notificationId,
@@ -234,12 +233,12 @@ class NotificationService {
 
   Future<void> _handleForegroundMessage(RemoteMessage message) async {
     final RemoteNotification? notification = message.notification;
-    final String title = notification?.title ??
+    final String title =
+        notification?.title ??
         message.data['title'] as String? ??
         'تنبيه ميزان';
-    final String body = notification?.body ??
-        message.data['body'] as String? ??
-        '';
+    final String body =
+        notification?.body ?? message.data['body'] as String? ?? '';
 
     final NotificationDetails notificationDetails = NotificationDetails(
       android: createAndroidDetails(),

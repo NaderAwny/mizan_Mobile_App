@@ -39,8 +39,9 @@ class _OrbReactiveState extends State<OrbReactive>
   static const double _twoPi = 2 * math.pi;
   late final AnimationController _ticker;
   final Stopwatch _sw = Stopwatch()..start();
-  final ValueNotifier<_Frame> _frame =
-      ValueNotifier<_Frame>(const _Frame(1.0, 0.0, 0.0, 0.0, 0.0));
+  final ValueNotifier<_Frame> _frame = ValueNotifier<_Frame>(
+    const _Frame(1.0, 0.0, 0.0, 0.0, 0.0),
+  );
 
   double _level = 0.0;
   double _angle = 0.0;
@@ -53,10 +54,8 @@ class _OrbReactiveState extends State<OrbReactive>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _ticker = AnimationController(
-      vsync: this,
-      duration: AppDuration.d1000,
-    )..addListener(_onTick);
+    _ticker = AnimationController(vsync: this, duration: AppDuration.d1000)
+      ..addListener(_onTick);
 
     widget.signals.voiceState.addListener(_onState);
     widget.signals.soundLevel.addListener(_wake);
@@ -98,8 +97,9 @@ class _OrbReactiveState extends State<OrbReactive>
     _lastT = t;
     final VoiceUiState st = widget.signals.voiceState.value;
 
-    final double target =
-        st == VoiceUiState.listening ? widget.signals.soundLevel.value : 0.0;
+    final double target = st == VoiceUiState.listening
+        ? widget.signals.soundLevel.value
+        : 0.0;
     // Fast rise (0.35), smooth descent (0.08)
     _level += (target - _level) * (target > _level ? 0.35 : 0.08);
 
@@ -134,8 +134,7 @@ class _OrbReactiveState extends State<OrbReactive>
     _frame.value = _Frame(scale, _angle, dx, _level, (t * 0.8) % 1.0);
 
     // Stop ticker if completely idle to conserve battery
-    final bool idle =
-        st == VoiceUiState.idle || st == VoiceUiState.error;
+    final bool idle = st == VoiceUiState.idle || st == VoiceUiState.error;
     final bool settled =
         _level < 0.01 && _angle == 0.0 && (t - _errorStart) > 0.5;
     if (idle && settled && !breathing) {
@@ -176,15 +175,12 @@ class _OrbReactiveState extends State<OrbReactive>
               child: widget.orb,
               builder: (BuildContext context, _Frame f, Widget? child) =>
                   Transform.translate(
-                offset: Offset(f.dx, 0.0),
-                child: Transform.scale(
-                  scale: f.scale,
-                  child: Transform.rotate(
-                    angle: f.angle,
-                    child: child,
+                    offset: Offset(f.dx, 0.0),
+                    child: Transform.scale(
+                      scale: f.scale,
+                      child: Transform.rotate(angle: f.angle, child: child),
+                    ),
                   ),
-                ),
-              ),
             ),
           ],
         ),
@@ -225,7 +221,10 @@ class _RingsPainter extends CustomPainter {
           ..strokeWidth = 2.0
           ..color = color.withValues(alpha: 0.85);
 
-        final Rect arcRect = Rect.fromCircle(center: center, radius: base * 1.08);
+        final Rect arcRect = Rect.fromCircle(
+          center: center,
+          radius: base * 1.08,
+        );
         canvas.drawArc(
           arcRect,
           -math.pi / 2,
@@ -238,7 +237,8 @@ class _RingsPainter extends CustomPainter {
     }
 
     // 2. Active voice ripples when listening or speaking
-    final bool active = s == VoiceUiState.listening || s == VoiceUiState.speaking;
+    final bool active =
+        s == VoiceUiState.listening || s == VoiceUiState.speaking;
     final _Frame f = frame.value;
     if (!active && f.level < 0.02) return;
 

@@ -235,7 +235,5 @@ abstract class AppServiceClient {
 
   /// DELETE /api/assistant/sessions/{sessionId} — إنهاء جلسة المساعد
   @DELETE("/api/assistant/sessions/{sessionId}")
-  Future<BaseResponse> endAssistantSession(
-    @Path("sessionId") String sessionId,
-  );
+  Future<BaseResponse> endAssistantSession(@Path("sessionId") String sessionId);
 }

@@ -10,16 +10,13 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
   final GetVoiceNotesSummaryUseCase _getVoiceNotesSummaryUseCase;
 
   VoiceNotesSummaryCubit(this._getVoiceNotesSummaryUseCase)
-      : super(const VoiceNotesSummaryState());
+    : super(const VoiceNotesSummaryState());
 
-  Future<void> getSummary({
-    String? period,
-    String? from,
-    String? to,
-  }) async {
+  Future<void> getSummary({String? period, String? from, String? to}) async {
     final targetPeriod = period ?? state.selectedPeriod;
-    final targetFrom =
-        targetPeriod == 'custom' ? (from ?? state.customFrom) : null;
+    final targetFrom = targetPeriod == 'custom'
+        ? (from ?? state.customFrom)
+        : null;
     final targetTo = targetPeriod == 'custom' ? (to ?? state.customTo) : null;
 
     if (isClosed) return;
@@ -53,10 +50,7 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
         ),
       ),
       (summary) => emit(
-        state.copyWith(
-          flowState: const ContentState(),
-          summary: summary,
-        ),
+        state.copyWith(flowState: const ContentState(), summary: summary),
       ),
     );
   }

@@ -140,13 +140,17 @@ class DomainTextNormalizer {
     String text,
     List<String> knownCustomers,
   ) {
-    if (text.isEmpty || knownCustomers.isEmpty) return const <String, List<String>>{};
+    if (text.isEmpty || knownCustomers.isEmpty)
+      return const <String, List<String>>{};
 
     final Map<String, List<String>> suggestions = <String, List<String>>{};
     final List<String> words = text.split(RegExp(r'\s+'));
 
     for (final String word in words) {
-      final String cleanWord = word.replaceAll(RegExp(r'[^\w\u0600-\u06FF]'), '');
+      final String cleanWord = word.replaceAll(
+        RegExp(r'[^\w\u0600-\u06FF]'),
+        '',
+      );
       if (cleanWord.length < 3) continue;
 
       for (final String customer in knownCustomers) {

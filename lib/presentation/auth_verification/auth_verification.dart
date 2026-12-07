@@ -84,9 +84,12 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
   late final AnimationController _shakeController;
   late final Animation<double> _shakeAnim;
 
-  final ValueNotifier<String?> _inlineErrorNotifier =
-      ValueNotifier<String?>(null);
-  final ValueNotifier<bool> _isCodeCompleteNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<String?> _inlineErrorNotifier = ValueNotifier<String?>(
+    null,
+  );
+  final ValueNotifier<bool> _isCodeCompleteNotifier = ValueNotifier<bool>(
+    false,
+  );
   late String _userEmail;
 
   @override
@@ -113,12 +116,10 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
       parent: _animController,
       curve: AppAnimation.easeOut,
     );
-    _slideAnim = Tween<Offset>(
-      begin: const Offset(0, 0.08),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
-    );
+    _slideAnim = Tween<Offset>(begin: const Offset(0, 0.08), end: Offset.zero)
+        .animate(
+          CurvedAnimation(parent: _animController, curve: AppAnimation.easeOut),
+        );
     _animController.forward();
 
     // Shake animation setup
@@ -207,8 +208,7 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
     } else {
       // Non-digit: character/letter entered -> Turn border RED and trigger shake!
       _boxStatusNotifiers[index].value = false;
-      _inlineErrorNotifier.value =
-          AppStrings.authVerificationText1;
+      _inlineErrorNotifier.value = AppStrings.authVerificationText1;
       _syncCodeComplete();
       _triggerShake();
     }
@@ -237,8 +237,7 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
     _syncCodeComplete();
 
     if (hadInvalidChar) {
-      _inlineErrorNotifier.value =
-          AppStrings.authVerificationText2;
+      _inlineErrorNotifier.value = AppStrings.authVerificationText2;
       _triggerShake();
     } else {
       _inlineErrorNotifier.value = null;
@@ -434,7 +433,10 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
 
   Widget _buildEmailInfoBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p14.w,
+        vertical: AppPadding.p10.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -464,7 +466,9 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
           SizedBox(width: AppSize.s12.w),
           Expanded(
             child: Text(
-              _userEmail.isNotEmpty ? _userEmail : AppStrings.authVerificationText6,
+              _userEmail.isNotEmpty
+                  ? _userEmail
+                  : AppStrings.authVerificationText6,
               style: getBoldStyle(
                 color: ColorManager.textPrimary,
                 fontSize: FontSize.s14,
@@ -689,7 +693,10 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
           backgroundColor: ColorManager.transparent,
           insetPadding: EdgeInsets.symmetric(horizontal: AppPadding.p24.w),
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: AppPadding.p24.w, vertical: AppPadding.p26.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p24.w,
+              vertical: AppPadding.p26.h,
+            ),
             decoration: BoxDecoration(
               color: ColorManager.surface,
               borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -832,4 +839,3 @@ class _AuthVerificationScreenState extends State<_AuthVerificationScreen>
     );
   }
 }
-
