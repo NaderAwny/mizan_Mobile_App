@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mizan/app/session_manager.dart';
+import 'package:mizan/app/services/session_manager.dart';
 import '../local/token_local_data_source.dart';
 
 class AuthInterceptor extends Interceptor {

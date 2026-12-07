@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -14,6 +14,7 @@ import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart';
 import 'package:mizan/presentation/select_user_type/select_user_type_cubit/select_user_type_state.dart';
+import 'package:mizan/presentation/select_user_type/widgets/user_type_selection_card.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SelectUserTypeView — Account Setup / تحديد نوع الحساب
@@ -179,12 +180,12 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                 // ── Header Bar (Figma Node #2025:20) ────────────────────────
                 _buildHeaderBar(context),
 
-                SizedBox(height: 28.h),
+                SizedBox(height: AppSize.s28.h),
 
                 // ── Title Block (Figma Node #2025:29) ───────────────────────
                 _buildTitleBlock(),
 
-                SizedBox(height: 28.h),
+                SizedBox(height: AppSize.s28.h),
 
                 // ── Account Types Selection (Figma Node #2025:32) ───────────
                 BlocSelector<
@@ -214,7 +215,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                   },
                 ),
 
-                SizedBox(height: 32.h),
+                SizedBox(height: AppSize.s32.h),
 
                 // ── Primary Action Button ("تأكيد ومتابعة") ──────────────────
                 BlocBuilder<SelectUserTypeCubit, SelectUserTypeState>(
@@ -228,7 +229,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                       _buildActionButton(ctx, s, s.flowState is LoadingState),
                 ),
 
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSize.s24.h),
               ],
             ),
           ),
@@ -271,15 +272,15 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             fontSize: FontSize.s12,
           ),
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: AppSize.s8.w),
         // Dots: 2 dots + 1 active pill
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             _buildDot(isPill: false),
-            SizedBox(width: 4.w),
+            SizedBox(width: AppSize.s4.w),
             _buildDot(isPill: false),
-            SizedBox(width: 4.w),
+            SizedBox(width: AppSize.s4.w),
             _buildDot(isPill: true),
           ],
         ),
@@ -290,17 +291,17 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
   Widget _buildDot({required bool isPill}) {
     if (isPill) {
       return Container(
-        width: 16.w,
-        height: 6.h,
+        width: AppSize.s16.w,
+        height: AppSize.s6.h,
         decoration: BoxDecoration(
           color: ColorManager.primary,
-          borderRadius: BorderRadius.circular(3.r),
+          borderRadius: BorderRadius.circular(AppRadius.r3.r),
         ),
       );
     }
     return Container(
-      width: 6.r,
-      height: 6.r,
+      width: AppSize.s6.r,
+      height: AppSize.s6.r,
       decoration: const BoxDecoration(
         color: ColorManager.primary,
         shape: BoxShape.circle,
@@ -318,16 +319,16 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           style: getBlackStyle(
             color: ColorManager.textPrimary,
             fontSize: FontSize.s24,
-            height: 1.35,
+            height: AppSize.s1_35,
           ),
         ),
-        SizedBox(height: 6.h),
+        SizedBox(height: AppSize.s6.h),
         Text(
           AppStrings.accountSetupSubtitle,
           style: getMediumStyle(
             color: ColorManager.textSecondary,
             fontSize: FontSize.s14,
-            height: 1.45,
+            height: AppSize.s1_45,
           ),
         ),
       ],
@@ -346,10 +347,10 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             fontSize: FontSize.s14,
           ),
         ),
-        SizedBox(height: 12.h),
+        SizedBox(height: AppSize.s12.h),
 
         // Merchant / Shop Owner Card (Figma Node #2025:34)
-        _UserTypeSelectionCard(
+        UserTypeSelectionCard(
           title: AppStrings.merchantTypeTitle,
           subtitle: AppStrings.merchantTypeSubtitle,
           icon: IconAssets.store,
@@ -359,10 +360,10 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           },
         ),
 
-        SizedBox(height: 12.h),
+        SizedBox(height: AppSize.s12.h),
 
         // Customer / Agent Card (Figma Node #2025:42)
-        _UserTypeSelectionCard(
+        UserTypeSelectionCard(
           title: AppStrings.customerTypeTitle,
           subtitle: AppStrings.customerTypeSubtitle,
           icon: IconAssets.user,
@@ -386,9 +387,9 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
         // Divider Line (Figma Node #2025:49)
         Container(
           width: double.infinity,
-          height: 1.0,
+          height: AppSize.s1,
           color: ColorManager.divider,
-          margin: EdgeInsets.symmetric(vertical: 24.h),
+          margin: EdgeInsets.symmetric(vertical: AppMargin.m24.h),
         ),
 
         // Section Title: بيانات النشاط التجاري (Figma Node #2025:51)
@@ -400,7 +401,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           ),
         ),
 
-        SizedBox(height: 16.h),
+        SizedBox(height: AppSize.s16.h),
 
         // Field 1: اسم المحل / النشاط (Figma Node #2025:52)
         Text(
@@ -410,7 +411,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             fontSize: FontSize.s12,
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: AppSize.s8.h),
         TextFormField(
           controller: _shopNameController,
           maxLength: 100,
@@ -432,8 +433,8 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             filled: true,
             fillColor: ColorManager.surface,
             contentPadding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 14.h,
+              horizontal: AppPadding.p16.w,
+              vertical: AppPadding.p14.h,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -450,33 +451,33 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                 color: hasShopNameError
                     ? ColorManager.error
                     : ColorManager.primary,
-                width: 1.5,
+                width: AppSize.s1_5,
               ),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
               borderSide: const BorderSide(
                 color: ColorManager.error,
-                width: 1.5,
+                width: AppSize.s1_5,
               ),
             ),
           ),
         ),
 
         if (hasShopNameError) ...<Widget>[
-          SizedBox(height: 6.h),
+          SizedBox(height: AppSize.s6.h),
           Row(
             children: <Widget>[
               SvgPicture.asset(
                 IconAssets.alertTriangle,
-                width: 13.r,
-                height: 13.r,
+                width: AppSize.s13.r,
+                height: AppSize.s13.r,
                 colorFilter: const ColorFilter.mode(
                   ColorManager.error,
                   BlendMode.srcIn,
                 ),
               ),
-              SizedBox(width: 6.w),
+              SizedBox(width: AppSize.s6.w),
               Text(
                 AppStrings.shopNameRequired,
                 style: getRegularStyle(
@@ -488,7 +489,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
           ),
         ],
 
-        SizedBox(height: 16.h),
+        SizedBox(height: AppSize.s16.h),
 
         // Field 2: العنوان مع زر تحديد الموقع (Figma Node #2025:56 & #2025:58)
         Text(
@@ -498,7 +499,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             fontSize: FontSize.s12,
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: AppSize.s8.h),
         TextFormField(
           controller: _addressController,
           textDirection: TextDirection.rtl,
@@ -515,35 +516,35 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             filled: true,
             fillColor: ColorManager.surface,
             contentPadding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 14.h,
+              horizontal: AppPadding.p16.w,
+              vertical: AppPadding.p14.h,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
               borderSide: const BorderSide(
                 color: ColorManager.border,
-                width: 1.0,
+                width: AppSize.s1,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
               borderSide: const BorderSide(
                 color: ColorManager.primary,
-                width: 1.5,
+                width: AppSize.s1_5,
               ),
             ),
             // Map Location Link Button (Figma Node #2025:59)
             suffixIcon: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p8.h),
               child: InkWell(
                 onTap: () {
                   if (_addressController.text.trim().isEmpty) {
-                    _addressController.text = 'القاهرة، مصر';
+                    _addressController.text = AppStrings.selectUserTypeViewText1;
                   }
                 },
                 borderRadius: BorderRadius.circular(AppRadius.r8.r),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w, vertical: AppPadding.p4.h),
                   decoration: BoxDecoration(
                     color: ColorManager.lightPrimary,
                     borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -554,14 +555,14 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                     children: <Widget>[
                       SvgPicture.asset(
                         IconAssets.mapPin,
-                        width: 14.r,
-                        height: 14.r,
+                        width: AppSize.s14.r,
+                        height: AppSize.s14.r,
                         colorFilter: const ColorFilter.mode(
                           ColorManager.primary,
                           BlendMode.srcIn,
                         ),
                       ),
-                      SizedBox(width: 4.w),
+                      SizedBox(width: AppSize.s4.w),
                       Text(
                         AppStrings.setLocation,
                         style: getBoldStyle(
@@ -593,7 +594,7 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
       opacity: isEnabled ? 1.0 : 0.5,
       child: SizedBox(
         width: double.infinity,
-        height: 52.h,
+        height: AppSize.s52.h,
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: isEnabled ? ColorManager.primaryGradient : null,
@@ -618,10 +619,10 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
             ),
             child: isLoading
                 ? SizedBox(
-                    width: 22.r,
-                    height: 22.r,
+                    width: AppSize.s22.r,
+                    height: AppSize.s22.r,
                     child: const CircularProgressIndicator(
-                      strokeWidth: 2.2,
+                      strokeWidth: AppSize.s2_2,
                       valueColor: AlwaysStoppedAnimation<Color>(
                         ColorManager.white,
                       ),
@@ -639,13 +640,13 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
                           fontSize: FontSize.s15,
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: AppSize.s8.w),
                       Icon(
                         Icons.arrow_back_rounded,
                         color: isEnabled
                             ? ColorManager.white
                             : ColorManager.textTertiary,
-                        size: 18.r,
+                        size: AppSize.s18.r,
                       ),
                     ],
                   ),
@@ -656,143 +657,3 @@ class _SelectUserTypeScreenState extends State<_SelectUserTypeScreen>
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// User Type Selection Card Widget
-// Matches Figma: Node #2025:34 & Node #2025:42
-// ─────────────────────────────────────────────────────────────────────────────
-class _UserTypeSelectionCard extends StatelessWidget {
-  final String title;
-  final String subtitle;
-  final String icon;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _UserTypeSelectionCard({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: AppDuration.d200,
-      decoration: BoxDecoration(
-        color: ColorManager.surface,
-        borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(
-          color: isSelected ? ColorManager.primary : ColorManager.border,
-          width: isSelected ? 2.0 : 1.0,
-        ),
-        boxShadow: isSelected
-            ? <BoxShadow>[
-                BoxShadow(
-                  color: ColorManager.primary.withAlpha(25),
-                  blurRadius: 14,
-                  offset: const Offset(0, 4),
-                ),
-              ]
-            : null,
-      ),
-      child: Material(
-        color: ColorManager.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppRadius.r16.r),
-          child: Padding(
-            padding: EdgeInsets.all(AppPadding.p16.r),
-            child: Row(
-              children: <Widget>[
-                // Radio Indicator (Figma Node #2025:35 & #2025:43)
-                AnimatedContainer(
-                  duration: AppDuration.d200,
-                  width: 22.r,
-                  height: 22.r,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: ColorManager.surface,
-                    border: Border.all(
-                      color: isSelected
-                          ? ColorManager.primary
-                          : ColorManager.border,
-                      width: 2.0,
-                    ),
-                  ),
-                  child: isSelected
-                      ? Center(
-                          child: Container(
-                            width: 12.r,
-                            height: 12.r,
-                            decoration: const BoxDecoration(
-                              color: ColorManager.primary,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        )
-                      : null,
-                ),
-
-                SizedBox(width: 16.w),
-
-                // Text Content: Title & Subtitle (Figma Node #2025:37)
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        title,
-                        style: getBoldStyle(
-                          color: ColorManager.textPrimary,
-                          fontSize: FontSize.s14,
-                        ),
-                      ),
-                      SizedBox(height: 2.h),
-                      Text(
-                        subtitle,
-                        style: getMediumStyle(
-                          color: ColorManager.textSecondary,
-                          fontSize: FontSize.s12,
-                          height: 1.35,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                SizedBox(width: 12.w),
-
-                // Icon Background Container (Figma Node #2025:40 & #2025:47)
-                AnimatedContainer(
-                  duration: AppDuration.d200,
-                  width: 44.r,
-                  height: 44.r,
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? ColorManager.lightSecondary
-                        : ColorManager.background,
-                    borderRadius: BorderRadius.circular(AppRadius.r12.r),
-                  ),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      icon,
-                      width: 22.r,
-                      height: 22.r,
-                      colorFilter: ColorFilter.mode(
-                        isSelected
-                            ? ColorManager.primary
-                            : ColorManager.textSecondary,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

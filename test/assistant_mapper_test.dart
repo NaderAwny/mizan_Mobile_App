@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizan/data/mapper/assistant_mapper.dart';
+import 'package:mizan/data/mapper/assistant/assistant_mapper.dart';
 import 'package:mizan/data/response/assistant_responses/assistant_responses.dart';
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 
 void main() {
   group('Assistant Mapper Tests', () {

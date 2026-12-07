@@ -9,10 +9,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 
-import 'package:mizan/app/di.dart';
-import 'package:mizan/app/date_utils.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -109,7 +109,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             slivers: <Widget>[
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 0),
+                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p4.h, AppPadding.p16.w, 0),
                 sliver: SliverToBoxAdapter(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -117,7 +117,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                       // Amount Card
                       _buildAmountCard(data),
 
-                      SizedBox(height: 12.h),
+                      SizedBox(height: AppSize.s12.h),
 
                       // Details Table
                       _buildDetailsTable(data),
@@ -129,12 +129,12 @@ class _TransactionDetailsScreen extends StatelessWidget {
               // Installments Tracking Section (lazy sliver list)
               if (data.isInstallment || data.installments.isNotEmpty)
                 SliverPadding(
-                  padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0),
+                  padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p14.h, AppPadding.p16.w, 0),
                   sliver: _buildInstallmentTrackingSliver(context, data),
                 ),
 
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, 0, AppPadding.p16.w, AppPadding.p24.h),
                 sliver: SliverToBoxAdapter(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -142,11 +142,11 @@ class _TransactionDetailsScreen extends StatelessWidget {
                       // Notes & Voice Note
                       if (data.noteText.trim().isNotEmpty ||
                           data.hasVoiceNote) ...<Widget>[
-                        SizedBox(height: 14.h),
+                        SizedBox(height: AppSize.s14.h),
                         _buildNotesCard(data),
                       ],
 
-                      SizedBox(height: 16.h),
+                      SizedBox(height: AppSize.s16.h),
 
                       // Delete Action
                       _buildActionsRow(context, data),
@@ -167,35 +167,35 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, TransactionbyidModel data) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 6.h),
+      padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p10.h, AppPadding.p16.w, AppPadding.p6.h),
       child: SizedBox(
-        height: 56.h,
+        height: AppSize.s56.h,
         child: Row(
           children: <Widget>[
             // Back Button
             SizedBox(
-              width: 42.w,
-              height: 42.w,
+              width: AppSize.s42.w,
+              height: AppSize.s42.w,
               child: InkWell(
                 onTap: () => Navigator.of(context).pop(),
-                borderRadius: BorderRadius.circular(21.r),
+                borderRadius: BorderRadius.circular(AppRadius.r21.r),
                 child: Container(
                   decoration: BoxDecoration(
                     color: ColorManager.surface,
                     shape: BoxShape.circle,
-                    border: Border.all(color: ColorManager.border, width: 1),
+                    border: Border.all(color: ColorManager.border, width: AppSize.s1),
                   ),
                   alignment: Alignment.center,
                   child: Icon(
                     Icons.arrow_forward_ios_rounded,
-                    size: 18.r,
+                    size: AppSize.s18.r,
                     color: ColorManager.textPrimary,
                   ),
                 ),
               ),
             ),
 
-            SizedBox(width: 12.w),
+            SizedBox(width: AppSize.s12.w),
 
             // Title
             Expanded(
@@ -223,15 +223,15 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildAmountCard(TransactionbyidModel data) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p18.w, vertical: AppPadding.p16.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.border, width: 1),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.black.withAlpha(5),
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
             offset: const Offset(0, 2),
           ),
         ],
@@ -253,7 +253,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                     fontSize: FontSize.s12.sp,
                   ),
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: AppSize.s4.h),
                 Text(
                   "${_formatAmount(data.amount)} ${AppStrings.egp}",
                   maxLines: 1,
@@ -267,11 +267,11 @@ class _TransactionDetailsScreen extends StatelessWidget {
             ),
           ),
 
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSize.s12.w),
 
           // Type badge
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p8.h),
             decoration: BoxDecoration(
               color: data.type.typeStyle.background,
               borderRadius: BorderRadius.circular(AppRadius.r100.r),
@@ -300,15 +300,15 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p4.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.border, width: 1),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.black.withAlpha(5),
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
             offset: const Offset(0, 2),
           ),
         ],
@@ -339,7 +339,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
           _buildMetaRow(
             label: AppStrings.txDetailsPaymentPlan,
             value: data.isInstallment
-                ? "${_getInstallmentPlanModeLabel(data.installmentPlanMode)} (${data.installments.length} أقساط)"
+                ? AppStrings.transactionByIdViewText1(_getInstallmentPlanModeLabel(data.installmentPlanMode), data.installments.length)
                 : AppStrings.txDetailsFullPayment,
             isLast: true,
           ),
@@ -360,14 +360,14 @@ class _TransactionDetailsScreen extends StatelessWidget {
   }) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 12.h),
+      padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
       decoration: isLast
           ? null
           : BoxDecoration(
               border: Border(
                 bottom: BorderSide(
                   color: ColorManager.border.withAlpha(150),
-                  width: 1,
+                  width: AppSize.s1,
                 ),
               ),
             ),
@@ -387,7 +387,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 14.w),
+          SizedBox(width: AppSize.s14.w),
           Expanded(
             flex: 6,
             child: Text(
@@ -423,17 +423,17 @@ class _TransactionDetailsScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.border, width: 1),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.black.withAlpha(5),
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
             offset: const Offset(0, 2),
           ),
         ],
       ),
       sliver: SliverPadding(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.all(AppPadding.p16.w),
         sliver: SliverMainAxisGroup(
           slivers: <Widget>[
             SliverToBoxAdapter(
@@ -453,10 +453,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(width: 10.w),
+                      SizedBox(width: AppSize.s10.w),
                       Container(
-                        width: 32.r,
-                        height: 32.r,
+                        width: AppSize.s32.r,
+                        height: AppSize.s32.r,
                         decoration: const BoxDecoration(
                           color: ColorManager.lightPrimary,
                           shape: BoxShape.circle,
@@ -464,14 +464,14 @@ class _TransactionDetailsScreen extends StatelessWidget {
                         alignment: Alignment.center,
                         child: Icon(
                           Icons.receipt_long_rounded,
-                          size: 18.r,
+                          size: AppSize.s18.r,
                           color: ColorManager.primary,
                         ),
                       ),
                     ],
                   ),
 
-                  SizedBox(height: 14.h),
+                  SizedBox(height: AppSize.s14.h),
 
                   // Summary & Progress Bar
                   _buildInstallmentsSummary(
@@ -480,7 +480,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                     progressRatio: progressRatio,
                   ),
 
-                  SizedBox(height: 14.h),
+                  SizedBox(height: AppSize.s14.h),
                 ],
               ),
             ),
@@ -491,7 +491,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             else
               SliverList.separated(
                 itemCount: installments.length,
-                separatorBuilder: (_, _) => SizedBox(height: 10.h),
+                separatorBuilder: (_, _) => SizedBox(height: AppSize.s10.h),
                 itemBuilder: (BuildContext ctx, int index) {
                   final InstallmentbyidModel item = installments[index];
                   return KeyedSubtree(
@@ -518,11 +518,11 @@ class _TransactionDetailsScreen extends StatelessWidget {
     final int percent = (progressRatio * 100).toInt();
 
     return Container(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(AppPadding.p12.w),
       decoration: BoxDecoration(
         color: ColorManager.background,
         borderRadius: BorderRadius.circular(AppRadius.r14.r),
-        border: Border.all(color: ColorManager.border, width: 1),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -538,7 +538,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                 ),
               ),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w, vertical: AppPadding.p4.h),
                 decoration: BoxDecoration(
                   color: ColorManager.lightPrimary,
                   borderRadius: BorderRadius.circular(AppRadius.r100.r),
@@ -562,13 +562,13 @@ class _TransactionDetailsScreen extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: 10.h),
+          SizedBox(height: AppSize.s10.h),
 
           ClipRRect(
-            borderRadius: BorderRadius.circular(999.r),
+            borderRadius: BorderRadius.circular(AppRadius.r999.r),
             child: LinearProgressIndicator(
               value: progressRatio,
-              minHeight: 7.h,
+              minHeight: AppSize.s7.h,
               backgroundColor: ColorManager.border,
               valueColor: const AlwaysStoppedAnimation<Color>(
                 ColorManager.primary,
@@ -598,7 +598,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             fontSize: FontSize.s11.sp,
           ),
         ),
-        SizedBox(height: 2.h),
+        SizedBox(height: AppSize.s2.h),
         Text(
           "${_formatAmount(value)} ${AppStrings.egp}",
           maxLines: 1,
@@ -628,7 +628,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
     final int installmentNumber = inst.installmentNumber ?? (index + 1);
     final String statusStr = inst.status.toLowerCase();
     final bool isPaid =
-        inst.isPaid || statusStr == 'paid' || statusStr == 'مدفوع';
+        inst.isPaid || statusStr == 'paid' || statusStr == AppStrings.txDetailsStatusPaid;
 
     final String partyName = txData.effectivePartyName;
 
@@ -649,9 +649,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
               },
             ),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
+        duration: AppDuration.d200,
         width: double.infinity,
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p12.h),
         decoration: BoxDecoration(
           color: isPaid ? ColorManager.background : ColorManager.surface,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -681,25 +681,25 @@ class _TransactionDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSize.s8.w),
                 _buildInstallmentStatusBadge(inst),
                 if (!isPaid) ...<Widget>[
-                  SizedBox(width: 6.w),
+                  SizedBox(width: AppSize.s6.w),
                   Icon(
                     Icons.arrow_back_ios_new_rounded,
-                    size: 13.r,
+                    size: AppSize.s13.r,
                     color: ColorManager.primary,
                   ),
                 ],
               ],
             ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSize.s10.h),
 
             // Divider
-            Container(height: 1, color: ColorManager.border.withAlpha(120)),
+            Container(height: AppSize.s1, color: ColorManager.border.withAlpha(120)),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSize.s10.h),
 
             // Details Row: Due Date & Amount
             Row(
@@ -708,16 +708,16 @@ class _TransactionDetailsScreen extends StatelessWidget {
                 Expanded(
                   child: _buildInstallmentInfo(
                     icon: Icons.calendar_today_outlined,
-                    label: 'تاريخ الاستحقاق',
+                    label: AppStrings.txDetailsInstallmentDueDate,
                     value: _formatDate(inst.dueDate),
                     textAlign: TextAlign.right,
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSize.s12.w),
                 Expanded(
                   child: _buildInstallmentInfo(
                     icon: Icons.payments_outlined,
-                    label: 'قيمة القسط',
+                    label: AppStrings.transactionByIdViewText2,
                     value: '${_formatAmount(inst.amount)} ${AppStrings.egp}',
                     textAlign: TextAlign.right,
                   ),
@@ -727,9 +727,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
             // Paid Date if paid
             if (isPaid && inst.paidAt.isNotEmpty) ...<Widget>[
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSize.s8.h),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p6.h),
                 decoration: BoxDecoration(
                   color: ColorManager.successContainer,
                   borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -738,13 +738,13 @@ class _TransactionDetailsScreen extends StatelessWidget {
                   children: <Widget>[
                     Icon(
                       Icons.check_circle_rounded,
-                      size: 14.r,
+                      size: AppSize.s14.r,
                       color: ColorManager.success,
                     ),
-                    SizedBox(width: 6.w),
+                    SizedBox(width: AppSize.s6.w),
                     Expanded(
                       child: Text(
-                        'تم السداد في: ${_formatDateTime(inst.paidAt)}',
+                        AppStrings.transactionByIdViewText3(_formatDateTime(inst.paidAt)),
                         style: getSemiBoldStyle(
                           color: ColorManager.success,
                           fontSize: FontSize.s11.sp,
@@ -758,9 +758,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
 
             // Action hint for unpaid
             if (!isPaid) ...<Widget>[
-              SizedBox(height: 10.h),
+              SizedBox(height: AppSize.s10.h),
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p6.h),
                 decoration: BoxDecoration(
                   color: ColorManager.lightPrimary,
                   borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -770,12 +770,12 @@ class _TransactionDetailsScreen extends StatelessWidget {
                   children: <Widget>[
                     Icon(
                       Icons.touch_app_outlined,
-                      size: 14.r,
+                      size: AppSize.s14.r,
                       color: ColorManager.primary,
                     ),
-                    SizedBox(width: 6.w),
+                    SizedBox(width: AppSize.s6.w),
                     Text(
-                      'اضغط لتسجيل السداد',
+                      AppStrings.transactionByIdViewText4,
                       style: getBoldStyle(
                         color: ColorManager.primary,
                         fontSize: FontSize.s11.sp,
@@ -806,8 +806,8 @@ class _TransactionDetailsScreen extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            Icon(icon, size: 14.r, color: ColorManager.textSecondary),
-            SizedBox(width: 4.w),
+            Icon(icon, size: AppSize.s14.r, color: ColorManager.textSecondary),
+            SizedBox(width: AppSize.s4.w),
             Expanded(
               child: Text(
                 label,
@@ -821,7 +821,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: 3.h),
+        SizedBox(height: AppSize.s3.h),
         Text(
           value,
           textAlign: textAlign,
@@ -843,9 +843,9 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildInstallmentStatusBadge(InstallmentbyidModel inst) {
     final String statusStr = inst.status.toLowerCase();
     final bool isPaid =
-        inst.isPaid || statusStr == "paid" || statusStr == "مدفوع";
+        inst.isPaid || statusStr == "paid" || statusStr == AppStrings.txDetailsStatusPaid;
 
-    bool isOverdue = statusStr == "overdue" || statusStr == "متأخر";
+    bool isOverdue = statusStr == "overdue" || statusStr == AppStrings.txDetailsOverdue;
 
     if (!isPaid && !isOverdue && inst.dueDate.isNotEmpty) {
       try {
@@ -875,8 +875,8 @@ class _TransactionDetailsScreen extends StatelessWidget {
     }
 
     return Container(
-      constraints: BoxConstraints(minWidth: 52.w),
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      constraints: BoxConstraints(minWidth: AppSize.s52.w),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p4.h),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(AppRadius.r100.r),
@@ -894,10 +894,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildEmptyInstallments() {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: 16.h),
+      padding: EdgeInsets.symmetric(vertical: AppPadding.p16.h),
       alignment: Alignment.center,
       child: Text(
-        "لا توجد أقساط مسجلة",
+        AppStrings.transactionByIdViewText5,
         style: getMediumStyle(
           color: ColorManager.textSecondary,
           fontSize: FontSize.s12.sp,
@@ -913,15 +913,15 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildNotesCard(TransactionbyidModel data) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(AppPadding.p16.w),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.border, width: 1),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.black.withAlpha(5),
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
             offset: const Offset(0, 2),
           ),
         ],
@@ -933,10 +933,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
             children: <Widget>[
               Icon(
                 Icons.sticky_note_2_outlined,
-                size: 18.r,
+                size: AppSize.s18.r,
                 color: ColorManager.primary,
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               Text(
                 AppStrings.txDetailsNotes,
                 textAlign: TextAlign.right,
@@ -949,22 +949,22 @@ class _TransactionDetailsScreen extends StatelessWidget {
           ),
 
           if (data.noteText.trim().isNotEmpty) ...<Widget>[
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSize.s8.h),
             Text(
               data.noteText,
               textAlign: TextAlign.right,
               style: getMediumStyle(
                 color: ColorManager.textSecondary,
                 fontSize: FontSize.s13.sp,
-                height: 1.4,
+                height: AppSize.s1_4,
               ),
             ),
           ],
 
           if (data.hasVoiceNote) ...<Widget>[
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSize.s10.h),
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+              padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p8.h),
               decoration: BoxDecoration(
                 color: ColorManager.lightPrimary,
                 borderRadius: BorderRadius.circular(AppRadius.r10.r),
@@ -973,12 +973,12 @@ class _TransactionDetailsScreen extends StatelessWidget {
                 children: <Widget>[
                   Icon(
                     Icons.mic_rounded,
-                    size: 18.r,
+                    size: AppSize.s18.r,
                     color: ColorManager.primary,
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppSize.s8.w),
                   Text(
-                    'ملاحظة صوتية مسجلة',
+                    AppStrings.transactionByIdViewText6,
                     style: getSemiBoldStyle(
                       color: ColorManager.primary,
                       fontSize: FontSize.s12.sp,
@@ -1000,7 +1000,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
   Widget _buildActionsRow(BuildContext context, TransactionbyidModel data) {
     return SizedBox(
       width: double.infinity,
-      height: 48.h,
+      height: AppSize.s48.h,
       child: InkWell(
         onTap: () => _showDeleteConfirmDialog(context, data),
         borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -1014,10 +1014,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
             children: <Widget>[
               Icon(
                 Icons.delete_outline_rounded,
-                size: 18.r,
+                size: AppSize.s18.r,
                 color: ColorManager.error,
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               Text(
                 AppStrings.txDetailsDelete,
                 style: getSemiBoldStyle(
@@ -1049,7 +1049,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
             title: Row(
               children: <Widget>[
                 Container(
-                  padding: EdgeInsets.all(8.r),
+                  padding: EdgeInsets.all(AppPadding.p8.r),
                   decoration: const BoxDecoration(
                     color: ColorManager.errorContainer,
                     shape: BoxShape.circle,
@@ -1057,10 +1057,10 @@ class _TransactionDetailsScreen extends StatelessWidget {
                   child: const Icon(
                     Icons.delete_outline_rounded,
                     color: ColorManager.error,
-                    size: 20,
+                    size: AppSize.s20,
                   ),
                 ),
-                SizedBox(width: 10.w),
+                SizedBox(width: AppSize.s10.w),
                 Text(
                   AppStrings.txDetailsDelete,
                   style: getBoldStyle(
@@ -1071,11 +1071,11 @@ class _TransactionDetailsScreen extends StatelessWidget {
               ],
             ),
             content: Text(
-              "هل أنت متأكد من رغبتك في حذف هذه المعاملة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+              AppStrings.transactionByIdViewText7,
               style: getRegularStyle(
                 color: ColorManager.textSecondary,
                 fontSize: FontSize.s13.sp,
-                height: 1.5,
+                height: AppSize.s1_5,
               ),
             ),
             actionsAlignment: MainAxisAlignment.center,
@@ -1091,7 +1091,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                        padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
                       ),
                       child: Text(
                         AppStrings.cancel,
@@ -1102,7 +1102,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(width: 14.w),
+                  SizedBox(width: AppSize.s14.w),
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
@@ -1118,7 +1118,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                         ),
-                        padding: EdgeInsets.symmetric(vertical: 12.h),
+                        padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
                       ),
                       child: Text(
                         AppStrings.delete,
@@ -1143,55 +1143,55 @@ class _TransactionDetailsScreen extends StatelessWidget {
   // ─────────────────────────────────────────────────────────────
 
   String _getBadgeText(String? type) {
-    if (type == null || type.isEmpty) return "معاملة";
+    if (type == null || type.isEmpty) return AppStrings.transactionByIdViewText8;
     final String lower = type.toLowerCase();
-    if (lower == "sale" || lower == "بيع") return "مبيعات";
-    if (lower == "purchase" || lower == "شراء") return "مشتريات";
-    if (lower == "collect" || lower == "تحصيل") return "تحصيل";
-    if (lower == "pay" || lower == "دفع") return "دفع";
+    if (lower == "sale" || lower == AppStrings.quickSale) return AppStrings.transactionByIdViewText9;
+    if (lower == "purchase" || lower == AppStrings.quickPurchase) return AppStrings.purchaseSupplier;
+    if (lower == "collect" || lower == AppStrings.quickCollect) return AppStrings.quickCollect;
+    if (lower == "pay" || lower == AppStrings.quickPay) return AppStrings.quickPay;
     return type;
   }
 
   String _getAmountSubtitle(TransactionbyidModel data) {
     final String lower = data.type.toLowerCase();
-    if (lower == "sale" || lower == "بيع") return "إجمالي قيمة المبيعات";
-    if (lower == "purchase" || lower == "شراء") return "إجمالي قيمة المشتريات";
-    if (lower == "collect" || lower == "تحصيل") return "المبلغ المحصل";
-    if (lower == "pay" || lower == "دفع") return "المبلغ المدفوع";
-    return "إجمالي قيمة المعاملة";
+    if (lower == "sale" || lower == AppStrings.quickSale) return AppStrings.transactionByIdViewText10;
+    if (lower == "purchase" || lower == AppStrings.quickPurchase) return AppStrings.transactionByIdViewText11;
+    if (lower == "collect" || lower == AppStrings.quickCollect) return AppStrings.transactionByIdViewText12;
+    if (lower == "pay" || lower == AppStrings.quickPay) return AppStrings.transactionByIdViewText13;
+    return AppStrings.transactionByIdViewText14;
   }
 
   String _getPartyLabel(String? type) {
     final String lower = type?.toLowerCase() ?? "";
-    if (lower == "purchase" || lower == "شراء") return "اسم المورد";
-    return "اسم العميل";
+    if (lower == "purchase" || lower == AppStrings.quickPurchase) return AppStrings.transactionByIdViewText15;
+    return AppStrings.transactionByIdViewText16;
   }
 
   String _getTransactionTypeLabel(String? type) {
     if (type == null || type.isEmpty) return "—";
     final String lower = type.toLowerCase();
-    if (lower == "sale") return "بيع";
-    if (lower == "purchase") return "شراء";
-    if (lower == "collect") return "تحصيل";
-    if (lower == "pay") return "دفع";
+    if (lower == "sale") return AppStrings.quickSale;
+    if (lower == "purchase") return AppStrings.quickPurchase;
+    if (lower == "collect") return AppStrings.quickCollect;
+    if (lower == "pay") return AppStrings.quickPay;
     return type;
   }
 
   String _getPaymentMethodLabel(String? method) {
     if (method == null || method.isEmpty) return "—";
     final String lower = method.toLowerCase();
-    if (lower == "cash") return "نقدي";
-    if (lower == "bank") return "تحويل بنكي";
-    if (lower == "wallet") return "محفظة إلكترونية";
-    if (lower == "card") return "بطاقة بنكية";
+    if (lower == "cash") return AppStrings.transactionByIdViewText17;
+    if (lower == "bank") return AppStrings.transactionByIdViewText18;
+    if (lower == "wallet") return AppStrings.transactionByIdViewText19;
+    if (lower == "card") return AppStrings.transactionByIdViewText20;
     return method;
   }
 
   String _getInstallmentPlanModeLabel(String? mode) {
-    if (mode == null || mode.isEmpty) return "أقساط";
+    if (mode == null || mode.isEmpty) return AppStrings.installmentsCountSuffix;
     final String lower = mode.toLowerCase();
-    if (lower == "automatic") return "تقسيط تلقائي";
-    if (lower == "custom") return "تقسيط مخصص";
+    if (lower == "automatic") return AppStrings.txDetailsAutomaticInstallment;
+    if (lower == "custom") return AppStrings.txDetailsCustomInstallment;
     return mode;
   }
 
@@ -1202,18 +1202,18 @@ class _TransactionDetailsScreen extends StatelessWidget {
   }
 
   static const List<String> _arabicMonths = <String>[
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
+    AppStrings.transactionItemTileText9,
+    AppStrings.transactionItemTileText10,
+    AppStrings.transactionItemTileText11,
+    AppStrings.transactionItemTileText12,
+    AppStrings.transactionItemTileText13,
+    AppStrings.transactionItemTileText14,
+    AppStrings.transactionItemTileText15,
+    AppStrings.transactionItemTileText16,
+    AppStrings.transactionItemTileText17,
+    AppStrings.transactionItemTileText18,
+    AppStrings.transactionItemTileText19,
+    AppStrings.transactionItemTileText20,
   ];
 
   DateTime _parseToLocal(String raw) => parseServerTime(raw);
@@ -1236,7 +1236,7 @@ class _TransactionDetailsScreen extends StatelessWidget {
       final String month = _arabicMonths[(dt.month - 1).clamp(0, 11)];
       final int hour = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
       final String minute = dt.minute.toString().padLeft(2, '0');
-      final String period = dt.hour >= 12 ? 'م' : 'ص';
+      final String period = dt.hour >= 12 ? AppStrings.transactionItemTileText7 : AppStrings.transactionItemTileText8;
       return '${dt.day} $month ${dt.year} - $hour:$minute $period';
     } catch (_) {
       return raw;

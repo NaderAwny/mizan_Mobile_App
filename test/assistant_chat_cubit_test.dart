@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/assistant_model.dart';
-import 'package:mizan/domain/repository/assistant_repository.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
+import 'package:mizan/domain/repository/assistant/assistant_repository.dart';
 import 'package:mizan/domain/use_case/assistant/cancel_assistant_action_use_case.dart';
 import 'package:mizan/domain/use_case/assistant/confirm_assistant_action_use_case.dart';
 import 'package:mizan/domain/use_case/assistant/end_assistant_session_use_case.dart';
@@ -10,8 +10,8 @@ import 'package:mizan/domain/use_case/assistant/send_assistant_command_use_case.
 import 'package:mizan/domain/use_case/assistant/start_assistant_session_use_case.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 
 class FakeAssistantRepository implements AssistantRepository {
   int startSessionCallCount = 0;

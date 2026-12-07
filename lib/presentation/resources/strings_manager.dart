@@ -7,7 +7,7 @@ class AppStrings {
   static const String statsLoadingSummary = 'جاري جلب الإحصائيات العامة...';
   static const String statsLoadingMonth = 'جاري جلب إحصائيات الشهر...';
   static String statsLoadingDay(String date) =>
-        'جاري جلب إحصائيات يوم $date...';
+      'جاري جلب إحصائيات يوم $date...';
   static const String statsErrorSummary = 'تعذر تحميل الإحصائيات';
   static const String statsErrorMonth = 'تعذر تحميل إحصائيات الشهر';
   static const String statsErrorDay = 'تعذر تحميل إحصائيات اليوم';
@@ -17,34 +17,34 @@ class AppStrings {
   static const String txListLoadError = 'تعذر تحميل قائمة المعاملات';
   static const String txGroupPrevious = 'معاملات سابقة';
   static const List<String> daysArabic = <String>[
-      'الإثنين',
-      'الثلاثاء',
-      'الأربعاء',
-      'الخميس',
-      'الجمعة',
-      'السبت',
-      'الأحد',
-    ];
+    'الإثنين',
+    'الثلاثاء',
+    'الأربعاء',
+    'الخميس',
+    'الجمعة',
+    'السبت',
+    'الأحد',
+  ];
   static const List<String> monthsArabic = <String>[
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
-    ];
+    'يناير',
+    'فبراير',
+    'مارس',
+    'أبريل',
+    'مايو',
+    'يونيو',
+    'يوليو',
+    'أغسطس',
+    'سبتمبر',
+    'أكتوبر',
+    'نوفمبر',
+    'ديسمبر',
+  ];
   static String txGroupToday(String day, int d, String month) =>
-        'اليوم - $day $d $month';
+      'اليوم - $day $d $month';
   static String txGroupYesterday(String day, int d, String month) =>
-        'أمس - $day $d $month';
+      'أمس - $day $d $month';
   static String txGroupDate(String day, int d, String month, int year) =>
-        '$day $d $month $year';
+      '$day $d $month $year';
 
   // --- Branding ---
   static const String appName = "ميزان";
@@ -454,4 +454,447 @@ class AppStrings {
   static const String voiceSummaryCurrencyEgp = "EGP";
   static const String voiceSummaryCurrencyAr = "ج.م";
   static const String voiceSummarySelectDateRange = "اختر الفترة المخصصة";
+
+  // ── auto-extracted by mizan_refactor ──
+  static const String assistantVoiceCubitText1 = 'مسمعتش حاجة، جرّب تاني';
+  static const String assistantUiSignalsText1 = 'بسمعك… تكلّم الآن';
+  static const String assistantUiSignalsText2 = 'ثانية واحدة...';
+  static const String assistantUiSignalsText3 = 'بتكلم…';
+  static const String assistantUiSignalsText4 = 'راجع الكلام وعدّل لو عايز';
+  static const String assistantUiSignalsText5 = 'حصلت مشكلة، جرّب تاني';
+  static const String assistantUiSignalsText6 = 'مساعدك الذكي في حسابات المحل';
+  static String comparisonText1(Object? p1) => 'امبارح كان $p1';
+  static const String comparisonText2 = 'جديد';
+  static const String comparisonText3 = 'ثابت تقريباً';
+  static const String comparisonText4 = 'عن اليوم اللي قبله';
+  static const String comparisonText5 = 'عن الفترة اللي قبلها';
+  static const String countUpNumberText1 = ' جنيه';
+  static const String suggestionsText1 = 'مبيعات النهارده كام؟';
+  static const String suggestionsText2 = 'مين متأخر عليا؟';
+  static const String suggestionsText3 = 'امبارح حصل إيه؟';
+  static const String suggestionsText4 = 'المشتريات النهارده كام؟';
+  static const String suggestionsText5 = 'اشتريت بكام الشهر ده؟';
+  static const String suggestionsText6 = 'مبيعات الشهر اللي فات؟';
+  static const String suggestionsText7 = 'الديون كام؟';
+  static const String suggestionsText8 = 'إيه الأقساط الجاية؟';
+  static const String suggestionsText9 = 'افتح الإشعارات';
+  static const String assistantChatSectionsText1 =
+      'مفيش عملية بتتسجّل من غير تأكيدك';
+  static const String assistantChatSectionsText2 = 'مين عليه فلوس متأخرة؟';
+  static const String assistantChatSectionsText3 = 'مشتريات الشهر كام؟';
+  static const String assistantChatSectionsText4 = 'إجمالي الديون كام؟';
+  static const String assistantChatSectionsText5 =
+      'اضغط وتكلم أو اكتب سؤالك...';
+  static const String assistantMessageSectionsText1 = '؟';
+  static String assistantMessageSectionsText2(Object? p1) => 'استحقاق: $p1';
+  static const String assistantMessageSectionsText3 = 'مراجعة وتأكيد العملية';
+  static const String assistantMessageSectionsText4 = 'انتهت الصلاحية';
+  static const String assistantMessageSectionsText5 = 'تأكيد وحفظ';
+  static const String assistantMessageSectionsText6 =
+      'لم يتم تسجيل المعاملة لانتهاء المهلة الزمنية. أعد الطلب مرة أخرى.';
+  static const String thinkingCounterWidgetText1 =
+      'استغرق وقتاً أطول من المعتاد...';
+  static const String userBubbleText1 = 'فشل الإرسال • إعادة المحاولة';
+  static const String voiceRecordingCardsText1 =
+      'جارِ الاستماع وتحويل صوتك لكلام...';
+  static const String voiceRecordingCardsText2 = 'اكتب أو عدّل النص هنا...';
+  static const String voiceRecordingCardsText3 = 'كمّل كلام';
+  static const String voiceRecordingCardsText4 = 'أعد التسجيل';
+  static const String voiceRecordingCardsText5 = 'إذن الميكروفون مطلوب';
+  static const String voiceRecordingCardsText6 =
+      'يحتاج المساعد الذكي لإذن الميكروفون لتحويل كلامك لنصوص واستعلامات.';
+  static const String voiceRecordingCardsText7 = 'فتح إعدادات الهاتف';
+  static const String voiceRecordingCardsText8 = 'منح الإذن';
+  static const String voiceRecordingPanelText1 = 'حدث خطأ أثناء التسجيل';
+  static const String authVerificationText1 =
+      'يرجى إدخال أرقام فقط (0-9). الحروف غير مقبولة';
+  static const String authVerificationText2 =
+      'الرمز الملصق يحتوي على حروف أو رموز غير رقمية';
+  static const String authVerificationText3 =
+      'يرجى إدخال جميع أرقام رمز التحقق الـ 6';
+  static const String authVerificationText4 =
+      'يرجى التأكد من البريد الإلكتروني';
+  static const String authVerificationText5 =
+      'أدخل رمز التحقق المكون من 6 أرقام المرسل إلى:';
+  static const String authVerificationText6 = 'بريدك الإلكتروني';
+  static const String authVerificationText7 = 'تم إدخال الرمز بنجاح بالكامل';
+  static const String authVerificationText8 = 'تم تأكيد الحساب بنجاح';
+  static const String authVerificationText9 =
+      'مرحباً بك في ميزان!\nتم التحقق من بريدك الإلكتروني بنجاح وتسجيل دخولك إلى التطبيق.';
+  static const String authVerificationText10 = 'المتابعة إلى التطبيق';
+  static const String verifyOtpCubitText1 = 'جاري التحقق';
+  static const String verifyOtpCubitText2 = 'جاري مطابقة رمز التحقق المدخل...';
+  static const String verifyOtpCubitText3 = 'فشل التحقق';
+  static const String importantNoticeCardText1 = '⚠️ تنبيه مهم';
+  static const String importantNoticeCardText2 =
+      'رمز التحقق قد يصل إلى مجلد الرسائل غير المرغوب فيها (Spam) في بريدك الإلكتروني. يرجى مراجعة هذا المجلد إذا لم تجد الرسالة في البريد الوارد خلال دقيقة.';
+  static const String stateRendererText1 = 'جاري المعالجة...';
+  static const String stateRendererText2 = 'فشلت العملية';
+  static const String stateRendererText3 = 'حدث خطأ';
+  static const String stateRendererText4 = 'لا توجد بيانات متاحة';
+  static const String contactFormCubitText1 = 'يرجى إدخال اسم الطرف';
+  static const String contactFormCubitText2 = 'حقل مطلوب';
+  static const String contactFormCubitText3 = 'خطأ في الاسم';
+  static const String contactFormCubitText4 = 'يرجى إدخال رقم الهاتف';
+  static const String contactFormCubitText5 = 'جاري إضافة الطرف...';
+  static const String contactFormCubitText6 = 'جاري تعديل بيانات الطرف...';
+  static const String contactFormCubitText7 = 'تعذر إضافة الطرف';
+  static const String contactFormCubitText8 = 'تعذر تعديل بيانات الطرف';
+  static const String contactFormViewText1 = 'مثال: محمود حسن إبراهيم';
+  static const String contactProfileCubitText1 = 'جاري جلب سجل الطرف المالي...';
+  static const String contactProfileCubitText2 = 'تعذر تحميل ملف الطرف';
+  static const String contactProfileCubitText3 = 'فشل تحديث حالة التمييز';
+  static const String contactProfileCubitText4 = 'جاري الحذف';
+  static const String contactProfileCubitText5 = 'جاري حذف الطرف...';
+  static const String contactProfileCubitText6 = 'فشل الحذف';
+  static const String contactProfileViewText1 = 'إضافة معاملة جديدة';
+  static String contactProfileViewText2(Object? contactName) =>
+      'مع $contactName';
+  static const String contactProfileViewText3 = 'تسجيل عملية بيع';
+  static const String contactProfileViewText4 = 'فاتورة مبيعات للعميل';
+  static const String contactProfileViewText5 = 'تسجيل عملية شراء';
+  static const String contactProfileViewText6 = 'فاتورة مشتريات من المورد';
+  static const String contactsCubitText1 = 'أ';
+  static const String contactsCubitText2 = 'جاري جلب قائمة العملاء...';
+  static const String contactsCubitText3 = 'تعذر تحميل العملاء';
+  static const String contactCardText1 = 'ط';
+  static const String contactProfileContentText1 = 'إضافة عملية';
+  static const String customersEmptySliverText1 =
+      'لا يوجد عملاء مميزون مسجلون حالياً';
+  static const String insightsServiceText1 = 'غير محدد';
+  static String insightsServiceText2(Object? p1) =>
+      '📈 مبيعاتك تمثّل $p1% من إجمالي حركة الشهر';
+  static const String insightsServiceText3 =
+      '⚠️ مشترياتك أعلى من المبيعات هذا الشهر';
+  static String insightsServiceText4(Object? p1) =>
+      '📈 إجمالي مبيعات الشهر $p1 ج.م';
+  static const String heroBalanceCardText1 =
+      'بطاقة صافي إجمالي الرصيد هذا الشهر، انقر لعرض تقارير الحسابات';
+  static const String recentTransactionsSectionText1 = 'آخر العمليات';
+  static const String transactionItemTileText1 = 'فاتورة مبيعات نقدية';
+  static const String transactionItemTileText2 = 'فاتورة مبيعات آجل';
+  static const String transactionItemTileText3 = 'شراء بضاعة (نقدي)';
+  static const String transactionItemTileText4 = 'شراء بضاعة (آجل)';
+  static const String transactionItemTileText5 = 'تحصيل دفعة مالية';
+  static const String transactionItemTileText6 = 'سداد دفعة للمورد';
+  static const String transactionItemTileText7 = 'م';
+  static const String transactionItemTileText8 = 'ص';
+  static const String transactionItemTileText9 = 'يناير';
+  static const String transactionItemTileText10 = 'فبراير';
+  static const String transactionItemTileText11 = 'مارس';
+  static const String transactionItemTileText12 = 'أبريل';
+  static const String transactionItemTileText13 = 'مايو';
+  static const String transactionItemTileText14 = 'يونيو';
+  static const String transactionItemTileText15 = 'يوليو';
+  static const String transactionItemTileText16 = 'أغسطس';
+  static const String transactionItemTileText17 = 'سبتمبر';
+  static const String transactionItemTileText18 = 'أكتوبر';
+  static const String transactionItemTileText19 = 'نوفمبر';
+  static const String transactionItemTileText20 = 'ديسمبر';
+  static String transactionItemTileText21(
+    Object? day,
+    Object? p2,
+    Object? timeStr,
+  ) => '$day $p2، $timeStr';
+  static String transactionItemTileText22(Object? amountPrefix, Object? p2) =>
+      '$amountPrefix$p2 ج.م';
+  static const String transactionItemTileText23 = 'معاملة بدون اسم';
+  static const String installmentsDashboardCubitText1 =
+      'جاري جلب لوحة متابعة الأقساط...';
+  static const String installmentsDashboardCubitText2 =
+      'تعذر تحميل لوحة متابعة الأقساط';
+  static const String installmentsHistoryCubitText1 = 'جاري جلب سجل الأقساط...';
+  static const String installmentsHistoryCubitText2 = 'تعذر تحميل سجل الأقساط';
+  static const String installmentStatusStyleText1 = 'دفعة أولى';
+  static const String installmentStatusStyleText2 = 'دفعة ثانية';
+  static const String installmentStatusStyleText3 = 'دفعة ثالثة';
+  static const String installmentStatusStyleText4 = 'دفعة رابعة';
+  static const String installmentStatusStyleText5 = 'دفعة خامسة';
+  static const String installmentStatusStyleText6 = 'دفعة سادسة';
+  static const String installmentStatusStyleText7 = 'دفعة سابعة';
+  static const String installmentStatusStyleText8 = 'دفعة ثامنة';
+  static const String installmentStatusStyleText9 = 'دفعة تاسعة';
+  static const String installmentStatusStyleText10 = 'دفعة عاشرة';
+  static const String installmentStatusStyleText11 = 'دفعة حادية عشرة';
+  static const String installmentStatusStyleText12 = 'دفعة ثانية عشرة';
+  static const String quickCollectViewText1 = 'تسجيل عملية تحصيل مالي';
+  static const String quickCollectViewText2 =
+      'شاشة توثيق سندات القبض والتحصيلات النقدية من العملاء. جاهزة للربط مع الـ Cubit والـ API.';
+  static const String quickPayViewText1 = 'تسجيل عملية دفع / مصروفات';
+  static const String quickPayViewText2 =
+      'شاشة توثيق سندات الصرف وسداد الالتزامات والمصروفات. جاهزة للربط مع الـ Cubit والـ API.';
+  static const String quickPurchaseViewText1 = 'تم تسجيل عملية الشراء بنجاح';
+  static const String quickPurchaseViewText2 = 'المبلغ المالي للمشتريات';
+  static const String quickPurchaseViewText3 = 'الطرف الثاني (المورد) *';
+  static const String quickPurchaseViewText4 = 'مورد محدد';
+  static const String quickPurchaseViewText5 = 'مورد VIP';
+  static const String quickPurchaseViewText6 =
+      'اختر المورد من الدليل أو اكتب اسمه...';
+  static const String quickPurchaseViewText7 = 'تقسيط المشتريات على دفعات';
+  static const String quickPurchaseViewText8 =
+      'سداد قيمة البضاعة على دفعات للمورد';
+  static const String quickPurchaseViewText9 = 'تقسيط تلقائي (متساوي)';
+  static const String quickPurchaseViewText10 = 'تقسيط مخصص (يدوي)';
+  static const String quickPurchaseViewText11 = 'عدد الأقساط';
+  static const String quickPurchaseViewText12 = 'التكرار';
+  static const String quickPurchaseViewText13 = 'أسبوعي';
+  static const String quickPurchaseViewText14 = 'شهري';
+  static const String quickPurchaseViewText15 = 'سنوي';
+  static const String quickPurchaseViewText16 = 'تاريخ أول قسط';
+  static String quickPurchaseViewText17(
+    Object? p1,
+    Object? defaultCurrency,
+    Object? installmentCount,
+  ) => 'قيمة كل قسط: $p1 $defaultCurrency (إجمالي $installmentCount أقساط)';
+  static const String quickPurchaseViewText18 = 'الأقساط المخصصة';
+  static const String quickPurchaseViewText19 = 'إضافة قسط';
+  static const String quickPurchaseViewText20 = 'ملاحظات على العملية (اختياري)';
+  static const String quickPurchaseViewText21 =
+      'أضف أي تفاصيل أو أرقام فواتير مشتريات...';
+  static const String quickPurchaseViewText22 = 'حفظ عملية الشراء';
+  static const String quickSaleViewText1 = 'تم تسجيل عملية البيع بنجاح';
+  static const String quickSaleViewText2 = 'المبلغ المالي للعملية';
+  static const String quickSaleViewText3 = 'الطرف الثاني (العميل) *';
+  static const String quickSaleViewText4 = 'عميل محدد';
+  static const String quickSaleViewText5 =
+      'اختر العميل من الدليل أو اكتب اسمه...';
+  static const String quickSaleViewText6 = 'تقسيط العملية على دفعات';
+  static const String quickSaleViewText7 = 'جدولة المتبقي على أقساط محددة';
+  static const String quickSaleViewText8 =
+      'أضف أي تفاصيل أو أرقام فواتير أو شروط إضافية...';
+  static const String quickSaleViewText9 = 'حفظ عملية البيع';
+  static const String contactPickerBottomSheetText1 = 'تحديد الطرف الثاني';
+  static const String contactPickerBottomSheetText2 =
+      'اختر من الدليل أو اكتب اسماً يدوياً للعملية';
+  static const String contactPickerBottomSheetText3 = 'كتابة اسم الطرف يدوياً';
+  static const String contactPickerBottomSheetText4 =
+      'للتعاملات السريعة دون حفظ الطرف في الدليل';
+  static const String contactPickerBottomSheetText5 =
+      'اكتب اسم العميل أو المورد...';
+  static const String contactPickerBottomSheetText6 = 'استخدام';
+  static const String contactPickerBottomSheetText7 = 'ابحث في دليل الأطراف...';
+  static const String contactPickerBottomSheetText8 =
+      'لا توجد جهات اتصال مطابقة';
+  static const String contactPickerBottomSheetText9 =
+      'يمكنك كتابة اسم الطرف يدوياً بالأعلى';
+  static const String registerCubitText1 = 'جاري التسجيل';
+  static const String registerCubitText2 = 'جاري إنشاء الحساب الخاص بك...';
+  static const String registerCubitText3 = 'تعذر إنشاء الحساب';
+  static const String registerViewText1 = 'إنشاء حساب جديد';
+  static const String registerViewText2 = 'أدخل بياناتك لإنشاء حسابك في ميزان';
+  static const String registerViewText3 = 'الاسم الأول';
+  static const String registerViewText4 = 'مثال: Ahmed';
+  static const String registerViewText5 = 'الاسم الأخير';
+  static const String registerViewText6 = 'مثال: Mostafa';
+  static const String registerViewText7 = 'لديك حساب بالفعل؟ ';
+  static const String registerViewText8 = 'الاسم الأول مطلوب';
+  static const String registerViewText9 =
+      'يجب أن يبدأ الاسم بحرف كبير (Capital)';
+  static const String registerViewText10 =
+      'الاسم غير صالح — يقبل أحرف إنجليزية فقط ويبدأ بـ Capital';
+  static const String registerViewText11 = 'الاسم الأخير مطلوب';
+  static const String registerViewText12 = 'البريد الإلكتروني مطلوب';
+  static const String registerViewText13 =
+      'يرجى إدخال بريد إلكتروني صالح (مثال: user@gmail.com)';
+  static const String registerButtonText1 = 'إنشاء الحساب';
+  static const String validationHintCardText1 = 'متطلبات البيانات';
+  static const String validationHintCardText2 =
+      'البريد الإلكتروني يجب أن يكون بصيغة صحيحة (مثال: user@gmail.com)';
+  static const String validationHintCardText3 =
+      'الاسم الأول والأخير يجب أن يبدأ بـ حرف كبير (Capital) — مثال: Ahmed';
+  static const String validationHintCardText4 =
+      'الاسم يقبل أحرف إنجليزية فقط بدون أرقام أو رموز';
+  static const String selectUserTypeCubitText1 = 'جاري الحفظ';
+  static const String selectUserTypeCubitText2 =
+      'جاري حفظ نوع الحساب المختار...';
+  static const String selectUserTypeCubitText3 = 'تعذر حفظ البيانات';
+  static const String selectUserTypeViewText1 = 'القاهرة، مصر';
+  static const String sendOtpCubitText1 = 'جاري المعالجة';
+  static const String sendOtpCubitText2 =
+      'جاري إرسال رمز التحقق إلى بريدك الإلكتروني...';
+  static const String sendOtpCubitText3 = 'تعذر إرسال الرمز';
+  static const String sendOtpViewText1 =
+      'أدخل بريدك الإلكتروني لإرسال رمز التحقق';
+  static const String sendOtpViewText2 = 'العودة إلى إنشاء حساب ؟';
+  static const String sendOtpViewText3 =
+      'يرجى إدخال بريد إلكتروني صالح (مثال: name@example.com)';
+  static const String sendOtpViewText4 = 'تم إرسال رمز التحقق';
+  static String sendOtpViewText5(Object? p1) =>
+      'تم إرسال رمز التحقق بنجاح إلى بريدك الإلكتروني:\n$p1\n\nيرجى مراجعة صندوق الوارد أو مجلد الرسائل غير المرغوب فيها (Spam).';
+  static const String sendOtpViewText6 = 'إدخال رمز التحقق';
+  static const String sendOtpViewText7 = 'إغلاق';
+  static const String countdownTimerWidgetText1 =
+      'يمكنك الآن إعادة إرسال الرمز';
+  static const String sendButtonText1 = 'إرسال الرمز ←';
+  static const String sendOtpImportantNoticeCardText1 =
+      'رمز التحقق سيصل إلى بريدك الإلكتروني وقد يكون في مجلد الرسائل غير المرغوب فيها (Spam) في Gmail. يرجى التحقق من هذا المجلد إذا لم تجد الرسالة في البريد الوارد.';
+  static const String splashCubitText1 = 'حدث خطأ، يرجى المحاولة مجدداً';
+  static const String emptyStatisticsTransactionsText1 =
+      'لا توجد معاملات مسجلة في هذه الفترة';
+  static const String emptyStatisticsTransactionsText2 =
+      'اختر يوماً أو فترة أخرى لعرض العمليات والتقارير';
+  static const String monthYearPickerDialogText1 = 'يناير (1)';
+  static const String monthYearPickerDialogText2 = 'فبراير (2)';
+  static const String monthYearPickerDialogText3 = 'مارس (3)';
+  static const String monthYearPickerDialogText4 = 'أبريل (4)';
+  static const String monthYearPickerDialogText5 = 'مايو (5)';
+  static const String monthYearPickerDialogText6 = 'يونيو (6)';
+  static const String monthYearPickerDialogText7 = 'يوليو (7)';
+  static const String monthYearPickerDialogText8 = 'أغسطس (8)';
+  static const String monthYearPickerDialogText9 = 'سبتمبر (9)';
+  static const String monthYearPickerDialogText10 = 'أكتوبر (10)';
+  static const String monthYearPickerDialogText11 = 'نوفمبر (11)';
+  static const String monthYearPickerDialogText12 = 'ديسمبر (12)';
+  static const String monthYearPickerDialogText13 = 'اختيار شهر محدد';
+  static const String monthYearPickerDialogText14 = 'السنة السابقة';
+  static const String monthYearPickerDialogText15 = 'السنة التالية';
+  static String statisticsSectionsText1(Object? selectedDate) =>
+      'تقرير يوم: $selectedDate';
+  static String statisticsSectionsText2(Object? p1) => 'تقرير شهر: $p1';
+  static const String statisticsSectionsText3 = 'تقرير اليوم الحالي';
+  static const String statisticsSectionsText4 = 'التقارير والإحصائيات';
+  static const String statisticsSectionsText5 = 'اختيار يوم محدد';
+  static const String statisticsSectionsText6 = 'يوم محدد';
+  static const String statisticsSectionsText7 = 'شهر محدد';
+  static const String statisticsSectionsText8 = 'تغيير اليوم';
+  static const String statisticsSectionsText9 = 'تغيير الشهر';
+  static String statisticsSectionsText10(Object? p1) => 'بيانات شهر: $p1';
+  static const String statisticsSectionsText11 = 'إجمالي التداول';
+  static const String statisticsSectionsText12 = 'إجمالي الإيرادات';
+  static const String statisticsSectionsText13 = 'إجمالي المصروفات';
+  static const String statisticsSectionsText14 = 'فائض ربحي';
+  static const String statisticsSectionsText15 = 'عجز مالي';
+  static const String statisticsSectionsText16 = 'الصافي';
+  static const String statisticsSectionsText17 = 'تحليل هيكل التكاليف';
+  static const String statisticsSectionsText18 = 'المبيعات والإيرادات';
+  static const String statisticsSectionsText19 = 'المشتريات والمصروفات';
+  static const String statisticsSectionsText20 =
+      'لا توجد حركات مالية مسجلة لهذه الفترة';
+  static String statisticsSectionsText21(Object? length) => '$length معاملة';
+  static const String statisticsSectionsText22 = 'الشركاء الأكثر نشاطاً';
+  static const String getTransactionByIdCubitText1 = 'جاري حذف العملية...';
+  static String transactionByIdViewText1(Object? p1, Object? length) =>
+      '$p1 ($length أقساط)';
+  static const String transactionByIdViewText2 = 'قيمة القسط';
+  static String transactionByIdViewText3(Object? p1) => 'تم السداد في: $p1';
+  static const String transactionByIdViewText4 = 'اضغط لتسجيل السداد';
+  static const String transactionByIdViewText5 = 'لا توجد أقساط مسجلة';
+  static const String transactionByIdViewText6 = 'ملاحظة صوتية مسجلة';
+  static const String transactionByIdViewText7 =
+      'هل أنت متأكد من رغبتك في حذف هذه المعاملة نهائياً؟ لا يمكن التراجع عن هذا الإجراء.';
+  static const String transactionByIdViewText8 = 'معاملة';
+  static const String transactionByIdViewText9 = 'مبيعات';
+  static const String transactionByIdViewText10 = 'إجمالي قيمة المبيعات';
+  static const String transactionByIdViewText11 = 'إجمالي قيمة المشتريات';
+  static const String transactionByIdViewText12 = 'المبلغ المحصل';
+  static const String transactionByIdViewText13 = 'المبلغ المدفوع';
+  static const String transactionByIdViewText14 = 'إجمالي قيمة المعاملة';
+  static const String transactionByIdViewText15 = 'اسم المورد';
+  static const String transactionByIdViewText16 = 'اسم العميل';
+  static const String transactionByIdViewText17 = 'نقدي';
+  static const String transactionByIdViewText18 = 'تحويل بنكي';
+  static const String transactionByIdViewText19 = 'محفظة إلكترونية';
+  static const String transactionByIdViewText20 = 'بطاقة بنكية';
+  static const String payInstallmentCubitText1 = 'جاري تسجيل سداد القسط...';
+  static const String payInstallmentCubitText2 = 'تعذر تسجيل السداد';
+  static const String payInstallmentSheetText1 = 'المورد';
+  static const String payInstallmentSheetText2 = 'العميل';
+  static const String payInstallmentSheetText3 = 'سداد مبكر للقسط';
+  static const String payInstallmentSheetText4 = 'أيام';
+  static const String payInstallmentSheetText5 = 'تراجع';
+  static const String payInstallmentSheetText6 = 'نعم، سداد الآن';
+  static const String payInstallmentSheetText7 = 'تم تسجيل سداد القسط بنجاح';
+  static const String payInstallmentSheetText8 = 'تأكيد سداد القسط';
+  static const String payInstallmentSheetText9 =
+      'يرجى مراجعة تفاصيل القسط قبل تأكيد عملية السداد';
+  static const String payInstallmentSheetText10 = 'رقم الدفعة';
+  static String payInstallmentSheetText11(
+    Object? installmentNumber,
+    Object? totalInstallments,
+  ) => 'قسط $installmentNumber من $totalInstallments';
+  static String payInstallmentSheetText12(Object? installmentNumber) =>
+      'قسط $installmentNumber';
+  static String payInstallmentSheetText13(Object? totalInstallments) =>
+      'قسط من $totalInstallments';
+  static const String payInstallmentSheetText14 = 'قسط مستحق';
+  static const String payInstallmentSheetText15 = 'مبلغ القسط المستحق';
+  static String payInstallmentSheetText16(Object? p1) => '$p1 ج.م';
+  static const String payInstallmentSheetText17 = 'تاريخ السداد الفعلي';
+  static const String payInstallmentSheetText18 = 'تلقائياً الآن';
+  static const String payInstallmentSheetText19 = 'تأكيد السداد';
+  static const String payInstallmentSheetText20 = 'إلغاء والعودة للدفتر';
+  static const String transactionFormCubitText1 =
+      'يجب تحديد عميل/مورد أو كتابة اسم الطرف';
+  static const String transactionFormCubitText2 =
+      'عدد الأقساط يجب أن يكون أكبر من صفر';
+  static const String transactionFormCubitText3 =
+      'يجب إضافة أقساط مخصصة على الأقل قسط واحد';
+  static const String transactionFormCubitText4 = 'تعذر إنشاء العملية';
+  static const String transactionFormCubitText5 = 'جاري تسجيل العملية...';
+  static const String transactionsViewText1 = 'تسجيل عملية مالية جديدة';
+  static const String transactionsViewText2 =
+      'اختر نوع العملية التي تريد توثيقها في ميزان';
+  static const String transactionsViewText3 = 'عملية بيع جديدة';
+  static const String transactionsViewText4 =
+      'تسجيل فاتورة مبيعات لعميل (كاش أو تقسيط)';
+  static const String transactionsViewText5 = 'عملية شراء جديدة';
+  static const String transactionsViewText6 =
+      'تسجيل فاتورة مشتريات من مورد (كاش أو تقسيط)';
+  static const String transactionCardItemText1 = 'عميل نقدي';
+  static const String transactionsEmptySliverText1 =
+      'لا توجد نتائج مطابقة لبحثك';
+  static const String transactionsEmptySliverText2 =
+      'تأكد من كتابة الاسم أو رقم المعاملة بشكل صحيح';
+  static const String createVoiceNoteCubitText1 =
+      'ملف التسجيل الصوتي غير موجود';
+  static const String createVoiceNoteCubitText2 =
+      'يجب تحديد الطرف الثاني أو كتابة اسمه';
+  static const String createVoiceNoteCubitText3 = 'تعذر حفظ الملاحظة الصوتية';
+  static const String createVoiceNoteCubitText4 =
+      'جاري رفع الملاحظة الصوتية...';
+  static const String createVoiceNoteViewText1 =
+      'يرجى منح إذن الميكروفون لتسجيل الملاحظة الصوتية';
+  static const String createVoiceNoteViewText2 =
+      'يرجى تسجيل الصوت أولاً قبل حفظ الملاحظة';
+  static const String createVoiceNoteViewText3 =
+      'يرجى اختيار الطرف الثاني أو كتابة اسمه';
+  static const String createVoiceNoteViewText4 =
+      'تحدث بوضوح واذكر المبلغ والطرف ونوع المعاملة';
+  static const String createVoiceNoteViewText5 = 'التسجيل جاهز للحفظ';
+  static const String createVoiceNoteViewText6 = 'ملف صوتي (.m4a)';
+  static const String createVoiceNoteViewText7 = 'تحصيل قسط';
+  static const String createVoiceNoteViewText8 = 'سداد قسط';
+  static const String createVoiceNoteViewText9 = 'مسح';
+  static const String createVoiceNoteViewText10 = 'طرف مجهول';
+  static const String createVoiceNoteViewText11 =
+      'اضغط لاختيار الطرف الثاني أو كتابة اسمه...';
+  static const String getVoiceNoteByIdCubitText1 =
+      'جاري تحميل المذكرة الصوتية...';
+  static const String getVoiceNoteByIdCubitText2 = 'تعذر تحميل المذكرة الصوتية';
+  static const String getVoiceNoteByIdCubitText3 =
+      'جاري حذف العملية الصوتيه...';
+  static const String getVoiceNoteByIdViewText1 =
+      'لا يوجد ملف صوتي لهذه الملاحظة';
+  static const String getVoiceNoteByIdViewText2 =
+      'تعذّر تشغيل الملف الصوتي (الملف غير متاح على السيرفر حالياً)';
+  static const String getVoiceNoteByIdViewText3 =
+      'هل أنت متأكد من رغبتك في حذف هذه الملاحظة الصوتية نهائياً؟ لا يمكن التراجع عن هذا الإجراء.';
+  static String getVoiceNoteByIdViewText4(Object? p1) => 'ملاحظة صوتية #$p1';
+  static const String getVoiceNoteByIdViewText5 = 'معلومات الملاحظة';
+  static const String getVoiceNoteByIdViewText6 = 'طرف ثانٍ غير محدد';
+  static const String getVoiceNoteByIdViewText7 = 'تاريخ التسجيل';
+  static const String getVoiceNoteCubitText1 = 'جاري جلب المذكرات الصوتية...';
+  static const String getVoiceNoteCubitText2 = 'تعذر تحميل المذكرات الصوتية';
+  static const String getVoiceNoteCubitText3 = 'لا توجد مذكرات صوتية بعد';
+  static const String getVoiceNoteViewText1 =
+      'ابحث بالطرف أو الملاحظة أو المبلغ...';
+  static const String getVoiceNoteViewText2 = 'تسجيل ملاحظة';
+
+  // ── auto-extracted by mizan_refactor ──
+  static String payInstallmentSheetText21(
+    Object? daysRemaining,
+    Object? p2,
+    Object? p3,
+  ) =>
+      'موعد استحقاق هذا القسط بعد $daysRemaining $p2 ($p3).\n\nهل أنت متأكد من رغبتك في سداد القسط الآن قبل موعد الاستحقاق؟';
 }

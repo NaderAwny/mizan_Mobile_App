@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizan/app/speech_recognition_service.dart';
+import 'package:mizan/app/services/speech_recognition_service.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_state.dart';
 

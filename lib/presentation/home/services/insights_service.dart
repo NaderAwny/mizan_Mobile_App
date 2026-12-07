@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 /// Single dynamic financial insight item
 class InsightItem {
@@ -50,9 +51,9 @@ class InsightsService {
 
     for (final TransactionStatisticsModel t in txns) {
       final String opType = t.operationType.toLowerCase();
-      final bool isSale = opType.contains('sale') || opType.contains('بيع');
+      final bool isSale = opType.contains('sale') || opType.contains(AppStrings.quickSale);
       final bool isPurchase =
-          opType.contains('purchase') || opType.contains('شراء');
+          opType.contains('purchase') || opType.contains(AppStrings.quickPurchase);
       final double amt = t.amount.toDouble();
 
       // Check date
@@ -77,7 +78,7 @@ class InsightsService {
         final String name = t.contactName.isNotEmpty
             ? t.contactName
             : (t.partyName.isNotEmpty ? t.partyName : '');
-        if (name.isNotEmpty && name != 'غير محدد') {
+        if (name.isNotEmpty && name != AppStrings.insightsServiceText1) {
           customerSalesMap[name] = (customerSalesMap[name] ?? 0) + amt;
         }
       }
@@ -121,20 +122,20 @@ class InsightsService {
       if (ratio >= 60) {
         results.add(
           InsightItem(
-            text: '📈 مبيعاتك تمثّل ${ratio.toInt()}% من إجمالي حركة الشهر',
+            text: AppStrings.insightsServiceText2(ratio.toInt()),
           ),
         );
       } else if (totalPurchases > totalSales) {
         results.add(
           const InsightItem(
-            text: '⚠️ مشترياتك أعلى من المبيعات هذا الشهر',
+            text: AppStrings.insightsServiceText3,
           ),
         );
       }
     } else if (totalSales > 0) {
       results.add(
         InsightItem(
-          text: '📈 إجمالي مبيعات الشهر ${_currencyFormat.format(totalSales)} ج.م',
+          text: AppStrings.insightsServiceText4(_currencyFormat.format(totalSales)),
         ),
       );
     }
@@ -181,7 +182,7 @@ class InsightsService {
         if (day >= 1 && day <= currentDay) {
           distinctDays.add(day);
           final String opType = t.operationType.toLowerCase();
-          final bool isSale = opType.contains('sale') || opType.contains('بيع');
+          final bool isSale = opType.contains('sale') || opType.contains(AppStrings.quickSale);
           final double amt = t.amount.toDouble();
           dailyDelta[day] = (dailyDelta[day] ?? 0.0) + (isSale ? amt : -amt);
         }

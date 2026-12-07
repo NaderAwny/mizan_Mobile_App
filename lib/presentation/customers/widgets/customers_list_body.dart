@@ -2,17 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_cubit.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_state.dart';
-import 'package:mizan/presentation/customers/widgets/alphabet_section_header.dart';
-import 'package:mizan/presentation/customers/widgets/contact_card.dart';
-import 'package:mizan/presentation/customers/widgets/vip_contact_card.dart';
 import 'package:mizan/presentation/customers/widgets/vip_stats_hero_card.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
-import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/strings_manager.dart';
-import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/customers/widgets/customers_empty_sliver.dart';
+import 'package:mizan/presentation/customers/widgets/customers_sliver_content.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class CustomersListBody extends StatelessWidget {
   final ScrollController scrollController;
@@ -46,7 +43,10 @@ class CustomersListBody extends StatelessWidget {
           if (isVipMode)
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p16.w,
+                  vertical: AppPadding.p8.h,
+                ),
                 child: VipStatsHeroCard(
                   totalVipCount: contacts.length,
                   totalPages: (contacts.length / 20).ceil() > 0
@@ -56,9 +56,9 @@ class CustomersListBody extends StatelessWidget {
               ),
             ),
           if (contacts.isEmpty)
-            _CustomersEmptySliver(isVipMode: isVipMode)
+            CustomersEmptySliver(isVipMode: isVipMode)
           else
-            _CustomersSliverContent(
+            CustomersSliverContent(
               contacts: contacts,
               flatRows: state.flatRows,
               isVipMode: isVipMode,
@@ -68,130 +68,14 @@ class CustomersListBody extends StatelessWidget {
           if (state.isLoadingMore)
             const SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 20.0),
+                padding: EdgeInsets.symmetric(vertical: AppPadding.p20),
                 child: Center(
                   child: CircularProgressIndicator(color: ColorManager.primary),
                 ),
               ),
             ),
-          SliverToBoxAdapter(child: SizedBox(height: 80.h)),
+          SliverToBoxAdapter(child: SizedBox(height: AppSize.s80.h)),
         ],
-      ),
-    );
-  }
-}
-
-class _CustomersEmptySliver extends StatelessWidget {
-  final bool isVipMode;
-
-  const _CustomersEmptySliver({required this.isVipMode});
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverFillRemaining(
-      hasScrollBody: false,
-      child: Center(
-        child: Padding(
-          padding: EdgeInsets.all(24.r),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Container(
-                width: 72.r,
-                height: 72.r,
-                decoration: const BoxDecoration(
-                  color: ColorManager.surfaceVariant,
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: Icon(
-                    isVipMode
-                        ? Icons.star_border_rounded
-                        : Icons.people_outline_rounded,
-                    color: ColorManager.textTertiary,
-                    size: 36.r,
-                  ),
-                ),
-              ),
-              SizedBox(height: 16.h),
-              Text(
-                isVipMode
-                    ? 'لا يوجد عملاء مميزون مسجلون حالياً'
-                    : AppStrings.noContactsYet,
-                style: getBoldStyle(
-                  color: ColorManager.textSecondary,
-                  fontSize: FontSize.s15,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CustomersSliverContent extends StatelessWidget {
-  final List<Contact> contacts;
-  final List<Object> flatRows;
-  final bool isVipMode;
-  final ValueChanged<String> onNavigateToProfile;
-  final ValueChanged<Contact> onConfirmDelete;
-
-  const _CustomersSliverContent({
-    required this.contacts,
-    required this.flatRows,
-    required this.isVipMode,
-    required this.onNavigateToProfile,
-    required this.onConfirmDelete,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (isVipMode) {
-      return SliverPadding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        sliver: SliverList.builder(
-          itemCount: contacts.length,
-          itemBuilder: (BuildContext context, int index) {
-            final Contact contact = contacts[index];
-            return VipContactCard(
-              key: ValueKey<String>(contact.id),
-              contact: contact,
-              onTap: () => onNavigateToProfile(contact.id),
-              onCall: () {},
-              onSendReminder: () {},
-              onDelete: () => onConfirmDelete(contact),
-            );
-          },
-        ),
-      );
-    }
-
-    return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      sliver: SliverList.builder(
-        itemCount: flatRows.length,
-        itemBuilder: (BuildContext context, int index) {
-          final Object row = flatRows[index];
-          if (row is String) {
-            return AlphabetSectionHeader(
-              key: ValueKey<String>('letter_$row'),
-              letter: row,
-            );
-          }
-
-          final Contact c = row as Contact;
-          return ContactCard(
-            key: ValueKey<String>(c.id),
-            contact: c,
-            onTap: () => onNavigateToProfile(c.id),
-            onToggleVip: () {
-              context.read<ContactsCubit>().toggleVip(c.id);
-            },
-            onDelete: () => onConfirmDelete(c),
-          );
-        },
       ),
     );
   }

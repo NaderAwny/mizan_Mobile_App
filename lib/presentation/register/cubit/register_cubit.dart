@@ -3,15 +3,16 @@ import 'package:emails_validator/emails_validator.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/app_logger.dart';
-import 'package:mizan/app/funcation.dart';
+import 'package:mizan/app/utils/app_logger.dart';
+import 'package:mizan/app/utils/function.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/data/request/register_request.dart';
-import 'package:mizan/domain/model/register_model.dart';
-import 'package:mizan/domain/use_case/register_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/data/request/register_request/register_request.dart';
+import 'package:mizan/domain/model/register_model/register_model.dart';
+import 'package:mizan/domain/use_case/auth/register_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/register/cubit/register_state.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @injectable
 class RegisterCubit extends Cubit<RegisterState> {
@@ -23,8 +24,8 @@ class RegisterCubit extends Cubit<RegisterState> {
       state.copyWith(
         flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: "جاري التسجيل",
-          message: "جاري إنشاء الحساب الخاص بك...",
+          title: AppStrings.registerCubitText1,
+          message: AppStrings.registerCubitText2,
         ),
       ),
     );
@@ -41,9 +42,9 @@ class RegisterCubit extends Cubit<RegisterState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "تعذر إنشاء الحساب",
+              title: AppStrings.registerCubitText3,
             ),
           ),
         ),

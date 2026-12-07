@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 class TransactionTypeStyle {
   const TransactionTypeStyle({required this.background, required this.text});
@@ -17,18 +18,18 @@ extension TransactionTypeStyleX on String? {
     }
     final String lower = this!.toLowerCase();
     if (lower == 'collect' ||
-        lower == 'تحصيل' ||
+        lower == AppStrings.quickCollect ||
         lower == 'sale' ||
-        lower == 'بيع') {
+        lower == AppStrings.quickSale) {
       return const TransactionTypeStyle(
         background: ColorManager.successContainer,
         text: ColorManager.success,
       );
     }
     if (lower == 'pay' ||
-        lower == 'دفع' ||
+        lower == AppStrings.quickPay ||
         lower == 'purchase' ||
-        lower == 'شراء') {
+        lower == AppStrings.quickPurchase) {
       return const TransactionTypeStyle(
         background: ColorManager.errorContainer,
         text: ColorManager.error,

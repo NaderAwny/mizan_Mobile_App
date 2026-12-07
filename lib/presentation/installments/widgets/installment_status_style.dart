@@ -5,7 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:mizan/app/date_utils.dart';
+import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -30,7 +30,7 @@ class InstallmentStatusStyle {
     label: AppStrings.settledStatus,
     textColor: ColorManager.success,
     backgroundColor: ColorManager.successContainer,
-    borderColor: Color(0x332D5C43),
+    borderColor: ColorManager.c332D5C43,
     dotColor: ColorManager.success,
   );
 
@@ -38,7 +38,7 @@ class InstallmentStatusStyle {
     label: AppStrings.overdueStatus,
     textColor: ColorManager.error,
     backgroundColor: ColorManager.errorContainer,
-    borderColor: Color(0x339B3A2C),
+    borderColor: ColorManager.c339B3A2C,
     dotColor: ColorManager.error,
   );
 
@@ -46,7 +46,7 @@ class InstallmentStatusStyle {
     label: AppStrings.dueTodayStatus,
     textColor: ColorManager.secondary,
     backgroundColor: ColorManager.lightSecondary,
-    borderColor: Color(0x33D1A153),
+    borderColor: ColorManager.c33D1A153,
     dotColor: ColorManager.secondary,
   );
 
@@ -62,7 +62,7 @@ class InstallmentStatusStyle {
     label: AppStrings.regularStatus,
     textColor: ColorManager.primary,
     backgroundColor: ColorManager.lightPrimary,
-    borderColor: Color(0x33C57B57),
+    borderColor: ColorManager.c33C57B57,
     dotColor: ColorManager.primary,
   );
 }
@@ -77,33 +77,33 @@ class InstallmentFormatters {
   );
 
   static const List<String> _arabicMonths = <String>[
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
+    AppStrings.transactionItemTileText9,
+    AppStrings.transactionItemTileText10,
+    AppStrings.transactionItemTileText11,
+    AppStrings.transactionItemTileText12,
+    AppStrings.transactionItemTileText13,
+    AppStrings.transactionItemTileText14,
+    AppStrings.transactionItemTileText15,
+    AppStrings.transactionItemTileText16,
+    AppStrings.transactionItemTileText17,
+    AppStrings.transactionItemTileText18,
+    AppStrings.transactionItemTileText19,
+    AppStrings.transactionItemTileText20,
   ];
 
   static const List<String> _arabicOrdinals = <String>[
-    'دفعة أولى',
-    'دفعة ثانية',
-    'دفعة ثالثة',
-    'دفعة رابعة',
-    'دفعة خامسة',
-    'دفعة سادسة',
-    'دفعة سابعة',
-    'دفعة ثامنة',
-    'دفعة تاسعة',
-    'دفعة عاشرة',
-    'دفعة حادية عشرة',
-    'دفعة ثانية عشرة',
+    AppStrings.installmentStatusStyleText1,
+    AppStrings.installmentStatusStyleText2,
+    AppStrings.installmentStatusStyleText3,
+    AppStrings.installmentStatusStyleText4,
+    AppStrings.installmentStatusStyleText5,
+    AppStrings.installmentStatusStyleText6,
+    AppStrings.installmentStatusStyleText7,
+    AppStrings.installmentStatusStyleText8,
+    AppStrings.installmentStatusStyleText9,
+    AppStrings.installmentStatusStyleText10,
+    AppStrings.installmentStatusStyleText11,
+    AppStrings.installmentStatusStyleText12,
   ];
 
   /// Arabic ordinal label for installment indices (0 -> دفعة أولى, 1 -> دفعة ثانية)
@@ -146,7 +146,7 @@ class InstallmentFormatters {
 
   /// Extracts 1 or 2 initials from a contact's name
   static String getInitials(String? name) {
-    if (name == null || name.trim().isEmpty) return 'م';
+    if (name == null || name.trim().isEmpty) return AppStrings.transactionItemTileText7;
     final List<String> parts = name.trim().split(RegExp(r'\s+'));
     if (parts.length >= 2 && parts[0].isNotEmpty && parts[1].isNotEmpty) {
       final String first = parts[0].characters.first;

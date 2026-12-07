@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mizan/presentation/assistant/ux/assistant_ui_signals.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class _Frame {
   const _Frame(this.scale, this.angle, this.dx, this.level, this.phase);
@@ -54,7 +55,7 @@ class _OrbReactiveState extends State<OrbReactive>
     WidgetsBinding.instance.addObserver(this);
     _ticker = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 1),
+      duration: AppDuration.d1000,
     )..addListener(_onTick);
 
     widget.signals.voiceState.addListener(_onState);

@@ -6,15 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import 'package:mizan/app/di.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
-import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/statistics/cubit/statistics_cubit.dart';
 import 'package:mizan/presentation/statistics/cubit/statistics_state.dart';
 import 'package:mizan/presentation/statistics/widgets/statistics_sections.dart';
+import 'package:mizan/presentation/statistics/widgets/month_year_picker_dialog.dart';
 
 // ─── Entry Point ──────────────────────────────────────────────
 class StatisticsView extends StatelessWidget {
@@ -96,7 +95,7 @@ class _StatisticsScreen extends StatelessWidget {
       final Map<String, int>? result = await showDialog<Map<String, int>>(
         context: context,
         barrierDismissible: true,
-        builder: (BuildContext ctx) => _MonthYearPickerDialog(
+        builder: (BuildContext ctx) => MonthYearPickerDialog(
           initialYear: initialYear,
           initialMonth: initialMonth,
         ),
@@ -182,7 +181,8 @@ class _StatisticsScreen extends StatelessWidget {
               builder: (BuildContext context, StatisticsState state) =>
                   StatisticsFilterTabs(
                     selectedTabIndex: state.selectedTabIndex,
-                    onTabSelected: (int index) => _onTabSelected(context, index),
+                    onTabSelected: (int index) =>
+                        _onTabSelected(context, index),
                   ),
             ),
             BlocBuilder<StatisticsCubit, StatisticsState>(
@@ -229,249 +229,6 @@ class _StatisticsScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-// ─── Month & Year Picker Dialog (Without Days) ───────────────
-class _MonthYearPickerDialog extends StatelessWidget {
-  final int initialYear;
-  final int initialMonth;
-
-  const _MonthYearPickerDialog({
-    required this.initialYear,
-    required this.initialMonth,
-  });
-
-  static const List<String> _months = <String>[
-    'يناير (1)',
-    'فبراير (2)',
-    'مارس (3)',
-    'أبريل (4)',
-    'مايو (5)',
-    'يونيو (6)',
-    'يوليو (7)',
-    'أغسطس (8)',
-    'سبتمبر (9)',
-    'أكتوبر (10)',
-    'نوفمبر (11)',
-    'ديسمبر (12)',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    int selectedYear = initialYear;
-    int selectedMonth = initialMonth;
-
-    return StatefulBuilder(
-      builder: (BuildContext context, StateSetter setModalState) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.r20.r),
-          ),
-          backgroundColor: ColorManager.surface,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Text(
-                      'اختيار شهر محدد',
-                      style: getBoldStyle(
-                        color: ColorManager.textPrimary,
-                        fontSize: FontSize.s16,
-                      ),
-                    ),
-                    Icon(
-                      Icons.calendar_month_rounded,
-                      color: ColorManager.primary,
-                      size: 22.r,
-                    ),
-                  ],
-                ),
-                SizedBox(height: 14.h),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: ColorManager.surfaceVariant,
-                    borderRadius: BorderRadius.circular(AppRadius.r12.r),
-                    border: Border.all(color: ColorManager.border),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      IconButton(
-                        icon: Icon(
-                          Icons.chevron_left_rounded,
-                          color: ColorManager.primary,
-                          size: 24.r,
-                        ),
-                        onPressed: () {
-                          setModalState(() {
-                            selectedYear--;
-                          });
-                        },
-                        tooltip: 'السنة السابقة',
-                      ),
-                      Text(
-                        '$selectedYear',
-                        style: getBoldStyle(
-                          color: ColorManager.textPrimary,
-                          fontSize: FontSize.s16,
-                        ),
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.chevron_right_rounded,
-                          color: ColorManager.primary,
-                          size: 24.r,
-                        ),
-                        onPressed: () {
-                          setModalState(() {
-                            selectedYear++;
-                          });
-                        },
-                        tooltip: 'السنة التالية',
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 14.h),
-                Column(
-                  children: List<Widget>.generate(4, (int row) {
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: row < 3 ? 8.h : 0),
-                      child: Row(
-                        children: List<Widget>.generate(3, (int col) {
-                          final int index = row * 3 + col;
-                          final int monthNumber = index + 1;
-                          final bool isSelected = monthNumber == selectedMonth;
-                          return Expanded(
-                            child: Padding(
-                              padding: EdgeInsetsDirectional.only(
-                                end: col < 2 ? 8.w : 0,
-                              ),
-                              child: GestureDetector(
-                                onTap: () {
-                                  setModalState(() {
-                                    selectedMonth = monthNumber;
-                                  });
-                                },
-                                child: AspectRatio(
-                                  aspectRatio: 2.2,
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 150),
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? ColorManager.primary
-                                          : ColorManager.surfaceVariant,
-                                      borderRadius: BorderRadius.circular(
-                                        AppRadius.r10.r,
-                                      ),
-                                      border: Border.all(
-                                        color: isSelected
-                                            ? ColorManager.primary
-                                            : ColorManager.border.withAlpha(80),
-                                        width: isSelected ? 1.5 : 1.0,
-                                      ),
-                                      boxShadow: isSelected
-                                          ? <BoxShadow>[
-                                              BoxShadow(
-                                                color: ColorManager.primary
-                                                    .withAlpha(60),
-                                                blurRadius: 6,
-                                                offset: const Offset(0, 2),
-                                              ),
-                                            ]
-                                          : null,
-                                    ),
-                                    child: Text(
-                                      _months[index],
-                                      textAlign: TextAlign.center,
-                                      style: isSelected
-                                          ? getBoldStyle(
-                                              color: ColorManager.white,
-                                              fontSize: FontSize.s11,
-                                            )
-                                          : getMediumStyle(
-                                              color: ColorManager.textPrimary,
-                                              fontSize: FontSize.s11,
-                                            ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        }),
-                      ),
-                    );
-                  }),
-                ),
-                SizedBox(height: 18.h),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        style: OutlinedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.r12.r,
-                            ),
-                          ),
-                          side: const BorderSide(color: ColorManager.border),
-                          padding: EdgeInsets.symmetric(vertical: 10.h),
-                        ),
-                        child: Text(
-                          'إلغاء',
-                          style: getSemiBoldStyle(
-                            color: ColorManager.textSecondary,
-                            fontSize: FontSize.s13,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 10.w),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.of(context).pop<Map<String, int>>(
-                            <String, int>{
-                              'year': selectedYear,
-                              'month': selectedMonth,
-                            },
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: ColorManager.primary,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              AppRadius.r12.r,
-                            ),
-                          ),
-                          padding: EdgeInsets.symmetric(vertical: 10.h),
-                        ),
-                        child: Text(
-                          'تأكيد',
-                          style: getBoldStyle(
-                            color: ColorManager.white,
-                            fontSize: FontSize.s13,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 }

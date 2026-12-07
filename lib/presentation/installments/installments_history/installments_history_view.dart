@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_cubit.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_state.dart';
 import 'package:mizan/presentation/installments/installments_history/widgets/installment_history_filter_tabs.dart';
@@ -17,6 +17,7 @@ import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class InstallmentsHistoryView extends StatelessWidget {
   const InstallmentsHistoryView({super.key});
@@ -46,12 +47,12 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
           scrolledUnderElevation: 0,
           centerTitle: true,
           leading: Padding(
-            padding: EdgeInsets.all(8.r),
+            padding: EdgeInsets.all(AppPadding.p8.r),
             child: Container(
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: 1),
+                border: Border.all(color: ColorManager.border, width: AppSize.s1),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -59,7 +60,7 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
                 icon: Icon(
                   Icons.arrow_forward_ios_rounded,
                   color: ColorManager.textPrimary,
-                  size: 16.r,
+                  size: AppSize.s16.r,
                 ),
                 onPressed: () => Navigator.maybePop(context),
               ),
@@ -74,7 +75,7 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
                   fontSize: FontSize.s16,
                 ),
               ),
-              SizedBox(height: 2.h),
+              SizedBox(height: AppSize.s2.h),
               Text(
                 AppStrings.installmentsHistorySubtitle,
                 style: getRegularStyle(
@@ -90,7 +91,7 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
             // ── Pinned Horizontal Filters ──
             Container(
               color: ColorManager.surface,
-              padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
+              padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p8.h, AppPadding.p16.w, AppPadding.p12.h),
               child: Column(
                 children: <Widget>[
                   BlocSelector<
@@ -110,7 +111,7 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
                       );
                     },
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: AppSize.s10.h),
                   // Count & Date Header Row
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -144,7 +145,7 @@ class _InstallmentsHistoryScreen extends StatelessWidget {
               ),
             ),
 
-            Divider(color: ColorManager.border, height: 1.h),
+            Divider(color: ColorManager.border, height: AppSize.s1.h),
 
             // ── Main Timeline List with State Renderer ──
             Expanded(

@@ -1,14 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/app_badge_service.dart';
+import 'package:mizan/app/services/app_badge_service.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/notification_model.dart';
-import 'package:mizan/domain/use_case/get_notifications_use_case.dart';
-import 'package:mizan/domain/use_case/mark_all_notifications_read_use_case.dart';
-import 'package:mizan/domain/use_case/mark_notification_read_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/notification_model/notification_model.dart';
+import 'package:mizan/domain/use_case/notification/get_notifications_use_case.dart';
+import 'package:mizan/domain/use_case/notification/mark_all_notifications_read_use_case.dart';
+import 'package:mizan/domain/use_case/notification/mark_notification_read_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_state.dart';
 import 'package:mizan/presentation/notifications/widgets/notification_formatters.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -333,7 +333,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
                 : _buildGroupedRows(originalList),
             unreadCount: previousUnreadCount,
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
               title: AppStrings.markAllFailed,
             ),

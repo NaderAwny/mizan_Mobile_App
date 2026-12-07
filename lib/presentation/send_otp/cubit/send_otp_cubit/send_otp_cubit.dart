@@ -5,14 +5,15 @@ import 'package:emails_validator/emails_validator.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/app_logger.dart';
+import 'package:mizan/app/utils/app_logger.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/data/request/send_otp.dart';
-import 'package:mizan/domain/model/register_model.dart';
-import 'package:mizan/domain/use_case/send_otp_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/data/request/send_otp/send_otp.dart';
+import 'package:mizan/domain/model/register_model/register_model.dart';
+import 'package:mizan/domain/use_case/auth/send_otp_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/send_otp/cubit/send_otp_state.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @injectable
 class SendOtpCubit extends Cubit<SendOtpState> {
@@ -49,8 +50,8 @@ class SendOtpCubit extends Cubit<SendOtpState> {
         sendOtpSuccess: false,
         flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: 'جاري المعالجة',
-          message: 'جاري إرسال رمز التحقق إلى بريدك الإلكتروني...',
+          title: AppStrings.sendOtpCubitText1,
+          message: AppStrings.sendOtpCubitText2,
         ),
       ),
     );
@@ -61,9 +62,9 @@ class SendOtpCubit extends Cubit<SendOtpState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: 'تعذر إرسال الرمز',
+              title: AppStrings.sendOtpCubitText3,
             ),
           ),
         ),

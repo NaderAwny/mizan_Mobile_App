@@ -34,11 +34,11 @@ class ActivePlansBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border, width: 1.0),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x081C1816),
-            blurRadius: 10.0,
+            color: ColorManager.c081C1816,
+            blurRadius: AppSize.s10,
             offset: Offset(0, 3),
           ),
         ],
@@ -47,21 +47,21 @@ class ActivePlansBanner extends StatelessWidget {
         children: <Widget>[
           // Icon Container
           Container(
-            width: 44.r,
-            height: 44.r,
+            width: AppSize.s44.r,
+            height: AppSize.s44.r,
             decoration: BoxDecoration(
               color: ColorManager.lightPrimary,
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
               border: Border.all(
                 color: ColorManager.primary.withAlpha(40),
-                width: 1.0,
+                width: AppSize.s1,
               ),
             ),
             child: Center(
               child: SvgPicture.asset(
                 IconAssets.walletCards,
-                width: 22.r,
-                height: 22.r,
+                width: AppSize.s22.r,
+                height: AppSize.s22.r,
                 colorFilter: const ColorFilter.mode(
                   ColorManager.primary,
                   BlendMode.srcIn,
@@ -69,7 +69,7 @@ class ActivePlansBanner extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 14.w),
+          SizedBox(width: AppSize.s14.w),
           // Title & Subtitle
           Expanded(
             child: Column(
@@ -83,7 +83,7 @@ class ActivePlansBanner extends StatelessWidget {
                     fontSize: FontSize.s15,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: AppSize.s2.h),
                 Text(
                   '$activeClientsCount ${AppStrings.clientsUnderActiveFollowUp}',
                   style: getRegularStyle(

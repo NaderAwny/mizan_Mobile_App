@@ -25,23 +25,23 @@ class NotificationsLoadMore extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!hasMore && totalPages <= 1) {
-      return SizedBox(height: 24.h);
+      return SizedBox(height: AppSize.s24.h);
     }
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 32.h),
+      padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p8.h, AppPadding.p16.w, AppPadding.p32.h),
       child: Column(
         children: <Widget>[
           if (hasMore)
             SizedBox(
               width: double.infinity,
-              height: 60.h,
+              height: AppSize.s60.h,
               child: OutlinedButton(
                 onPressed: isLoadingMore ? null : onLoadMore,
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(
                     color: ColorManager.primary,
-                    width: 1.0,
+                    width: AppSize.s1,
                   ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -49,10 +49,10 @@ class NotificationsLoadMore extends StatelessWidget {
                 ),
                 child: isLoadingMore
                     ? SizedBox(
-                        width: 20.r,
-                        height: 20.r,
+                        width: AppSize.s20.r,
+                        height: AppSize.s20.r,
                         child: const CircularProgressIndicator(
-                          strokeWidth: 2,
+                          strokeWidth: AppSize.s2,
                           color: ColorManager.primary,
                         ),
                       )
@@ -66,7 +66,7 @@ class NotificationsLoadMore extends StatelessWidget {
               ),
             ),
           if (totalPages > 1) ...<Widget>[
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSize.s8.h),
             Text(
               '${AppStrings.pagePrefix} $currentPage ${AppStrings.ofPages} $totalPages',
               style: getRegularStyle(

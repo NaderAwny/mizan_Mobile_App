@@ -1,3 +1,4 @@
+import '../../resources/strings_manager.dart';
 /// Available tones for comparison chips
 enum ComparisonTone { up, down, neutral }
 
@@ -60,7 +61,7 @@ ComparisonChipData? buildComparison({
   // Rule 3: Today is always neutral compared to yesterday without misleading percentage
   if (period == 'today') {
     return ComparisonChipData(
-      'امبارح كان ${format(previous)}',
+      AppStrings.comparisonText1(format(previous)),
       ComparisonTone.neutral,
     );
   }
@@ -69,12 +70,12 @@ ComparisonChipData? buildComparison({
   if (previous == 0) {
     return current == 0
         ? null
-        : const ComparisonChipData('جديد', ComparisonTone.neutral);
+        : const ComparisonChipData(AppStrings.comparisonText2, ComparisonTone.neutral);
   }
 
   final double pct = (current - previous) / previous * 100.0;
   if (pct.abs() < 1.0) {
-    return const ComparisonChipData('ثابت تقريباً', ComparisonTone.neutral);
+    return const ComparisonChipData(AppStrings.comparisonText3, ComparisonTone.neutral);
   }
 
   final bool up = pct > 0;
@@ -84,7 +85,7 @@ ComparisonChipData? buildComparison({
       : (up ? ComparisonTone.up : ComparisonTone.down);
 
   final String label =
-      period == 'yesterday' ? 'عن اليوم اللي قبله' : 'عن الفترة اللي قبلها';
+      period == 'yesterday' ? AppStrings.comparisonText4 : AppStrings.comparisonText5;
   return ComparisonChipData(
     '${up ? '▲' : '▼'} ${pct.abs().round()}% $label',
     tone,

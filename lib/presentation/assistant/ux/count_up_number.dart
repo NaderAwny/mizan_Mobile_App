@@ -8,6 +8,7 @@ import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 /// CountUpNumber — Smoothly counts up from 0 to [value] in 400..900ms using tabular figures.
 /// Strict performance: RepaintBoundary, no parent rebuilds, disables animation on reduce motion
@@ -19,7 +20,7 @@ class CountUpNumber extends StatelessWidget {
     required this.animate,
     required this.onDone,
     required this.style,
-    this.suffix = ' جنيه',
+    this.suffix = AppStrings.countUpNumberText1,
   });
 
   final num value;
@@ -126,9 +127,9 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
         break;
       case ComparisonTone.down:
         // Amber / warm warning (not harsh red)
-        textColor = const Color(0xFFD97706);
-        bgColor = const Color(0xFFFEF3C7);
-        borderSide = const BorderSide(color: Color(0xFFFDE68A));
+        textColor = ColorManager.cFFD97706;
+        bgColor = ColorManager.cFFFEF3C7;
+        borderSide = const BorderSide(color: ColorManager.cFFFDE68A);
         break;
       case ComparisonTone.neutral:
         textColor = ColorManager.textSecondary;
@@ -151,8 +152,8 @@ class _ComparisonChipWidgetState extends State<ComparisonChipWidget>
             ),
           ),
           child: Container(
-            margin: EdgeInsets.only(top: 4.h),
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+            margin: EdgeInsets.only(top: AppMargin.m4.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p3.h),
             decoration: BoxDecoration(
               color: bgColor,
               borderRadius: BorderRadius.circular(AppRadius.r12.r),

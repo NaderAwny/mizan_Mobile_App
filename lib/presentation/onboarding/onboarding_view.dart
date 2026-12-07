@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/onboarding_model.dart';
+import 'package:mizan/domain/model/onboarding_model/onboarding_model.dart';
 import 'package:mizan/presentation/onboarding/cubit/onboarding_cubit.dart';
 import 'package:mizan/presentation/onboarding/cubit/onboarding_state.dart';
 import 'package:mizan/presentation/resources/animation_manager.dart';
@@ -81,7 +81,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
           statusBarIconBrightness: Brightness.dark,
           statusBarBrightness: Brightness.light,
         ),
-        leadingWidth: isLast ? 160.w : 110.w,
+        leadingWidth: isLast ? AppSize.s160.w : AppSize.s110.w,
         leading: isLast
             ? Padding(
                 padding: EdgeInsetsDirectional.only(start: AppPadding.p20.w),
@@ -95,8 +95,8 @@ class _OnBoardingViewState extends State<OnBoardingView> {
                     onPressed: () => _skipToLastPage(sliders.length - 1),
                     style: TextButton.styleFrom(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 4.h,
+                        horizontal: AppPadding.p8.w,
+                        vertical: AppPadding.p4.h,
                       ),
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -158,7 +158,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
     if (_pageController.hasClients) {
       _pageController.animateToPage(
         lastIndex,
-        duration: const Duration(milliseconds: 350),
+        duration: AppDuration.d350,
         curve: Curves.easeInOut,
       );
     }
@@ -170,7 +170,7 @@ class _OnBoardingViewState extends State<OnBoardingView> {
       if (_pageController.hasClients) {
         _pageController.animateToPage(
           nextIndex,
-          duration: const Duration(milliseconds: 350),
+          duration: AppDuration.d350,
           curve: Curves.easeInOut,
         );
       }
@@ -197,11 +197,11 @@ class OnBoardingAppBarLogo extends StatelessWidget {
         children: <Widget>[
           Image.asset(
             ImageAssets.logoBoxFigmaPng,
-            width: 80.w,
-            height: 75.w,
+            width: AppSize.s80.w,
+            height: AppSize.s75.w,
             fit: BoxFit.contain,
           ),
-          SizedBox(width: 1.w),
+          SizedBox(width: AppSize.s1.w),
           Text(
             AppStrings.appName,
             maxLines: 1,
@@ -262,8 +262,8 @@ class OnboardingFooter extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadius.r16.r),
                 boxShadow: const <BoxShadow>[
                   BoxShadow(
-                    color: Color(0x1FC57B57),
-                    blurRadius: 12,
+                    color: ColorManager.c1FC57B57,
+                    blurRadius: AppSize.s12,
                     offset: Offset(0, 4),
                   ),
                 ],
@@ -277,7 +277,7 @@ class OnboardingFooter extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
                         child: Text(
                           isLast ? AppStrings.startNow : AppStrings.next,
                           maxLines: 1,
@@ -310,12 +310,12 @@ class OnboardingIndicatorDot extends StatelessWidget {
     return AnimatedContainer(
       duration: AppAnimation.sectionExpand,
       curve: AppAnimation.easeInOut,
-      margin: EdgeInsets.symmetric(horizontal: 3.w),
-      width: isActive ? 24.w : 8.w,
-      height: 8.h,
+      margin: EdgeInsets.symmetric(horizontal: AppMargin.m3.w),
+      width: isActive ? AppSize.s24.w : AppSize.s8.w,
+      height: AppSize.s8.h,
       decoration: BoxDecoration(
         color: isActive ? ColorManager.primary : ColorManager.border,
-        borderRadius: BorderRadius.circular(100.r),
+        borderRadius: BorderRadius.circular(AppRadius.r100.r),
       ),
     );
   }
@@ -331,8 +331,8 @@ class OnBoardingPage extends StatelessWidget {
       builder: (BuildContext context, BoxConstraints constraints) {
         final double maxH = constraints.maxHeight;
         final double illustrationHeight = maxH.isFinite
-            ? (maxH * 0.45).clamp(170.0, 280.0.h)
-            : 260.0.h;
+            ? (maxH * 0.45).clamp(170.0, AppSize.s280.h)
+            : AppSize.s260.h;
 
         return SingleChildScrollView(
           physics: const BouncingScrollPhysics(),

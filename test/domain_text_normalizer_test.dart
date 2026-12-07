@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizan/app/domain_text_normalizer.dart';
+import 'package:mizan/app/services/domain_text_normalizer.dart';
 
 void main() {
   group('DomainTextNormalizer Tests', () {

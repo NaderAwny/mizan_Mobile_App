@@ -3,7 +3,7 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
@@ -16,7 +16,7 @@ import 'package:mizan/presentation/assistant/view/widgets/assistant_message_card
 import 'package:mizan/presentation/assistant/view/widgets/assistant_orb.dart';
 import 'package:mizan/presentation/assistant/view/widgets/thinking_counter_widget.dart';
 import 'package:mizan/presentation/assistant/view/widgets/user_bubble.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -46,7 +46,7 @@ class AssistantChatAppBar extends StatelessWidget
         icon: const Icon(
           Icons.arrow_back_ios_new_rounded,
           color: ColorManager.textPrimary,
-          size: 20,
+          size: AppSize.s20,
         ),
         onPressed: () => Navigator.of(context).pop(),
       ),
@@ -60,7 +60,7 @@ class AssistantChatAppBar extends StatelessWidget
               fontSize: FontSize.s16,
             ),
           ),
-          SizedBox(height: 2.h),
+          SizedBox(height: AppSize.s2.h),
           ValueListenableBuilder<VoiceUiState>(
             valueListenable: voiceStateListenable,
             builder: (BuildContext context, VoiceUiState vs, Widget? child) {
@@ -87,8 +87,8 @@ class AssistantTrustNotice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 4.h),
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+      margin: EdgeInsets.symmetric(horizontal: AppMargin.m24.w, vertical: AppMargin.m4.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p6.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -99,12 +99,12 @@ class AssistantTrustNotice extends StatelessWidget {
         children: <Widget>[
           Icon(
             Icons.shield_outlined,
-            size: 14.r,
+            size: AppSize.s14.r,
             color: ColorManager.secondary,
           ),
-          SizedBox(width: 6.w),
+          SizedBox(width: AppSize.s6.w),
           Text(
-            'مفيش عملية بتتسجّل من غير تأكيدك',
+            AppStrings.assistantChatSectionsText1,
             style: getMediumStyle(
               color: ColorManager.textSecondary,
               fontSize: FontSize.s11,
@@ -118,10 +118,10 @@ class AssistantTrustNotice extends StatelessWidget {
 
 class AssistantQuickSuggestions extends StatelessWidget {
   static const List<String> _suggestions = <String>[
-    'مين عليه فلوس متأخرة؟',
-    'مبيعات النهارده كام؟',
-    'مشتريات الشهر كام؟',
-    'إجمالي الديون كام؟',
+    AppStrings.assistantChatSectionsText2,
+    AppStrings.suggestionsText1,
+    AppStrings.assistantChatSectionsText3,
+    AppStrings.assistantChatSectionsText4,
   ];
 
   final ValueChanged<String> onSuggestionSelected;
@@ -134,11 +134,11 @@ class AssistantQuickSuggestions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p20.w),
       child: Wrap(
         alignment: WrapAlignment.center,
-        spacing: 8.w,
-        runSpacing: 8.h,
+        spacing: AppSize.s8.w,
+        runSpacing: AppSize.s8.h,
         children: _suggestions.map((String text) {
           return ActionChip(
             label: Text(
@@ -188,7 +188,7 @@ class AssistantEmptyWelcomeState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSize.s12.h),
             GestureDetector(
               onTap: onMicTap,
               child: OrbReactive(
@@ -197,13 +197,13 @@ class AssistantEmptyWelcomeState extends StatelessWidget {
                   size: OrbSize.large,
                   state: isThinking ? OrbState.thinking : OrbState.idle,
                   heroTag: 'assistant_orb',
-                  diameter: 176.r,
+                  diameter: AppSize.s176.r,
                 ),
-                ringColor: const Color(0xFFD1A153),
-                size: 200.r,
+                ringColor: ColorManager.secondary,
+                size: AppSize.s200.r,
               ),
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSize.s20.h),
             Text(
               AppStrings.assistantTitle,
               style: getBoldStyle(
@@ -211,13 +211,13 @@ class AssistantEmptyWelcomeState extends StatelessWidget {
                 fontSize: FontSize.s22,
               ),
             ),
-            SizedBox(height: 6.h),
+            SizedBox(height: AppSize.s6.h),
             ValueListenableBuilder<VoiceUiState>(
               valueListenable: signals.voiceState,
               builder: (BuildContext context, VoiceUiState vs, Widget? child) {
                 return Text(
                   vs == VoiceUiState.idle
-                      ? 'مساعدك الذكي في حسابات المحل'
+                      ? AppStrings.assistantUiSignalsText6
                       : vs.arabicLabel,
                   style: getRegularStyle(
                     color: ColorManager.textSecondary,
@@ -226,7 +226,7 @@ class AssistantEmptyWelcomeState extends StatelessWidget {
                 );
               },
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSize.s20.h),
             if (isThinking) ...<Widget>[
               ThinkingCounterWidget(
                 onTimeoutRetry: onRetryLast,
@@ -284,7 +284,7 @@ class AssistantChatMessagesList extends StatelessWidget {
       controller: scrollController,
       scrollCacheExtent: const ScrollCacheExtent.pixels(600),
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(vertical: 8.h),
+      padding: EdgeInsets.symmetric(vertical: AppPadding.p8.h),
       itemCount: chatState.messages.length + (isThinking ? 1 : 0),
       itemBuilder: (BuildContext context, int index) {
         if (index == chatState.messages.length && isThinking) {
@@ -347,7 +347,7 @@ class AssistantChatBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p10.h),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(top: BorderSide(color: ColorManager.border)),
@@ -369,11 +369,11 @@ class AssistantChatBottomBar extends StatelessWidget {
                   backgroundColor: isActive
                       ? ColorManager.successContainer
                       : ColorManager.lightPrimary,
-                  radius: 20.r,
+                  radius: AppRadius.r20.r,
                   child: SvgPicture.asset(
                     IconAssets.mic,
-                    width: 20.r,
-                    height: 20.r,
+                    width: AppSize.s20.r,
+                    height: AppSize.s20.r,
                     colorFilter: ColorFilter.mode(
                       isActive ? ColorManager.success : ColorManager.primary,
                       BlendMode.srcIn,
@@ -383,10 +383,10 @@ class AssistantChatBottomBar extends StatelessWidget {
               );
             },
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: AppSize.s8.w),
           Expanded(
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 14.w),
+              padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w),
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 borderRadius: BorderRadius.circular(AppRadius.r24.r),
@@ -396,10 +396,10 @@ class AssistantChatBottomBar extends StatelessWidget {
                 focusNode: focusNode,
                 textInputAction: TextInputAction.send,
                 decoration: const InputDecoration(
-                  hintText: 'اضغط وتكلم أو اكتب سؤالك...',
+                  hintText: AppStrings.assistantChatSectionsText5,
                   border: InputBorder.none,
                   isDense: true,
-                  contentPadding: EdgeInsets.symmetric(vertical: 10),
+                  contentPadding: EdgeInsets.symmetric(vertical: AppPadding.p10),
                 ),
                 onSubmitted: (String value) {
                   final String text = value.trim();
@@ -411,7 +411,7 @@ class AssistantChatBottomBar extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: AppSize.s8.w),
           IconButton(
             onPressed: () {
               final String text = textController.text.trim();
@@ -422,11 +422,11 @@ class AssistantChatBottomBar extends StatelessWidget {
             },
             icon: CircleAvatar(
               backgroundColor: ColorManager.primary,
-              radius: 18.r,
+              radius: AppRadius.r18.r,
               child: const Icon(
                 Icons.arrow_upward_rounded,
                 color: ColorManager.white,
-                size: 20,
+                size: AppSize.s20,
               ),
             ),
           ),

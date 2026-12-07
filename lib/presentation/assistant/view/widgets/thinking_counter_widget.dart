@@ -31,7 +31,7 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+    _timer = Timer.periodic(AppDuration.d1000, (Timer t) {
       if (mounted) {
         _secondsNotifier.value++;
       }
@@ -56,16 +56,16 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Container(
-        margin: EdgeInsets.only(top: 8.h, bottom: 8.h, left: 16.w, right: 60.w),
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+        margin: EdgeInsets.only(top: AppMargin.m8.h, bottom: AppMargin.m8.h, left: AppMargin.m16.w, right: AppMargin.m60.w),
+        padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
         decoration: BoxDecoration(
           color: ColorManager.surface,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
           border: Border.all(color: ColorManager.border),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 6,
+              color: ColorManager.black.withValues(alpha: 0.04),
+              blurRadius: AppSize.s6,
               offset: const Offset(0, 2),
             ),
           ],
@@ -85,9 +85,9 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
                     AssistantOrb(
                       size: OrbSize.small,
                       state: OrbState.thinking,
-                      diameter: 24.r,
+                      diameter: AppSize.s24.r,
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: AppSize.s8.w),
                     Text(
                       AppStrings.assistantThinking,
                       style: getMediumStyle(
@@ -95,9 +95,9 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
                         fontSize: FontSize.s13,
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: AppSize.s8.w),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                      padding: EdgeInsets.symmetric(horizontal: AppPadding.p6.w, vertical: AppPadding.p2.h),
                       decoration: BoxDecoration(
                         color: ColorManager.surfaceVariant,
                         borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -115,23 +115,23 @@ class _ThinkingCounterWidgetState extends State<ThinkingCounterWidget> {
                   ],
                 ),
                 if (isDelayed) ...<Widget>[
-                  SizedBox(height: 6.h),
+                  SizedBox(height: AppSize.s6.h),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       Text(
-                        "استغرق وقتاً أطول من المعتاد...",
+                        AppStrings.thinkingCounterWidgetText1,
                         style: getRegularStyle(
                           color: ColorManager.textSecondary,
                           fontSize: FontSize.s11,
                         ),
                       ),
                       if (widget.onTimeoutRetry != null) ...<Widget>[
-                        SizedBox(width: 6.w),
+                        SizedBox(width: AppSize.s6.w),
                         GestureDetector(
                           onTap: widget.onTimeoutRetry,
                           child: Text(
-                            "إعادة المحاولة",
+                            AppStrings.retry,
                             style: getBoldStyle(
                               color: ColorManager.primary,
                               fontSize: FontSize.s11,

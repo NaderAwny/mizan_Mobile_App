@@ -1,8 +1,8 @@
 import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
-import 'package:mizan/domain/use_case/get_daily_statistics.dart';
-import 'package:mizan/domain/use_case/monthly_statistics_use_case.dart';
+import 'package:mizan/domain/use_case/statistic/get_daily_statistics.dart';
+import 'package:mizan/domain/use_case/statistic/monthly_statistics_use_case.dart';
 import 'package:mizan/presentation/assistant/ux/comparison.dart';
 
 /// ComparisonFetcher — Asynchronously fetches historical statistics for comparison chips

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan/presentation/resources/constants_manager.dart';
 import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
-import 'package:mizan/presentation/resources/them_manager.dart';
+import 'package:mizan/presentation/resources/theme_manager.dart';
 
 Widget createOnboardingScreen() {
   return ScreenUtilInit(

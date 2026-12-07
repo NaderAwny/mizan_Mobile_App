@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mizan/app/di.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
@@ -10,8 +10,9 @@ import 'package:mizan/presentation/assistant/ux/sound_level_normalizer.dart';
 import 'package:mizan/presentation/assistant/ux/suggestions.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_chat_sections.dart';
 import 'package:mizan/presentation/assistant/view/widgets/voice_recording_panel.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
 /// AssistantChatView — "يا ميزان" AI Assistant Chat Screen
@@ -81,7 +82,7 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
+          duration: AppDuration.d300,
           curve: Curves.easeOutCubic,
         );
       }

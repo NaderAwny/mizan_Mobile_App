@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/notification_model.dart';
+import 'package:mizan/domain/model/notification_model/notification_model.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/widgets/notification_formatters.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
@@ -45,14 +45,14 @@ class NotificationCard extends StatelessWidget {
     final bool isUnread = !item.isRead;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 10.h),
+      padding: EdgeInsets.only(bottom: AppPadding.p10.h),
       child: Material(
         color: ColorManager.transparent,
         child: InkWell(
           onTap: () => _onTap(context),
           borderRadius: BorderRadius.circular(AppRadius.r14.r),
           child: Container(
-            padding: EdgeInsets.all(14.r),
+            padding: EdgeInsets.all(AppPadding.p14.r),
             decoration: BoxDecoration(
               color: isUnread
                   ? ColorManager.lightPrimary.withAlpha(45)
@@ -62,13 +62,13 @@ class NotificationCard extends StatelessWidget {
                 color: isUnread
                     ? ColorManager.primary.withAlpha(80)
                     : ColorManager.border,
-                width: 1.0,
+                width: AppSize.s1,
               ),
               boxShadow: isUnread
                   ? const <BoxShadow>[
                       BoxShadow(
-                        color: Color(0x0DC57B57),
-                        blurRadius: 6.0,
+                        color: ColorManager.c0DC57B57,
+                        blurRadius: AppSize.s6,
                         offset: Offset(0, 2),
                       ),
                     ]
@@ -79,8 +79,8 @@ class NotificationCard extends StatelessWidget {
               children: <Widget>[
                 // Notification Icon
                 Container(
-                  width: 38.r,
-                  height: 38.r,
+                  width: AppSize.s38.r,
+                  height: AppSize.s38.r,
                   decoration: BoxDecoration(
                     color: isUnread
                         ? ColorManager.lightPrimary
@@ -90,8 +90,8 @@ class NotificationCard extends StatelessWidget {
                   child: Center(
                     child: SvgPicture.asset(
                       IconAssets.bell,
-                      width: 18.r,
-                      height: 18.r,
+                      width: AppSize.s18.r,
+                      height: AppSize.s18.r,
                       colorFilter: ColorFilter.mode(
                         isUnread
                             ? ColorManager.primary
@@ -101,7 +101,7 @@ class NotificationCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSize.s12.w),
                 // Content
                 Expanded(
                   child: Column(
@@ -121,7 +121,7 @@ class NotificationCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(width: 8.w),
+                          SizedBox(width: AppSize.s8.w),
                           Text(
                             NotificationFormatters.formatRelativeTime(
                               item.createdAt,
@@ -132,10 +132,10 @@ class NotificationCard extends StatelessWidget {
                             ),
                           ),
                           if (isUnread) ...<Widget>[
-                            SizedBox(width: 6.w),
+                            SizedBox(width: AppSize.s6.w),
                             Container(
-                              width: 8.r,
-                              height: 8.r,
+                              width: AppSize.s8.r,
+                              height: AppSize.s8.r,
                               decoration: const BoxDecoration(
                                 color: ColorManager.primary,
                                 shape: BoxShape.circle,
@@ -144,14 +144,14 @@ class NotificationCard extends StatelessWidget {
                           ],
                         ],
                       ),
-                      SizedBox(height: 6.h),
+                      SizedBox(height: AppSize.s6.h),
                       // Message
                       Text(
                         item.message,
                         style: getMediumStyle(
                           color: ColorManager.textSecondary,
                           fontSize: FontSize.s12,
-                          height: 1.4,
+                          height: AppSize.s1_4,
                         ),
                       ),
                     ],

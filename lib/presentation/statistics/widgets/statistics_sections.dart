@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' hide TextDirection;
-import 'package:mizan/app/date_utils.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -10,23 +9,28 @@ import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/statistics/cubit/statistics_state.dart';
+import 'package:mizan/presentation/statistics/widgets/cost_bar.dart';
+import 'package:mizan/presentation/statistics/widgets/empty_statistics_transactions.dart';
+import 'package:mizan/presentation/statistics/widgets/kpi_card.dart';
+import 'package:mizan/presentation/statistics/widgets/transaction_partner_row.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 abstract final class StatisticsFormatters {
   static final NumberFormat amountFormat = NumberFormat('#,##0.##');
 
   static const List<String> arabicMonths = <String>[
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
+    AppStrings.transactionItemTileText9,
+    AppStrings.transactionItemTileText10,
+    AppStrings.transactionItemTileText11,
+    AppStrings.transactionItemTileText12,
+    AppStrings.transactionItemTileText13,
+    AppStrings.transactionItemTileText14,
+    AppStrings.transactionItemTileText15,
+    AppStrings.transactionItemTileText16,
+    AppStrings.transactionItemTileText17,
+    AppStrings.transactionItemTileText18,
+    AppStrings.transactionItemTileText19,
+    AppStrings.transactionItemTileText20,
   ];
 
   static String formatMonthYearDisplay(String raw) {
@@ -59,12 +63,13 @@ class StatisticsAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final String subtitle;
     if (state.selectedDate != null) {
-      subtitle = 'تقرير يوم: ${state.selectedDate}';
+      subtitle = AppStrings.statisticsSectionsText1(state.selectedDate);
     } else if (state.isMonthlyMode && state.selectedMonthYear != null) {
-      subtitle =
-          'تقرير شهر: ${StatisticsFormatters.formatMonthYearDisplay(state.selectedMonthYear!)}';
+      subtitle = AppStrings.statisticsSectionsText2(
+        StatisticsFormatters.formatMonthYearDisplay(state.selectedMonthYear!),
+      );
     } else {
-      subtitle = 'تقرير اليوم الحالي';
+      subtitle = AppStrings.statisticsSectionsText3;
     }
 
     final bool canPop = Navigator.canPop(context);
@@ -75,12 +80,12 @@ class StatisticsAppBar extends StatelessWidget {
       scrolledUnderElevation: 0,
       centerTitle: true,
       leading: Padding(
-        padding: EdgeInsets.all(8.r),
+        padding: EdgeInsets.all(AppPadding.p8.r),
         child: Container(
           decoration: BoxDecoration(
             color: ColorManager.surfaceVariant,
             shape: BoxShape.circle,
-            border: Border.all(color: ColorManager.border, width: 1),
+            border: Border.all(color: ColorManager.border, width: AppSize.s1),
           ),
           child: IconButton(
             padding: EdgeInsets.zero,
@@ -90,7 +95,7 @@ class StatisticsAppBar extends StatelessWidget {
                   ? Icons.arrow_forward_ios_rounded
                   : Icons.notifications_none_rounded,
               color: ColorManager.textPrimary,
-              size: 18.r,
+              size: AppSize.s18.r,
             ),
             onPressed: () {
               if (canPop) {
@@ -105,13 +110,13 @@ class StatisticsAppBar extends StatelessWidget {
       title: Column(
         children: <Widget>[
           Text(
-            'التقارير والإحصائيات',
+            AppStrings.statisticsSectionsText4,
             style: getBoldStyle(
               color: ColorManager.textPrimary,
               fontSize: FontSize.s16,
             ),
           ),
-          SizedBox(height: 2.h),
+          SizedBox(height: AppSize.s2.h),
           Text(
             subtitle,
             style: getRegularStyle(
@@ -123,12 +128,12 @@ class StatisticsAppBar extends StatelessWidget {
       ),
       actions: <Widget>[
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 8.w),
+          padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w),
           child: Container(
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               shape: BoxShape.circle,
-              border: Border.all(color: ColorManager.border, width: 1),
+              border: Border.all(color: ColorManager.border, width: AppSize.s1),
             ),
             child: IconButton(
               icon: Icon(
@@ -136,14 +141,14 @@ class StatisticsAppBar extends StatelessWidget {
                     ? Icons.calendar_month_rounded
                     : Icons.event_available_rounded,
                 color: ColorManager.primary,
-                size: 20.r,
+                size: AppSize.s20.r,
               ),
               onPressed: state.selectedTabIndex == 1
                   ? onOpenMonthPicker
                   : onOpenDatePicker,
               tooltip: state.selectedTabIndex == 1
-                  ? 'اختيار شهر محدد'
-                  : 'اختيار يوم محدد',
+                  ? AppStrings.monthYearPickerDialogText13
+                  : AppStrings.statisticsSectionsText5,
             ),
           ),
         ),
@@ -153,7 +158,11 @@ class StatisticsAppBar extends StatelessWidget {
 }
 
 class StatisticsFilterTabs extends StatelessWidget {
-  static const List<String> _tabs = <String>['يوم محدد', 'شهر محدد', 'اليوم'];
+  static const List<String> _tabs = <String>[
+    AppStrings.statisticsSectionsText6,
+    AppStrings.statisticsSectionsText7,
+    AppStrings.notificationsToday,
+  ];
 
   final int selectedTabIndex;
   final ValueChanged<int> onTabSelected;
@@ -172,7 +181,7 @@ class StatisticsFilterTabs extends StatelessWidget {
         vertical: AppPadding.p12.h,
       ),
       child: Container(
-        padding: EdgeInsets.all(4.r),
+        padding: EdgeInsets.all(AppPadding.p4.r),
         decoration: BoxDecoration(
           color: ColorManager.surfaceVariant,
           borderRadius: AppBorderRadius.r16,
@@ -188,7 +197,7 @@ class StatisticsFilterTabs extends StatelessWidget {
                 child: AnimatedContainer(
                   duration: AppDuration.d200,
                   curve: Curves.easeInOut,
-                  padding: EdgeInsets.symmetric(vertical: 9.h),
+                  padding: EdgeInsets.symmetric(vertical: AppPadding.p9.h),
                   decoration: BoxDecoration(
                     color: isSelected
                         ? ColorManager.primary
@@ -198,7 +207,7 @@ class StatisticsFilterTabs extends StatelessWidget {
                         ? <BoxShadow>[
                             BoxShadow(
                               color: ColorManager.primary.withAlpha(50),
-                              blurRadius: 8,
+                              blurRadius: AppSize.s8,
                               offset: const Offset(0, 2),
                             ),
                           ]
@@ -210,21 +219,21 @@ class StatisticsFilterTabs extends StatelessWidget {
                       if (index == 0) ...<Widget>[
                         Icon(
                           Icons.event_available_rounded,
-                          size: 14.r,
+                          size: AppSize.s14.r,
                           color: isSelected
                               ? ColorManager.white
                               : ColorManager.textSecondary,
                         ),
-                        SizedBox(width: 4.w),
+                        SizedBox(width: AppSize.s4.w),
                       ] else if (index == 1) ...<Widget>[
                         Icon(
                           Icons.calendar_month_rounded,
-                          size: 14.r,
+                          size: AppSize.s14.r,
                           color: isSelected
                               ? ColorManager.white
                               : ColorManager.textSecondary,
                         ),
-                        SizedBox(width: 4.w),
+                        SizedBox(width: AppSize.s4.w),
                       ],
                       Text(
                         _tabs[index],
@@ -271,7 +280,10 @@ class StatisticsSelectedDateBanner extends StatelessWidget {
         AppPadding.p8.h,
       ),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p14.w,
+          vertical: AppPadding.p8.h,
+        ),
         decoration: BoxDecoration(
           color: ColorManager.primary.withAlpha(15),
           borderRadius: AppBorderRadius.r12,
@@ -283,7 +295,10 @@ class StatisticsSelectedDateBanner extends StatelessWidget {
               onTap: onChangeDate,
               borderRadius: BorderRadius.circular(AppRadius.r8.r),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p8.w,
+                  vertical: AppPadding.p4.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.primary,
                   borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -293,12 +308,12 @@ class StatisticsSelectedDateBanner extends StatelessWidget {
                   children: <Widget>[
                     Icon(
                       Icons.edit_calendar_rounded,
-                      size: 12.r,
+                      size: AppSize.s12.r,
                       color: ColorManager.white,
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: AppSize.s4.w),
                     Text(
-                      'تغيير اليوم',
+                      AppStrings.statisticsSectionsText8,
                       style: getSemiBoldStyle(
                         color: ColorManager.white,
                         fontSize: FontSize.s10,
@@ -316,10 +331,10 @@ class StatisticsSelectedDateBanner extends StatelessWidget {
                 fontSize: FontSize.s12,
               ),
             ),
-            SizedBox(width: 6.w),
+            SizedBox(width: AppSize.s6.w),
             Icon(
               Icons.calendar_today_rounded,
-              size: 14.r,
+              size: AppSize.s14.r,
               color: ColorManager.primary,
             ),
           ],
@@ -349,7 +364,10 @@ class StatisticsSelectedMonthBanner extends StatelessWidget {
         AppPadding.p8.h,
       ),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
+        padding: EdgeInsets.symmetric(
+          horizontal: AppPadding.p14.w,
+          vertical: AppPadding.p8.h,
+        ),
         decoration: BoxDecoration(
           color: ColorManager.primary.withAlpha(15),
           borderRadius: AppBorderRadius.r12,
@@ -361,7 +379,10 @@ class StatisticsSelectedMonthBanner extends StatelessWidget {
               onTap: onChangeMonth,
               borderRadius: BorderRadius.circular(AppRadius.r8.r),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p8.w,
+                  vertical: AppPadding.p4.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.primary,
                   borderRadius: BorderRadius.circular(AppRadius.r8.r),
@@ -371,12 +392,12 @@ class StatisticsSelectedMonthBanner extends StatelessWidget {
                   children: <Widget>[
                     Icon(
                       Icons.calendar_month_rounded,
-                      size: 12.r,
+                      size: AppSize.s12.r,
                       color: ColorManager.white,
                     ),
-                    SizedBox(width: 4.w),
+                    SizedBox(width: AppSize.s4.w),
                     Text(
-                      'تغيير الشهر',
+                      AppStrings.statisticsSectionsText9,
                       style: getSemiBoldStyle(
                         color: ColorManager.white,
                         fontSize: FontSize.s10,
@@ -389,7 +410,9 @@ class StatisticsSelectedMonthBanner extends StatelessWidget {
             const Spacer(),
             Flexible(
               child: Text(
-                'بيانات شهر: ${StatisticsFormatters.formatMonthYearDisplay(monthYear)}',
+                AppStrings.statisticsSectionsText10(
+                  StatisticsFormatters.formatMonthYearDisplay(monthYear),
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: getSemiBoldStyle(
@@ -398,10 +421,10 @@ class StatisticsSelectedMonthBanner extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: 6.w),
+            SizedBox(width: AppSize.s6.w),
             Icon(
               Icons.date_range_rounded,
-              size: 14.r,
+              size: AppSize.s14.r,
               color: ColorManager.primary,
             ),
           ],
@@ -439,19 +462,19 @@ class StatisticsDashboardBody extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
-                  SizedBox(height: 6.h),
+                  SizedBox(height: AppSize.s6.h),
                   StatisticsKpiCards(data: data),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: AppSize.s12.h),
                   StatisticsNetBanner(data: data),
-                  SizedBox(height: 14.h),
+                  SizedBox(height: AppSize.s14.h),
                   StatisticsCostStructure(data: data),
-                  SizedBox(height: 14.h),
+                  SizedBox(height: AppSize.s14.h),
                 ],
               ),
             ),
           ),
           StatisticsActivePartnersSliver(data: data),
-          SliverToBoxAdapter(child: SizedBox(height: 36.h)),
+          SliverToBoxAdapter(child: SizedBox(height: AppSize.s36.h)),
         ],
       ),
     );
@@ -471,29 +494,29 @@ class StatisticsKpiCards extends StatelessWidget {
 
     return Column(
       children: <Widget>[
-        _KpiCard(
-          label: 'إجمالي التداول',
+        KpiCard(
+          label: AppStrings.statisticsSectionsText11,
           amount: totalTurnover,
-          badgeLabel: 'إجمالي التداول',
+          badgeLabel: AppStrings.statisticsSectionsText11,
           isPositive: true,
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: AppSize.s10.h),
         Row(
           children: <Widget>[
             Expanded(
-              child: _KpiCard(
-                label: 'إجمالي الإيرادات',
+              child: KpiCard(
+                label: AppStrings.statisticsSectionsText12,
                 amount: totalSales,
-                badgeLabel: 'المبيعات',
+                badgeLabel: AppStrings.sales,
                 isPositive: true,
               ),
             ),
-            SizedBox(width: 12.w),
+            SizedBox(width: AppSize.s12.w),
             Expanded(
-              child: _KpiCard(
-                label: 'إجمالي المصروفات',
+              child: KpiCard(
+                label: AppStrings.statisticsSectionsText13,
                 amount: totalPurchases,
-                badgeLabel: 'المشتريات',
+                badgeLabel: AppStrings.purchases,
                 isPositive: false,
               ),
             ),
@@ -517,15 +540,21 @@ class StatisticsNetBanner extends StatelessWidget {
     final bool isSurplus = netAmount >= 0;
     final int operationsCount = data?.operationsCount ?? 0;
 
-    final Color netColor =
-        isSurplus ? ColorManager.success : ColorManager.error;
-    final Color netBg =
-        isSurplus ? ColorManager.successContainer : ColorManager.errorContainer;
-    final String formattedNet =
-        StatisticsFormatters.amountFormat.format(netAmount.abs());
+    final Color netColor = isSurplus
+        ? ColorManager.success
+        : ColorManager.error;
+    final Color netBg = isSurplus
+        ? ColorManager.successContainer
+        : ColorManager.errorContainer;
+    final String formattedNet = StatisticsFormatters.amountFormat.format(
+      netAmount.abs(),
+    );
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p14.h,
+      ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: AppBorderRadius.r20,
@@ -539,22 +568,22 @@ class StatisticsNetBanner extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                'عدد العمليات',
+                AppStrings.totalTransactions,
                 style: getRegularStyle(
                   color: ColorManager.textSecondary,
                   fontSize: FontSize.s11,
                 ),
               ),
-              SizedBox(height: 4.h),
+              SizedBox(height: AppSize.s4.h),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Icon(
                     Icons.receipt_long_rounded,
-                    size: 16.r,
+                    size: AppSize.s16.r,
                     color: ColorManager.primary,
                   ),
-                  SizedBox(width: 4.w),
+                  SizedBox(width: AppSize.s4.w),
                   Text(
                     '$operationsCount عملية',
                     style: getBoldStyle(
@@ -566,7 +595,11 @@ class StatisticsNetBanner extends StatelessWidget {
               ),
             ],
           ),
-          Container(height: 36.h, width: 1, color: ColorManager.border),
+          Container(
+            height: AppSize.s36.h,
+            width: AppSize.s1,
+            color: ColorManager.border,
+          ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: <Widget>[
@@ -575,24 +608,26 @@ class StatisticsNetBanner extends StatelessWidget {
                 children: <Widget>[
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 6.w,
-                      vertical: 2.h,
+                      horizontal: AppPadding.p6.w,
+                      vertical: AppPadding.p2.h,
                     ),
                     decoration: BoxDecoration(
                       color: netBg,
                       borderRadius: BorderRadius.circular(AppRadius.r8.r),
                     ),
                     child: Text(
-                      isSurplus ? 'فائض ربحي' : 'عجز مالي',
+                      isSurplus
+                          ? AppStrings.statisticsSectionsText14
+                          : AppStrings.statisticsSectionsText15,
                       style: getSemiBoldStyle(
                         color: netColor,
                         fontSize: FontSize.s10,
                       ),
                     ),
                   ),
-                  SizedBox(width: 6.w),
+                  SizedBox(width: AppSize.s6.w),
                   Text(
-                    'الصافي',
+                    AppStrings.statisticsSectionsText16,
                     style: getRegularStyle(
                       color: ColorManager.textSecondary,
                       fontSize: FontSize.s11,
@@ -600,7 +635,7 @@ class StatisticsNetBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 4.h),
+              SizedBox(height: AppSize.s4.h),
               Text(
                 '${isSurplus ? '+' : '-'}$formattedNet EGP',
                 style: getBoldStyle(color: netColor, fontSize: FontSize.s15),
@@ -645,24 +680,24 @@ class StatisticsCostStructure extends StatelessWidget {
         children: <Widget>[
           Center(
             child: Text(
-              'تحليل هيكل التكاليف',
+              AppStrings.statisticsSectionsText17,
               style: getSemiBoldStyle(
                 color: ColorManager.textPrimary,
                 fontSize: FontSize.s14,
               ),
             ),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSize.s16.h),
           if (totalTurnover > 0) ...<Widget>[
-            _CostBar(
-              label: 'المبيعات والإيرادات',
+            CostBar(
+              label: AppStrings.statisticsSectionsText18,
               pct: salesPct,
               amount: totalSales,
               color: ColorManager.primary,
             ),
-            SizedBox(height: 14.h),
-            _CostBar(
-              label: 'المشتريات والمصروفات',
+            SizedBox(height: AppSize.s14.h),
+            CostBar(
+              label: AppStrings.statisticsSectionsText19,
               pct: purchasesPct,
               amount: totalPurchases,
               color: ColorManager.secondary,
@@ -670,9 +705,9 @@ class StatisticsCostStructure extends StatelessWidget {
           ] else ...<Widget>[
             Center(
               child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 12.h),
+                padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
                 child: Text(
-                  'لا توجد حركات مالية مسجلة لهذه الفترة',
+                  AppStrings.statisticsSectionsText20,
                   style: getRegularStyle(
                     color: ColorManager.textTertiary,
                     fontSize: FontSize.s12,
@@ -725,8 +760,8 @@ class StatisticsActivePartnersSliver extends StatelessWidget {
                         if (txns.isNotEmpty)
                           Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 8.w,
-                              vertical: 3.h,
+                              horizontal: AppPadding.p8.w,
+                              vertical: AppPadding.p3.h,
                             ),
                             decoration: BoxDecoration(
                               color: ColorManager.surfaceVariant,
@@ -735,7 +770,7 @@ class StatisticsActivePartnersSliver extends StatelessWidget {
                               ),
                             ),
                             child: Text(
-                              '${txns.length} معاملة',
+                              AppStrings.statisticsSectionsText21(txns.length),
                               style: getMediumStyle(
                                 color: ColorManager.textSecondary,
                                 fontSize: FontSize.s11,
@@ -743,7 +778,7 @@ class StatisticsActivePartnersSliver extends StatelessWidget {
                             ),
                           ),
                         Text(
-                          'الشركاء الأكثر نشاطاً',
+                          AppStrings.statisticsSectionsText22,
                           style: getSemiBoldStyle(
                             color: ColorManager.textPrimary,
                             fontSize: FontSize.s14,
@@ -752,24 +787,24 @@ class StatisticsActivePartnersSliver extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Divider(height: 1, color: ColorManager.border),
+                  const Divider(height: AppSize.s1, color: ColorManager.border),
                 ],
               ),
             ),
             if (txns.isEmpty)
-              const SliverToBoxAdapter(child: _EmptyStatisticsTransactions())
+              const SliverToBoxAdapter(child: EmptyStatisticsTransactions())
             else
               SliverList.separated(
                 itemCount: txns.length,
                 separatorBuilder: (BuildContext context, int index) => Divider(
-                  height: 1,
-                  indent: 16.w,
-                  endIndent: 16.w,
+                  height: AppSize.s1,
+                  indent: AppSize.s16.w,
+                  endIndent: AppSize.s16.w,
                   color: ColorManager.border.withAlpha(80),
                 ),
                 itemBuilder: (BuildContext ctx, int index) {
                   final TransactionStatisticsModel tx = txns[index];
-                  return _TransactionPartnerRow(
+                  return TransactionPartnerRow(
                     key: ValueKey<String>(
                       tx.id.isNotEmpty ? tx.id : 'stat_txn_$index',
                     ),
@@ -787,385 +822,6 @@ class StatisticsActivePartnersSliver extends StatelessWidget {
                   );
                 },
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyStatisticsTransactions extends StatelessWidget {
-  const _EmptyStatisticsTransactions();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: AppPadding.p28.h,
-        horizontal: AppPadding.p16.w,
-      ),
-      child: Column(
-        children: <Widget>[
-          Container(
-            width: 48.r,
-            height: 48.r,
-            decoration: const BoxDecoration(
-              color: ColorManager.surfaceVariant,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.receipt_long_outlined,
-              size: 24.r,
-              color: ColorManager.textTertiary,
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            'لا توجد معاملات مسجلة في هذه الفترة',
-            style: getMediumStyle(
-              color: ColorManager.textSecondary,
-              fontSize: FontSize.s13,
-            ),
-            textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 4.h),
-          Text(
-            'اختر يوماً أو فترة أخرى لعرض العمليات والتقارير',
-            style: getRegularStyle(
-              color: ColorManager.textTertiary,
-              fontSize: FontSize.s11,
-            ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _KpiCard extends StatelessWidget {
-  const _KpiCard({
-    required this.label,
-    required this.amount,
-    required this.badgeLabel,
-    required this.isPositive,
-  });
-
-  final String label;
-  final double amount;
-  final String badgeLabel;
-  final bool isPositive;
-
-  @override
-  Widget build(BuildContext context) {
-    final Color valueColor =
-        isPositive ? ColorManager.success : ColorManager.error;
-    final Color bgColor = isPositive
-        ? ColorManager.successContainer
-        : ColorManager.errorContainer;
-    final IconData arrowIcon =
-        isPositive ? Icons.north_east_rounded : Icons.south_west_rounded;
-    final String formatted = StatisticsFormatters.amountFormat.format(amount);
-
-    return Container(
-      padding: EdgeInsets.all(AppPadding.p14.r),
-      decoration: BoxDecoration(
-        color: ColorManager.surface,
-        borderRadius: AppBorderRadius.r20,
-        boxShadow: const <BoxShadow>[AppShadows.cardShadow],
-        border: Border.all(color: ColorManager.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: <Widget>[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              Container(
-                width: 32.r,
-                height: 32.r,
-                decoration: BoxDecoration(
-                  color: bgColor,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(arrowIcon, size: 16.r, color: valueColor),
-              ),
-              Expanded(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.end,
-                  style: getRegularStyle(
-                    color: ColorManager.textSecondary,
-                    fontSize: FontSize.s11,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            '$formatted EGP',
-            style: getBoldStyle(color: valueColor, fontSize: FontSize.s16),
-            textAlign: TextAlign.end,
-            textDirection: TextDirection.ltr,
-          ),
-          SizedBox(height: 6.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: <Widget>[
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                decoration: BoxDecoration(
-                  color: bgColor,
-                  borderRadius: BorderRadius.circular(AppRadius.r8.r),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Icon(
-                      isPositive
-                          ? Icons.arrow_upward_rounded
-                          : Icons.arrow_downward_rounded,
-                      size: 9.r,
-                      color: valueColor,
-                    ),
-                    SizedBox(width: 3.w),
-                    Text(
-                      badgeLabel,
-                      style: getSemiBoldStyle(
-                        color: valueColor,
-                        fontSize: FontSize.s9,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CostBar extends StatelessWidget {
-  const _CostBar({
-    required this.label,
-    required this.pct,
-    required this.amount,
-    required this.color,
-  });
-
-  final String label;
-  final int pct;
-  final double amount;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final String formattedAmount =
-        StatisticsFormatters.amountFormat.format(amount);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Flexible(
-              child: Text(
-                '$pct% ($formattedAmount EGP)',
-                style: getSemiBoldStyle(color: color, fontSize: FontSize.s11),
-                textDirection: TextDirection.ltr,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            SizedBox(width: 8.w),
-            Flexible(
-              child: Text(
-                label,
-                style: getMediumStyle(
-                  color: ColorManager.textPrimary,
-                  fontSize: FontSize.s12,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.end,
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: 6.h),
-        ClipRRect(
-          borderRadius: AppBorderRadius.r100,
-          child: LinearProgressIndicator(
-            value: (pct / 100).clamp(0.0, 1.0),
-            minHeight: 7.h,
-            backgroundColor: ColorManager.surfaceVariant,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _TransactionPartnerRow extends StatelessWidget {
-  const _TransactionPartnerRow({
-    super.key,
-    required this.txn,
-    required this.onTap,
-  });
-
-  final TransactionStatisticsModel txn;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final String name = txn.contactName.isNotEmpty
-        ? txn.contactName
-        : (txn.partyName.isNotEmpty ? txn.partyName : 'غير محدد');
-    final String initial = name.isNotEmpty ? name[0] : '؟';
-    final String amount =
-        StatisticsFormatters.amountFormat.format(txn.amount);
-    final String opType = txn.operationType.toLowerCase();
-    final bool isSale = opType.contains('sale') || opType.contains('بيع');
-    final Color amountColor = isSale ? ColorManager.success : ColorManager.error;
-
-    final String typeArabic = isSale ? 'بيع' : 'شراء';
-    final String paymentMethodStr = translatePaymentMethod(txn.paymentMethod);
-    final String dateStr;
-    if (txn.operationDate.isNotEmpty) {
-      dateStr = formatDate(parseBusinessDate(txn.operationDate));
-    } else if (txn.createdAt.isNotEmpty) {
-      dateStr = formatDate(parseServerTime(txn.createdAt));
-    } else {
-      dateStr = '';
-    }
-
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppPadding.p16.w,
-          vertical: AppPadding.p12.h,
-        ),
-        child: Row(
-          children: <Widget>[
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  '${isSale ? '+' : '-'}$amount EGP',
-                  style: getBoldStyle(
-                    color: amountColor,
-                    fontSize: FontSize.s13,
-                  ),
-                  textDirection: TextDirection.ltr,
-                ),
-                SizedBox(height: 3.h),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 1.h),
-                  decoration: BoxDecoration(
-                    color: isSale
-                        ? ColorManager.successContainer
-                        : ColorManager.errorContainer,
-                    borderRadius: BorderRadius.circular(AppRadius.r8.r),
-                  ),
-                  child: Text(
-                    typeArabic,
-                    style: getSemiBoldStyle(
-                      color: amountColor,
-                      fontSize: FontSize.s9,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(width: 8.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(
-                    name,
-                    style: getMediumStyle(
-                      color: ColorManager.textPrimary,
-                      fontSize: FontSize.s13,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  SizedBox(height: 2.h),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: <Widget>[
-                      if (paymentMethodStr.isNotEmpty) ...<Widget>[
-                        Flexible(
-                          child: Text(
-                            paymentMethodStr,
-                            style: getRegularStyle(
-                              color: ColorManager.textTertiary,
-                              fontSize: FontSize.s10,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        if (dateStr.isNotEmpty)
-                          Text(
-                            ' • ',
-                            style: getRegularStyle(
-                              color: ColorManager.textTertiary,
-                              fontSize: FontSize.s10,
-                            ),
-                          ),
-                      ],
-                      if (dateStr.isNotEmpty)
-                        Flexible(
-                          child: Text(
-                            dateStr,
-                            style: getRegularStyle(
-                              color: ColorManager.textTertiary,
-                              fontSize: FontSize.s10,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: 10.w),
-            Container(
-              width: 38.r,
-              height: 38.r,
-              decoration: BoxDecoration(
-                color: ColorManager.lightPrimary,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: ColorManager.primary.withAlpha(40),
-                  width: 1,
-                ),
-              ),
-              child: Center(
-                child: Text(
-                  initial,
-                  style: getBoldStyle(
-                    color: ColorManager.primary,
-                    fontSize: FontSize.s14,
-                  ),
-                ),
-              ),
-            ),
           ],
         ),
       ),

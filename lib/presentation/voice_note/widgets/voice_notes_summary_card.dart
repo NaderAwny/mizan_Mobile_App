@@ -8,6 +8,7 @@ import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/voice_note/widgets/voice_notes_period_tabs.dart';
+import 'package:mizan/presentation/voice_note/widgets/summary_metric_tile.dart';
 
 class VoiceNotesSummaryCard extends StatelessWidget {
   final VoiceNoteSummaryModel? summary;
@@ -48,7 +49,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: ColorManager.primary.withValues(alpha: 0.28),
-            blurRadius: 20,
+            blurRadius: AppSize.s20,
             offset: const Offset(0, 10),
           ),
         ],
@@ -57,11 +58,11 @@ class VoiceNotesSummaryCard extends StatelessWidget {
       child: Stack(
         children: [
           Positioned(
-            top: -36.h,
-            left: -24.w,
+            top: -AppSize.s36.h,
+            left: -AppSize.s24.w,
             child: Container(
-              width: 118.w,
-              height: 118.w,
+              width: AppSize.s118.w,
+              height: AppSize.s118.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: ColorManager.white.withValues(alpha: 0.12),
@@ -80,11 +81,11 @@ class VoiceNotesSummaryCard extends StatelessWidget {
   Widget _buildBody(String periodLabel) {
     if (isLoading && summary == null) {
       return SizedBox(
-        height: 132.h,
+        height: AppSize.s132.h,
         child: const Center(
           child: CircularProgressIndicator(
             color: ColorManager.white,
-            strokeWidth: 2.4,
+            strokeWidth: AppSize.s2_4,
           ),
         ),
       );
@@ -92,7 +93,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
 
     if (errorMessage != null && summary == null) {
       return SizedBox(
-        height: 132.h,
+        height: AppSize.s132.h,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -116,7 +117,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.r12.r),
                 ),
               ),
-              icon: Icon(Icons.refresh_rounded, size: 16.sp),
+              icon: Icon(Icons.refresh_rounded, size: FontSize.s16.sp),
               label: Text(
                 AppStrings.retry,
                 style: getBoldStyle(
@@ -150,7 +151,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(
                   horizontal: AppPadding.p12.w,
-                  vertical: 5.h,
+                  vertical: AppPadding.p5.h,
                 ),
                 decoration: BoxDecoration(
                   color: ColorManager.white.withValues(alpha: 0.14),
@@ -176,8 +177,8 @@ class VoiceNotesSummaryCard extends StatelessWidget {
                     SizedBox(width: AppSize.s8.w),
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 7.w,
-                        vertical: 2.h,
+                        horizontal: AppPadding.p7.w,
+                        vertical: AppPadding.p2.h,
                       ),
                       decoration: BoxDecoration(
                         color: ColorManager.white.withValues(alpha: 0.18),
@@ -207,7 +208,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
                       height: AppSize.s14.w,
                       child: const CircularProgressIndicator(
                         color: ColorManager.white,
-                        strokeWidth: 2,
+                        strokeWidth: AppSize.s2,
                       ),
                     ),
                   ),
@@ -221,7 +222,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       color: ColorManager.white.withValues(alpha: 0.9),
-                      size: 18.sp,
+                      size: FontSize.s18.sp,
                     ),
                   ),
                 ),
@@ -270,7 +271,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: _SummaryMetricTile(
+              child: SummaryMetricTile(
                 icon: Icons.south_west_rounded,
                 label: '${AppStrings.voiceSummarySalesLabel} ($periodLabel)',
                 amountText:
@@ -284,7 +285,7 @@ class VoiceNotesSummaryCard extends StatelessWidget {
               color: ColorManager.white.withValues(alpha: 0.18),
             ),
             Expanded(
-              child: _SummaryMetricTile(
+              child: SummaryMetricTile(
                 icon: Icons.north_east_rounded,
                 label:
                     '${AppStrings.voiceSummaryPurchasesLabel} ($periodLabel)',
@@ -299,62 +300,3 @@ class VoiceNotesSummaryCard extends StatelessWidget {
   }
 }
 
-class _SummaryMetricTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String amountText;
-
-  const _SummaryMetricTile({
-    required this.icon,
-    required this.label,
-    required this.amountText,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 30.w,
-          height: 30.w,
-          decoration: BoxDecoration(
-            color: ColorManager.white.withValues(alpha: 0.16),
-            borderRadius: BorderRadius.circular(AppRadius.r8.r),
-          ),
-          child: Icon(
-            icon,
-            color: ColorManager.white,
-            size: 16.sp,
-          ),
-        ),
-        SizedBox(width: AppSize.s8.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: getRegularStyle(
-                  fontSize: FontSize.s11,
-                  color: ColorManager.white.withValues(alpha: 0.85),
-                ),
-              ),
-              SizedBox(height: AppSize.s2.h),
-              Text(
-                amountText,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: getBoldStyle(
-                  fontSize: FontSize.s13,
-                  color: ColorManager.white,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_state.dart';
 import 'package:mizan/presentation/notifications/widgets/notifications_filter_tabs.dart';
@@ -11,6 +11,7 @@ import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class NotificationsView extends StatelessWidget {
   const NotificationsView({super.key});
@@ -45,12 +46,12 @@ class _NotificationsScreen extends StatelessWidget {
           scrolledUnderElevation: 0,
           centerTitle: true,
           leading: Padding(
-            padding: EdgeInsets.all(8.r),
+            padding: EdgeInsets.all(AppPadding.p8.r),
             child: Container(
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: 1),
+                border: Border.all(color: ColorManager.border, width: AppSize.s1),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -58,7 +59,7 @@ class _NotificationsScreen extends StatelessWidget {
                 icon: Icon(
                   Icons.arrow_forward_ios_rounded,
                   color: ColorManager.textPrimary,
-                  size: 16.r,
+                  size: AppSize.s16.r,
                 ),
                 onPressed: () => Navigator.maybePop(context),
               ),
@@ -73,7 +74,7 @@ class _NotificationsScreen extends StatelessWidget {
                   fontSize: FontSize.s16,
                 ),
               ),
-              SizedBox(height: 2.h),
+              SizedBox(height: AppSize.s2.h),
               Text(
                 AppStrings.notificationsSubtitle,
                 style: getRegularStyle(
@@ -94,25 +95,25 @@ class _NotificationsScreen extends StatelessWidget {
                       Tooltip(
                         message: AppStrings.markAllAsRead,
                         child: Container(
-                          width: 40.r,
-                          height: 40.r,
+                          width: AppSize.s40.r,
+                          height: AppSize.s40.r,
                           decoration: BoxDecoration(
                             gradient: const LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: <Color>[
-                                Color(0xFFD4865E),
+                                ColorManager.cFFD4865E,
                                 ColorManager.primary,
                                 ColorManager.darkPrimary,
                               ],
                             ),
-                            borderRadius: BorderRadius.circular(12.r),
+                            borderRadius: BorderRadius.circular(AppRadius.r12.r),
                             boxShadow: <BoxShadow>[
                               BoxShadow(
                                 color: ColorManager.primary.withValues(
                                   alpha: 0.40,
                                 ),
-                                blurRadius: 10.r,
+                                blurRadius: AppSize.s10.r,
                                 spreadRadius: 0,
                                 offset: const Offset(0, 4),
                               ),
@@ -121,14 +122,14 @@ class _NotificationsScreen extends StatelessWidget {
                           child: Center(
                             child: Icon(
                               Icons.notifications_rounded,
-                              color: Colors.white,
-                              size: 20.r,
+                              color: ColorManager.surface,
+                              size: AppSize.s20.r,
                             ),
                           ),
                         ),
                       ),
 
-                    SizedBox(width: 12.w),
+                    SizedBox(width: AppSize.s12.w),
                   ],
                 );
               },
@@ -146,7 +147,7 @@ class _NotificationsScreen extends StatelessWidget {
               builder: (BuildContext context, NotificationsState state) {
                 return Container(
                   color: ColorManager.surface,
-                  padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 12.h),
+                  padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p8.h, AppPadding.p16.w, AppPadding.p12.h),
                   child: Column(
                     children: <Widget>[
                       NotificationsFilterTabs(
@@ -157,7 +158,7 @@ class _NotificationsScreen extends StatelessWidget {
                           );
                         },
                       ),
-                      SizedBox(height: 10.h),
+                      SizedBox(height: AppSize.s10.h),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
@@ -185,7 +186,7 @@ class _NotificationsScreen extends StatelessWidget {
               },
             ),
 
-            Divider(color: ColorManager.border, height: 1.h),
+            Divider(color: ColorManager.border, height: AppSize.s1.h),
 
             // ── Notifications List with State Renderer ──
             Expanded(

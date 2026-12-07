@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mizan/app/constants.dart';
+import 'package:mizan/app/utils/constants.dart';
 
 part 'voice_note_model.freezed.dart';
 

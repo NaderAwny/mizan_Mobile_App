@@ -5,9 +5,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mizan/app/app.dart';
-import 'package:mizan/app/constants.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/app/notification_service.dart';
+import 'package:mizan/app/utils/constants.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/notification_service.dart';
 
 Future<void> _wakeServer() async {
   try {

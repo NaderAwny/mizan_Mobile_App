@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/notification_model.dart';
+import 'package:mizan/domain/model/notification_model/notification_model.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_state.dart';
 import 'package:mizan/presentation/notifications/widgets/notification_card.dart';
 import 'package:mizan/presentation/notifications/widgets/notification_date_header.dart';
 import 'package:mizan/presentation/notifications/widgets/notifications_load_more.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class NotificationsListBody extends StatelessWidget {
   final NotificationsState state;
@@ -25,7 +26,7 @@ class NotificationsListBody extends StatelessWidget {
       backgroundColor: ColorManager.surface,
       child: ListView.builder(
         scrollCacheExtent: const ScrollCacheExtent.pixels(600),
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p8.h),
         itemCount: rows.length + 1,
         itemBuilder: (BuildContext context, int index) {
           if (index == rows.length) {

@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mizan/domain/model/installments_history_model.dart';
-import 'package:mizan/domain/use_case/get_installments_history_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/installments_history_model/installments_history_model.dart';
+import 'package:mizan/domain/use_case/installment/get_installments_history_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 
 part 'installments_history_state.freezed.dart';
 

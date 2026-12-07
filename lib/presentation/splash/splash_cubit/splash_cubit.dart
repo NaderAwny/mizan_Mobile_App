@@ -2,16 +2,16 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/app_logger.dart';
+import 'package:mizan/app/utils/app_logger.dart';
 import 'package:mizan/data/local/onboarding_local_data_source.dart';
 import 'package:mizan/data/local/token_local_data_source.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/get_profile/cubit/get_profile_cubit.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/splash/splash_cubit/splash_state.dart';
-import 'package:mizan/app/notification_service.dart';
+import 'package:mizan/app/services/notification_service.dart';
 
 @injectable
 class SplashCubit extends Cubit<SplashState> {
@@ -65,7 +65,7 @@ class SplashCubit extends Cubit<SplashState> {
         state.copyWith(
           flowState: const ErrorState(
             StateRendererType.fullScreenErrorState,
-            'حدث خطأ، يرجى المحاولة مجدداً',
+            AppStrings.splashCubitText1,
           ),
         ),
       );

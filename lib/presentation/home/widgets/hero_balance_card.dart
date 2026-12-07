@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
 import 'package:mizan/presentation/home/services/insights_service.dart';
 import 'package:mizan/presentation/home/widgets/sparkline_widget.dart';
@@ -15,6 +14,8 @@ import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
+import 'package:mizan/presentation/home/widgets/hero_insight_chip.dart';
+import 'package:mizan/presentation/home/widgets/hero_metric_item.dart';
 
 class HeroBalanceCard extends StatefulWidget {
   final double totalBalance;
@@ -28,7 +29,7 @@ class HeroBalanceCard extends StatefulWidget {
     this.totalBalance = 158420.50,
     this.totalDebts = 24500.00,
     this.totalPayables = 8200.00,
-    this.currency = "ج.م",
+    this.currency = AppStrings.currencyEgp,
     this.statistics,
   });
 
@@ -245,7 +246,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
     final bool disableAnimations = MediaQuery.disableAnimationsOf(context);
 
     return Semantics(
-      label: "بطاقة صافي إجمالي الرصيد هذا الشهر، انقر لعرض تقارير الحسابات",
+      label: AppStrings.heroBalanceCardText1,
       button: true,
       child: GestureDetector(
         onTapDown: (_) => _isPressedNotifier.value = true,
@@ -279,8 +280,8 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                               boxShadow: const <BoxShadow>[
                                 BoxShadow(
                                   color: ColorManager.primary,
-                                  blurRadius: 18.0,
-                                  spreadRadius: 1.5,
+                                  blurRadius: AppSize.s18,
+                                  spreadRadius: AppSize.s1_5,
                                   offset: Offset(0, 5),
                                 ),
                               ],
@@ -297,8 +298,8 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                               boxShadow: const <BoxShadow>[
                                 BoxShadow(
                                   color: ColorManager.primary,
-                                  blurRadius: 18.0,
-                                  spreadRadius: 1.5,
+                                  blurRadius: AppSize.s18,
+                                  spreadRadius: AppSize.s1_5,
                                   offset: Offset(0, 5),
                                 ),
                               ],
@@ -316,11 +317,11 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                     children: <Widget>[
                       // Subtle decorative background circles
                       Positioned(
-                        top: -30.r,
-                        left: -20.r,
+                        top: -AppSize.s30.r,
+                        left: -AppSize.s20.r,
                         child: Container(
-                          width: 100.r,
-                          height: 100.r,
+                          width: AppSize.s100.r,
+                          height: AppSize.s100.r,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: ColorManager.white.withAlpha(15),
@@ -331,10 +332,10 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                       // 1.2 Sparkline Chart across the background
                       if (_sparklinePoints.length >= 2)
                         Positioned(
-                          right: 14.w,
-                          left: 60.w,
-                          top: 48.h,
-                          height: 40.h,
+                          right: AppSize.s14.w,
+                          left: AppSize.s60.w,
+                          top: AppSize.s48.h,
+                          height: AppSize.s40.h,
                           child: IgnorePointer(
                             child: RepaintBoundary(
                               child: AnimatedBuilder(
@@ -355,8 +356,8 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                       // Main Card Content - Compact & Responsive
                       Padding(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 16.w,
-                          vertical: 14.h,
+                          horizontal: AppPadding.p16.w,
+                          vertical: AppPadding.p14.h,
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -371,15 +372,17 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                 Flexible(
                                   child: Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 10.w,
-                                      vertical: 3.5.h,
+                                      horizontal: AppPadding.p10.w,
+                                      vertical: AppPadding.p3_5.h,
                                     ),
                                     decoration: BoxDecoration(
                                       color: ColorManager.white.withAlpha(35),
-                                      borderRadius: BorderRadius.circular(12.r),
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadius.r12.r,
+                                      ),
                                       border: Border.all(
                                         color: ColorManager.white.withAlpha(30),
-                                        width: 1,
+                                        width: AppSize.s1,
                                       ),
                                     ),
                                     child: Row(
@@ -396,7 +399,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                             ),
                                           ),
                                         ),
-                                        SizedBox(width: 4.w),
+                                        SizedBox(width: AppSize.s4.w),
                                         Text(
                                           AppStrings.egpSymbol,
                                           style: getMediumStyle(
@@ -411,7 +414,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                   ),
                                 ),
 
-                                SizedBox(width: 8.w),
+                                SizedBox(width: AppSize.s8.w),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: <Widget>[
@@ -420,7 +423,9 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                       behavior: HitTestBehavior.opaque,
                                       onTap: _toggleBalanceVisibility,
                                       child: Padding(
-                                        padding: EdgeInsets.all(4.r),
+                                        padding: EdgeInsets.all(
+                                          AppPadding.p4.r,
+                                        ),
                                         child: ValueListenableBuilder<bool>(
                                           valueListenable:
                                               _isBalanceVisibleNotifier,
@@ -438,7 +443,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                                             .visibility_off_outlined,
                                                   color: ColorManager.white
                                                       .withAlpha(220),
-                                                  size: 18.r,
+                                                  size: AppSize.s18.r,
                                                 );
                                               },
                                         ),
@@ -449,7 +454,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                               ],
                             ),
 
-                            SizedBox(height: 10.h),
+                            SizedBox(height: AppSize.s10.h),
 
                             // Balance Number (FittedBox ensures zero overflow on any screen)
                             FittedBox(
@@ -502,7 +507,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                       );
                                     },
                                   ),
-                                  SizedBox(width: 6.w),
+                                  SizedBox(width: AppSize.s6.w),
                                   Text(
                                     widget.currency,
                                     style: getBoldStyle(
@@ -516,7 +521,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
 
                             // 1.4 Smart Insight Chip (glass pill)
                             if (_insights.isNotEmpty) ...<Widget>[
-                              SizedBox(height: 8.h),
+                              SizedBox(height: AppSize.s8.h),
                               ValueListenableBuilder<int>(
                                 valueListenable: _insightIndexNotifier,
                                 builder:
@@ -525,7 +530,7 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                       int insightIndex,
                                       _,
                                     ) {
-                                      return _HeroInsightChip(
+                                      return HeroInsightChip(
                                         insights: _insights,
                                         disableAnimations: disableAnimations,
                                         insightIndex: insightIndex,
@@ -534,16 +539,16 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                               ),
                             ],
 
-                            SizedBox(height: 10.h),
+                            SizedBox(height: AppSize.s10.h),
 
                             // Divider Line inside Card
                             Container(
                               width: double.infinity,
-                              height: 1.0,
+                              height: AppSize.s1,
                               color: ColorManager.white.withAlpha(30),
                             ),
 
-                            SizedBox(height: 10.h),
+                            SizedBox(height: AppSize.s10.h),
 
                             // Bottom Row: Debts (You receive) & Payables (You pay)
                             ValueListenableBuilder<bool>(
@@ -553,9 +558,9 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
                                   children: <Widget>[
                                     // Debts
                                     Expanded(
-                                      child: _HeroMetricItem(
+                                      child: HeroMetricItem(
                                         icon: IconAssets.arrowDownLeft,
-                                        iconColor: const Color(0xFFE2FDE6),
+                                        iconColor: ColorManager.cFFE2FDE6,
                                         iconBgColor: ColorManager.white
                                             .withAlpha(25),
                                         title: AppStrings.totalDebts,
@@ -567,19 +572,19 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
 
                                     // Vertical subtle separator
                                     Container(
-                                      width: 1.0,
-                                      height: 30.h,
+                                      width: AppSize.s1,
+                                      height: AppSize.s30.h,
                                       color: ColorManager.white.withAlpha(30),
                                       margin: EdgeInsets.symmetric(
-                                        horizontal: 8.w,
+                                        horizontal: AppMargin.m8.w,
                                       ),
                                     ),
 
                                     // Payables
                                     Expanded(
-                                      child: _HeroMetricItem(
+                                      child: HeroMetricItem(
                                         icon: IconAssets.arrowUpRight,
-                                        iconColor: const Color(0xFFFFD4C8),
+                                        iconColor: ColorManager.cFFFFD4C8,
                                         iconBgColor: ColorManager.white
                                             .withAlpha(25),
                                         title: AppStrings.totalPayables,
@@ -603,157 +608,6 @@ class _HeroBalanceCardState extends State<HeroBalanceCard>
           ),
         ),
       ),
-    );
-  }
-}
-
-class _HeroInsightChip extends StatelessWidget {
-  final List<InsightItem> insights;
-  final bool disableAnimations;
-  final int insightIndex;
-
-  const _HeroInsightChip({
-    required this.insights,
-    required this.disableAnimations,
-    required this.insightIndex,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    if (insights.isEmpty) return const SizedBox.shrink();
-    final InsightItem current = insights[insightIndex % insights.length];
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: ColorManager.white.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(AppRadius.r12.r),
-        border: Border.all(
-          color: ColorManager.white.withValues(alpha: 0.22),
-          width: 0.8,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Flexible(
-            child: disableAnimations
-                ? Text(
-                    current.text,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: getMediumStyle(
-                      color: ColorManager.white,
-                      fontSize: FontSize.s10,
-                    ),
-                  )
-                : AnimatedSwitcher(
-                    duration: AppAnimation.insightSwitch,
-                    transitionBuilder:
-                        (Widget child, Animation<double> animation) {
-                          final Animation<Offset> inAnimation = Tween<Offset>(
-                            begin: const Offset(0.08, 0.0),
-                            end: Offset.zero,
-                          ).animate(animation);
-                          return FadeTransition(
-                            opacity: animation,
-                            child: SlideTransition(
-                              position: inAnimation,
-                              child: child,
-                            ),
-                          );
-                        },
-                    child: Text(
-                      current.text,
-                      key: ValueKey<int>(insightIndex),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: getMediumStyle(
-                        color: ColorManager.white,
-                        fontSize: FontSize.s10,
-                      ),
-                    ),
-                  ),
-          ),
-          SizedBox(width: 4.w),
-          Icon(
-            Icons.chevron_left_rounded,
-            size: 14.r,
-            color: ColorManager.white.withValues(alpha: 0.8),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HeroMetricItem extends StatelessWidget {
-  final String icon;
-  final Color iconColor;
-  final Color iconBgColor;
-  final String title;
-  final String amount;
-
-  const _HeroMetricItem({
-    required this.icon,
-    required this.iconColor,
-    required this.iconBgColor,
-    required this.title,
-    required this.amount,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: <Widget>[
-        Container(
-          width: 28.r,
-          height: 28.r,
-          decoration: BoxDecoration(
-            color: iconBgColor,
-            borderRadius: BorderRadius.circular(7.r),
-          ),
-          child: Center(
-            child: SvgPicture.asset(
-              icon,
-              width: 14.r,
-              height: 14.r,
-              colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-            ),
-          ),
-        ),
-        SizedBox(width: 6.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: getRegularStyle(
-                  color: ColorManager.white.withAlpha(210),
-                  fontSize: FontSize.s10,
-                ),
-              ),
-              SizedBox(height: 1.h),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerRight,
-                child: Text(
-                  amount,
-                  style: getBoldStyle(
-                    color: ColorManager.white,
-                    fontSize: FontSize.s12,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

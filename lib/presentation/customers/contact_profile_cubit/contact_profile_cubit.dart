@@ -1,14 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/date_utils.dart';
+import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/domain/use_case/delete_contact_use_case.dart';
-import 'package:mizan/domain/use_case/get_contact_profile_use_case.dart';
-import 'package:mizan/domain/use_case/toggle_vip_contact_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/domain/use_case/contact/delete_contact_use_case.dart';
+import 'package:mizan/domain/use_case/contact/get_contact_profile_use_case.dart';
+import 'package:mizan/domain/use_case/contact/toggle_vip_contact_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -30,7 +30,7 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
         flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
           title: AppStrings.loading,
-          message: "جاري جلب سجل الطرف المالي...",
+          message: AppStrings.contactProfileCubitText1,
         ),
       ),
     );
@@ -46,7 +46,7 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: "تعذر تحميل ملف الطرف",
+              title: AppStrings.contactProfileCubitText2,
             ),
           ),
         );
@@ -94,9 +94,9 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
           state.copyWith(
             data: profile,
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل تحديث حالة التمييز",
+              title: AppStrings.contactProfileCubitText3,
             ),
           ),
         );
@@ -126,8 +126,8 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
       state.copyWith(
         flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: "جاري الحذف",
-          message: "جاري حذف الطرف...",
+          title: AppStrings.contactProfileCubitText4,
+          message: AppStrings.contactProfileCubitText5,
         ),
       ),
     );
@@ -142,9 +142,9 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل الحذف",
+              title: AppStrings.contactProfileCubitText6,
             ),
           ),
         );

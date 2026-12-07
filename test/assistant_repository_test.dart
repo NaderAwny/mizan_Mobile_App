@@ -1,15 +1,15 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizan/data/data_source/assistant_remote_data_source.dart';
+import 'package:mizan/data/data_source/assistant/assistant_remote_data_source.dart';
 import 'package:mizan/data/network/error_handler.dart';
 import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/data/network/network_info.dart';
-import 'package:mizan/data/repository_impl/assistant_repository_impl.dart';
-import 'package:mizan/data/request/assistant_request.dart';
+import 'package:mizan/data/repository_impl/assistant/assistant_repository_impl.dart';
+import 'package:mizan/data/request/assistant_request/assistant_request.dart';
 import 'package:mizan/data/response/assistant_responses/assistant_responses.dart';
 import 'package:mizan/data/response/base_responses/base_responses.dart';
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 
 class FakeNetworkInfo implements NetworkInfo {
   bool connected = true;

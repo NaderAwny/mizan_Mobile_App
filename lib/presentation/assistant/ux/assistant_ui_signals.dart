@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../resources/strings_manager.dart';
 
 /// Available UI states for voice interaction in "يا ميزان"
 enum VoiceUiState {
@@ -14,18 +15,18 @@ enum VoiceUiState {
   String get arabicLabel {
     switch (this) {
       case VoiceUiState.listening:
-        return 'بسمعك… تكلّم الآن';
+        return AppStrings.assistantUiSignalsText1;
       case VoiceUiState.silenceCountdown:
       case VoiceUiState.thinking:
-        return 'ثانية واحدة...';
+        return AppStrings.assistantUiSignalsText2;
       case VoiceUiState.speaking:
-        return 'بتكلم…';
+        return AppStrings.assistantUiSignalsText3;
       case VoiceUiState.editing:
-        return 'راجع الكلام وعدّل لو عايز';
+        return AppStrings.assistantUiSignalsText4;
       case VoiceUiState.error:
-        return 'حصلت مشكلة، جرّب تاني';
+        return AppStrings.assistantUiSignalsText5;
       case VoiceUiState.idle:
-        return 'مساعدك الذكي في حسابات المحل';
+        return AppStrings.assistantUiSignalsText6;
     }
   }
 }

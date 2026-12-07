@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/data_refresh_manager.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/domain/use_case/assistant/cancel_assistant_action_use_case.dart';
 import 'package:mizan/domain/use_case/assistant/confirm_assistant_action_use_case.dart';
 import 'package:mizan/domain/use_case/assistant/end_assistant_session_use_case.dart';
@@ -12,8 +12,8 @@ import 'package:mizan/domain/use_case/assistant/start_assistant_session_use_case
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
 import 'package:mizan/presentation/assistant/ux/comparison.dart';
 import 'package:mizan/presentation/assistant/ux/comparison_fetcher.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @injectable
@@ -87,7 +87,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
       emit(
         state.copyWith(
           flowState: const ErrorState(
-            StateRendererType.popupErrorStatete,
+            StateRendererType.popupErrorState,
             AppStrings.assistantEmptyTextError,
           ),
         ),
@@ -99,7 +99,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
       emit(
         state.copyWith(
           flowState: const ErrorState(
-            StateRendererType.popupErrorStatete,
+            StateRendererType.popupErrorState,
             AppStrings.assistantMaxCharsError,
           ),
         ),
@@ -250,7 +250,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
         state.copyWith(
           messages: updated,
           flowState: ErrorState(
-            StateRendererType.popupErrorStatete,
+            StateRendererType.popupErrorState,
             // ignore: avoid_dynamic_calls
             failure.message.toString(),
           ),
@@ -267,7 +267,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
       state.copyWith(
         messages: updatedMessages,
         flowState: const ErrorState(
-          StateRendererType.popupErrorStatete,
+          StateRendererType.popupErrorState,
           AppStrings.assistantErrorRateLimit,
         ),
         isRateLimited: true,
@@ -315,7 +315,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
       emit(
         state.copyWith(
           flowState: const ErrorState(
-            StateRendererType.popupErrorStatete,
+            StateRendererType.popupErrorState,
             AppStrings.assistantActionExpired,
           ),
         ),
@@ -344,7 +344,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
           state.copyWith(
             isExecutingAction: false,
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
             ),
           ),
@@ -410,7 +410,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
           state.copyWith(
             isExecutingAction: false,
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
             ),
           ),

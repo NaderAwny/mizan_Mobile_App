@@ -89,16 +89,16 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 52.h,
+      height: AppSize.s52.h,
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border, width: 1.2),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1_2),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x081C1816),
+            color: ColorManager.c081C1816,
             offset: Offset(0, 2),
-            blurRadius: 8,
+            blurRadius: AppSize.s8,
           ),
         ],
       ),
@@ -123,24 +123,24 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
                 fontSize: FontSize.s14,
               ),
               prefixIcon: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 14.w),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w),
                 child: SvgPicture.asset(
                   IconAssets.search,
-                  width: 20.r,
-                  height: 20.r,
+                  width: AppSize.s20.r,
+                  height: AppSize.s20.r,
                   colorFilter: const ColorFilter.mode(
                     ColorManager.textTertiary,
                     BlendMode.srcIn,
                   ),
                 ),
               ),
-              prefixIconConstraints: BoxConstraints(minWidth: 44.w),
+              prefixIconConstraints: BoxConstraints(minWidth: AppSize.s44.w),
               suffixIcon: hasText
                   ? IconButton(
                       icon: Icon(
                         Icons.close_rounded,
                         color: ColorManager.textTertiary,
-                        size: 18.r,
+                        size: AppSize.s18.r,
                       ),
                       onPressed: _clear,
                     )
@@ -149,8 +149,8 @@ class _ContactsSearchBarState extends State<ContactsSearchBar> {
               enabledBorder: InputBorder.none,
               focusedBorder: InputBorder.none,
               contentPadding: EdgeInsets.symmetric(
-                horizontal: 16.w,
-                vertical: 14.h,
+                horizontal: AppPadding.p16.w,
+                vertical: AppPadding.p14.h,
               ),
             ),
           );

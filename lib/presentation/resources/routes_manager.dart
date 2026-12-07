@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/analytics/analytics_view.dart';
 import 'package:mizan/presentation/assistant/view/assistant_chat_view.dart';
 import 'package:mizan/presentation/auth_verification/auth_verification.dart';
 import 'package:mizan/presentation/customers/contact_form_view.dart';
 import 'package:mizan/presentation/customers/contact_profile_view.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
-import 'package:mizan/presentation/home.dart';
+import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_view.dart';
 import 'package:mizan/presentation/installments/installments_view.dart';
 import 'package:mizan/presentation/notifications/notifications_view.dart';

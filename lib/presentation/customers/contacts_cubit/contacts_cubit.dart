@@ -4,13 +4,13 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/domain/use_case/delete_contact_use_case.dart';
-import 'package:mizan/domain/use_case/get_contacts_use_case.dart';
-import 'package:mizan/domain/use_case/get_vip_contacts_use_case.dart';
-import 'package:mizan/domain/use_case/toggle_vip_contact_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/domain/use_case/contact/delete_contact_use_case.dart';
+import 'package:mizan/domain/use_case/contact/get_contacts_use_case.dart';
+import 'package:mizan/domain/use_case/contact/get_vip_contacts_use_case.dart';
+import 'package:mizan/domain/use_case/contact/toggle_vip_contact_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -36,7 +36,7 @@ class ContactsCubit extends Cubit<ContactsState> {
     final Map<String, List<Contact>> map = <String, List<Contact>>{};
     for (final Contact contact in contacts) {
       final String name = contact.name.trim();
-      final String letter = name.isNotEmpty ? name.substring(0, 1) : 'أ';
+      final String letter = name.isNotEmpty ? name.substring(0, 1) : AppStrings.contactsCubitText1;
       map.putIfAbsent(letter, () => <Contact>[]).add(contact);
     }
     final List<String> sortedLetters = map.keys.toList()..sort();
@@ -61,7 +61,7 @@ class ContactsCubit extends Cubit<ContactsState> {
           flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
-            message: "جاري جلب قائمة العملاء...",
+            message: AppStrings.contactsCubitText2,
           ),
           isVipOnly: vipFilter,
           searchQuery: query,
@@ -94,7 +94,7 @@ class ContactsCubit extends Cubit<ContactsState> {
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: "تعذر تحميل العملاء",
+              title: AppStrings.contactsCubitText3,
             ),
           ),
         );
@@ -212,9 +212,9 @@ class ContactsCubit extends Cubit<ContactsState> {
             data: revertedList,
             flatRows: _buildFlatRows(revertedList),
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل تحديث حالة التمييز",
+              title: AppStrings.contactProfileCubitText3,
             ),
           ),
         );
@@ -245,8 +245,8 @@ class ContactsCubit extends Cubit<ContactsState> {
       state.copyWith(
         flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: "جاري الحذف",
-          message: "جاري حذف الطرف...",
+          title: AppStrings.contactProfileCubitText4,
+          message: AppStrings.contactProfileCubitText5,
         ),
       ),
     );
@@ -261,9 +261,9 @@ class ContactsCubit extends Cubit<ContactsState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل الحذف",
+              title: AppStrings.contactProfileCubitText6,
             ),
           ),
         );

@@ -1,6 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -26,7 +26,7 @@ class VipContactCard extends StatelessWidget {
 
   String _getInitials(String name) {
     final List<String> parts = name.trim().split(RegExp(r'\s+'));
-    if (parts.isEmpty) return "ط";
+    if (parts.isEmpty) return AppStrings.contactCardText1;
     if (parts.length == 1) return parts[0].substring(0, 1);
     return "${parts[0].substring(0, 1)} ${parts[1].substring(0, 1)}";
   }
@@ -34,16 +34,16 @@ class VipContactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(bottom: 14.h),
+      margin: EdgeInsets.only(bottom: AppMargin.m14.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.secondary, width: 1.4),
+        border: Border.all(color: ColorManager.secondary, width: AppSize.s1_4),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x0C1C1816),
+            color: ColorManager.c0C1C1816,
             offset: Offset(0, 3),
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
           ),
         ],
       ),
@@ -64,15 +64,15 @@ class VipContactCard extends StatelessWidget {
                     // VIP Badge on Left
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 3.h,
+                        horizontal: AppPadding.p10.w,
+                        vertical: AppPadding.p3.h,
                       ),
                       decoration: BoxDecoration(
                         color: ColorManager.lightSecondary,
                         borderRadius: BorderRadius.circular(AppRadius.r8.r),
                         border: Border.all(
                           color: ColorManager.secondary.withAlpha(150),
-                          width: 1,
+                          width: AppSize.s1,
                         ),
                       ),
                       child: Text(
@@ -103,7 +103,7 @@ class VipContactCard extends StatelessWidget {
                             ),
                           ),
                           if (contact.notes.isNotEmpty) ...<Widget>[
-                            SizedBox(height: 3.h),
+                            SizedBox(height: AppSize.s3.h),
                             Text(
                               contact.notes,
                               maxLines: 1,
@@ -119,18 +119,18 @@ class VipContactCard extends StatelessWidget {
                       ),
                     ),
 
-                    SizedBox(width: 12.w),
+                    SizedBox(width: AppSize.s12.w),
 
                     // Avatar Circle
                     Container(
-                      width: 46.r,
-                      height: 46.r,
+                      width: AppSize.s46.r,
+                      height: AppSize.s46.r,
                       decoration: BoxDecoration(
                         color: ColorManager.surfaceMuted,
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: ColorManager.secondary.withAlpha(100),
-                          width: 1.2,
+                          width: AppSize.s1_2,
                         ),
                       ),
                       child: Center(
@@ -146,12 +146,12 @@ class VipContactCard extends StatelessWidget {
                   ],
                 ),
 
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSize.s12.h),
 
                 // Divider line
-                const Divider(color: ColorManager.divider, height: 1),
+                const Divider(color: ColorManager.divider, height: AppSize.s1),
 
-                SizedBox(height: 10.h),
+                SizedBox(height: AppSize.s10.h),
 
                 // Phone Row
                 Row(
@@ -175,7 +175,7 @@ class VipContactCard extends StatelessWidget {
                   ],
                 ),
 
-                SizedBox(height: 14.h),
+                SizedBox(height: AppSize.s14.h),
 
                 // Action Buttons Row: Call & Send Reminder
                 Row(
@@ -188,7 +188,7 @@ class VipContactCard extends StatelessWidget {
                           onTap: onSendReminder,
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                           child: Container(
-                            height: 40.h,
+                            height: AppSize.s40.h,
                             decoration: BoxDecoration(
                               color: ColorManager.lightSecondary,
                               borderRadius: BorderRadius.circular(
@@ -209,7 +209,7 @@ class VipContactCard extends StatelessWidget {
                       ),
                     ),
 
-                    SizedBox(width: 10.w),
+                    SizedBox(width: AppSize.s10.w),
 
                     // Call Button
                     Expanded(
@@ -219,7 +219,7 @@ class VipContactCard extends StatelessWidget {
                           onTap: onCall,
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                           child: Container(
-                            height: 40.h,
+                            height: AppSize.s40.h,
                             decoration: BoxDecoration(
                               color: ColorManager.successContainer,
                               borderRadius: BorderRadius.circular(
@@ -236,10 +236,10 @@ class VipContactCard extends StatelessWidget {
                                     fontSize: FontSize.s13,
                                   ),
                                 ),
-                                SizedBox(width: 6.w),
+                                SizedBox(width: AppSize.s6.w),
                                 Icon(
                                   Icons.phone_in_talk_rounded,
-                                  size: 16.r,
+                                  size: AppSize.s16.r,
                                   color: ColorManager.success,
                                 ),
                               ],

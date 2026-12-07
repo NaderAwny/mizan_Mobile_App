@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:mizan/app/date_utils.dart';
+import 'package:mizan/app/utils/date_utils.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/constants_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -22,7 +22,7 @@ class ContactTransactionTile extends StatelessWidget {
 
   bool get _isSale =>
       transaction.type.toLowerCase() == 'sale' ||
-      transaction.type == 'بيع' ||
+      transaction.type == AppStrings.quickSale ||
       transaction.type.toLowerCase() == 'income';
 
   String _formatDate(String isoDate) {
@@ -44,16 +44,16 @@ class ContactTransactionTile extends StatelessWidget {
         : ColorManager.error;
 
     return Container(
-      margin: EdgeInsets.only(bottom: 10.h),
+      margin: EdgeInsets.only(bottom: AppMargin.m10.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border, width: 1.0),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1),
         boxShadow: const <BoxShadow>[
           BoxShadow(
             color: ColorManager.shadowWarm,
             offset: Offset(0, 2),
-            blurRadius: 6,
+            blurRadius: AppSize.s6,
           ),
         ],
       ),
@@ -63,7 +63,7 @@ class ContactTransactionTile extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p12.h),
             child: Row(
               children: <Widget>[
                 // Left Column: Amount & Badges
@@ -78,17 +78,17 @@ class ContactTransactionTile extends StatelessWidget {
                         fontSize: FontSize.s14,
                       ),
                     ),
-                    SizedBox(height: 6.h),
+                    SizedBox(height: AppSize.s6.h),
                     Row(
                       children: <Widget>[
                         // Payment Method Badge
                         if (transaction.paymentMethod.isNotEmpty)
                           Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 6.w,
-                              vertical: 2.h,
+                              horizontal: AppPadding.p6.w,
+                              vertical: AppPadding.p2.h,
                             ),
-                            margin: EdgeInsets.only(left: 4.w),
+                            margin: EdgeInsets.only(left: AppMargin.m4.w),
                             decoration: BoxDecoration(
                               color: ColorManager.surfaceVariant,
                               borderRadius: BorderRadius.circular(
@@ -109,8 +109,8 @@ class ContactTransactionTile extends StatelessWidget {
                         // Type Badge
                         Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 6.w,
-                            vertical: 2.h,
+                            horizontal: AppPadding.p6.w,
+                            vertical: AppPadding.p2.h,
                           ),
                           decoration: BoxDecoration(
                             color: isSale
@@ -157,7 +157,7 @@ class ContactTransactionTile extends StatelessWidget {
                           fontSize: FontSize.s14,
                         ),
                       ),
-                      SizedBox(height: 4.h),
+                      SizedBox(height: AppSize.s4.h),
                       Text(
                         _formatDate(transaction.transactionDate),
                         style: getRegularStyle(

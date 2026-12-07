@@ -24,12 +24,12 @@ class QuickPayView extends StatelessWidget {
           icon: Icon(
             Icons.arrow_forward_ios_rounded,
             color: ColorManager.textPrimary,
-            size: 18.r,
+            size: AppSize.s18.r,
           ),
           onPressed: () => Navigator.maybePop(context),
         ),
         title: Text(
-          "تسجيل عملية دفع / مصروفات",
+          AppStrings.quickPayViewText1,
           style: getBoldStyle(
             color: ColorManager.textPrimary,
             fontSize: FontSize.s16,
@@ -44,21 +44,21 @@ class QuickPayView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               Container(
-                width: 88.r,
-                height: 88.r,
+                width: AppSize.s88.r,
+                height: AppSize.s88.r,
                 decoration: BoxDecoration(
                   color: ColorManager.errorContainer,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: ColorManager.error.withAlpha(60),
-                    width: 1.5,
+                    width: AppSize.s1_5,
                   ),
                 ),
                 child: Center(
                   child: SvgPicture.asset(
                     IconAssets.wallet2,
-                    width: 40.r,
-                    height: 40.r,
+                    width: AppSize.s40.r,
+                    height: AppSize.s40.r,
                     colorFilter: const ColorFilter.mode(
                       ColorManager.error,
                       BlendMode.srcIn,
@@ -66,7 +66,7 @@ class QuickPayView extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: AppSize.s24.h),
               Text(
                 AppStrings.quickPay,
                 style: getBoldStyle(
@@ -74,14 +74,14 @@ class QuickPayView extends StatelessWidget {
                   fontSize: FontSize.s20,
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: AppSize.s10.h),
               Text(
-                "شاشة توثيق سندات الصرف وسداد الالتزامات والمصروفات. جاهزة للربط مع الـ Cubit والـ API.",
+                AppStrings.quickPayViewText2,
                 textAlign: TextAlign.center,
                 style: getMediumStyle(
                   color: ColorManager.textSecondary,
                   fontSize: FontSize.s14,
-                  height: 1.5,
+                  height: AppSize.s1_5,
                 ),
               ),
             ],

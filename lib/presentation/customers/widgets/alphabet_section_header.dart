@@ -18,8 +18,8 @@ class AlphabetSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-      margin: EdgeInsets.only(top: 14.h, bottom: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p6.h),
+      margin: EdgeInsets.only(top: AppMargin.m14.h, bottom: AppMargin.m8.h),
       decoration: BoxDecoration(
         color: ColorManager.surfaceVariant,
         borderRadius: BorderRadius.circular(AppRadius.r10.r),

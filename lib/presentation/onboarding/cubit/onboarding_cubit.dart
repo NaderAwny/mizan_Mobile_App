@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/di.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:mizan/data/local/onboarding_local_data_source.dart';
-import 'package:mizan/domain/model/onboarding_model.dart';
+import 'package:mizan/domain/model/onboarding_model/onboarding_model.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'onboarding_state.dart';

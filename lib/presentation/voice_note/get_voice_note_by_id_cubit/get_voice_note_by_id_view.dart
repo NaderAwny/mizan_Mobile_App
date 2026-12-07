@@ -9,11 +9,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:mizan/app/di.dart';
-import 'package:mizan/app/date_utils.dart';
-import 'package:mizan/app/voice_note_audio_service.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/utils/date_utils.dart';
+import 'package:mizan/app/services/voice_note_audio_service.dart';
 import 'package:mizan/domain/model/voice_note_model/voice_note_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/operations/quick_transaction_args.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -107,7 +107,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
       if (data.audioPath.isEmpty) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('لا يوجد ملف صوتي لهذه الملاحظة')),
+            const SnackBar(content: Text(AppStrings.getVoiceNoteByIdViewText1)),
           );
         }
         return;
@@ -127,7 +127,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('تعذّر تشغيل الملف الصوتي (الملف غير متاح على السيرفر حالياً)'),
+              content: Text(AppStrings.getVoiceNoteByIdViewText2),
             ),
           );
           context.read<GetVoiceNoteByIdCubit>().updatePlayback(
@@ -232,7 +232,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
           title: Row(
             children: <Widget>[
               Container(
-                padding: EdgeInsets.all(8.r),
+                padding: EdgeInsets.all(AppPadding.p8.r),
                 decoration: const BoxDecoration(
                   color: ColorManager.errorContainer,
                   shape: BoxShape.circle,
@@ -240,10 +240,10 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                 child: const Icon(
                   Icons.delete_outline_rounded,
                   color: ColorManager.error,
-                  size: 20,
+                  size: AppSize.s20,
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: AppSize.s10.w),
               Text(
                 AppStrings.deleteVoiceNote,
                 style: getBoldStyle(
@@ -254,11 +254,11 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             ],
           ),
           content: Text(
-            "هل أنت متأكد من رغبتك في حذف هذه الملاحظة الصوتية نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+            AppStrings.getVoiceNoteByIdViewText3,
             style: getRegularStyle(
               color: ColorManager.textSecondary,
               fontSize: FontSize.s13.sp,
-              height: 1.5,
+              height: AppSize.s1_5,
             ),
           ),
           actionsAlignment: MainAxisAlignment.center,
@@ -274,7 +274,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.r12.r),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
                     ),
                     child: Text(
                       AppStrings.cancel,
@@ -285,7 +285,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                     ),
                   ),
                 ),
-                SizedBox(width: 14.w),
+                SizedBox(width: AppSize.s14.w),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {
@@ -299,7 +299,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.r12.r),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      padding: EdgeInsets.symmetric(vertical: AppPadding.p12.h),
                     ),
                     child: Text(
                       AppStrings.delete,
@@ -375,34 +375,34 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
         Expanded(
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 24.h),
+            padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p12.h, AppPadding.p16.w, AppPadding.p24.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 // 1. Hero Audio Player Card
                 _buildHeroAudioPlayerCard(data),
 
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSize.s16.h),
 
                 // 2. Financial Amount Summary Card
                 _buildAmountSummaryCard(data),
 
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSize.s16.h),
 
                 // 3. Information & Details Table
                 _buildDetailsCard(data),
 
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSize.s16.h),
 
                 // 4. Transcription & Notes Card
                 if (data.notes.isNotEmpty) ...<Widget>[
                   _buildNotesCard(data),
-                  SizedBox(height: 24.h),
+                  SizedBox(height: AppSize.s24.h),
                 ],
 
                 // 5. Action Buttons
                 //  _buildActionButtons(data),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSize.s16.h),
               ],
             ),
           ),
@@ -414,11 +414,11 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
   // ── Header ────────────────────────────────────────────────────────────────
   Widget _buildHeader(BuildContext context, VoiceNoteModel data) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(
-          bottom: BorderSide(color: ColorManager.border, width: 1),
+          bottom: BorderSide(color: ColorManager.border, width: AppSize.s1),
         ),
       ),
       child: Row(
@@ -431,15 +431,15 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             ),
             icon: SvgPicture.asset(
               IconAssets.arrowLeft,
-              width: 18.r,
-              height: 18.r,
+              width: AppSize.s18.r,
+              height: AppSize.s18.r,
               colorFilter: const ColorFilter.mode(
                 ColorManager.textPrimary,
                 BlendMode.srcIn,
               ),
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSize.s12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -452,9 +452,9 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                     fontSize: FontSize.s16,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: AppSize.s2.h),
                 Text(
-                  "ملاحظة صوتية #${data.id.length > 8 ? data.id.substring(0, 8) : data.id}",
+                  AppStrings.getVoiceNoteByIdViewText4(data.id.length > 8 ? data.id.substring(0, 8) : data.id),
                   style: getRegularStyle(
                     color: ColorManager.textSecondary,
                     fontSize: FontSize.s11,
@@ -471,8 +471,8 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             ),
             icon: SvgPicture.asset(
               IconAssets.trash,
-              width: 16.r,
-              height: 16.r,
+              width: AppSize.s16.r,
+              height: AppSize.s16.r,
               colorFilter: const ColorFilter.mode(
                 ColorManager.error,
                 BlendMode.srcIn,
@@ -495,7 +495,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
         final double playbackPosition = _getPlaybackPosition(state);
         return Container(
           width: double.infinity,
-          padding: EdgeInsets.all(18.r),
+          padding: EdgeInsets.all(AppPadding.p18.r),
           decoration: BoxDecoration(
             color: ColorManager.surface,
             borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -503,7 +503,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             boxShadow: const <BoxShadow>[
               BoxShadow(
                 color: ColorManager.shadowMedium,
-                blurRadius: 16,
+                blurRadius: AppSize.s16,
                 offset: Offset(0, 4),
               ),
             ],
@@ -512,9 +512,9 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             children: <Widget>[
               // Waveform Animation Visualizer
               Container(
-                height: 64.h,
+                height: AppSize.s64.h,
                 width: double.infinity,
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p8.h),
                 decoration: BoxDecoration(
                   color: ColorManager.surfaceVariant,
                   borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -553,20 +553,20 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                     final int h = barHeights[index % barHeights.length];
 
                     return Container(
-                      width: 3.5.w,
+                      width: AppSize.s3_5.w,
                       height: h.h * 0.7,
                       decoration: BoxDecoration(
                         color: isActive
                             ? ColorManager.primary
                             : ColorManager.textTertiary.withAlpha(90),
-                        borderRadius: BorderRadius.circular(2.r),
+                        borderRadius: BorderRadius.circular(AppRadius.r2.r),
                       ),
                     );
                   }),
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              SizedBox(height: AppSize.s12.h),
 
               // Time Scrubber Slider
               SliderTheme(
@@ -574,9 +574,9 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                   activeTrackColor: ColorManager.primary,
                   inactiveTrackColor: ColorManager.borderDark,
                   thumbColor: ColorManager.primary,
-                  trackHeight: 4.h,
-                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6.r),
-                  overlayShape: RoundSliderOverlayShape(overlayRadius: 14.r),
+                  trackHeight: AppSize.s4.h,
+                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: AppSize.s6.r),
+                  overlayShape: RoundSliderOverlayShape(overlayRadius: AppSize.s14.r),
                 ),
                 child: Slider(
                   value: playbackPosition,
@@ -593,7 +593,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
 
               // Duration Timestamps
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6.w),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p6.w),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
@@ -615,7 +615,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                 ),
               ),
 
-              SizedBox(height: 16.h),
+              SizedBox(height: AppSize.s16.h),
 
               // Audio Controls (Rewind 5s, Play/Pause, Forward 5s)
               Row(
@@ -626,29 +626,29 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                     onPressed: () => _seekRelative(-5, state),
                     icon: SvgPicture.asset(
                       IconAssets.audioMins,
-                      width: 50.r,
-                      height: 50.r,
+                      width: AppSize.s50.r,
+                      height: AppSize.s50.r,
                       // colorFilter: const ColorFilter.mode(
                       //   ColorManager.primary,
                       //   BlendMode.srcIn,
                     ),
                   ),
 
-                  SizedBox(width: 25.w),
+                  SizedBox(width: AppSize.s25.w),
 
                   // Play / Pause Circle
                   GestureDetector(
                     onTap: () => _togglePlayback(data, state),
                     child: Container(
-                      width: 60.r,
-                      height: 60.r,
+                      width: AppSize.s60.r,
+                      height: AppSize.s60.r,
                       decoration: BoxDecoration(
                         gradient: ColorManager.primaryGradient,
                         shape: BoxShape.circle,
                         boxShadow: <BoxShadow>[
                           BoxShadow(
                             color: ColorManager.primary.withAlpha(80),
-                            blurRadius: 14,
+                            blurRadius: AppSize.s14,
                             offset: const Offset(0, 4),
                           ),
                         ],
@@ -659,21 +659,21 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                               ? Icons.pause_rounded
                               : Icons.play_arrow_rounded,
                           color: ColorManager.white,
-                          size: 32.r,
+                          size: AppSize.s32.r,
                         ),
                       ),
                     ),
                   ),
 
-                  SizedBox(width: 25.w),
+                  SizedBox(width: AppSize.s25.w),
 
                   // Forward 5s
                   IconButton(
                     onPressed: () => _seekRelative(5, state),
                     icon: SvgPicture.asset(
                       IconAssets.audioPlus,
-                      width: 50.r,
-                      height: 50.r,
+                      width: AppSize.s50.r,
+                      height: AppSize.s50.r,
                       // colorFilter: const ColorFilter.mode(
                       //   ColorManager.textSecondary,
                       //   BlendMode.srcIn,
@@ -709,25 +709,25 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
       case 'collection':
         typeColor = ColorManager.secondary;
         typeBg = ColorManager.lightSecondary;
-        typeLabel = "تحصيل قسط";
+        typeLabel = AppStrings.createVoiceNoteViewText7;
         break;
       case 'installmentpayment':
       case 'payment':
         typeColor = ColorManager.voiceNotePurple;
         typeBg = ColorManager.voiceNoteContainer;
-        typeLabel = "سداد قسط";
+        typeLabel = AppStrings.createVoiceNoteViewText8;
         break;
       default:
         typeColor = ColorManager.primary;
         typeBg = ColorManager.lightPrimary;
         typeLabel = data.operationTypeLabel.isNotEmpty
             ? data.operationTypeLabel
-            : "معاملة";
+            : AppStrings.transactionByIdViewText8;
         break;
     }
 
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: EdgeInsets.all(AppPadding.p16.r),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -746,7 +746,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                   fontSize: FontSize.s12,
                 ),
               ),
-              SizedBox(height: 4.h),
+              SizedBox(height: AppSize.s4.h),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
@@ -758,7 +758,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                       fontSize: FontSize.s24,
                     ),
                   ),
-                  SizedBox(width: 4.w),
+                  SizedBox(width: AppSize.s4.w),
                   Text(
                     AppStrings.egp,
                     style: getBoldStyle(
@@ -771,7 +771,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             ],
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p6.h),
             decoration: BoxDecoration(
               color: typeBg,
               borderRadius: BorderRadius.circular(AppRadius.r10.r),
@@ -789,7 +789,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
   // ── 3. Information & Details Table Card ────────────────────────────────────
   Widget _buildDetailsCard(VoiceNoteModel data) {
     return Container(
-      padding: EdgeInsets.all(16.r),
+      padding: EdgeInsets.all(AppPadding.p16.r),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -799,13 +799,13 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            "معلومات الملاحظة",
+            AppStrings.getVoiceNoteByIdViewText5,
             style: getBoldStyle(
               color: ColorManager.textPrimary,
               fontSize: FontSize.s14,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSize.s12.h),
 
           // Contact / Party Row
           _buildInfoRow(
@@ -813,7 +813,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             label: AppStrings.partyNameLabel,
             value: data.contactName.isNotEmpty
                 ? data.contactName
-                : "طرف ثانٍ غير محدد",
+                : AppStrings.getVoiceNoteByIdViewText6,
             hasNavigation: data.contactId.isNotEmpty,
             onTap: data.contactId.isNotEmpty
                 ? () {
@@ -825,7 +825,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                 : null,
           ),
 
-          Divider(color: ColorManager.border, height: 20.h),
+          Divider(color: ColorManager.border, height: AppSize.s20.h),
 
           // Operation Date
           _buildInfoRow(
@@ -834,12 +834,12 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             value: _formatDate(data.operationDate),
           ),
 
-          Divider(color: ColorManager.border, height: 20.h),
+          Divider(color: ColorManager.border, height: AppSize.s20.h),
 
           // Creation Time
           _buildInfoRow(
             icon: IconAssets.alarmClock,
-            label: "تاريخ التسجيل",
+            label: AppStrings.getVoiceNoteByIdViewText7,
             value: _formatDateTime(data.createdAt),
           ),
         ],
@@ -858,26 +858,26 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.r8.r),
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 2.h),
+        padding: EdgeInsets.symmetric(vertical: AppPadding.p2.h),
         child: Row(
           children: <Widget>[
             Container(
-              padding: EdgeInsets.all(6.r),
+              padding: EdgeInsets.all(AppPadding.p6.r),
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 borderRadius: BorderRadius.circular(AppRadius.r8.r),
               ),
               child: SvgPicture.asset(
                 icon,
-                width: 16.r,
-                height: 16.r,
+                width: AppSize.s16.r,
+                height: AppSize.s16.r,
                 colorFilter: const ColorFilter.mode(
                   ColorManager.primary,
                   BlendMode.srcIn,
                 ),
               ),
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: AppSize.s10.w),
             Text(
               label,
               style: getRegularStyle(
@@ -885,7 +885,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
                 fontSize: FontSize.s12,
               ),
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: AppSize.s8.w),
             Expanded(
               child: Text(
                 value,
@@ -899,10 +899,10 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
               ),
             ),
             if (hasNavigation) ...<Widget>[
-              SizedBox(width: 4.w),
+              SizedBox(width: AppSize.s4.w),
               Icon(
                 Icons.chevron_left_rounded,
-                size: 16.r,
+                size: AppSize.s16.r,
                 color: ColorManager.textSecondary,
               ),
             ],
@@ -916,7 +916,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
   Widget _buildNotesCard(VoiceNoteModel data) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.r),
+      padding: EdgeInsets.all(AppPadding.p16.r),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -929,14 +929,14 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
             children: <Widget>[
               SvgPicture.asset(
                 IconAssets.waveform,
-                width: 16.r,
-                height: 16.r,
+                width: AppSize.s16.r,
+                height: AppSize.s16.r,
                 colorFilter: const ColorFilter.mode(
                   ColorManager.primary,
                   BlendMode.srcIn,
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               Text(
                 AppStrings.voiceNoteNotesLabel,
                 style: getBoldStyle(
@@ -946,10 +946,10 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
               ),
             ],
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: AppSize.s10.h),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.all(12.r),
+            padding: EdgeInsets.all(AppPadding.p12.r),
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -959,7 +959,7 @@ class _VoiceNoteDetailsScreenState extends State<_VoiceNoteDetailsScreen> {
               style: getRegularStyle(
                 color: ColorManager.textPrimary,
                 fontSize: FontSize.s12,
-                height: 1.5,
+                height: AppSize.s1_5,
               ),
             ),
           ),

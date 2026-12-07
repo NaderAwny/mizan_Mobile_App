@@ -2,10 +2,10 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/installments_dashboard_model.dart';
-import 'package:mizan/domain/use_case/get_installments_dashboard_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/installments_dashboard_model/installments_dashboard_model.dart';
+import 'package:mizan/domain/use_case/installment/get_installments_dashboard_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/installments/installments_dashboard/installments_dashboard_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -24,7 +24,7 @@ class InstallmentsDashboardCubit extends Cubit<InstallmentsDashboardState> {
           flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
-            message: "جاري جلب لوحة متابعة الأقساط...",
+            message: AppStrings.installmentsDashboardCubitText1,
           ),
         ),
       );
@@ -41,7 +41,7 @@ class InstallmentsDashboardCubit extends Cubit<InstallmentsDashboardState> {
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: "تعذر تحميل لوحة متابعة الأقساط",
+              title: AppStrings.installmentsDashboardCubitText2,
             ),
           ),
         );
@@ -52,7 +52,7 @@ class InstallmentsDashboardCubit extends Cubit<InstallmentsDashboardState> {
           state.copyWith(
             data: dashboard,
             flowState: dashboard.plans.isEmpty
-                ? const EmptyState("لا توجد خطط أقساط نشطة حالياً")
+                ? const EmptyState(AppStrings.noActivePlans)
                 : const ContentState(),
           ),
         );

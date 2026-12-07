@@ -22,16 +22,16 @@ class ContactFinancialSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p16.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.border, width: 1.2),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1_2),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x081C1816),
+            color: ColorManager.c081C1816,
             offset: Offset(0, 3),
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
           ),
         ],
       ),
@@ -49,7 +49,7 @@ class ContactFinancialSummaryCard extends StatelessWidget {
                     fontSize: FontSize.s12,
                   ),
                 ),
-                SizedBox(height: 6.h),
+                SizedBox(height: AppSize.s6.h),
                 Text(
                   "$totalAmount ${AppConstants.defaultCurrency}",
                   textDirection: TextDirection.ltr,
@@ -63,7 +63,7 @@ class ContactFinancialSummaryCard extends StatelessWidget {
           ),
 
           // Middle Vertical Divider
-          Container(height: 38.h, width: 1.2, color: ColorManager.divider),
+          Container(height: AppSize.s38.h, width: AppSize.s1_2, color: ColorManager.divider),
 
           // Right Column: Total Transactions
           Expanded(
@@ -77,7 +77,7 @@ class ContactFinancialSummaryCard extends StatelessWidget {
                     fontSize: FontSize.s12,
                   ),
                 ),
-                SizedBox(height: 6.h),
+                SizedBox(height: AppSize.s6.h),
                 Text(
                   "$totalTransactions ${AppStrings.transactionUnit}",
                   style: getBoldStyle(

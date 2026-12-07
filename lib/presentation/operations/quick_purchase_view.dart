@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:mizan/app/date_utils.dart';
+import 'package:mizan/app/utils/date_utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/data/request/transaction_request.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/data/request/transaction_request/transaction_request.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/operations/quick_transaction_args.dart';
 import 'package:mizan/presentation/operations/widgets/contact_picker_bottom_sheet.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
@@ -321,10 +321,10 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                     Icon(
                       Icons.check_circle_rounded,
                       color: ColorManager.white,
-                      size: 20.r,
+                      size: AppSize.s20.r,
                     ),
-                    SizedBox(width: 8.w),
-                    const Text("تم تسجيل عملية الشراء بنجاح"),
+                    SizedBox(width: AppSize.s8.w),
+                    const Text(AppStrings.quickPurchaseViewText1),
                   ],
                 ),
               ),
@@ -348,7 +348,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
         scrolledUnderElevation: 0,
         centerTitle: true,
         leading: Padding(
-          padding: EdgeInsets.all(8.r),
+          padding: EdgeInsets.all(AppPadding.p8.r),
           child: Container(
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
@@ -360,14 +360,14 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
               icon: Icon(
                 Icons.arrow_forward_ios_rounded,
                 color: ColorManager.textPrimary,
-                size: 16.r,
+                size: AppSize.s16.r,
               ),
               onPressed: () => Navigator.maybePop(context),
             ),
           ),
         ),
         title: Text(
-          "تسجيل عملية شراء",
+          AppStrings.contactProfileViewText5,
           style: getBoldStyle(
             color: ColorManager.textPrimary,
             fontSize: FontSize.s16,
@@ -375,16 +375,16 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
         ),
         actions: <Widget>[
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
-            padding: EdgeInsets.all(6.r),
+            margin: EdgeInsets.symmetric(horizontal: AppMargin.m12.w, vertical: AppMargin.m10.h),
+            padding: EdgeInsets.all(AppPadding.p6.r),
             decoration: BoxDecoration(
               color: ColorManager.lightSecondary,
               borderRadius: BorderRadius.circular(AppRadius.r8.r),
             ),
             child: SvgPicture.asset(
               IconAssets.arrowUpRight,
-              width: 18.r,
-              height: 18.r,
+              width: AppSize.s18.r,
+              height: AppSize.s18.r,
               colorFilter: const ColorFilter.mode(
                 ColorManager.secondary,
                 BlendMode.srcIn,
@@ -400,7 +400,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
   Widget _buildContent(BuildContext context) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p16.h),
       child: Form(
         key: _formKey,
         child: Column(
@@ -409,22 +409,22 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
             // ── 1. Amount Input Hero ────────────────────────────────────
             _buildAmountSection(),
 
-            SizedBox(height: 14.h),
+            SizedBox(height: AppSize.s14.h),
 
             // ── 2. Quick Amount Chips ───────────────────────────────────
             _buildQuickAmountChips(),
 
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSize.s20.h),
 
             // ── 3. Supplier Picker ──────────────────────────────────────
             _buildSupplierField(),
 
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
 
             // ── 4. Date & Payment Method Row ────────────────────────────
             _buildDateAndPaymentRow(),
 
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
 
             // ── 5. Installment Switch Row ───────────────────────────────
             _buildInstallmentSwitchCard(),
@@ -435,23 +435,23 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
               builder: (BuildContext context, bool isInstallment, _) {
                 if (!isInstallment) return const SizedBox.shrink();
                 return Padding(
-                  padding: EdgeInsets.only(top: 14.h),
+                  padding: EdgeInsets.only(top: AppPadding.p14.h),
                   child: _buildInstallmentConfigSection(),
                 );
               },
             ),
 
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
 
             // ── 7. Notes Field ──────────────────────────────────────────
             _buildNotesField(),
 
-            SizedBox(height: 28.h),
+            SizedBox(height: AppSize.s28.h),
 
             // ── 8. Action Button ────────────────────────────────────────
             _buildSubmitButton(),
 
-            SizedBox(height: 24.h),
+            SizedBox(height: AppSize.s24.h),
           ],
         ),
       ),
@@ -461,15 +461,15 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
   // ── Amount Section ─────────────────────────────────────────────────────────
   Widget _buildAmountSection() {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 16.w),
+      padding: EdgeInsets.symmetric(vertical: AppPadding.p20.h, horizontal: AppPadding.p16.w),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
         border: Border.all(color: ColorManager.border),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x081C1816),
-            blurRadius: 10,
+            color: ColorManager.c081C1816,
+            blurRadius: AppSize.s10,
             offset: Offset(0, 3),
           ),
         ],
@@ -477,13 +477,13 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
       child: Column(
         children: <Widget>[
           Text(
-            "المبلغ المالي للمشتريات",
+            AppStrings.quickPurchaseViewText2,
             style: getMediumStyle(
               color: ColorManager.textSecondary,
               fontSize: FontSize.s13,
             ),
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSize.s8.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -496,7 +496,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                   fontSize: FontSize.s18,
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               IntrinsicWidth(
                 child: TextField(
                   controller: _amountController,
@@ -555,7 +555,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
             children: _quickAmountChips.map((num chipAmount) {
               final bool isSelected = currentAmount == chipAmount.toDouble();
               return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 4.w),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p4.w),
                 child: ChoiceChip(
                   label: Text(
                     "$chipAmount ${AppConstants.defaultCurrency}",
@@ -605,18 +605,18 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              "الطرف الثاني (المورد) *",
+              AppStrings.quickPurchaseViewText3,
               style: getBoldStyle(
                 color: ColorManager.textPrimary,
                 fontSize: FontSize.s13,
               ),
             ),
-            SizedBox(height: 6.h),
+            SizedBox(height: AppSize.s6.h),
             InkWell(
               onTap: _pickContact,
               borderRadius: BorderRadius.circular(AppRadius.r14.r),
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p14.h),
                 decoration: BoxDecoration(
                   color: ColorManager.surface,
                   borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -630,29 +630,29 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                 child: Row(
                   children: <Widget>[
                     Container(
-                      padding: EdgeInsets.all(8.r),
+                      padding: EdgeInsets.all(AppPadding.p8.r),
                       decoration: BoxDecoration(
                         color: ColorManager.lightSecondary,
                         borderRadius: BorderRadius.circular(AppRadius.r10.r),
                       ),
                       child: SvgPicture.asset(
                         IconAssets.store,
-                        width: 16.r,
-                        height: 16.r,
+                        width: AppSize.s16.r,
+                        height: AppSize.s16.r,
                         colorFilter: const ColorFilter.mode(
                           ColorManager.secondary,
                           BlendMode.srcIn,
                         ),
                       ),
                     ),
-                    SizedBox(width: 10.w),
+                    SizedBox(width: AppSize.s10.w),
                     Expanded(
                       child: hasSelection
                           ? Row(
                               children: <Widget>[
                                 Flexible(
                                   child: Text(
-                                    party.name ?? "مورد محدد",
+                                    party.name ?? AppStrings.quickPurchaseViewText4,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: getBoldStyle(
@@ -662,11 +662,11 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                   ),
                                 ),
                                 if (party.isVip) ...<Widget>[
-                                  SizedBox(width: 6.w),
+                                  SizedBox(width: AppSize.s6.w),
                                   Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 6.w,
-                                      vertical: 2.h,
+                                      horizontal: AppPadding.p6.w,
+                                      vertical: AppPadding.p2.h,
                                     ),
                                     decoration: BoxDecoration(
                                       color: ColorManager.lightSecondary,
@@ -675,7 +675,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                       ),
                                     ),
                                     child: Text(
-                                      "مورد VIP",
+                                      AppStrings.quickPurchaseViewText5,
                                       style: getBoldStyle(
                                         color: ColorManager.darkSecondary,
                                         fontSize: FontSize.s9,
@@ -686,7 +686,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                               ],
                             )
                           : Text(
-                              "اختر المورد من الدليل أو اكتب اسمه...",
+                              AppStrings.quickPurchaseViewText6,
                               style: getRegularStyle(
                                 color: ColorManager.textTertiary,
                                 fontSize: FontSize.s13,
@@ -703,19 +703,19 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                           );
                         },
                         child: Padding(
-                          padding: EdgeInsets.all(4.r),
+                          padding: EdgeInsets.all(AppPadding.p4.r),
                           child: Icon(
                             Icons.close_rounded,
                             color: ColorManager.textSecondary,
-                            size: 16.r,
+                            size: AppSize.s16.r,
                           ),
                         ),
                       )
                     else
                       SvgPicture.asset(
                         IconAssets.chevronDown,
-                        width: 16.r,
-                        height: 16.r,
+                        width: AppSize.s16.r,
+                        height: AppSize.s16.r,
                         colorFilter: const ColorFilter.mode(
                           ColorManager.textSecondary,
                           BlendMode.srcIn,
@@ -743,19 +743,19 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                "تاريخ العملية",
+                AppStrings.txDetailsDateLabel,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s13,
                 ),
               ),
-              SizedBox(height: 6.h),
+              SizedBox(height: AppSize.s6.h),
               InkWell(
                 onTap: _pickTransactionDate,
                 borderRadius: BorderRadius.circular(AppRadius.r12.r),
                 child: Container(
-                  height: 48.h,
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
+                  height: AppSize.s48.h,
+                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w),
                   decoration: BoxDecoration(
                     color: ColorManager.surface,
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -765,14 +765,14 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                     children: <Widget>[
                       SvgPicture.asset(
                         IconAssets.calendar,
-                        width: 16.r,
-                        height: 16.r,
+                        width: AppSize.s16.r,
+                        height: AppSize.s16.r,
                         colorFilter: const ColorFilter.mode(
                           ColorManager.secondary,
                           BlendMode.srcIn,
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: AppSize.s8.w),
                       Expanded(
                         child: ValueListenableBuilder<DateTime>(
                           valueListenable: _transactionDateNotifier,
@@ -801,7 +801,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
           ),
         ),
 
-        SizedBox(width: 10.w),
+        SizedBox(width: AppSize.s10.w),
 
         // Payment Method Toggle (Cash vs Credit)
         Expanded(
@@ -810,16 +810,16 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                "طريقة الدفع",
+                AppStrings.txDetailsPaymentMethodLabel,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s13,
                 ),
               ),
-              SizedBox(height: 6.h),
+              SizedBox(height: AppSize.s6.h),
               Container(
-                height: 48.h,
-                padding: EdgeInsets.all(3.r),
+                height: AppSize.s48.h,
+                padding: EdgeInsets.all(AppPadding.p3.r),
                 decoration: BoxDecoration(
                   color: ColorManager.surface,
                   borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -835,7 +835,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                           child: GestureDetector(
                             onTap: () => _isCashNotifier.value = true,
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 150),
+                              duration: AppDuration.d150,
                               decoration: BoxDecoration(
                                 color: isCash
                                     ? ColorManager.secondary
@@ -862,7 +862,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                           child: GestureDetector(
                             onTap: () => _isCashNotifier.value = false,
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 150),
+                              duration: AppDuration.d150,
                               decoration: BoxDecoration(
                                 color: !isCash
                                     ? ColorManager.secondary
@@ -902,7 +902,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
       valueListenable: _isInstallmentNotifier,
       builder: (BuildContext context, bool isInstallment, Widget? headerChild) {
         return Container(
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+          padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
           decoration: BoxDecoration(
             color: ColorManager.surface,
             borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -934,35 +934,35 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
         child: Row(
           children: <Widget>[
             Container(
-              padding: EdgeInsets.all(8.r),
+              padding: EdgeInsets.all(AppPadding.p8.r),
               decoration: BoxDecoration(
                 color: ColorManager.lightSecondary,
                 borderRadius: BorderRadius.circular(AppRadius.r10.r),
               ),
               child: SvgPicture.asset(
                 IconAssets.walletCards,
-                width: 18.r,
-                height: 18.r,
+                width: AppSize.s18.r,
+                height: AppSize.s18.r,
                 colorFilter: const ColorFilter.mode(
                   ColorManager.secondary,
                   BlendMode.srcIn,
                 ),
               ),
             ),
-            SizedBox(width: 10.w),
+            SizedBox(width: AppSize.s10.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Text(
-                    "تقسيط المشتريات على دفعات",
+                    AppStrings.quickPurchaseViewText7,
                     style: getBoldStyle(
                       color: ColorManager.textPrimary,
                       fontSize: FontSize.s13,
                     ),
                   ),
                   Text(
-                    "سداد قيمة البضاعة على دفعات للمورد",
+                    AppStrings.quickPurchaseViewText8,
                     style: getRegularStyle(
                       color: ColorManager.textSecondary,
                       fontSize: FontSize.s11,
@@ -980,7 +980,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
   // ── Installment Configuration Section ──────────────────────────────────────
   Widget _buildInstallmentConfigSection() {
     return Container(
-      padding: EdgeInsets.all(14.r),
+      padding: EdgeInsets.all(AppPadding.p14.r),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -1000,7 +1000,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                       onTap: () =>
                           _installmentPlanModeNotifier.value = "Automatic",
                       child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
+                        padding: EdgeInsets.symmetric(vertical: AppPadding.p8.h),
                         decoration: BoxDecoration(
                           color: planMode == "Automatic"
                               ? ColorManager.lightSecondary
@@ -1014,7 +1014,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          "تقسيط تلقائي (متساوي)",
+                          AppStrings.quickPurchaseViewText9,
                           style: getBoldStyle(
                             color: planMode == "Automatic"
                                 ? ColorManager.darkSecondary
@@ -1025,7 +1025,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppSize.s8.w),
                   Expanded(
                     child: GestureDetector(
                       onTap: () {
@@ -1033,7 +1033,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                         _recalculateCustomInstallments(_amountNotifier.value);
                       },
                       child: Container(
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
+                        padding: EdgeInsets.symmetric(vertical: AppPadding.p8.h),
                         decoration: BoxDecoration(
                           color: planMode == "Custom"
                               ? ColorManager.lightSecondary
@@ -1047,7 +1047,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          "تقسيط مخصص (يدوي)",
+                          AppStrings.quickPurchaseViewText10,
                           style: getBoldStyle(
                             color: planMode == "Custom"
                                 ? ColorManager.darkSecondary
@@ -1061,18 +1061,18 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                 ],
               ),
 
-              SizedBox(height: 14.h),
+              SizedBox(height: AppSize.s14.h),
 
               if (planMode == "Automatic") ...<Widget>[
                 // Count of Installments
                 Text(
-                  "عدد الأقساط",
+                  AppStrings.quickPurchaseViewText11,
                   style: getBoldStyle(
                     color: ColorManager.textPrimary,
                     fontSize: FontSize.s12,
                   ),
                 ),
-                SizedBox(height: 6.h),
+                SizedBox(height: AppSize.s6.h),
                 ValueListenableBuilder<int>(
                   valueListenable: _installmentCountNotifier,
                   builder: (BuildContext context, int installmentCount, _) {
@@ -1082,7 +1082,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                         children: <int>[2, 3, 4, 6, 12].map((int cnt) {
                           final bool isSel = installmentCount == cnt;
                           return Padding(
-                            padding: EdgeInsets.only(left: 6.w),
+                            padding: EdgeInsets.only(left: AppPadding.p6.w),
                             child: ChoiceChip(
                               label: Text(
                                 "$cnt أقساط",
@@ -1107,7 +1107,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                   },
                 ),
 
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSize.s12.h),
 
                 // Frequency & First Date Row
                 Row(
@@ -1117,13 +1117,13 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            "التكرار",
+                            AppStrings.quickPurchaseViewText12,
                             style: getBoldStyle(
                               color: ColorManager.textPrimary,
                               fontSize: FontSize.s12,
                             ),
                           ),
-                          SizedBox(height: 6.h),
+                          SizedBox(height: AppSize.s6.h),
                           DropdownButtonFormField<String>(
                             dropdownColor: ColorManager.white,
                             initialValue: _frequency,
@@ -1131,8 +1131,8 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                               filled: true,
                               fillColor: ColorManager.surfaceVariant,
                               contentPadding: EdgeInsets.symmetric(
-                                horizontal: 10.w,
-                                vertical: 8.h,
+                                horizontal: AppPadding.p10.w,
+                                vertical: AppPadding.p8.h,
                               ),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(
@@ -1145,21 +1145,21 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                               DropdownMenuItem<String>(
                                 value: "Weekly",
                                 child: Text(
-                                  "أسبوعي",
+                                  AppStrings.quickPurchaseViewText13,
                                   style: TextStyle(color: ColorManager.black),
                                 ),
                               ),
                               DropdownMenuItem<String>(
                                 value: "Monthly",
                                 child: Text(
-                                  "شهري",
+                                  AppStrings.quickPurchaseViewText14,
                                   style: TextStyle(color: ColorManager.black),
                                 ),
                               ),
                               DropdownMenuItem<String>(
                                 value: "Yearly",
                                 child: Text(
-                                  "سنوي",
+                                  AppStrings.quickPurchaseViewText15,
                                   style: TextStyle(color: ColorManager.black),
                                 ),
                               ),
@@ -1172,25 +1172,25 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                       ),
                     ),
 
-                    SizedBox(width: 10.w),
+                    SizedBox(width: AppSize.s10.w),
 
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            "تاريخ أول قسط",
+                            AppStrings.quickPurchaseViewText16,
                             style: getBoldStyle(
                               color: ColorManager.textPrimary,
                               fontSize: FontSize.s12,
                             ),
                           ),
-                          SizedBox(height: 6.h),
+                          SizedBox(height: AppSize.s6.h),
                           InkWell(
                             onTap: _pickFirstInstallmentDate,
                             child: Container(
-                              height: 48.h,
-                              padding: EdgeInsets.symmetric(horizontal: 8.w),
+                              height: AppSize.s48.h,
+                              padding: EdgeInsets.symmetric(horizontal: AppPadding.p8.w),
                               decoration: BoxDecoration(
                                 color: ColorManager.surfaceVariant,
                                 borderRadius: BorderRadius.circular(
@@ -1201,10 +1201,10 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                 children: <Widget>[
                                   Icon(
                                     Icons.calendar_today_rounded,
-                                    size: 14.r,
+                                    size: AppSize.s14.r,
                                     color: ColorManager.secondary,
                                   ),
-                                  SizedBox(width: 6.w),
+                                  SizedBox(width: AppSize.s6.w),
                                   Expanded(
                                     child: ValueListenableBuilder<DateTime>(
                                       valueListenable:
@@ -1245,9 +1245,9 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                     final int installmentCount =
                         _installmentCountNotifier.value;
                     return Padding(
-                      padding: EdgeInsets.only(top: 12.h),
+                      padding: EdgeInsets.only(top: AppPadding.p12.h),
                       child: Container(
-                        padding: EdgeInsets.all(10.r),
+                        padding: EdgeInsets.all(AppPadding.p10.r),
                         decoration: BoxDecoration(
                           color: ColorManager.lightSecondary,
                           borderRadius: BorderRadius.circular(AppRadius.r10.r),
@@ -1257,12 +1257,12 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                             Icon(
                               Icons.info_outline_rounded,
                               color: ColorManager.darkSecondary,
-                              size: 16.r,
+                              size: AppSize.s16.r,
                             ),
-                            SizedBox(width: 8.w),
+                            SizedBox(width: AppSize.s8.w),
                             Expanded(
                               child: Text(
-                                "قيمة كل قسط: ${(totalAmount / installmentCount).toStringAsFixed(1)} ${AppConstants.defaultCurrency} (إجمالي $installmentCount أقساط)",
+                                AppStrings.quickPurchaseViewText17((totalAmount / installmentCount).toStringAsFixed(1), AppConstants.defaultCurrency, installmentCount),
                                 style: getBoldStyle(
                                   color: ColorManager.darkSecondary,
                                   fontSize: FontSize.s11,
@@ -1281,7 +1281,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
                     Text(
-                      "الأقساط المخصصة",
+                      AppStrings.quickPurchaseViewText18,
                       style: getBoldStyle(
                         color: ColorManager.textPrimary,
                         fontSize: FontSize.s12,
@@ -1304,8 +1304,8 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                             ];
                         _refreshCustomSum();
                       },
-                      icon: const Icon(Icons.add_rounded, size: 16),
-                      label: const Text("إضافة قسط"),
+                      icon: const Icon(Icons.add_rounded, size: AppSize.s16),
+                      label: const Text(AppStrings.quickPurchaseViewText19),
                       style: TextButton.styleFrom(
                         foregroundColor: ColorManager.secondary,
                         padding: EdgeInsets.zero,
@@ -1329,8 +1329,8 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                         final _PurchaseInstallmentEntry item = entry.value;
 
                         return Container(
-                          margin: EdgeInsets.only(bottom: 8.h),
-                          padding: EdgeInsets.all(8.r),
+                          margin: EdgeInsets.only(bottom: AppMargin.m8.h),
+                          padding: EdgeInsets.all(AppPadding.p8.r),
                           decoration: BoxDecoration(
                             color: ColorManager.surfaceVariant,
                             borderRadius: BorderRadius.circular(
@@ -1340,7 +1340,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                           child: Row(
                             children: <Widget>[
                               CircleAvatar(
-                                radius: 12.r,
+                                radius: AppRadius.r12.r,
                                 backgroundColor: ColorManager.lightSecondary,
                                 child: Text(
                                   "${idx + 1}",
@@ -1350,7 +1350,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                   ),
                                 ),
                               ),
-                              SizedBox(width: 8.w),
+                              SizedBox(width: AppSize.s8.w),
                               Expanded(
                                 flex: 4,
                                 child: TextField(
@@ -1361,11 +1361,11 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                   controller: item.amountController,
                                   keyboardType: TextInputType.number,
                                   decoration: InputDecoration(
-                                    hintText: "المبلغ",
+                                    hintText: AppStrings.txDetailsInstallmentAmount,
                                     isDense: true,
                                     contentPadding: EdgeInsets.symmetric(
-                                      horizontal: 8.w,
-                                      vertical: 8.h,
+                                      horizontal: AppPadding.p8.w,
+                                      vertical: AppPadding.p8.h,
                                     ),
                                     filled: true,
                                     fillColor: ColorManager.surface,
@@ -1379,7 +1379,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                   onChanged: (_) => _refreshCustomSum(),
                                 ),
                               ),
-                              SizedBox(width: 6.w),
+                              SizedBox(width: AppSize.s6.w),
                               Expanded(
                                 flex: 4,
                                 child: InkWell(
@@ -1397,8 +1397,8 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                   },
                                   child: Container(
                                     padding: EdgeInsets.symmetric(
-                                      horizontal: 6.w,
-                                      vertical: 8.h,
+                                      horizontal: AppPadding.p6.w,
+                                      vertical: AppPadding.p8.h,
                                     ),
                                     decoration: BoxDecoration(
                                       color: ColorManager.surface,
@@ -1429,7 +1429,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                                 IconButton(
                                   icon: Icon(
                                     Icons.delete_outline_rounded,
-                                    size: 18.r,
+                                    size: AppSize.s18.r,
                                     color: ColorManager.error,
                                   ),
                                   onPressed: () {
@@ -1452,7 +1452,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                   },
                 ),
 
-                SizedBox(height: 6.h),
+                SizedBox(height: AppSize.s6.h),
                 AnimatedBuilder(
                   animation: Listenable.merge(<Listenable>[
                     _customSumNotifier,
@@ -1463,7 +1463,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                     final double totalAmount = _amountNotifier.value;
                     final bool matches = (sum - totalAmount).abs() < 0.01;
                     return Container(
-                      padding: EdgeInsets.all(8.r),
+                      padding: EdgeInsets.all(AppPadding.p8.r),
                       decoration: BoxDecoration(
                         color: matches
                             ? ColorManager.successContainer
@@ -1479,9 +1479,9 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                             color: matches
                                 ? ColorManager.success
                                 : ColorManager.error,
-                            size: 16.r,
+                            size: AppSize.s16.r,
                           ),
-                          SizedBox(width: 6.w),
+                          SizedBox(width: AppSize.s6.w),
                           Expanded(
                             child: Text(
                               "مجموع الأقساط: $sum / إجمالي الفاتورة: $totalAmount",
@@ -1512,13 +1512,13 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          "ملاحظات على العملية (اختياري)",
+          AppStrings.quickPurchaseViewText20,
           style: getBoldStyle(
             color: ColorManager.textPrimary,
             fontSize: FontSize.s13,
           ),
         ),
-        SizedBox(height: 6.h),
+        SizedBox(height: AppSize.s6.h),
         TextField(
           controller: _noteController,
           style: getRegularStyle(
@@ -1527,7 +1527,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
           ),
           maxLines: 2,
           decoration: InputDecoration(
-            hintText: "أضف أي تفاصيل أو أرقام فواتير مشتريات...",
+            hintText: AppStrings.quickPurchaseViewText21,
             hintStyle: getRegularStyle(
               color: ColorManager.textTertiary,
               fontSize: FontSize.s12,
@@ -1535,8 +1535,8 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
             filled: true,
             fillColor: ColorManager.surface,
             contentPadding: EdgeInsets.symmetric(
-              horizontal: 14.w,
-              vertical: 12.h,
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p12.h,
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -1562,7 +1562,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
       selector: (TransactionFormState state) => state.flowState is LoadingState,
       builder: (BuildContext context, bool isLoading) {
         return SizedBox(
-          height: 75.h,
+          height: AppSize.s75.h,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: ColorManager.secondary,
@@ -1570,7 +1570,7 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
               boxShadow: <BoxShadow>[
                 BoxShadow(
                   color: ColorManager.secondary.withAlpha(50),
-                  blurRadius: 12,
+                  blurRadius: AppSize.s12,
                   offset: const Offset(0, 4),
                 ),
               ],
@@ -1586,11 +1586,11 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
               ),
               child: isLoading
                   ? const SizedBox(
-                      width: 22,
-                      height: 22,
+                      width: AppSize.s22,
+                      height: AppSize.s22,
                       child: CircularProgressIndicator(
                         color: ColorManager.white,
-                        strokeWidth: 2.5,
+                        strokeWidth: AppSize.s2_5,
                       ),
                     )
                   : Row(
@@ -1598,18 +1598,18 @@ class _QuickPurchaseScreenState extends State<_QuickPurchaseScreen> {
                       children: <Widget>[
                         Center(
                           child: Text(
-                            "حفظ عملية الشراء",
+                            AppStrings.quickPurchaseViewText22,
                             style: getBoldStyle(
                               color: ColorManager.white,
                               fontSize: FontSize.s15,
                             ),
                           ),
                         ),
-                        SizedBox(width: 8.w),
+                        SizedBox(width: AppSize.s8.w),
                         Icon(
                           Icons.check_rounded,
                           color: ColorManager.white,
-                          size: 20.r,
+                          size: AppSize.s20.r,
                         ),
                       ],
                     ),

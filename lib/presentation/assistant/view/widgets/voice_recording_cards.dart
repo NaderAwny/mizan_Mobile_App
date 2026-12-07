@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/app/domain_text_normalizer.dart';
+import 'package:mizan/app/services/domain_text_normalizer.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 class VoiceListeningCard extends StatelessWidget {
   final String partialText;
@@ -21,15 +22,15 @@ class VoiceListeningCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p14.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(AppRadius.r24.r)),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 16,
+            color: ColorManager.black.withValues(alpha: 0.12),
+            blurRadius: AppSize.s16,
             offset: const Offset(0, -4),
           ),
         ],
@@ -40,16 +41,16 @@ class VoiceListeningCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Container(
-                width: 12.r,
-                height: 12.r,
+                width: AppSize.s12.r,
+                height: AppSize.s12.r,
                 decoration: const BoxDecoration(
                   color: ColorManager.error,
                   shape: BoxShape.circle,
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               Text(
-                'بسمعك… تكلّم الآن',
+                AppStrings.assistantUiSignalsText1,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s13,
@@ -59,7 +60,7 @@ class VoiceListeningCard extends StatelessWidget {
               GestureDetector(
                 onTap: onCancel,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p4.h),
                   decoration: BoxDecoration(
                     color: ColorManager.lightError,
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
@@ -69,12 +70,12 @@ class VoiceListeningCard extends StatelessWidget {
                     children: <Widget>[
                       Icon(
                         Icons.close_rounded,
-                        size: 14.r,
+                        size: AppSize.s14.r,
                         color: ColorManager.error,
                       ),
-                      SizedBox(width: 4.w),
+                      SizedBox(width: AppSize.s4.w),
                       Text(
-                        'إلغاء',
+                        AppStrings.cancel,
                         style: getBoldStyle(
                           color: ColorManager.error,
                           fontSize: FontSize.s11,
@@ -86,20 +87,20 @@ class VoiceListeningCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSize.s12.h),
           Container(
             width: double.infinity,
-            constraints: BoxConstraints(minHeight: 52.h),
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+            constraints: BoxConstraints(minHeight: AppSize.s52.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p10.h),
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               borderRadius: BorderRadius.circular(AppRadius.r14.r),
             ),
             child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 150),
+              duration: AppDuration.d150,
               child: Text(
                 partialText.isEmpty
-                    ? 'جارِ الاستماع وتحويل صوتك لكلام...'
+                    ? AppStrings.voiceRecordingCardsText1
                     : partialText,
                 key: ValueKey<String>(partialText),
                 style: getMediumStyle(
@@ -145,15 +146,15 @@ class VoiceReviewingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p14.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius:
             BorderRadius.vertical(top: Radius.circular(AppRadius.r24.r)),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 16,
+            color: ColorManager.black.withValues(alpha: 0.12),
+            blurRadius: AppSize.s16,
             offset: const Offset(0, -4),
           ),
         ],
@@ -167,11 +168,11 @@ class VoiceReviewingCard extends StatelessWidget {
               Icon(
                 Icons.edit_note_rounded,
                 color: ColorManager.primary,
-                size: 20.r,
+                size: AppSize.s20.r,
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               Text(
-                'راجع الكلام وعدّل لو عايز',
+                AppStrings.assistantUiSignalsText4,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s13,
@@ -181,26 +182,26 @@ class VoiceReviewingCard extends StatelessWidget {
               GestureDetector(
                 onTap: onCancel,
                 child: Padding(
-                  padding: EdgeInsets.all(4.r),
+                  padding: EdgeInsets.all(AppPadding.p4.r),
                   child: Icon(
                     Icons.close_rounded,
-                    size: 18.r,
+                    size: AppSize.s18.r,
                     color: ColorManager.textTertiary,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: AppSize.s10.h),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w, vertical: AppPadding.p4.h),
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               borderRadius: BorderRadius.circular(AppRadius.r12.r),
               border: Border.all(
                 color: ColorManager.border,
-                width: 1,
+                width: AppSize.s1,
               ),
             ),
             child: TextField(
@@ -216,7 +217,7 @@ class VoiceReviewingCard extends StatelessWidget {
               decoration: const InputDecoration(
                 border: InputBorder.none,
                 isDense: true,
-                hintText: 'اكتب أو عدّل النص هنا...',
+                hintText: AppStrings.voiceRecordingCardsText2,
               ),
               onChanged: (String val) {
                 onTextEdited?.call(val);
@@ -240,17 +241,17 @@ class VoiceReviewingCard extends StatelessWidget {
                 return const SizedBox.shrink();
               }
               return Padding(
-                padding: EdgeInsets.only(top: 8.h),
+                padding: EdgeInsets.only(top: AppPadding.p8.h),
                 child: Wrap(
-                  spacing: 6.w,
-                  runSpacing: 4.h,
+                  spacing: AppSize.s6.w,
+                  runSpacing: AppSize.s4.h,
                   children: customerSuggestions.entries
                       .expand((MapEntry<String, List<String>> e) {
                     return e.value.map((String candidate) {
                       return ActionChip(
                         avatar: Icon(
                           Icons.person_outline_rounded,
-                          size: 13.r,
+                          size: AppSize.s13.r,
                           color: ColorManager.primary,
                         ),
                         label: Text(
@@ -278,14 +279,14 @@ class VoiceReviewingCard extends StatelessWidget {
               );
             },
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSize.s12.h),
           Row(
             children: <Widget>[
               OutlinedButton.icon(
                 onPressed: onAppend,
-                icon: Icon(Icons.mic_rounded, size: 15.r),
+                icon: Icon(Icons.mic_rounded, size: AppSize.s15.r),
                 label: Text(
-                  'كمّل كلام',
+                  AppStrings.voiceRecordingCardsText3,
                   style: getBoldStyle(
                     color: ColorManager.primary,
                     fontSize: FontSize.s11,
@@ -293,22 +294,22 @@ class VoiceReviewingCard extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ColorManager.primary,
-                  side: const BorderSide(color: ColorManager.primary, width: 1),
+                  side: const BorderSide(color: ColorManager.primary, width: AppSize.s1),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
                   ),
                   padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 8.h,
+                    horizontal: AppPadding.p10.w,
+                    vertical: AppPadding.p8.h,
                   ),
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: AppSize.s8.w),
               OutlinedButton.icon(
                 onPressed: onReRecord,
-                icon: Icon(Icons.replay_rounded, size: 15.r),
+                icon: Icon(Icons.replay_rounded, size: AppSize.s15.r),
                 label: Text(
-                  'أعد التسجيل',
+                  AppStrings.voiceRecordingCardsText4,
                   style: getBoldStyle(
                     color: ColorManager.textSecondary,
                     fontSize: FontSize.s11,
@@ -316,13 +317,13 @@ class VoiceReviewingCard extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: ColorManager.textSecondary,
-                  side: const BorderSide(color: ColorManager.border, width: 1),
+                  side: const BorderSide(color: ColorManager.border, width: AppSize.s1),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
                   ),
                   padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 8.h,
+                    horizontal: AppPadding.p10.w,
+                    vertical: AppPadding.p8.h,
                   ),
                 ),
               ),
@@ -334,9 +335,9 @@ class VoiceReviewingCard extends StatelessWidget {
                     onSend?.call(trimmed);
                   }
                 },
-                icon: const Icon(Icons.send_rounded, size: 15),
+                icon: const Icon(Icons.send_rounded, size: AppSize.s15),
                 label: Text(
-                  'إرسال',
+                  AppStrings.submit,
                   style: getBoldStyle(
                     color: ColorManager.white,
                     fontSize: FontSize.s12,
@@ -349,8 +350,8 @@ class VoiceReviewingCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadius.r12.r),
                   ),
                   padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 8.h,
+                    horizontal: AppPadding.p16.w,
+                    vertical: AppPadding.p8.h,
                   ),
                 ),
               ),
@@ -371,7 +372,7 @@ class VoicePermissionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(AppPadding.p16.w),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius:
@@ -382,27 +383,27 @@ class VoicePermissionCard extends StatelessWidget {
         children: <Widget>[
           Icon(
             Icons.mic_off_rounded,
-            size: 36.r,
+            size: AppSize.s36.r,
             color: ColorManager.secondary,
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: AppSize.s8.h),
           Text(
-            'إذن الميكروفون مطلوب',
+            AppStrings.voiceRecordingCardsText5,
             style: getBoldStyle(
               color: ColorManager.textPrimary,
               fontSize: FontSize.s14,
             ),
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: AppSize.s4.h),
           Text(
-            'يحتاج المساعد الذكي لإذن الميكروفون لتحويل كلامك لنصوص واستعلامات.',
+            AppStrings.voiceRecordingCardsText6,
             textAlign: TextAlign.center,
             style: getRegularStyle(
               color: ColorManager.textSecondary,
               fontSize: FontSize.s12,
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: AppSize.s12.h),
           ElevatedButton(
             onPressed: () {
               if (isPermanent) {
@@ -418,7 +419,7 @@ class VoicePermissionCard extends StatelessWidget {
               ),
             ),
             child: Text(
-              isPermanent ? 'فتح إعدادات الهاتف' : 'منح الإذن',
+              isPermanent ? AppStrings.voiceRecordingCardsText7 : AppStrings.voiceRecordingCardsText8,
               style: getBoldStyle(
                 color: ColorManager.white,
                 fontSize: FontSize.s12,
@@ -445,16 +446,16 @@ class VoiceErrorCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(AppPadding.p16.w),
       color: ColorManager.lightError,
       child: Row(
         children: <Widget>[
           Icon(
             Icons.error_outline_rounded,
             color: ColorManager.error,
-            size: 18.r,
+            size: AppSize.s18.r,
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: AppSize.s8.w),
           Expanded(
             child: Text(
               errorMsg,
@@ -465,7 +466,7 @@ class VoiceErrorCard extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.close_rounded, size: 16),
+            icon: const Icon(Icons.close_rounded, size: AppSize.s16),
             onPressed: onCancel,
           ),
         ],

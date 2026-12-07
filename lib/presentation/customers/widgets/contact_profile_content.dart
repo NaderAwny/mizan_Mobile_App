@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/customers/widgets/contact_financial_summary_card.dart';
 import 'package:mizan/presentation/customers/widgets/contact_profile_header.dart';
 import 'package:mizan/presentation/customers/widgets/contact_transaction_tile.dart';
@@ -32,22 +32,22 @@ class ContactProfileContent extends StatelessWidget {
       slivers: <Widget>[
         SliverToBoxAdapter(child: ContactProfileHeader(profile: profile)),
         SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
           sliver: SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSize.s16.h),
                 ContactFinancialSummaryCard(
                   totalTransactions: profile.totalTransactions,
                   totalAmount: profile.totalAmount,
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: AppSize.s16.h),
                 Row(
                   children: <Widget>[
                     Expanded(
                       child: Container(
-                        height: 46.h,
+                        height: AppSize.s46.h,
                         decoration: BoxDecoration(
                           color: ColorManager.successContainer,
                           borderRadius: BorderRadius.circular(AppRadius.r14.r),
@@ -69,11 +69,11 @@ class ContactProfileContent extends StatelessWidget {
                                     fontSize: FontSize.s13,
                                   ),
                                 ),
-                                SizedBox(width: 8.w),
+                                SizedBox(width: AppSize.s8.w),
                                 Icon(
                                   Icons.chat_outlined,
                                   color: ColorManager.success,
-                                  size: 18.r,
+                                  size: AppSize.s18.r,
                                 ),
                               ],
                             ),
@@ -81,16 +81,16 @@ class ContactProfileContent extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(width: 12.w),
+                    SizedBox(width: AppSize.s12.w),
                     Expanded(
                       child: Container(
-                        height: 46.h,
+                        height: AppSize.s46.h,
                         decoration: BoxDecoration(
                           color: ColorManager.surfaceVariant,
                           borderRadius: BorderRadius.circular(AppRadius.r14.r),
                           border: Border.all(
                             color: ColorManager.border,
-                            width: 1,
+                            width: AppSize.s1,
                           ),
                         ),
                         child: Material(
@@ -110,11 +110,11 @@ class ContactProfileContent extends StatelessWidget {
                                     fontSize: FontSize.s13,
                                   ),
                                 ),
-                                SizedBox(width: 8.w),
+                                SizedBox(width: AppSize.s8.w),
                                 Icon(
                                   Icons.phone_outlined,
                                   color: ColorManager.textPrimary,
-                                  size: 18.r,
+                                  size: AppSize.s18.r,
                                 ),
                               ],
                             ),
@@ -125,25 +125,25 @@ class ContactProfileContent extends StatelessWidget {
                   ],
                 ),
                 if (profile.notes.trim().isNotEmpty) ...<Widget>[
-                  SizedBox(height: 16.h),
+                  SizedBox(height: AppSize.s16.h),
                   Container(
                     width: double.infinity,
                     padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 14.h,
+                      horizontal: AppPadding.p16.w,
+                      vertical: AppPadding.p14.h,
                     ),
                     decoration: BoxDecoration(
                       color: ColorManager.surface,
                       borderRadius: BorderRadius.circular(AppRadius.r16.r),
                       border: Border.all(
                         color: ColorManager.border,
-                        width: 1.2,
+                        width: AppSize.s1_2,
                       ),
                       boxShadow: const <BoxShadow>[
                         BoxShadow(
                           color: ColorManager.shadowWarm,
                           offset: Offset(0, 2),
-                          blurRadius: 8,
+                          blurRadius: AppSize.s8,
                         ),
                       ],
                     ),
@@ -153,7 +153,7 @@ class ContactProfileContent extends StatelessWidget {
                         Row(
                           children: <Widget>[
                             Container(
-                              padding: EdgeInsets.all(6.r),
+                              padding: EdgeInsets.all(AppPadding.p6.r),
                               decoration: BoxDecoration(
                                 color: ColorManager.lightPrimary,
                                 borderRadius: BorderRadius.circular(
@@ -163,12 +163,12 @@ class ContactProfileContent extends StatelessWidget {
                               child: Icon(
                                 Icons.sticky_note_2_outlined,
                                 color: ColorManager.primary,
-                                size: 16.r,
+                                size: AppSize.s16.r,
                               ),
                             ),
-                            SizedBox(width: 8.w),
+                            SizedBox(width: AppSize.s8.w),
                             Text(
-                              'ملاحظات',
+                              AppStrings.notes,
                               style: getBoldStyle(
                                 color: ColorManager.textPrimary,
                                 fontSize: FontSize.s13,
@@ -176,20 +176,20 @@ class ContactProfileContent extends StatelessWidget {
                             ),
                           ],
                         ),
-                        SizedBox(height: 10.h),
+                        SizedBox(height: AppSize.s10.h),
                         Text(
                           profile.notes.trim(),
                           style: getRegularStyle(
                             color: ColorManager.textSecondary,
                             fontSize: FontSize.s13,
-                            height: 1.6,
+                            height: AppSize.s1_6,
                           ),
                         ),
                       ],
                     ),
                   ),
                 ],
-                SizedBox(height: 24.h),
+                SizedBox(height: AppSize.s24.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
@@ -204,10 +204,10 @@ class ContactProfileContent extends StatelessWidget {
                       onPressed: onAddTransaction,
                       icon: const Icon(
                         Icons.add_circle_outline_rounded,
-                        size: 18,
+                        size: AppSize.s18,
                       ),
                       label: Text(
-                        'إضافة عملية',
+                        AppStrings.contactProfileContentText1,
                         style: getBoldStyle(
                           color: ColorManager.primary,
                           fontSize: FontSize.s13,
@@ -216,18 +216,18 @@ class ContactProfileContent extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSize.s12.h),
               ],
             ),
           ),
         ),
         if (transactions.isEmpty)
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
             sliver: SliverToBoxAdapter(
               child: Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(24.r),
+                padding: EdgeInsets.all(AppPadding.p24.r),
                 decoration: BoxDecoration(
                   color: ColorManager.surface,
                   borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -247,7 +247,7 @@ class ContactProfileContent extends StatelessWidget {
           )
         else
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
             sliver: SliverList.builder(
               itemCount: transactions.length,
               itemBuilder: (BuildContext ctx, int index) {
@@ -270,7 +270,7 @@ class ContactProfileContent extends StatelessWidget {
               },
             ),
           ),
-        SliverToBoxAdapter(child: SizedBox(height: 40.h)),
+        SliverToBoxAdapter(child: SizedBox(height: AppSize.s40.h)),
       ],
     );
   }

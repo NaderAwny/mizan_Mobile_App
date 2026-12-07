@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/domain/model/voice_note_model/voice_note_model.dart';
-import 'package:mizan/domain/use_case/get_list_voice_notes_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/use_case/voice_note/get_list_voice_notes_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_cubit/get_voice_note_state.dart';
 
@@ -29,7 +29,7 @@ class GetListVoiceNotesCubit extends Cubit<GetListVoiceNotesState> {
           flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
-            message: "جاري جلب المذكرات الصوتية...",
+            message: AppStrings.getVoiceNoteCubitText1,
           ),
           hasMore: true,
         ),
@@ -51,7 +51,7 @@ class GetListVoiceNotesCubit extends Cubit<GetListVoiceNotesState> {
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: "تعذر تحميل المذكرات الصوتية",
+              title: AppStrings.getVoiceNoteCubitText2,
             ),
           ),
         );
@@ -62,7 +62,7 @@ class GetListVoiceNotesCubit extends Cubit<GetListVoiceNotesState> {
         emit(
           state.copyWith(
             flowState: page.items.isEmpty
-                ? const EmptyState("لا توجد مذكرات صوتية بعد")
+                ? const EmptyState(AppStrings.getVoiceNoteCubitText3)
                 : const ContentState(),
             data: page.items,
             hasMore: page.hasNextPage,

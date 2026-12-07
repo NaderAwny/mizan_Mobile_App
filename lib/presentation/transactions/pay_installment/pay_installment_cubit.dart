@@ -1,13 +1,14 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/data_refresh_manager.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
-import 'package:mizan/domain/use_case/pay_installment_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/use_case/installment/pay_installment_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/transactions/pay_installment/pay_installment_state.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @injectable
 class PayInstallmentCubit extends Cubit<PayInstallmentState> {
@@ -24,7 +25,7 @@ class PayInstallmentCubit extends Cubit<PayInstallmentState> {
       state.copyWith(
         flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          message: 'جاري تسجيل سداد القسط...',
+          message: AppStrings.payInstallmentCubitText1,
         ),
         isSuccess: false,
       ),
@@ -39,9 +40,9 @@ class PayInstallmentCubit extends Cubit<PayInstallmentState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: 'تعذر تسجيل السداد',
+              title: AppStrings.payInstallmentCubitText2,
             ),
             isSuccess: false,
           ),

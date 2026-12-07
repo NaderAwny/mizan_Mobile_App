@@ -1,6 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -28,11 +28,11 @@ class ContactCard extends StatelessWidget {
     if (name.isEmpty) return ColorManager.lightPrimary;
     final int code = name.codeUnitAt(0);
     const List<Color> colors = <Color>[
-      Color(0xFFEAE2F8), // Lavender
-      Color(0xFFFAF0EC), // Peach / Light Terracotta
+      ColorManager.infoContainer, // Lavender
+      ColorManager.lightPrimary, // Peach / Light Terracotta
       ColorManager.successBg, // Mint Green
-      Color(0xFFFAF3E3), // Soft Gold
-      Color(0xFFE6EEF8), // Soft Blue
+      ColorManager.lightSecondary, // Soft Gold
+      ColorManager.cFFE6EEF8, // Soft Blue
     ];
     return colors[code % colors.length];
   }
@@ -41,18 +41,18 @@ class ContactCard extends StatelessWidget {
     if (name.isEmpty) return ColorManager.primary;
     final int code = name.codeUnitAt(0);
     const List<Color> textColors = <Color>[
-      Color(0xFF5B3F8A),
-      Color(0xFFA8623B),
-      Color(0xFF2D5C43),
-      Color(0xFF9E7226),
-      Color(0xFF2B5B84),
+      ColorManager.cFF5B3F8A,
+      ColorManager.darkPrimary,
+      ColorManager.success,
+      ColorManager.cFF9E7226,
+      ColorManager.cFF2B5B84,
     ];
     return textColors[code % textColors.length];
   }
 
   String _getInitialLetter(String name) {
     final String trimmed = name.trim();
-    if (trimmed.isEmpty) return "ط";
+    if (trimmed.isEmpty) return AppStrings.contactCardText1;
     return trimmed.substring(0, 1);
   }
 
@@ -63,7 +63,7 @@ class ContactCard extends StatelessWidget {
     final Color avatarTextColor = _getAvatarTextColor(contact.name);
 
     return Container(
-      margin: EdgeInsets.only(bottom: 10.h),
+      margin: EdgeInsets.only(bottom: AppMargin.m10.h),
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
@@ -77,7 +77,7 @@ class ContactCard extends StatelessWidget {
           BoxShadow(
             color: ColorManager.shadowWarm,
             offset: Offset(0, 2),
-            blurRadius: 8,
+            blurRadius: AppSize.s8,
           ),
         ],
       ),
@@ -88,7 +88,7 @@ class ContactCard extends StatelessWidget {
           onLongPress: onDelete,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w, vertical: AppPadding.p12.h),
             child: Row(
               children: <Widget>[
                 // Left Column: Email info & VIP Badge
@@ -100,16 +100,16 @@ class ContactCard extends StatelessWidget {
                       if (contact.isVip)
                         Container(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 2.h,
+                            horizontal: AppPadding.p8.w,
+                            vertical: AppPadding.p2.h,
                           ),
-                          margin: EdgeInsets.only(bottom: 6.h),
+                          margin: EdgeInsets.only(bottom: AppMargin.m6.h),
                           decoration: BoxDecoration(
                             color: ColorManager.lightSecondary,
                             borderRadius: BorderRadius.circular(AppRadius.r6.r),
                             border: Border.all(
                               color: ColorManager.secondary.withAlpha(180),
-                              width: 1,
+                              width: AppSize.s1,
                             ),
                           ),
                           child: Text(
@@ -128,7 +128,7 @@ class ContactCard extends StatelessWidget {
                             fontSize: FontSize.s10,
                           ),
                         ),
-                      SizedBox(height: 2.h),
+                      SizedBox(height: AppSize.s2.h),
                       Text(
                         contact.contactEmail.isNotEmpty
                             ? contact.contactEmail
@@ -146,7 +146,7 @@ class ContactCard extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSize.s8.w),
 
                 // Middle Column: Contact Name & Phone Number
                 Expanded(
@@ -164,7 +164,7 @@ class ContactCard extends StatelessWidget {
                           fontSize: FontSize.s14,
                         ),
                       ),
-                      SizedBox(height: 4.h),
+                      SizedBox(height: AppSize.s4.h),
                       Text(
                         contact.phoneNumber,
                         textDirection: TextDirection.ltr,
@@ -177,14 +177,14 @@ class ContactCard extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSize.s12.w),
 
                 // Right: Circular Avatar with initial letter
                 GestureDetector(
                   onTap: onToggleVip,
                   child: Container(
-                    width: 44.r,
-                    height: 44.r,
+                    width: AppSize.s44.r,
+                    height: AppSize.s44.r,
                     decoration: BoxDecoration(
                       color: avatarBg,
                       shape: BoxShape.circle,
@@ -192,7 +192,7 @@ class ContactCard extends StatelessWidget {
                         color: contact.isVip
                             ? ColorManager.secondary
                             : ColorManager.transparent,
-                        width: 1.5,
+                        width: AppSize.s1_5,
                       ),
                     ),
                     child: Center(

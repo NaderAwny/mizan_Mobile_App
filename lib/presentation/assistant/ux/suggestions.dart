@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mizan/presentation/resources/animation_manager.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 /// Suggestion item — either sends text to the assistant or routes locally
 class Suggestion {
@@ -39,37 +41,37 @@ List<Suggestion> suggestionsFor({
 
   if (type == 'success') {
     out = <Suggestion>[
-      Suggestion.send('مبيعات النهارده كام؟'),
-      Suggestion.send('مين متأخر عليا؟'),
+      Suggestion.send(AppStrings.suggestionsText1),
+      Suggestion.send(AppStrings.suggestionsText2),
     ];
   } else if (m != null && m.containsKey('metric')) {
     final String? period = m['period']?.toString();
     final String? metric = m['metric']?.toString();
     out = switch (period) {
       'today' => <Suggestion>[
-          Suggestion.send('امبارح حصل إيه؟'),
+          Suggestion.send(AppStrings.suggestionsText3),
           if (metric == 'sales')
-            Suggestion.send('المشتريات النهارده كام؟')
+            Suggestion.send(AppStrings.suggestionsText4)
           else
-            Suggestion.send('مبيعات النهارده كام؟'),
-          Suggestion.send('مين متأخر عليا؟'),
+            Suggestion.send(AppStrings.suggestionsText1),
+          Suggestion.send(AppStrings.suggestionsText2),
         ],
       'yesterday' => <Suggestion>[
-          Suggestion.send('مبيعات النهارده كام؟'),
-          Suggestion.send('اشتريت بكام الشهر ده؟'),
+          Suggestion.send(AppStrings.suggestionsText1),
+          Suggestion.send(AppStrings.suggestionsText5),
         ],
       'this_month' => <Suggestion>[
-          Suggestion.send('مبيعات الشهر اللي فات؟'),
-          Suggestion.send('مين متأخر عليا؟'),
-          Suggestion.send('الديون كام؟'),
+          Suggestion.send(AppStrings.suggestionsText6),
+          Suggestion.send(AppStrings.suggestionsText2),
+          Suggestion.send(AppStrings.suggestionsText7),
         ],
       'last_month' => <Suggestion>[
-          Suggestion.send('اشتريت بكام الشهر ده؟'),
-          Suggestion.send('الديون كام؟'),
+          Suggestion.send(AppStrings.suggestionsText5),
+          Suggestion.send(AppStrings.suggestionsText7),
         ],
       'this_week' => <Suggestion>[
-          Suggestion.send('امبارح حصل إيه؟'),
-          Suggestion.send('مين متأخر عليا؟'),
+          Suggestion.send(AppStrings.suggestionsText3),
+          Suggestion.send(AppStrings.suggestionsText2),
         ],
       _ => const <Suggestion>[],
     };
@@ -77,11 +79,11 @@ List<Suggestion> suggestionsFor({
     final int n = (m['totalCount'] as num?)?.toInt() ?? 0;
     out = n > 0
         ? <Suggestion>[
-            Suggestion.send('الديون كام؟'),
-            Suggestion.send('إيه الأقساط الجاية؟'),
+            Suggestion.send(AppStrings.suggestionsText7),
+            Suggestion.send(AppStrings.suggestionsText8),
           ]
         : <Suggestion>[
-            Suggestion.send('إيه الأقساط الجاية؟'),
+            Suggestion.send(AppStrings.suggestionsText8),
           ];
   } else if (m != null &&
       (m.containsKey('remainingDebt') || m.containsKey('balance'))) {
@@ -92,18 +94,18 @@ List<Suggestion> suggestionsFor({
     final double debt = (bal['remainingDebt'] as num?)?.toDouble() ?? 0.0;
     out = (name != null && debt > 0.0)
         ? <Suggestion>[
-            Suggestion.send('مين متأخر عليا؟'),
-            Suggestion.send('الديون كام؟'),
+            Suggestion.send(AppStrings.suggestionsText2),
+            Suggestion.send(AppStrings.suggestionsText7),
           ]
         : const <Suggestion>[];
   } else if (m != null && m.containsKey('totalRemaining')) {
     out = <Suggestion>[
-      Suggestion.send('مين متأخر عليا؟'),
-      Suggestion.send('إيه الأقساط الجاية؟'),
+      Suggestion.send(AppStrings.suggestionsText2),
+      Suggestion.send(AppStrings.suggestionsText8),
     ];
   } else if (m != null && m.containsKey('unreadOnly')) {
     out = <Suggestion>[
-      Suggestion.go('افتح الإشعارات', '/notifications'),
+      Suggestion.go(AppStrings.suggestionsText9, '/notifications'),
     ];
   } else {
     out = const <Suggestion>[];
@@ -175,7 +177,7 @@ class _SuggestionRowState extends State<SuggestionRow>
           children: <Widget>[
             for (int i = 0; i < n; i++)
               Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8.0),
+                padding: const EdgeInsetsDirectional.only(end: AppPadding.p8),
                 child: _Staggered(
                   animation: CurvedAnimation(
                     parent: _controller,

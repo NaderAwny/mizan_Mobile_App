@@ -1,11 +1,12 @@
 import 'dart:collection';
 import 'dart:math' as math;
+import '../../resources/values_manager.dart';
 
 /// SoundLevelNormalizer — Normalizes raw microphone levels over a sliding time window (default 3 seconds)
 /// to produce a smooth, calibrated 0.0 .. 1.0 value regardless of device hardware differences.
 class SoundLevelNormalizer {
   SoundLevelNormalizer({
-    this.window = const Duration(seconds: 3),
+    this.window = AppDuration.d3000,
     this.minRange = 3.0,
   });
 

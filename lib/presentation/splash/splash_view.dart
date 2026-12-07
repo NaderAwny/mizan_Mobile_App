@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 // مكتبة ScreenUtil لضبط وتكييف جميع المقاسات والأبعاد مع جميع مقاسات الشاشات (Responsive)
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:mizan/app/di.dart';
+import 'package:mizan/app/di/di.dart';
 // ملف الصور والأصول الخاصة بالتطبيق
 import 'package:mizan/presentation/resources/assets_manager.dart';
 

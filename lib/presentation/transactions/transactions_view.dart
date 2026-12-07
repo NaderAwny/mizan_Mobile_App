@@ -5,10 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
-import 'package:mizan/presentation/home.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
+import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -19,6 +18,9 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart';
 import 'package:mizan/presentation/transactions/get_list_transaction/get_list_transaction_state.dart';
 import 'package:mizan/presentation/transactions/widgets/transactions_list_body.dart';
+import 'package:mizan/presentation/transactions/widgets/transaction_type_option.dart';
+import 'package:mizan/presentation/transactions/widgets/transactions_filter_tabs.dart';
+import 'package:mizan/presentation/transactions/widgets/transactions_search_bar.dart';
 
 class TransactionsView extends StatelessWidget {
   const TransactionsView({super.key});
@@ -114,7 +116,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
       context: context,
       backgroundColor: ColorManager.transparent,
       builder: (BuildContext ctx) => Container(
-        padding: EdgeInsets.all(20.r),
+        padding: EdgeInsets.all(AppPadding.p20.r),
         decoration: BoxDecoration(
           color: ColorManager.background,
           borderRadius: BorderRadius.only(
@@ -124,7 +126,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
           boxShadow: <BoxShadow>[
             BoxShadow(
               color: ColorManager.black.withAlpha(20),
-              blurRadius: 20,
+              blurRadius: AppSize.s20,
               offset: const Offset(0, -4),
             ),
           ],
@@ -135,37 +137,37 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
           children: <Widget>[
             Center(
               child: Container(
-                width: 44.w,
-                height: 4.h,
+                width: AppSize.s44.w,
+                height: AppSize.s4.h,
                 decoration: BoxDecoration(
                   color: ColorManager.borderDark,
                   borderRadius: BorderRadius.circular(AppRadius.r10.r),
                 ),
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
             Text(
-              "تسجيل عملية مالية جديدة",
+              AppStrings.transactionsViewText1,
               style: getBoldStyle(
                 color: ColorManager.textPrimary,
                 fontSize: FontSize.s16,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 4.h),
+            SizedBox(height: AppSize.s4.h),
             Text(
-              "اختر نوع العملية التي تريد توثيقها في ميزان",
+              AppStrings.transactionsViewText2,
               style: getRegularStyle(
                 color: ColorManager.textSecondary,
                 fontSize: FontSize.s12,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20.h),
-            _TransactionTypeOption(
+            SizedBox(height: AppSize.s20.h),
+            TransactionTypeOption(
               icon: IconAssets.shoppingBag,
-              title: "عملية بيع جديدة",
-              subtitle: "تسجيل فاتورة مبيعات لعميل (كاش أو تقسيط)",
+              title: AppStrings.transactionsViewText3,
+              subtitle: AppStrings.transactionsViewText4,
               color: ColorManager.primary,
               bgColor: ColorManager.lightPrimary,
               onTap: () {
@@ -179,11 +181,11 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                 });
               },
             ),
-            SizedBox(height: 10.h),
-            _TransactionTypeOption(
+            SizedBox(height: AppSize.s10.h),
+            TransactionTypeOption(
               icon: IconAssets.arrowUpRight,
-              title: "عملية شراء جديدة",
-              subtitle: "تسجيل فاتورة مشتريات من مورد (كاش أو تقسيط)",
+              title: AppStrings.transactionsViewText5,
+              subtitle: AppStrings.transactionsViewText6,
               color: ColorManager.secondary,
               bgColor: ColorManager.lightSecondary,
               onTap: () {
@@ -199,7 +201,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                 });
               },
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
           ],
         ),
       ),
@@ -216,12 +218,12 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
         scrolledUnderElevation: 0,
         centerTitle: true,
         leading: Padding(
-          padding: EdgeInsets.all(8.r),
+          padding: EdgeInsets.all(AppPadding.p8.r),
           child: Container(
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               shape: BoxShape.circle,
-              border: Border.all(color: ColorManager.border, width: 1),
+              border: Border.all(color: ColorManager.border, width: AppSize.s1),
             ),
             child: IconButton(
               padding: EdgeInsets.zero,
@@ -229,7 +231,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
               icon: Icon(
                 Icons.arrow_forward_ios_rounded,
                 color: ColorManager.textPrimary,
-                size: 16.r,
+                size: AppSize.s16.r,
               ),
               onPressed: _handleBack,
             ),
@@ -244,7 +246,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                 fontSize: FontSize.s16,
               ),
             ),
-            SizedBox(height: 2.h),
+            SizedBox(height: AppSize.s2.h),
             Text(
               AppStrings.transactionsSubtitle,
               style: getRegularStyle(
@@ -256,14 +258,17 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
         ),
         actions: <Widget>[
           Padding(
-            padding: EdgeInsets.only(left: 12.w),
+            padding: EdgeInsets.only(left: AppPadding.p12.w),
             child: Container(
-              width: 38.r,
-              height: 38.r,
+              width: AppSize.s38.r,
+              height: AppSize.s38.r,
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: 1),
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
+                ),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -271,7 +276,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                 icon: Icon(
                   Icons.notifications_none_rounded,
                   color: ColorManager.textPrimary,
-                  size: 20.r,
+                  size: AppSize.s20.r,
                 ),
                 onPressed: () {
                   Navigator.pushNamed(context, Routes.notificationsRoute);
@@ -285,11 +290,16 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
         children: <Widget>[
           // Pinned Search Bar & Horizontal Filter Tabs (Figma Node #3:116)
           Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
+            padding: EdgeInsets.fromLTRB(
+              AppPadding.p16.w,
+              AppPadding.p12.h,
+              AppPadding.p16.w,
+              AppPadding.p8.h,
+            ),
             child: Column(
               children: <Widget>[
                 // Search Bar with real-time filtering without full screen loading
-                _TransactionsSearchBar(
+                TransactionsSearchBar(
                   controller: _searchController,
                   onChanged: (String query) {
                     context.read<GetListTransactionCubit>().searchTransactions(
@@ -302,7 +312,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                     );
                   },
                 ),
-                SizedBox(height: 10.h),
+                SizedBox(height: AppSize.s10.h),
                 // Horizontal Filter Tabs Pills
                 BlocSelector<
                   GetListTransactionCubit,
@@ -312,7 +322,7 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
                   selector: (GetListTransactionState state) =>
                       state.selectedFilterIndex,
                   builder: (BuildContext context, int selectedFilterIndex) {
-                    return _TransactionsFilterTabs(
+                    return TransactionsFilterTabs(
                       tabs: _filterTabs,
                       selectedIndex: selectedFilterIndex,
                       onTabSelected: _onFilterTabChanged,
@@ -364,272 +374,13 @@ class _TransactionsScreenState extends State<_TransactionsScreen> {
       floatingActionButton: FloatingActionButton(
         heroTag: 'transactions_fab',
         backgroundColor: ColorManager.primary,
-        elevation: 4,
+        elevation: AppElevation.e4,
         shape: const CircleBorder(),
         onPressed: () => _showTransactionTypePicker(context),
         child: const Icon(
           Icons.add_rounded,
           color: ColorManager.white,
-          size: 28,
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// Search Bar with Real-time Filtering (Figma Node #3:116)
-// ─────────────────────────────────────────────────────────────
-class _TransactionsSearchBar extends StatelessWidget {
-  final TextEditingController controller;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
-
-  const _TransactionsSearchBar({
-    required this.controller,
-    required this.onChanged,
-    required this.onClear,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 48.h,
-      decoration: BoxDecoration(
-        color: ColorManager.surface,
-        borderRadius: BorderRadius.circular(AppRadius.r14.r),
-        border: Border.all(color: ColorManager.border, width: 1.2),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
-            color: ColorManager.shadowWarm,
-            offset: Offset(0, 2),
-            blurRadius: 6,
-          ),
-        ],
-      ),
-      child: ValueListenableBuilder<TextEditingValue>(
-        valueListenable: controller,
-        builder: (BuildContext context, TextEditingValue value, _) {
-          return TextField(
-            controller: controller,
-            onChanged: onChanged,
-            style: getMediumStyle(
-              color: ColorManager.textPrimary,
-              fontSize: FontSize.s13,
-            ),
-            textAlignVertical: TextAlignVertical.center,
-            decoration: InputDecoration(
-              isDense: true,
-              filled: true,
-              fillColor: ColorManager.surface,
-              hintText: AppStrings.searchTransactionsHint,
-              hintStyle: getRegularStyle(
-                color: ColorManager.textTertiary,
-                fontSize: FontSize.s12,
-              ),
-              prefixIcon: Icon(
-                Icons.search_rounded,
-                color: ColorManager.textTertiary,
-                size: 20.r,
-              ),
-              suffixIcon: value.text.isNotEmpty
-                  ? IconButton(
-                      icon: Icon(
-                        Icons.close_rounded,
-                        color: ColorManager.textSecondary,
-                        size: 18.r,
-                      ),
-                      onPressed: () {
-                        controller.clear();
-                        onClear();
-                      },
-                    )
-                  : null,
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 14.w,
-                vertical: 12.h,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppRadius.r14.r),
-                borderSide: const BorderSide(
-                  color: ColorManager.primary,
-                  width: 1.2,
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// Horizontal Filter Pills Bar (Figma Node #3:116)
-// ─────────────────────────────────────────────────────────────
-class _TransactionsFilterTabs extends StatelessWidget {
-  final List<String> tabs;
-  final int selectedIndex;
-  final ValueChanged<int> onTabSelected;
-
-  const _TransactionsFilterTabs({
-    required this.tabs,
-    required this.selectedIndex,
-    required this.onTabSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 60.h,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        itemCount: tabs.length,
-        separatorBuilder: (_, _) => SizedBox(width: 8.w),
-        itemBuilder: (BuildContext context, int index) {
-          final bool isSelected = selectedIndex == index;
-          return Material(
-            color: ColorManager.transparent,
-            child: InkWell(
-              onTap: () => onTabSelected(index),
-              borderRadius: BorderRadius.circular(AppRadius.r20.r),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? ColorManager.primary
-                      : ColorManager.surface,
-                  borderRadius: BorderRadius.circular(AppRadius.r20.r),
-                  border: Border.all(
-                    color: isSelected
-                        ? ColorManager.primary
-                        : ColorManager.border,
-                    width: 1.0,
-                  ),
-                  boxShadow: isSelected
-                      ? <BoxShadow>[
-                          BoxShadow(
-                            color: ColorManager.primary.withAlpha(40),
-                            offset: const Offset(0, 2),
-                            blurRadius: 5,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: Center(
-                  child: Text(
-                    tabs[index],
-                    style: getMediumStyle(
-                      color: isSelected
-                          ? ColorManager.white
-                          : ColorManager.textSecondary,
-                      fontSize: FontSize.s12,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// New Transaction Type Option for Bottom Sheet
-// ─────────────────────────────────────────────────────────────
-class _TransactionTypeOption extends StatelessWidget {
-  final String icon;
-  final String title;
-  final String subtitle;
-  final Color color;
-  final Color bgColor;
-  final VoidCallback onTap;
-
-  const _TransactionTypeOption({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.color,
-    required this.bgColor,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: ColorManager.surface,
-        borderRadius: BorderRadius.circular(AppRadius.r14.r),
-        border: Border.all(color: ColorManager.border),
-      ),
-      child: Material(
-        color: ColorManager.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppRadius.r14.r),
-          child: Padding(
-            padding: EdgeInsets.all(14.r),
-            child: Row(
-              children: <Widget>[
-                Container(
-                  width: 44.r,
-                  height: 44.r,
-                  decoration: BoxDecoration(
-                    color: bgColor,
-                    borderRadius: BorderRadius.circular(AppRadius.r12.r),
-                  ),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      icon,
-                      width: 22.r,
-                      height: 22.r,
-                      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 14.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        title,
-                        style: getBoldStyle(
-                          color: ColorManager.textPrimary,
-                          fontSize: FontSize.s13,
-                        ),
-                      ),
-                      SizedBox(height: 2.h),
-                      Text(
-                        subtitle,
-                        style: getRegularStyle(
-                          color: ColorManager.textSecondary,
-                          fontSize: FontSize.s11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  size: 14.r,
-                  color: ColorManager.textTertiary,
-                ),
-              ],
-            ),
-          ),
+          size: AppSize.s28,
         ),
       ),
     );

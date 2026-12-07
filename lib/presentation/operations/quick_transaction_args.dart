@@ -1,3 +1,4 @@
+import '../resources/strings_manager.dart';
 class QuickTransactionArgs {
   final String? contactId;
   final String? contactName;
@@ -14,18 +15,18 @@ class QuickTransactionArgs {
 
 String formatArabicDate(DateTime date) {
   const List<String> months = <String>[
-    'يناير',
-    'فبراير',
-    'مارس',
-    'أبريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر',
+    AppStrings.transactionItemTileText9,
+    AppStrings.transactionItemTileText10,
+    AppStrings.transactionItemTileText11,
+    AppStrings.transactionItemTileText12,
+    AppStrings.transactionItemTileText13,
+    AppStrings.transactionItemTileText14,
+    AppStrings.transactionItemTileText15,
+    AppStrings.transactionItemTileText16,
+    AppStrings.transactionItemTileText17,
+    AppStrings.transactionItemTileText18,
+    AppStrings.transactionItemTileText19,
+    AppStrings.transactionItemTileText20,
   ];
   return "${date.day} ${months[date.month - 1]} ${date.year}";
 }

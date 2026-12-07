@@ -7,9 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
-import 'package:mizan/presentation/home.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
+import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart';
 import 'package:mizan/presentation/installments/installments_dashboard/installments_dashboard_state.dart';
 import 'package:mizan/presentation/installments/widgets/installments_dashboard_body.dart';
@@ -19,6 +19,7 @@ import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class InstallmentsView extends StatelessWidget {
   const InstallmentsView({super.key});
@@ -64,12 +65,12 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
           scrolledUnderElevation: 0,
           centerTitle: true,
           leading: Padding(
-            padding: EdgeInsets.all(8.r),
+            padding: EdgeInsets.all(AppPadding.p8.r),
             child: Container(
               decoration: BoxDecoration(
                 color: ColorManager.surfaceVariant,
                 shape: BoxShape.circle,
-                border: Border.all(color: ColorManager.border, width: 1),
+                border: Border.all(color: ColorManager.border, width: AppSize.s1),
               ),
               child: IconButton(
                 padding: EdgeInsets.zero,
@@ -77,7 +78,7 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
                 icon: Icon(
                   Icons.arrow_forward_ios_rounded,
                   color: ColorManager.textPrimary,
-                  size: 16.r,
+                  size: AppSize.s16.r,
                 ),
                 onPressed: () => _handleBack(context),
               ),
@@ -92,22 +93,22 @@ class _InstallmentsDashboardScreen extends StatelessWidget {
           ),
           actions: <Widget>[
             Padding(
-              padding: EdgeInsets.only(left: 12.w),
+              padding: EdgeInsets.only(left: AppPadding.p12.w),
               child: Container(
-                width: 38.r,
-                height: 38.r,
+                width: AppSize.s38.r,
+                height: AppSize.s38.r,
                 decoration: BoxDecoration(
                   color: ColorManager.surfaceVariant,
                   shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: 1),
+                  border: Border.all(color: ColorManager.border, width: AppSize.s1),
                 ),
                 child: IconButton(
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                   icon: SvgPicture.asset(
                     IconAssets.receiptText,
-                    width: 18.r,
-                    height: 18.r,
+                    width: AppSize.s18.r,
+                    height: AppSize.s18.r,
                     colorFilter: const ColorFilter.mode(
                       ColorManager.textPrimary,
                       BlendMode.srcIn,

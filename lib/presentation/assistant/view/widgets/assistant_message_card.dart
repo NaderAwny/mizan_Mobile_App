@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/assistant/ux/comparison.dart';
-import 'package:mizan/presentation/assistant/ux/count_up_number.dart';
 import 'package:mizan/presentation/assistant/ux/suggestions.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_message_sections.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_orb.dart';
@@ -11,6 +10,8 @@ import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
+import 'package:mizan/presentation/assistant/view/widgets/metric_summary_card.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
 /// AssistantMessageCard — Displays assistant replies, animated count-up numbers,
@@ -56,7 +57,12 @@ class AssistantMessageCard extends StatelessWidget {
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Container(
-        margin: EdgeInsets.only(top: 6.h, bottom: 8.h, right: 48.w, left: 16.w),
+        margin: EdgeInsets.only(
+          top: AppMargin.m6.h,
+          bottom: AppMargin.m8.h,
+          right: AppMargin.m48.w,
+          left: AppMargin.m16.w,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -69,17 +75,17 @@ class AssistantMessageCard extends StatelessWidget {
                   state: message.type == AssistantReplyType.success
                       ? OrbState.success
                       : OrbState.idle,
-                  diameter: 22.r,
+                  diameter: AppSize.s22.r,
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSize.s8.w),
                 Text(
-                  "يا ميزان",
+                  AppStrings.assistantTitle,
                   style: getBoldStyle(
                     color: ColorManager.textPrimary,
                     fontSize: FontSize.s12,
                   ),
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSize.s8.w),
                 Text(
                   _timeFormat.format(message.timestamp),
                   style: getRegularStyle(
@@ -89,22 +95,25 @@ class AssistantMessageCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: 6.h),
+            SizedBox(height: AppSize.s6.h),
 
             // Feature 2: Big count-up number + comparison chip if metric is present
             if (hasMetric) ...<Widget>[
-              _MetricSummaryCard(
+              MetricSummaryCard(
                 payload: message.payload as Map<String, dynamic>,
                 isAnimated: isAnimated,
                 onAnimated: onAnimated,
                 onFetchComparison: onFetchComparison,
               ),
-              SizedBox(height: 6.h),
+              SizedBox(height: AppSize.s6.h),
             ],
 
             // Main message text bubble
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p16.w,
+                vertical: AppPadding.p12.h,
+              ),
               decoration: BoxDecoration(
                 color: ColorManager.surface,
                 borderRadius: BorderRadius.only(
@@ -116,8 +125,8 @@ class AssistantMessageCard extends StatelessWidget {
                 border: Border.all(color: ColorManager.border),
                 boxShadow: <BoxShadow>[
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.03),
-                    blurRadius: 6,
+                    color: ColorManager.black.withValues(alpha: 0.03),
+                    blurRadius: AppSize.s6,
                     offset: const Offset(0, 2),
                   ),
                 ],
@@ -133,13 +142,13 @@ class AssistantMessageCard extends StatelessWidget {
 
             // If payload contains items list (e.g. debts, installments, transactions)
             if (_hasPayloadItems(message.payload)) ...<Widget>[
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSize.s8.h),
               AssistantPayloadItemsList(items: _extractItems(message.payload)),
             ],
 
             // If message has pendingAction -> Confirmation Receipt Card
             if (message.pendingAction != null) ...<Widget>[
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSize.s8.h),
               AssistantConfirmationCard(
                 action: message.pendingAction!,
                 isActionExpired: isActionExpired,
@@ -151,10 +160,10 @@ class AssistantMessageCard extends StatelessWidget {
 
             // If message has quick options (from clarification/question)
             if (message.options.isNotEmpty) ...<Widget>[
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSize.s8.h),
               Wrap(
-                spacing: 8.w,
-                runSpacing: 6.h,
+                spacing: AppSize.s8.w,
+                runSpacing: AppSize.s6.h,
                 children: message.options.map((String opt) {
                   return ActionChip(
                     label: Text(
@@ -213,172 +222,5 @@ class AssistantMessageCard extends StatelessWidget {
       if (items is List) return items;
     }
     return <dynamic>[];
-  }
-}
-
-/// ─────────────────────────────────────────────────────────────────────────────
-/// _MetricSummaryCard — Displays big animated count-up numbers and comparison chips
-/// ─────────────────────────────────────────────────────────────────────────────
-class _MetricSummaryCard extends StatefulWidget {
-  final Map<String, dynamic> payload;
-  final bool isAnimated;
-  final VoidCallback? onAnimated;
-  final Future<double?> Function(ComparisonSource source, bool isPurchases)?
-  onFetchComparison;
-
-  const _MetricSummaryCard({
-    required this.payload,
-    required this.isAnimated,
-    this.onAnimated,
-    this.onFetchComparison,
-  });
-
-  @override
-  State<_MetricSummaryCard> createState() => _MetricSummaryCardState();
-}
-
-class _MetricSummaryCardState extends State<_MetricSummaryCard> {
-  static final intl.NumberFormat _decimalFormat =
-      intl.NumberFormat.decimalPattern('en');
-
-  late final ValueNotifier<bool> _showComparisonNotifier;
-  final ValueNotifier<ComparisonChipData?> _comparisonDataNotifier =
-      ValueNotifier<ComparisonChipData?>(null);
-
-  @override
-  void initState() {
-    super.initState();
-    _showComparisonNotifier = ValueNotifier<bool>(widget.isAnimated);
-    _loadComparison();
-  }
-
-  @override
-  void dispose() {
-    _showComparisonNotifier.dispose();
-    _comparisonDataNotifier.dispose();
-    super.dispose();
-  }
-
-  Future<void> _loadComparison() async {
-    final Future<double?> Function(ComparisonSource source, bool isPurchases)?
-    fetcher = widget.onFetchComparison;
-    if (fetcher == null) return;
-
-    final DateTime now = DateTime.now();
-    if (!isEgyptTimezone(now)) return;
-
-    final String period = widget.payload['period']?.toString() ?? '';
-    final String metric = widget.payload['metric']?.toString() ?? 'sales';
-    final bool isPurchases = metric == 'purchases';
-
-    final ComparisonSource? source = comparisonSourceFor(period, now);
-    if (source == null) return;
-
-    final double? previous = await fetcher(source, isPurchases);
-
-    if (previous == null || !mounted) return;
-
-    final double current = isPurchases
-        ? ((widget.payload['totalPurchases'] as num?)?.toDouble() ?? 0.0)
-        : ((widget.payload['totalSales'] as num?)?.toDouble() ?? 0.0);
-
-    final ComparisonChipData? chip = buildComparison(
-      period: period,
-      isPurchases: isPurchases,
-      current: current,
-      previous: previous,
-      format: (double v) => _decimalFormat.format(v.round()),
-    );
-
-    if (mounted && chip != null) {
-      _comparisonDataNotifier.value = chip;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final String metric = widget.payload['metric']?.toString() ?? 'sales';
-    final String? label = widget.payload['label']?.toString();
-    final num totalSales = widget.payload['totalSales'] as num? ?? 0;
-    final num totalPurchases = widget.payload['totalPurchases'] as num? ?? 0;
-
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      decoration: BoxDecoration(
-        color: ColorManager.surface,
-        borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          if (label != null) ...<Widget>[
-            Text(
-              label,
-              style: getMediumStyle(
-                color: ColorManager.textSecondary,
-                fontSize: FontSize.s12,
-              ),
-            ),
-            SizedBox(height: 2.h),
-          ],
-
-          if (metric == 'both') ...<Widget>[
-            // Sales line
-            Text(
-              "المبيعات",
-              style: getRegularStyle(
-                color: ColorManager.textSecondary,
-                fontSize: FontSize.s11,
-              ),
-            ),
-            CountUpNumber(
-              value: totalSales,
-              animate: !widget.isAnimated,
-              onDone: () {
-                widget.onAnimated?.call();
-                if (mounted) _showComparisonNotifier.value = true;
-              },
-              style: getBoldStyle(
-                color: ColorManager.primary,
-                fontSize: FontSize.s24,
-              ),
-            ),
-            SizedBox(height: 8.h),
-            // Purchases line
-            Text(
-              "المشتريات",
-              style: getRegularStyle(
-                color: ColorManager.textSecondary,
-                fontSize: FontSize.s11,
-              ),
-            ),
-            CountUpNumber(
-              value: totalPurchases,
-              animate: !widget.isAnimated,
-              onDone: () {},
-              style: getBoldStyle(
-                color: ColorManager.primary,
-                fontSize: FontSize.s24,
-              ),
-            ),
-          ] else ...<Widget>[
-            CountUpNumber(
-              value: metric == 'purchases' ? totalPurchases : totalSales,
-              animate: !widget.isAnimated,
-              onDone: () {
-                widget.onAnimated?.call();
-                if (mounted) _showComparisonNotifier.value = true;
-              },
-              style: getBoldStyle(
-                color: ColorManager.primary,
-                fontSize: FontSize.s26,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
   }
 }

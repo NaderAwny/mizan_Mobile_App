@@ -2,10 +2,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/assistant_audio_service.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/app/domain_text_normalizer.dart';
-import 'package:mizan/app/speech_recognition_service.dart';
+import 'package:mizan/app/services/assistant_audio_service.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/domain_text_normalizer.dart';
+import 'package:mizan/app/services/speech_recognition_service.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -210,7 +210,7 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
               emit(
                 const AssistantVoiceState.error(
                   kind: AssistantVoiceErrorKind.generic,
-                  customMessage: 'مسمعتش حاجة، جرّب تاني',
+                  customMessage: AppStrings.assistantVoiceCubitText1,
                 ),
               );
             }

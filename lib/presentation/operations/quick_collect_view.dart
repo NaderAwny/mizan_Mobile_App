@@ -24,12 +24,12 @@ class QuickCollectView extends StatelessWidget {
           icon: Icon(
             Icons.arrow_forward_ios_rounded,
             color: ColorManager.textPrimary,
-            size: 18.r,
+            size: AppSize.s18.r,
           ),
           onPressed: () => Navigator.maybePop(context),
         ),
         title: Text(
-          "تسجيل عملية تحصيل مالي",
+          AppStrings.quickCollectViewText1,
           style: getBoldStyle(
             color: ColorManager.textPrimary,
             fontSize: FontSize.s16,
@@ -44,21 +44,21 @@ class QuickCollectView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: <Widget>[
               Container(
-                width: 88.r,
-                height: 88.r,
+                width: AppSize.s88.r,
+                height: AppSize.s88.r,
                 decoration: BoxDecoration(
                   color: ColorManager.successContainer,
                   shape: BoxShape.circle,
                   border: Border.all(
                     color: ColorManager.success.withAlpha(60),
-                    width: 1.5,
+                    width: AppSize.s1_5,
                   ),
                 ),
                 child: Center(
                   child: SvgPicture.asset(
                     IconAssets.arrowDownLeft,
-                    width: 40.r,
-                    height: 40.r,
+                    width: AppSize.s40.r,
+                    height: AppSize.s40.r,
                     colorFilter: const ColorFilter.mode(
                       ColorManager.success,
                       BlendMode.srcIn,
@@ -66,7 +66,7 @@ class QuickCollectView extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: AppSize.s24.h),
               Text(
                 AppStrings.quickCollect,
                 style: getBoldStyle(
@@ -74,14 +74,14 @@ class QuickCollectView extends StatelessWidget {
                   fontSize: FontSize.s20,
                 ),
               ),
-              SizedBox(height: 10.h),
+              SizedBox(height: AppSize.s10.h),
               Text(
-                "شاشة توثيق سندات القبض والتحصيلات النقدية من العملاء. جاهزة للربط مع الـ Cubit والـ API.",
+                AppStrings.quickCollectViewText2,
                 textAlign: TextAlign.center,
                 style: getMediumStyle(
                   color: ColorManager.textSecondary,
                   fontSize: FontSize.s14,
-                  height: 1.5,
+                  height: AppSize.s1_5,
                 ),
               ),
             ],

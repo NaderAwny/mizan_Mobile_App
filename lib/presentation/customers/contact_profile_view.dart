@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_state.dart';
 import 'package:mizan/presentation/customers/widgets/contact_profile_content.dart';
@@ -77,7 +77,7 @@ class _ContactProfileScreen extends StatelessWidget {
       context: context,
       backgroundColor: ColorManager.transparent,
       builder: (BuildContext ctx) => Container(
-        padding: EdgeInsets.all(20.r),
+        padding: EdgeInsets.all(AppPadding.p20.r),
         decoration: BoxDecoration(
           color: ColorManager.background,
           borderRadius: BorderRadius.only(
@@ -87,7 +87,7 @@ class _ContactProfileScreen extends StatelessWidget {
           boxShadow: <BoxShadow>[
             BoxShadow(
               color: ColorManager.black.withAlpha(20),
-              blurRadius: 20,
+              blurRadius: AppSize.s20,
               offset: const Offset(0, -4),
             ),
           ],
@@ -98,44 +98,44 @@ class _ContactProfileScreen extends StatelessWidget {
           children: <Widget>[
             Center(
               child: Container(
-                width: 44.w,
-                height: 4.h,
+                width: AppSize.s44.w,
+                height: AppSize.s4.h,
                 decoration: BoxDecoration(
                   color: ColorManager.borderDark,
                   borderRadius: BorderRadius.circular(AppRadius.r10.r),
                 ),
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
             Text(
-              "إضافة معاملة جديدة",
+              AppStrings.contactProfileViewText1,
               style: getBoldStyle(
                 color: ColorManager.textPrimary,
                 fontSize: FontSize.s16,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 4.h),
+            SizedBox(height: AppSize.s4.h),
             Text(
-              "مع ${profile.contactName}",
+              AppStrings.contactProfileViewText2(profile.contactName),
               style: getRegularStyle(
                 color: ColorManager.textSecondary,
                 fontSize: FontSize.s12,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSize.s20.h),
             ListTile(
               leading: Container(
-                padding: EdgeInsets.all(8.r),
+                padding: EdgeInsets.all(AppPadding.p8.r),
                 decoration: BoxDecoration(
                   color: ColorManager.lightPrimary,
                   borderRadius: BorderRadius.circular(AppRadius.r10.r),
                 ),
                 child: SvgPicture.asset(
                   IconAssets.shoppingBag,
-                  width: 20.r,
-                  height: 20.r,
+                  width: AppSize.s20.r,
+                  height: AppSize.s20.r,
                   colorFilter: const ColorFilter.mode(
                     ColorManager.primary,
                     BlendMode.srcIn,
@@ -143,20 +143,20 @@ class _ContactProfileScreen extends StatelessWidget {
                 ),
               ),
               title: Text(
-                "تسجيل عملية بيع",
+                AppStrings.contactProfileViewText3,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s14,
                 ),
               ),
               subtitle: Text(
-                "فاتورة مبيعات للعميل",
+                AppStrings.contactProfileViewText4,
                 style: getRegularStyle(
                   color: ColorManager.textSecondary,
                   fontSize: FontSize.s12,
                 ),
               ),
-              trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: 14),
+              trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: AppSize.s14),
               onTap: () async {
                 Navigator.pop(ctx);
                 final Object? res = await Navigator.pushNamed(
@@ -174,18 +174,18 @@ class _ContactProfileScreen extends StatelessWidget {
                 }
               },
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSize.s8.h),
             ListTile(
               leading: Container(
-                padding: EdgeInsets.all(8.r),
+                padding: EdgeInsets.all(AppPadding.p8.r),
                 decoration: BoxDecoration(
                   color: ColorManager.lightSecondary,
                   borderRadius: BorderRadius.circular(AppRadius.r10.r),
                 ),
                 child: SvgPicture.asset(
                   IconAssets.arrowUpRight,
-                  width: 20.r,
-                  height: 20.r,
+                  width: AppSize.s20.r,
+                  height: AppSize.s20.r,
                   colorFilter: const ColorFilter.mode(
                     ColorManager.secondary,
                     BlendMode.srcIn,
@@ -193,20 +193,20 @@ class _ContactProfileScreen extends StatelessWidget {
                 ),
               ),
               title: Text(
-                "تسجيل عملية شراء",
+                AppStrings.contactProfileViewText5,
                 style: getBoldStyle(
                   color: ColorManager.textPrimary,
                   fontSize: FontSize.s14,
                 ),
               ),
               subtitle: Text(
-                "فاتورة مشتريات من المورد",
+                AppStrings.contactProfileViewText6,
                 style: getRegularStyle(
                   color: ColorManager.textSecondary,
                   fontSize: FontSize.s12,
                 ),
               ),
-              trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: 14),
+              trailing: const Icon(Icons.arrow_back_ios_new_rounded, size: AppSize.s14),
               onTap: () async {
                 Navigator.pop(ctx);
                 final Object? res = await Navigator.pushNamed(
@@ -224,7 +224,7 @@ class _ContactProfileScreen extends StatelessWidget {
                 }
               },
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSize.s12.h),
           ],
         ),
       ),
@@ -262,19 +262,19 @@ class _ContactProfileScreen extends StatelessWidget {
             scrolledUnderElevation: 0,
             centerTitle: true,
             leading: Padding(
-              padding: EdgeInsets.all(8.r),
+              padding: EdgeInsets.all(AppPadding.p8.r),
               child: Container(
                 decoration: BoxDecoration(
                   color: ColorManager.surfaceVariant,
                   shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: 1),
+                  border: Border.all(color: ColorManager.border, width: AppSize.s1),
                 ),
                 child: IconButton(
                   padding: EdgeInsets.zero,
                   icon: Icon(
                     Icons.arrow_forward_ios_rounded,
                     color: ColorManager.textPrimary,
-                    size: 16.r,
+                    size: AppSize.s16.r,
                   ),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
@@ -289,7 +289,7 @@ class _ContactProfileScreen extends StatelessWidget {
                     fontSize: FontSize.s16,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: AppSize.s2.h),
                 Text(
                   AppStrings.financialProfile,
                   style: getRegularStyle(
@@ -305,7 +305,7 @@ class _ContactProfileScreen extends StatelessWidget {
                   icon: Icon(
                     Icons.edit_outlined,
                     color: ColorManager.textPrimary,
-                    size: 20.r,
+                    size: AppSize.s20.r,
                   ),
                   onPressed: () => _onEdit(context, profile),
                 ),
@@ -313,12 +313,12 @@ class _ContactProfileScreen extends StatelessWidget {
                   icon: Icon(
                     Icons.delete_outline_rounded,
                     color: ColorManager.error,
-                    size: 20.r,
+                    size: AppSize.s20.r,
                   ),
                   onPressed: () => _onDelete(context, profile),
                 ),
               ],
-              SizedBox(width: 6.w),
+              SizedBox(width: AppSize.s6.w),
             ],
           ),
           body:

@@ -5,21 +5,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_cubit.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_state.dart';
 import 'package:mizan/presentation/customers/widgets/contacts_search_bar.dart';
 import 'package:mizan/presentation/customers/widgets/customers_list_body.dart';
 import 'package:mizan/presentation/customers/widgets/delete_contact_bottom_sheet.dart';
 import 'package:mizan/presentation/customers/widgets/vip_filter_tabs.dart';
-import 'package:mizan/presentation/home.dart';
+import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/routes_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class CustomersView extends StatelessWidget {
   const CustomersView({super.key});
@@ -121,12 +122,12 @@ class _CustomersScreenState extends State<_CustomersScreen> {
         scrolledUnderElevation: 0,
         centerTitle: true,
         leading: Padding(
-          padding: EdgeInsets.all(8.r),
+          padding: EdgeInsets.all(AppPadding.p8.r),
           child: Container(
             decoration: BoxDecoration(
               color: ColorManager.surfaceVariant,
               shape: BoxShape.circle,
-              border: Border.all(color: ColorManager.border, width: 1),
+              border: Border.all(color: ColorManager.border, width: AppSize.s1),
             ),
             child: IconButton(
               padding: EdgeInsets.zero,
@@ -134,7 +135,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
               icon: Icon(
                 Icons.arrow_forward_ios_rounded,
                 color: ColorManager.textPrimary,
-                size: 16.r,
+                size: AppSize.s16.r,
               ),
               onPressed: _handleBack,
             ),
@@ -154,7 +155,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
                     fontSize: FontSize.s16,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: AppSize.s2.h),
                 Text(
                   isVipOnly
                       ? AppStrings.vipSubtitle
@@ -173,7 +174,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
         children: <Widget>[
           // Pinned Search and Filter Bar (Never disappears on state changes)
           Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
+            padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p12.h, AppPadding.p16.w, AppPadding.p8.h),
             child: Column(
               children: <Widget>[
                 ContactsSearchBar(
@@ -185,7 +186,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
                     context.read<ContactsCubit>().getContacts(search: '');
                   },
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: AppSize.s8.h),
                 BlocSelector<ContactsCubit, ContactsState, bool>(
                   selector: (ContactsState s) => s.isVipOnly,
                   builder: (BuildContext context, bool isVipOnly) {
@@ -235,7 +236,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
       floatingActionButton: FloatingActionButton(
         heroTag: 'customers_fab',
         backgroundColor: ColorManager.primary,
-        elevation: 4,
+        elevation: AppElevation.e4,
         shape: const CircleBorder(),
         onPressed: () async {
           await Navigator.pushNamed(context, Routes.contactFormRoute);
@@ -247,7 +248,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
         child: const Icon(
           Icons.add_rounded,
           color: ColorManager.white,
-          size: 28,
+          size: AppSize.s28,
         ),
       ),
     ),

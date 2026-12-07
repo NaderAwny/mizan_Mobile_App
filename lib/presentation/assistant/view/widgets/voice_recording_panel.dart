@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mizan/app/domain_text_normalizer.dart';
+import 'package:mizan/app/services/domain_text_normalizer.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_state.dart';
 import 'package:mizan/presentation/assistant/view/widgets/voice_recording_cards.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
 /// VoiceRecordingPanel — Overlay bottom panel showing live transcription,
@@ -99,7 +100,7 @@ class _VoiceRecordingPanelState extends State<VoiceRecordingPanel> {
       },
       error: (AssistantVoiceErrorKind kind, String? message) {
         return VoiceErrorCard(
-          errorMsg: message ?? "حدث خطأ أثناء التسجيل",
+          errorMsg: message ?? AppStrings.voiceRecordingPanelText1,
           onCancel: widget.onCancel,
         );
       },

@@ -21,20 +21,20 @@ class VipStatsHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
-      margin: EdgeInsets.only(bottom: 16.h),
+      padding: EdgeInsets.symmetric(horizontal: AppPadding.p18.w, vertical: AppPadding.p16.h),
+      margin: EdgeInsets.only(bottom: AppMargin.m16.h),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
-          colors: <Color>[Color(0xFFBA704F), Color(0xFFD6A75D)],
+          colors: <Color>[ColorManager.cFFBA704F, ColorManager.cFFD6A75D],
         ),
         borderRadius: BorderRadius.circular(AppRadius.r20.r),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x28C57B57),
+            color: ColorManager.c28C57B57,
             offset: Offset(0, 6),
-            blurRadius: 16,
+            blurRadius: AppSize.s16,
           ),
         ],
       ),
@@ -48,19 +48,19 @@ class VipStatsHeroCard extends StatelessWidget {
             children: <Widget>[
               // Badge: كبار العملاء
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p10.w, vertical: AppPadding.p4.h),
                 decoration: BoxDecoration(
                   color: ColorManager.white.withAlpha(50),
                   borderRadius: BorderRadius.circular(AppRadius.r10.r),
                   border: Border.all(
                     color: ColorManager.white.withAlpha(40),
-                    width: 1,
+                    width: AppSize.s1,
                   ),
                 ),
                 child: Text(
                   AppStrings.vipTopClients,
                   style: getBoldStyle(
-                    color: const Color(0xFF1C1816),
+                    color: ColorManager.textPrimary,
                     fontSize: FontSize.s12,
                   ),
                 ),
@@ -71,7 +71,7 @@ class VipStatsHeroCard extends StatelessWidget {
                 child: Text(
                   AppStrings.vipStatsTitle,
                   style: getBoldStyle(
-                    color: const Color(0xFF1C1816),
+                    color: ColorManager.textPrimary,
                     fontSize: FontSize.s15,
                   ),
                   maxLines: 1,
@@ -81,7 +81,7 @@ class VipStatsHeroCard extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: 18.h),
+          SizedBox(height: AppSize.s18.h),
 
           // Bottom Stats Row: 2 Balanced Expanded Columns
           Row(
@@ -94,17 +94,17 @@ class VipStatsHeroCard extends StatelessWidget {
                     Text(
                       "$totalPages ${AppStrings.pages}",
                       style: getBoldStyle(
-                        color: const Color(0xFF1C1816),
+                        color: ColorManager.textPrimary,
                         fontSize: FontSize.s20,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 3.h),
+                    SizedBox(height: AppSize.s3.h),
                     Text(
                       AppStrings.totalPagesTitle,
                       style: getMediumStyle(
-                        color: const Color(0xFF4A3E36),
+                        color: ColorManager.cFF4A3E36,
                         fontSize: FontSize.s11,
                       ),
                       maxLines: 1,
@@ -114,7 +114,7 @@ class VipStatsHeroCard extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(width: 12.w),
+              SizedBox(width: AppSize.s12.w),
 
               // Left Column (in RTL): VIP Clients Count
               Expanded(
@@ -124,17 +124,17 @@ class VipStatsHeroCard extends StatelessWidget {
                     Text(
                       "$totalVipCount ${AppStrings.client}",
                       style: getBoldStyle(
-                        color: const Color(0xFF1C1816),
+                        color: ColorManager.textPrimary,
                         fontSize: FontSize.s20,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    SizedBox(height: 3.h),
+                    SizedBox(height: AppSize.s3.h),
                     Text(
                       AppStrings.totalVipClients,
                       style: getMediumStyle(
-                        color: const Color(0xFF4A3E36),
+                        color: ColorManager.cFF4A3E36,
                         fontSize: FontSize.s11,
                       ),
                       maxLines: 1,

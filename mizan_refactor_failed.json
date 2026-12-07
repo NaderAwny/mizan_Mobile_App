@@ -1,0 +1,14 @@
+{
+  "project": "D:\\mizan_app\\mizan",
+  "started_at": "2026-12-06T23:07:28",
+  "automated_scope": [
+    "confirmed typo path fixes",
+    "domain model + generated companion grouping",
+    "presentation hardcode and architecture audit",
+    "format/build_runner/analyze/test pipeline"
+  ],
+  "commands": [],
+  "branch": "mizan-full-skill-implementation",
+  "error": "Working tree فيه تعديلات غير محفوظة. اعمل commit أو stash، أو استخدم --allow-dirty بعد مراجعتها.",
+  "failed_at": "2026-12-06T23:07:28"
+}

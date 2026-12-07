@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/installments_history_model.dart';
+import 'package:mizan/domain/model/installments_history_model/installments_history_model.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_cubit.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_state.dart';
 import 'package:mizan/presentation/installments/installments_history/widgets/installment_timeline_card.dart';
-import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
+import 'package:mizan/presentation/installments/installments_history/widgets/installments_history_empty_sliver.dart';
 
 class InstallmentsHistoryBody extends StatelessWidget {
   final InstallmentsHistoryState state;
@@ -35,10 +34,15 @@ class InstallmentsHistoryBody extends StatelessWidget {
         ),
         slivers: <Widget>[
           if (items.isEmpty)
-            const _InstallmentsHistoryEmptySliver()
+            const InstallmentsHistoryEmptySliver()
           else ...<Widget>[
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 8.h),
+              padding: EdgeInsets.fromLTRB(
+                AppPadding.p16.w,
+                AppPadding.p14.h,
+                AppPadding.p16.w,
+                AppPadding.p8.h,
+              ),
               sliver: SliverList.builder(
                 itemCount: items.length,
                 itemBuilder: (BuildContext context, int index) {
@@ -55,13 +59,18 @@ class InstallmentsHistoryBody extends StatelessWidget {
             if (state.hasMore || state.totalPages > 1)
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 32.h),
+                  padding: EdgeInsets.fromLTRB(
+                    AppPadding.p16.w,
+                    AppPadding.p8.h,
+                    AppPadding.p16.w,
+                    AppPadding.p32.h,
+                  ),
                   child: Column(
                     children: <Widget>[
                       if (state.hasMore)
                         SizedBox(
                           width: double.infinity,
-                          height: 60.h,
+                          height: AppSize.s60.h,
                           child: OutlinedButton(
                             onPressed: state.isLoadingMore
                                 ? null
@@ -71,7 +80,7 @@ class InstallmentsHistoryBody extends StatelessWidget {
                             style: OutlinedButton.styleFrom(
                               side: const BorderSide(
                                 color: ColorManager.primary,
-                                width: 1.0,
+                                width: AppSize.s1,
                               ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
@@ -81,10 +90,10 @@ class InstallmentsHistoryBody extends StatelessWidget {
                             ),
                             child: state.isLoadingMore
                                 ? SizedBox(
-                                    width: 20.r,
-                                    height: 20.r,
+                                    width: AppSize.s20.r,
+                                    height: AppSize.s20.r,
                                     child: const CircularProgressIndicator(
-                                      strokeWidth: 2,
+                                      strokeWidth: AppSize.s2,
                                       color: ColorManager.primary,
                                     ),
                                   )
@@ -98,7 +107,7 @@ class InstallmentsHistoryBody extends StatelessWidget {
                           ),
                         ),
                       if (state.totalPages > 1) ...<Widget>[
-                        SizedBox(height: 8.h),
+                        SizedBox(height: AppSize.s8.h),
                         Text(
                           '${AppStrings.pagePrefix} ${state.currentPage} ${AppStrings.ofPages} ${state.totalPages}',
                           style: getRegularStyle(
@@ -112,54 +121,9 @@ class InstallmentsHistoryBody extends StatelessWidget {
                 ),
               )
             else
-              SliverToBoxAdapter(child: SizedBox(height: 24.h)),
+              SliverToBoxAdapter(child: SizedBox(height: AppSize.s24.h)),
           ],
         ],
-      ),
-    );
-  }
-}
-
-class _InstallmentsHistoryEmptySliver extends StatelessWidget {
-  const _InstallmentsHistoryEmptySliver();
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverFillRemaining(
-      hasScrollBody: false,
-      child: Center(
-        child: Padding(
-          padding: EdgeInsets.all(24.r),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Container(
-                width: 76.r,
-                height: 76.r,
-                decoration: const BoxDecoration(
-                  color: ColorManager.surfaceVariant,
-                  shape: BoxShape.circle,
-                ),
-                child: Center(
-                  child: SvgPicture.asset(
-                    ImageAssets.illustrationEmpty,
-                    width: 44.r,
-                    height: 44.r,
-                  ),
-                ),
-              ),
-              SizedBox(height: 18.h),
-              Text(
-                AppStrings.noHistoryItems,
-                textAlign: TextAlign.center,
-                style: getBoldStyle(
-                  color: ColorManager.textPrimary,
-                  fontSize: FontSize.s15,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/installments_dashboard_model.dart';
+import 'package:mizan/domain/model/installments_dashboard_model/installments_dashboard_model.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
 import 'package:mizan/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart';
 import 'package:mizan/presentation/installments/widgets/installment_status_style.dart';
@@ -19,6 +19,8 @@ import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 import 'package:mizan/presentation/transactions/pay_installment/pay_installment_sheet.dart';
+import 'package:mizan/presentation/installments/widgets/installment_row.dart';
+import 'package:mizan/presentation/installments/widgets/plan_amount_metric.dart';
 
 class InstallmentPlanCard extends StatelessWidget {
   final InstallmentPlanModel plan;
@@ -93,8 +95,8 @@ class InstallmentPlanCard extends StatelessWidget {
         ),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x0A1C1816),
-            blurRadius: 12.0,
+            color: ColorManager.c0A1C1816,
+            blurRadius: AppSize.s12,
             offset: Offset(0, 4),
           ),
         ],
@@ -109,19 +111,19 @@ class InstallmentPlanCard extends StatelessWidget {
             children: <Widget>[
               // ── 1. Header: Avatar + Contact Info + Status Badge ──
               Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
+                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p16.h, AppPadding.p16.w, AppPadding.p12.h),
                 child: Row(
                   children: <Widget>[
                     // Initials Avatar
                     Container(
-                      width: 42.r,
-                      height: 42.r,
+                      width: AppSize.s42.r,
+                      height: AppSize.s42.r,
                       decoration: BoxDecoration(
                         color: ColorManager.lightPrimary,
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: ColorManager.primary.withAlpha(40),
-                          width: 1.0,
+                          width: AppSize.s1,
                         ),
                       ),
                       child: Center(
@@ -134,7 +136,7 @@ class InstallmentPlanCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SizedBox(width: 12.w),
+                    SizedBox(width: AppSize.s12.w),
                     // Contact Name & Phone
                     Expanded(
                       child: Column(
@@ -151,7 +153,7 @@ class InstallmentPlanCard extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                           if (plan.phoneNumber.isNotEmpty) ...<Widget>[
-                            SizedBox(height: 2.h),
+                            SizedBox(height: AppSize.s2.h),
                             Text(
                               plan.phoneNumber,
                               style: getRegularStyle(
@@ -165,19 +167,19 @@ class InstallmentPlanCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: AppSize.s8.w),
                     // Status Badge Chip
                     Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 4.h,
+                        horizontal: AppPadding.p10.w,
+                        vertical: AppPadding.p4.h,
                       ),
                       decoration: BoxDecoration(
                         color: statusStyle.backgroundColor,
                         borderRadius: BorderRadius.circular(AppRadius.r999.r),
                         border: Border.all(
                           color: statusStyle.borderColor,
-                          width: 1.0,
+                          width: AppSize.s1,
                         ),
                       ),
                       child: Text(
@@ -193,19 +195,19 @@ class InstallmentPlanCard extends StatelessWidget {
               ),
 
               // ── Divider ──
-              Divider(color: ColorManager.border, height: 1.h),
+              Divider(color: ColorManager.border, height: AppSize.s1.h),
 
               // ── 2. Amounts Summary & Progress Bar ──
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w, vertical: AppPadding.p12.h),
                 child: Column(
                   children: <Widget>[
                     // 3 Financial metrics
                     Container(
                       width: double.infinity,
                       padding: EdgeInsets.symmetric(
-                        horizontal: 12.w,
-                        vertical: 10.h,
+                        horizontal: AppPadding.p12.w,
+                        vertical: AppPadding.p10.h,
                       ),
                       decoration: BoxDecoration(
                         color: ColorManager.surfaceVariant,
@@ -214,27 +216,27 @@ class InstallmentPlanCard extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          _PlanAmountMetric(
+                          PlanAmountMetric(
                             label: AppStrings.totalLabel,
                             amount: plan.totalAmount,
                             color: ColorManager.textPrimary,
                           ),
                           Container(
-                            width: 1.w,
-                            height: 26.h,
+                            width: AppSize.s1.w,
+                            height: AppSize.s26.h,
                             color: ColorManager.border,
                           ),
-                          _PlanAmountMetric(
+                          PlanAmountMetric(
                             label: AppStrings.paidLabel,
                             amount: plan.paidAmount.round(),
                             color: ColorManager.success,
                           ),
                           Container(
-                            width: 1.w,
-                            height: 26.h,
+                            width: AppSize.s1.w,
+                            height: AppSize.s26.h,
                             color: ColorManager.border,
                           ),
-                          _PlanAmountMetric(
+                          PlanAmountMetric(
                             label: AppStrings.remainingLabel,
                             amount: plan.remainingAmount,
                             color: ColorManager.primary,
@@ -243,7 +245,7 @@ class InstallmentPlanCard extends StatelessWidget {
                       ),
                     ),
 
-                    SizedBox(height: 12.h),
+                    SizedBox(height: AppSize.s12.h),
                     // Progress Label & Track
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -264,11 +266,11 @@ class InstallmentPlanCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 6.h),
+                    SizedBox(height: AppSize.s6.h),
                     // Custom Lightweight Progress Bar
                     Container(
                       width: double.infinity,
-                      height: 6.h,
+                      height: AppSize.s6.h,
                       decoration: BoxDecoration(
                         color: ColorManager.border,
                         borderRadius: BorderRadius.circular(AppRadius.r999.r),
@@ -293,11 +295,11 @@ class InstallmentPlanCard extends StatelessWidget {
               // ── 3. Next Due Date Section (if exists) ──
               if (plan.nextDueDate.isNotEmpty) ...<Widget>[
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 8.h,
+                      horizontal: AppPadding.p12.w,
+                      vertical: AppPadding.p8.h,
                     ),
                     decoration: BoxDecoration(
                       color: plan.isOverdue
@@ -311,8 +313,8 @@ class InstallmentPlanCard extends StatelessWidget {
                       children: <Widget>[
                         SvgPicture.asset(
                           IconAssets.calendar,
-                          width: 14.r,
-                          height: 14.r,
+                          width: AppSize.s14.r,
+                          height: AppSize.s14.r,
                           colorFilter: ColorFilter.mode(
                             plan.isOverdue
                                 ? ColorManager.error
@@ -322,7 +324,7 @@ class InstallmentPlanCard extends StatelessWidget {
                             BlendMode.srcIn,
                           ),
                         ),
-                        SizedBox(width: 8.w),
+                        SizedBox(width: AppSize.s8.w),
                         Text(
                           '${AppStrings.nextInstallmentDueDate}: ',
                           style: getRegularStyle(
@@ -355,13 +357,13 @@ class InstallmentPlanCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSize.s12.h),
               ],
 
               // ── 4. Nested Installments List ──
               if (plan.installments.isNotEmpty) ...<Widget>[
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -372,14 +374,14 @@ class InstallmentPlanCard extends StatelessWidget {
                           fontSize: FontSize.s12,
                         ),
                       ),
-                      SizedBox(height: 8.h),
+                      SizedBox(height: AppSize.s8.h),
                       Container(
                         decoration: BoxDecoration(
                           color: ColorManager.surfaceVariant.withAlpha(120),
                           borderRadius: BorderRadius.circular(AppRadius.r12.r),
                           border: Border.all(
                             color: ColorManager.border,
-                            width: 1.0,
+                            width: AppSize.s1,
                           ),
                         ),
                         child: Column(
@@ -392,7 +394,7 @@ class InstallmentPlanCard extends StatelessWidget {
                                 index == plan.installments.length - 1;
                             return Column(
                               children: <Widget>[
-                                _InstallmentRow(
+                                InstallmentRow(
                                   ordinal: InstallmentFormatters.getOrdinal(
                                     index,
                                   ),
@@ -401,9 +403,9 @@ class InstallmentPlanCard extends StatelessWidget {
                                 if (!isLast)
                                   Divider(
                                     color: ColorManager.border,
-                                    height: 1.h,
-                                    indent: 12.w,
-                                    endIndent: 12.w,
+                                    height: AppSize.s1.h,
+                                    indent: AppSize.s12.w,
+                                    endIndent: AppSize.s12.w,
                                   ),
                               ],
                             );
@@ -413,19 +415,19 @@ class InstallmentPlanCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: 14.h),
+                SizedBox(height: AppSize.s14.h),
               ],
 
               // ── 5. Action Buttons ──
               Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                padding: EdgeInsets.fromLTRB(AppPadding.p16.w, 0, AppPadding.p16.w, AppPadding.p16.h),
                 child: Row(
                   children: <Widget>[
                     // Record Payment Button
                     if (hasUnpaid) ...<Widget>[
                       Expanded(
                         child: SizedBox(
-                          height: 42.h,
+                          height: AppSize.s42.h,
                           child: ElevatedButton.icon(
                             onPressed: () => _onPayFirstUnpaid(context),
                             style: ElevatedButton.styleFrom(
@@ -436,12 +438,12 @@ class InstallmentPlanCard extends StatelessWidget {
                                   AppRadius.r12.r,
                                 ),
                               ),
-                              padding: EdgeInsets.symmetric(horizontal: 12.w),
+                              padding: EdgeInsets.symmetric(horizontal: AppPadding.p12.w),
                             ),
                             icon: SvgPicture.asset(
                               IconAssets.checkCircle,
-                              width: 16.r,
-                              height: 16.r,
+                              width: AppSize.s16.r,
+                              height: AppSize.s16.r,
                               colorFilter: const ColorFilter.mode(
                                 ColorManager.white,
                                 BlendMode.srcIn,
@@ -457,11 +459,11 @@ class InstallmentPlanCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(width: 10.w),
+                      SizedBox(width: AppSize.s10.w),
                     ],
                     // Call Button (No-op with TODO)
                     SizedBox(
-                      height: 42.h,
+                      height: AppSize.s42.h,
                       child: OutlinedButton.icon(
                         onPressed:
                             onCall ??
@@ -471,19 +473,19 @@ class InstallmentPlanCard extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(
                             color: ColorManager.borderDark,
-                            width: 1.0,
+                            width: AppSize.s1,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
                               AppRadius.r12.r,
                             ),
                           ),
-                          padding: EdgeInsets.symmetric(horizontal: 14.w),
+                          padding: EdgeInsets.symmetric(horizontal: AppPadding.p14.w),
                         ),
                         icon: SvgPicture.asset(
                           IconAssets.phone,
-                          width: 16.r,
-                          height: 16.r,
+                          width: AppSize.s16.r,
+                          height: AppSize.s16.r,
                           colorFilter: const ColorFilter.mode(
                             ColorManager.textPrimary,
                             BlendMode.srcIn,
@@ -509,112 +511,3 @@ class InstallmentPlanCard extends StatelessWidget {
   }
 }
 
-class _PlanAmountMetric extends StatelessWidget {
-  final String label;
-  final num amount;
-  final Color color;
-
-  const _PlanAmountMetric({
-    required this.label,
-    required this.amount,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Text(
-          label,
-          style: getRegularStyle(
-            color: ColorManager.textSecondary,
-            fontSize: FontSize.s10,
-          ),
-        ),
-        SizedBox(height: 2.h),
-        Text(
-          '${InstallmentFormatters.formatAmount(amount)} ${AppStrings.egp}',
-          style: getBoldStyle(color: color, fontSize: FontSize.s12),
-        ),
-      ],
-    );
-  }
-}
-
-class _InstallmentRow extends StatelessWidget {
-  final String ordinal;
-  final DashboardInstallmentModel installment;
-
-  const _InstallmentRow({required this.ordinal, required this.installment});
-
-  @override
-  Widget build(BuildContext context) {
-    final InstallmentStatusStyle itemStyle =
-        InstallmentStatusHelper.getDashboardInstallmentStyle(
-          isPaid: installment.isPaid,
-          daysOverdue: installment.daysOverdue,
-          status: installment.status,
-        );
-
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-      child: Row(
-        children: <Widget>[
-          // Ordinal & Date
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Text(
-                  ordinal,
-                  style: getSemiBoldStyle(
-                    color: ColorManager.textPrimary,
-                    fontSize: FontSize.s12,
-                  ),
-                ),
-                SizedBox(height: 1.h),
-                Text(
-                  InstallmentFormatters.formatShortDate(installment.dueDate),
-                  style: getRegularStyle(
-                    color: ColorManager.textTertiary,
-                    fontSize: FontSize.s10,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          // Amount (+ / -)
-          Text(
-            installment.isPaid
-                ? '+${InstallmentFormatters.formatAmount(installment.amount)} ${AppStrings.egp}'
-                : '-${InstallmentFormatters.formatAmount(installment.amount)} ${AppStrings.egp}',
-            style: getBoldStyle(
-              color: installment.isPaid
-                  ? ColorManager.success
-                  : ColorManager.textPrimary,
-              fontSize: FontSize.s12,
-            ),
-          ),
-          SizedBox(width: 10.w),
-          // Status Chip
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 2.h),
-            decoration: BoxDecoration(
-              color: itemStyle.backgroundColor,
-              borderRadius: BorderRadius.circular(AppRadius.r999.r),
-            ),
-            child: Text(
-              itemStyle.label,
-              style: getBoldStyle(
-                color: itemStyle.textColor,
-                fontSize: FontSize.s9,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}

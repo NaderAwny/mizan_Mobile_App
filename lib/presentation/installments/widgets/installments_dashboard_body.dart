@@ -3,7 +3,7 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/installments_dashboard_model.dart';
+import 'package:mizan/domain/model/installments_dashboard_model/installments_dashboard_model.dart';
 import 'package:mizan/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart';
 import 'package:mizan/presentation/installments/widgets/active_plans_banner.dart';
 import 'package:mizan/presentation/installments/widgets/installment_plan_card.dart';
@@ -43,18 +43,18 @@ class InstallmentsDashboardBody extends StatelessWidget {
         ),
         slivers: <Widget>[
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0),
+            padding: EdgeInsets.fromLTRB(AppPadding.p16.w, AppPadding.p14.h, AppPadding.p16.w, 0),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: <Widget>[
                   InstallmentSummaryGrid(data: dashboard),
-                  SizedBox(height: 14.h),
+                  SizedBox(height: AppSize.s14.h),
                   ActivePlansBanner(
                     totalDebtsCount: dashboard.totalDebtsCount,
                     activeClientsCount: dashboard.plans.length,
                   ),
-                  SizedBox(height: 20.h),
+                  SizedBox(height: AppSize.s20.h),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
@@ -70,8 +70,8 @@ class InstallmentsDashboardBody extends StatelessWidget {
                         borderRadius: BorderRadius.circular(AppRadius.r6.r),
                         child: Padding(
                           padding: EdgeInsets.symmetric(
-                            horizontal: 6.w,
-                            vertical: 4.h,
+                            horizontal: AppPadding.p6.w,
+                            vertical: AppPadding.p4.h,
                           ),
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
@@ -83,11 +83,11 @@ class InstallmentsDashboardBody extends StatelessWidget {
                                   fontSize: FontSize.s12,
                                 ),
                               ),
-                              SizedBox(width: 4.w),
+                              SizedBox(width: AppSize.s4.w),
                               SvgPicture.asset(
                                 IconAssets.chevronLeft,
-                                width: 12.r,
-                                height: 12.r,
+                                width: AppSize.s12.r,
+                                height: AppSize.s12.r,
                                 colorFilter: const ColorFilter.mode(
                                   ColorManager.primary,
                                   BlendMode.srcIn,
@@ -99,13 +99,13 @@ class InstallmentsDashboardBody extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: AppSize.s12.h),
                 ],
               ),
             ),
           ),
           SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
             sliver: SliverList.separated(
               itemCount: dashboard.plans.length,
               itemBuilder: (BuildContext context, int index) {
@@ -115,10 +115,10 @@ class InstallmentsDashboardBody extends StatelessWidget {
                   plan: plan,
                 );
               },
-              separatorBuilder: (_, _) => SizedBox(height: 14.h),
+              separatorBuilder: (_, _) => SizedBox(height: AppSize.s14.h),
             ),
           ),
-          SliverToBoxAdapter(child: SizedBox(height: 32.h)),
+          SliverToBoxAdapter(child: SizedBox(height: AppSize.s32.h)),
         ],
       ),
     );

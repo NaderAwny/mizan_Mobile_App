@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:mizan/domain/model/get_profile_model/get_profile_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/get_profile/cubit/get_profile_cubit.dart';
 import 'package:mizan/presentation/get_profile/cubit/get_profile_state.dart';
 import 'package:mizan/presentation/logout/logout_cubit/logout_cubit.dart';
@@ -20,9 +20,14 @@ import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 
-class GetProfileView extends StatelessWidget {
+class GetProfileView extends StatefulWidget {
   const GetProfileView({super.key});
 
+  @override
+  State<GetProfileView> createState() => _GetProfileViewState();
+}
+
+class _GetProfileViewState extends State<GetProfileView> {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(

@@ -3,12 +3,13 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/data/request/voice_note_request.dart';
+import 'package:mizan/data/request/voice_note_request/voice_note_request.dart';
 import 'package:mizan/domain/model/voice_note_model/voice_note_model.dart';
-import 'package:mizan/domain/use_case/create_voice_note_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/use_case/voice_note/create_voice_note_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/voice_note/create_voice_note_cubit/create_voice_note_state.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @injectable
 class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
@@ -81,17 +82,17 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
   /// بترجع أول رسالة خطأ لو فيه، أو null لو البيانات سليمة.
   Future<String?> _validate(CreateVoiceNoteRequest request) async {
     if (!await request.audioFile.exists()) {
-      return "ملف التسجيل الصوتي غير موجود";
+      return AppStrings.createVoiceNoteCubitText1;
     }
     if (request.amount <= 0) {
-      return "المبلغ يجب أن يكون أكبر من صفر";
+      return AppStrings.amountRequired;
     }
     final bool hasContact =
         request.contactId != null && request.contactId!.isNotEmpty;
     final bool hasPartyName =
         request.partyName != null && request.partyName!.trim().isNotEmpty;
     if (!hasContact && !hasPartyName) {
-      return "يجب تحديد الطرف الثاني أو كتابة اسمه";
+      return AppStrings.createVoiceNoteCubitText2;
     }
     return null;
   }
@@ -107,9 +108,9 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
       emit(
         state.copyWith(
           flowState: ErrorState(
-            StateRendererType.popupErrorStatete,
+            StateRendererType.popupErrorState,
             validationError,
-            title: "تعذر حفظ الملاحظة الصوتية",
+            title: AppStrings.createVoiceNoteCubitText3,
           ),
         ),
       );
@@ -121,7 +122,7 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
       state.copyWith(
         flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          message: "جاري رفع الملاحظة الصوتية...",
+          message: AppStrings.createVoiceNoteCubitText4,
         ),
         isActionSuccess: false,
       ),
@@ -136,9 +137,9 @@ class VoiceNoteFormCubit extends Cubit<VoiceNoteFormState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "تعذر حفظ الملاحظة الصوتية",
+              title: AppStrings.createVoiceNoteCubitText3,
             ),
           ),
         );

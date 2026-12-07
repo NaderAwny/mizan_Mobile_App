@@ -84,7 +84,7 @@ class VoiceNotesPeriodTabs extends StatelessWidget {
             return GestureDetector(
               onTap: () => onPeriodSelected(option.key),
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
+                duration: AppDuration.d200,
                 curve: Curves.easeOutCubic,
                 padding: EdgeInsets.symmetric(
                   horizontal: AppPadding.p14.w,
@@ -99,7 +99,7 @@ class VoiceNotesPeriodTabs extends StatelessWidget {
                       ? [
                           const BoxShadow(
                             color: ColorManager.shadowMedium,
-                            blurRadius: 8,
+                            blurRadius: AppSize.s8,
                             offset: Offset(0, 2),
                           ),
                         ]

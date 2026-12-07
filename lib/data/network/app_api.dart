@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:mizan/app/constants.dart';
+import 'package:mizan/app/utils/constants.dart';
 import 'package:mizan/data/response/assistant_responses/assistant_responses.dart';
 import 'package:mizan/data/response/auth_session_responses/auth_session_responses.dart';
 import 'package:mizan/data/response/base_responses/base_responses.dart';
