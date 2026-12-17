@@ -167,7 +167,31 @@ void main() {
             body: 'أحمد عليه 2500 جنيه النهاردة',
             hideAmounts: false,
           );
-      expect(spokenWithAmounts.contains('2500'), isTrue);
+      // المبلغ الظاهر بيتنسق بفواصل آلاف + جنيه
+      expect(spokenWithAmounts.contains('2,500 جنيه'), isTrue);
+    });
+
+    test('إخفاء المبلغ ما يخفيش الأيام، وتاريخ ISO ما يتنطقش', () {
+      final String spoken = VoiceLoopPolicy.buildSpokenNotificationText(
+        title: 'قسط أحمد متأخر: 2,500 جنيه',
+        body: 'القسط متأخر 6 أيام من 2026-12-11. افتح التذكيرات وابعتله واتساب.',
+        hideAmounts: true,
+      );
+      expect(spoken.contains('2,500'), isFalse);
+      expect(spoken.contains('مبلغ مالي'), isTrue);
+      expect(spoken.contains('6 أيام'), isTrue);
+      expect(spoken.contains('2026-12-11'), isFalse);
+    });
+
+    test('عنوان بس: خطوة جاية، ومن غير تكرار اسم ميزان', () {
+      final String spoken = VoiceLoopPolicy.buildSpokenNotificationText(
+        title: 'ميزان: عندك تنبيه جديد',
+        body: '',
+        hideAmounts: true,
+      );
+      expect(spoken, startsWith('ميزان: عندك تنبيه جديد.'));
+      expect(spoken, contains('افتح ميزان عشان تشوف التفاصيل'));
+      expect('ميزان: ميزان'.allMatches(spoken).length, 0);
     });
   });
 

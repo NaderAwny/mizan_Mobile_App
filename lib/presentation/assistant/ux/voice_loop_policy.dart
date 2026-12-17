@@ -1,3 +1,4 @@
+import 'package:mizan/app/services/notification_text_builder.dart';
 import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
@@ -157,22 +158,81 @@ class VoiceLoopPolicy {
     return keywords.any(haystack.contains);
   }
 
-  /// بناء نص الإشعار الناطق، مع إخفاء المبالغ لو إعداد الخصوصية مفعّل.
+  /// بناء نص الإشعار الناطق من عنوان/متن الباك إند كما هما، مع:
+  /// - شيل تواريخ ISO (ما تتنطقش أرقام خام).
+  /// - إخفاء المبالغ بس لو إعداد الخصوصية مفعّل — الأيام والأعداد
+  ///   الصغيرة (زي «متأخر 6 أيام») بتفضل زي ما هي.
+  /// - تنسيق المبالغ الظاهرة بفواصل آلاف + «جنيه» لقراءة أوضح.
   static String buildSpokenNotificationText({
     required String title,
     required String body,
     required bool hideAmounts,
   }) {
-    String text = 'ميزان: ${title.trim()}';
-    if (body.trim().isNotEmpty) {
-      text = '$text. ${body.trim()}';
+    final String cleanTitle = _stripIsoDates(
+      title,
+    ).replaceAll(RegExp(r'[.。:：]+$'), '');
+    final String cleanBody = _stripIsoDates(body);
+
+    String text = cleanTitle.isEmpty
+        ? 'ميزان'
+        : cleanTitle.startsWith('ميزان')
+        ? cleanTitle
+        : 'ميزان: $cleanTitle';
+    if (cleanBody.isNotEmpty) {
+      text = '$text. $cleanBody';
+    } else {
+      // عنوان بس من غير متن: خطوة جاية واحدة بدل ما النطق يقف فجأة.
+      text = '$text. افتح ميزان عشان تشوف التفاصيل.';
     }
-    if (hideAmounts) {
-      text = text.replaceAll(
-        RegExp(r'[\d٠-٩][\d٠-٩,\.]*\s*(جنيه|ج\.م|EGP)?'),
-        'مبلغ مالي',
-      );
-    }
+    text = _formatOrHideAmounts(text, hideAmounts: hideAmounts);
     return cleanForSpeech(text, maxLength: 300);
+  }
+
+  /// شيل أي تاريخ ISO (2026-12-20 أو مع وقت) من النص المنطوق.
+  static String _stripIsoDates(String text) {
+    return text
+        .replaceAll(
+          RegExp(r'\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?'),
+          '',
+        )
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAllMapped(
+          RegExp(r'\s+([.،])'),
+          (Match match) => match.group(1) ?? '',
+        )
+        .trim();
+  }
+
+  /// إخفاء/تنسيق المبالغ في النص المنطوق: الرقم بيعتبر مبلغ لو
+  /// جنبه عملة، أو قيمته 100 فأكتر. غير كده (أيام، أعداد) بيعدي.
+  static String _formatOrHideAmounts(
+    String text, {
+    required bool hideAmounts,
+  }) {
+    return text.replaceAllMapped(
+      RegExp(r'([\d٠-٩]+(?:[,\.][\d٠-٩]+)*)\s*(جنيه|ج\.م|EGP)?'),
+      (Match match) {
+        final String rawNumber = match.group(1) ?? '';
+        final bool hasCurrency = match.group(2) != null;
+        final double? value = double.tryParse(
+          _toWesternDigits(rawNumber).replaceAll(',', ''),
+        );
+        if (value == null) return match.group(0) ?? '';
+        final bool isAmount = hasCurrency || value >= 100;
+        if (!isAmount) return match.group(0) ?? '';
+        if (hideAmounts) return 'مبلغ مالي';
+        if (!hasCurrency) return match.group(0) ?? '';
+        return NotificationTextBuilder.amountWithCurrency(value);
+      },
+    );
+  }
+
+  static String _toWesternDigits(String text) {
+    const String arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    return text.replaceAllMapped(
+      RegExp(r'[٠-٩]'),
+      (Match match) =>
+          arabicDigits.indexOf(match.group(0) ?? '').toString(),
+    );
   }
 }

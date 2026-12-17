@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:mizan/app/services/notification_text_builder.dart';
 import 'package:mizan/domain/model/reminder_model/reminder_model.dart';
 import 'package:mizan/presentation/reminders/reminders_cubit/reminders_cubit.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -25,10 +26,10 @@ class ReminderQueueCard extends StatelessWidget {
 
   String get _dueLabel {
     if (item.daysOverdue > 0) {
-      return '${item.daysOverdue} ${AppStrings.remindersOverdueDaysSuffix}';
+      return 'متأخر ${NotificationTextBuilder.daysLabel(item.daysOverdue)}';
     }
     final DateTime? due = DateTime.tryParse(item.dueDate);
-    if (due == null) return AppStrings.remindersDueToday;
+    if (due == null) return AppStrings.remindersDueUnknown;
     final DateTime today = DateTime.now();
     final bool isToday =
         due.year == today.year && due.month == today.month && due.day == today.day;
@@ -42,8 +43,17 @@ class ReminderQueueCard extends StatelessWidget {
     }
     final String digits = item.phoneNumber.replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.isEmpty) return null;
+    // نص الرسالة من الباك إند كما هو؛ البديل المحلي بس لو وصل فاضي.
+    final String messageText = item.messageText.trim().isNotEmpty
+        ? item.messageText
+        : NotificationTextBuilder.whatsAppReminderFallback(
+            contactName: item.contactName,
+            amount: item.amount,
+            daysOverdue: item.daysOverdue,
+            dueDate: DateTime.tryParse(item.dueDate),
+          );
     return Uri.parse(
-      'https://wa.me/$digits?text=${Uri.encodeComponent(item.messageText)}',
+      'https://wa.me/$digits?text=${Uri.encodeComponent(messageText)}',
     );
   }
 

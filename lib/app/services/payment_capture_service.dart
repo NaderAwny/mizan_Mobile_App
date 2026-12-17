@@ -194,6 +194,7 @@ class PaymentCaptureService {
         amount: payment.amount,
         provider: payment.provider,
         senderName: payment.senderName,
+        direction: payment.direction,
       );
     } catch (e) {
       debugPrint('Imported payment notification error: $e');

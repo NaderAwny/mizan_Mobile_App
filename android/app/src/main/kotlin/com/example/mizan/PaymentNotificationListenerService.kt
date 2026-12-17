@@ -73,7 +73,7 @@ class PaymentNotificationListenerService : NotificationListenerService() {
                     "عمليات وصلت",
                     NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
-                    description = "تنبيه بعملية مالية جديدة في انتظار التأكيد"
+                    description = "تنبيه بتحويل جديد لسه ما اتسجلش ومستني تأكيدك"
                 }
                 manager.createNotificationChannel(channel)
             }
@@ -90,10 +90,15 @@ class PaymentNotificationListenerService : NotificationListenerService() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
+            // من غير مبلغ/اسم عمداً (شاشة القفل): حالة + خطوة واحدة بس.
+            val body =
+                "لقطنا تحويل من محفظتك أو البنك ولسه ما اتسجلش. " +
+                    "افتح ميزان وراجعه عشان تأكد تسجيله."
             val notification = NotificationCompat.Builder(this, CAPTURE_CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("ميزان: عملية مالية جديدة")
-                .setContentText("وصلت عملية من محفظتك — افتح ميزان عشان تأكد تسجيلها")
+                .setContentTitle("وصلت عملية جديدة ومستنية تأكيدك")
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
                 .build()

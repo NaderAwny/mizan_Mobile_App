@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/app/services/app_badge_service.dart';
 import 'package:mizan/app/services/assistant_tts_service.dart';
+import 'package:mizan/app/services/notification_text_builder.dart';
 import 'package:mizan/presentation/assistant/ux/voice_loop_policy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mizan/app/utils/app_logger.dart';
@@ -28,12 +29,16 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
   // عرض الإشعار بالوقت الحالي عند وصوله والهاتف مغلق أو التطبيق في الخلفية
   try {
-    final String title =
-        message.notification?.title ??
-        message.data['title'] as String? ??
-        'تنبيه ميزان';
-    final String body =
-        message.notification?.body ?? message.data['body'] as String? ?? '';
+    // نص الباك إند بيعدي كما هو؛ البديل المحلي بس لو ما وصلش نص.
+    final ({String title, String body}) text =
+        NotificationTextBuilder.resolveBackendText(
+          title:
+              message.notification?.title ??
+              message.data['title'] as String?,
+          body: message.notification?.body ?? message.data['body'] as String?,
+        );
+    final String title = text.title;
+    final String body = text.body;
 
     if (title.isNotEmpty || body.isNotEmpty) {
       final FlutterLocalNotificationsPlugin localNotifications =
@@ -165,8 +170,9 @@ class NotificationService {
   );
 
   static const String channelId = 'mizan_reminders';
-  static const String channelName = 'Mizan Reminders';
-  static const String channelDescription = 'تذكيرات ومواعيد استحقاق ميزان';
+  static const String channelName = 'تذكيرات ميزان';
+  static const String channelDescription =
+      'تنبيهات الأقساط والتحويلات اللي محتاجة متابعتك';
 
   final FirebaseMessaging _fcm = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotifications =
@@ -288,25 +294,19 @@ class NotificationService {
     required double amount,
     required String provider,
     String? senderName,
+    String direction = 'Incoming',
   }) async {
-    final String providerLabel = switch (provider) {
-      'VodafoneCash' => 'فودافون كاش',
-      'InstaPay' => 'إنستاباي',
-      'OrangeCash' => 'أورانج كاش',
-      'EtisalatCash' => 'اتصالات كاش',
-      'Bank' => 'تحويل بنكي',
-      _ => provider,
-    };
-    final String amountLabel = amount == amount.roundToDouble()
-        ? amount.toInt().toString()
-        : amount.toStringAsFixed(2);
-    final String fromLabel = (senderName == null || senderName.isEmpty)
-        ? ''
-        : ' من $senderName';
+    final ({String title, String body}) text =
+        NotificationTextBuilder.importedPayment(
+          amount: amount,
+          provider: provider,
+          senderName: senderName,
+          direction: direction,
+        );
     await _localNotifications.show(
       DateTime.now().millisecondsSinceEpoch.hashCode,
-      'ميزان: عملية وصلت',
-      'وصل $amountLabel جنيه $providerLabel$fromLabel — أسجلها؟',
+      text.title,
+      text.body,
       NotificationDetails(android: createAndroidDetails()),
       payload: 'importedPayments',
     );
@@ -327,12 +327,14 @@ class NotificationService {
 
   Future<void> _handleForegroundMessage(RemoteMessage message) async {
     final RemoteNotification? notification = message.notification;
-    final String title =
-        notification?.title ??
-        message.data['title'] as String? ??
-        'تنبيه ميزان';
-    final String body =
-        notification?.body ?? message.data['body'] as String? ?? '';
+    // نص الباك إند بيعدي كما هو؛ البديل المحلي بس لو ما وصلش نص.
+    final ({String title, String body}) text =
+        NotificationTextBuilder.resolveBackendText(
+          title: notification?.title ?? message.data['title'] as String?,
+          body: notification?.body ?? message.data['body'] as String?,
+        );
+    final String title = text.title;
+    final String body = text.body;
 
     final NotificationDetails notificationDetails = NotificationDetails(
       android: createAndroidDetails(),

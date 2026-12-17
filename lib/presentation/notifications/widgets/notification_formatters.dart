@@ -31,7 +31,8 @@ abstract class NotificationFormatters {
   static String formatRelativeTime(String? rawDate) {
     if (rawDate == null || rawDate.isEmpty) return '';
     final DateTime? date = tryParseServerTime(rawDate);
-    if (date == null) return rawDate;
+    // تاريخ مش مفهوم ما يتعرضش خام على الشاشة (من غير ISO).
+    if (date == null) return '';
 
     return timeAgoAr(date);
   }

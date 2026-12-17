@@ -80,8 +80,9 @@ class AppStrings {
   static const String markAllAsRead = "تعليم الكل كمقروء";
   static const String notificationsLoading = "جاري جلب الإشعارات...";
   static const String notificationsLoadError = "تعذر تحميل الإشعارات";
-  static const String notificationsEmpty = "لا توجد إشعارات حتى الآن";
-  static const String notificationsUnreadEmpty = "لا توجد إشعارات غير مقروءة";
+  static const String notificationsEmpty = "مفيش إشعارات لسه";
+  static const String notificationsUnreadEmpty =
+      "مفيش إشعارات مش مقروءة، كله تمام";
   static const String markReadFailed = "فشل تحديث حالة الإشعار";
   static const String markAllLoading = "جاري تعليم الإشعارات كمقروءة...";
   static const String markAllFailed = "تعذر تعليم الإشعارات كمقروءة";
@@ -119,8 +120,8 @@ class AppStrings {
   static const String remindersSkipFailed = "تعذر تخطي التذكير";
   static const String remindersOpenWhatsAppFailed = "تعذر فتح واتساب";
   static const String remindersDueToday = "مستحق النهاردة";
-  static const String remindersDueOn = "الاستحقاق";
-  static const String remindersOverdueDaysSuffix = "يوم تأخير";
+  static const String remindersDueOn = "الاستحقاق يوم";
+  static const String remindersDueUnknown = "معاد الاستحقاق مش متحدد";
   static const String remindersNoOptIn = "العميل مش موافق على رسايل واتساب";
   static const String mizanResultsTitle = "نتيجة ميزان";
   static const String mizanResultsSubtitle = "اللي اتحصّل بعد تذكيرات ميزان";
@@ -167,7 +168,7 @@ class AppStrings {
   static const String monthlyResultsOverdueAmountSuffix = "متأخرات";
   static const String monthlyResultsSuggestedFee = "الرسم المقترح";
   static const String monthlyResultsChangeMonth = "غيّر الشهر";
-  static const String anomalyNotificationLabel = "تنبيه ميزان";
+  static const String anomalyNotificationLabel = "محتاج مراجعتك";
 
   // --- Imported Payments (عمليات وصلت) ---
   static const String importedPaymentsTitle = "عمليات وصلت";
