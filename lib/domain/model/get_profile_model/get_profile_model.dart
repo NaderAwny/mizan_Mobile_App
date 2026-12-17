@@ -1,25 +1,25 @@
-class GetProfileModel {
-  final String id;
-  final String firstName;
-  final String lastName;
-  final String email;
-  final String userType;
-  final bool isActive;
-  final GetProfileShopModel? shop;
-  GetProfileModel(
-    this.id,
-    this.firstName,
-    this.lastName,
-    this.email,
-    this.userType,
-    this.isActive,
-    this.shop,
-  );
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'get_profile_model.freezed.dart';
+
+@freezed
+abstract class GetProfileModel with _$GetProfileModel {
+  const factory GetProfileModel({
+    @Default('') String id,
+    @Default('') String firstName,
+    @Default('') String lastName,
+    @Default('') String email,
+    @Default('') String userType,
+    @Default(false) bool isActive,
+    GetProfileShopModel? shop,
+  }) = _GetProfileModel;
 }
 
-class GetProfileShopModel {
-  final String? id;
-  final String? shopName;
-  final String? address;
-  GetProfileShopModel({this.id, this.shopName, this.address});
+@freezed
+abstract class GetProfileShopModel with _$GetProfileShopModel {
+  const factory GetProfileShopModel({
+    @Default('') String id,
+    @Default('') String shopName,
+    @Default('') String address,
+  }) = _GetProfileShopModel;
 }

@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$VoiceNoteSummaryModelCopyWith<$Res>? get summary;
 
 }
 /// @nodoc
@@ -73,7 +73,19 @@ as String?,isBalanceVisible: null == isBalanceVisible ? _self.isBalanceVisible :
 as bool,
   ));
 }
+/// Create a copy of VoiceNotesSummaryState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VoiceNoteSummaryModelCopyWith<$Res>? get summary {
+    if (_self.summary == null) {
+    return null;
+  }
 
+  return $VoiceNoteSummaryModelCopyWith<$Res>(_self.summary!, (value) {
+    return _then(_self.copyWith(summary: value));
+  });
+}
 }
 
 
@@ -255,7 +267,7 @@ $Res call({
 });
 
 
-
+@override $VoiceNoteSummaryModelCopyWith<$Res>? get summary;
 
 }
 /// @nodoc
@@ -280,7 +292,19 @@ as bool,
   ));
 }
 
+/// Create a copy of VoiceNotesSummaryState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VoiceNoteSummaryModelCopyWith<$Res>? get summary {
+    if (_self.summary == null) {
+    return null;
+  }
 
+  return $VoiceNoteSummaryModelCopyWith<$Res>(_self.summary!, (value) {
+    return _then(_self.copyWith(summary: value));
+  });
+}
 }
 
 // dart format on

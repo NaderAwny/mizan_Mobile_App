@@ -18,6 +18,11 @@ class AppMargin {
   static const double m28 = 28.0;
   static const double m32 = 32.0;
   static const double m40 = 40.0;
+
+  // ── auto-extracted by mizan_refactor ──
+  static const double m48 = 48.0;
+  static const double m60 = 60.0;
+  static const double m3 = 3.0;
 }
 
 // Backward compatibility typo alias
@@ -42,6 +47,19 @@ class AppPadding {
   static const double p40 = 40.0;
   static const double p60 = 60.0;
   static const double p100 = 100.0;
+
+  // ── auto-extracted by mizan_refactor ──
+  static const double p3 = 3.0;
+  static const double p26 = 26.0;
+  static const double p15 = 15.0;
+  static const double p30 = 30.0;
+  static const double p13 = 13.0;
+  static const double p1 = 1.0;
+  static const double p9 = 9.0;
+  static const double p3_5 = 3.5;
+  static const double p7 = 7.0;
+  static const double p90 = 90.0;
+  static const double p5 = 5.0;
 }
 
 class AppSize {
@@ -96,6 +114,44 @@ class AppSize {
   static const double s402 = 402.0;
   static const double s500 = 500.0;
   static const double s520 = 520.0;
+
+  // ── auto-extracted by mizan_refactor ──
+  static const double s176 = 176.0;
+  static const double s1_2 = 1.2;
+  static const double s172 = 172.0;
+  static const double s2_2 = 2.2;
+  static const double s13 = 13.0;
+  static const double s15 = 15.0;
+  static const double s46 = 46.0;
+  static const double s54 = 54.0;
+  static const double s1_6 = 1.6;
+  static const double s116 = 116.0;
+  static const double s38 = 38.0;
+  static const double s72 = 72.0;
+  static const double s68 = 68.0;
+  static const double s34 = 34.0;
+  static const double s1_4 = 1.4;
+  static const double s84 = 84.0;
+  static const double s66 = 66.0;
+  static const double s42 = 42.0;
+  static const double s30 = 30.0;
+  static const double s7 = 7.0;
+  static const double s26 = 26.0;
+  static const double s11 = 11.0;
+  static const double s1_35 = 1.35;
+  static const double s75 = 75.0;
+  static const double s280 = 280.0;
+  static const double s88 = 88.0;
+  static const double s2_5 = 2.5;
+  static const double s1_45 = 1.45;
+  static const double s9 = 9.0;
+  static const double s62 = 62.0;
+  static const double s3_5 = 3.5;
+  static const double s25 = 25.0;
+  static const double s1_3 = 1.3;
+  static const double s118 = 118.0;
+  static const double s132 = 132.0;
+  static const double s2_4 = 2.4;
 }
 
 class AppRadius {
@@ -119,6 +175,13 @@ class AppRadius {
   static const double r65 = 65.0;
   static const double r90 = 90.0;
   static const double r100 = 100.0;
+
+  // ── auto-extracted by mizan_refactor ──
+  static const double r0_95 = 0.95;
+  static const double r9 = 9.0;
+  static const double r7 = 7.0;
+  static const double r3 = 3.0;
+  static const double r21 = 21.0;
 }
 
 class AppElevation {
@@ -201,4 +264,14 @@ class AppDuration {
   static const Duration d3000 = Duration(milliseconds: 3000);
   static const Duration splashMin = Duration(milliseconds: 1200);
   static const Duration splashTimeout = Duration(seconds: 6);
+
+  // ── auto-extracted by mizan_refactor ──
+  static const Duration d2400 = Duration(milliseconds: 2400);
+  static const Duration d3600 = Duration(milliseconds: 3600);
+  static const Duration d4000 = Duration(milliseconds: 4000);
+  static const Duration d5000 = Duration(milliseconds: 5000);
+  static const Duration d9000 = Duration(milliseconds: 9000);
+  static const Duration d7000 = Duration(milliseconds: 7000);
+  static const Duration d150 = Duration(milliseconds: 150);
+  static const Duration d350 = Duration(milliseconds: 350);
 }

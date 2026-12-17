@@ -1,65 +1,51 @@
-class InstallmentbyidModel {
-  final String? id;
-  final int? installmentNumber;
-  final num? amount;
-  final String? dueDate;
-  final bool? isPaid;
-  final String? status; // "Pending" | "Paid" | "Overdue"
-  final String? paidAt; // "" when null
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  const InstallmentbyidModel({
-    this.id,
-    this.installmentNumber,
-    this.amount,
-    this.dueDate,
-    this.isPaid,
-    this.status,
-    this.paidAt,
-  });
+part 'transaction_by_id_mode.freezed.dart';
+
+@freezed
+abstract class InstallmentbyidModel with _$InstallmentbyidModel {
+  const factory InstallmentbyidModel({
+    @Default('') String id,
+    int? installmentNumber,
+    @Default(0) num amount,
+    @Default('') String dueDate,
+    @Default(false) bool isPaid,
+    @Default('') String status, // "Pending" | "Paid" | "Overdue"
+    @Default('') String paidAt, // "" when null
+  }) = _InstallmentbyidModel;
 }
 
-class TransactionbyidModel {
-  final String? id;
-  final String? shopId;
-  final String? contactId;
-  final String? contactName;
-  final String? partyName;
-  final String? type;
-  final num? amount;
-  final String? paymentMethod;
-  final String? transactionDate;
-  final bool? isInstallment;
-  final String? installmentPlanMode; // "Automatic" | "Custom" | ""
-  final String? noteType;
-  final String? noteText;
-  final bool? hasVoiceNote;
-  final List<InstallmentbyidModel>? installments;
-  final num? totalPaid;
-  final num? totalRemaining;
-  final bool? isActive;
-  final String? createdAt;
-  final String? updatedAt;
+@freezed
+abstract class TransactionbyidModel with _$TransactionbyidModel {
+  const TransactionbyidModel._();
 
-  const TransactionbyidModel({
-    this.id,
-    this.shopId,
-    this.contactId,
-    this.contactName,
-    this.partyName,
-    this.type,
-    this.amount,
-    this.paymentMethod,
-    this.transactionDate,
-    this.isInstallment,
-    this.installmentPlanMode,
-    this.noteType,
-    this.noteText,
-    this.hasVoiceNote,
-    this.installments,
-    this.totalPaid,
-    this.totalRemaining,
-    this.isActive,
-    this.createdAt,
-    this.updatedAt,
-  });
+  const factory TransactionbyidModel({
+    @Default('') String id,
+    @Default('') String shopId,
+    @Default('') String contactId,
+    @Default('') String contactName,
+    @Default('') String partyName,
+    @Default('') String type,
+    @Default(0) num amount,
+    @Default('') String paymentMethod,
+    @Default('') String transactionDate,
+    @Default(false) bool isInstallment,
+    @Default('') String installmentPlanMode, // "Automatic" | "Custom" | ""
+    @Default('') String noteType,
+    @Default('') String noteText,
+    @Default(false) bool hasVoiceNote,
+    @Default(<InstallmentbyidModel>[]) List<InstallmentbyidModel> installments,
+    @Default(0) num totalPaid,
+    @Default(0) num totalRemaining,
+    @Default(false) bool isActive,
+    @Default('') String createdAt,
+    @Default('') String updatedAt,
+  }) = _TransactionbyidModel;
+
+  String get effectivePartyName => contactName.isNotEmpty
+      ? contactName
+      : (partyName.isNotEmpty ? partyName : '—');
+
+  double get progressRatio =>
+      amount > 0 ? (totalPaid / amount).clamp(0.0, 1.0).toDouble() : 0.0;
 }

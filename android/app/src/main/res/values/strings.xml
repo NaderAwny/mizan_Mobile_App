@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_ya_mizan_short">يا ميزان</string>
+    <string name="shortcut_ya_mizan_long">اتكلم مع يا ميزان</string>
+    <string name="tile_ya_mizan_label">يا ميزان</string>
+    <string name="widget_ya_mizan_title">🎙 يا ميزان</string>
+    <string name="widget_ya_mizan_subtitle">اضغط واتكلم</string>
+    <string name="widget_ya_mizan_description">فتح يا ميزان في وضع الاستماع بضغطة واحدة</string>
+    <string name="payment_listener_label">ميزان — التقاط عمليات المحفظة</string>
+</resources>

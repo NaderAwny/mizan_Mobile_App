@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 
 part 'contacts_state.freezed.dart';
 
@@ -13,5 +13,6 @@ abstract class ContactsState with _$ContactsState {
     @Default(true) bool hasMore,
     @Default(false) bool isVipOnly,
     @Default('') String searchQuery,
+    @Default(<Object>[]) List<Object> flatRows,
   }) = _ContactsState;
 }

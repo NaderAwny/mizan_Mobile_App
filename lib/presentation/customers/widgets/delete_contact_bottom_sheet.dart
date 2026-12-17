@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -37,10 +37,10 @@ class DeleteContactBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        top: 12.h,
-        bottom: 24.h + MediaQuery.of(context).viewInsets.bottom,
+        left: AppPadding.p20.w,
+        right: AppPadding.p20.w,
+        top: AppPadding.p12.h,
+        bottom: AppPadding.p24.h + MediaQuery.of(context).viewInsets.bottom,
       ),
       decoration: BoxDecoration(
         color: ColorManager.surface,
@@ -56,20 +56,20 @@ class DeleteContactBottomSheet extends StatelessWidget {
           children: <Widget>[
             // Top Drag Handle
             Container(
-              width: 44.w,
-              height: 4.h,
+              width: AppSize.s44.w,
+              height: AppSize.s4.h,
               decoration: BoxDecoration(
                 color: ColorManager.borderDark,
                 borderRadius: BorderRadius.circular(AppRadius.r2.r),
               ),
             ),
 
-            SizedBox(height: 24.h),
+            SizedBox(height: AppSize.s24.h),
 
             // Warning Icon Container
             Container(
-              width: 68.r,
-              height: 68.r,
+              width: AppSize.s68.r,
+              height: AppSize.s68.r,
               decoration: const BoxDecoration(
                 color: ColorManager.errorContainer,
                 shape: BoxShape.circle,
@@ -78,12 +78,12 @@ class DeleteContactBottomSheet extends StatelessWidget {
                 child: Icon(
                   Icons.warning_amber_rounded,
                   color: ColorManager.error,
-                  size: 34.r,
+                  size: AppSize.s34.r,
                 ),
               ),
             ),
 
-            SizedBox(height: 18.h),
+            SizedBox(height: AppSize.s18.h),
 
             // Title
             Text(
@@ -95,28 +95,28 @@ class DeleteContactBottomSheet extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSize.s10.h),
 
             // Description
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              padding: EdgeInsets.symmetric(horizontal: AppPadding.p16.w),
               child: Text(
                 "سيتم حذف \"$contactName\" وجميع بيانات المعاملات والأقساط الخاصة به نهائياً. لا يمكن التراجع عن هذا الإجراء بعد إتمامه.",
                 textAlign: TextAlign.center,
                 style: getRegularStyle(
                   color: ColorManager.textSecondary,
                   fontSize: FontSize.s13,
-                  height: 1.6,
+                  height: AppSize.s1_6,
                 ),
               ),
             ),
 
-            SizedBox(height: 28.h),
+            SizedBox(height: AppSize.s28.h),
 
             // Delete Final Button
             SizedBox(
               width: double.infinity,
-              height: 80.h,
+              height: AppSize.s80.h,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: ColorManager.error,
@@ -139,12 +139,12 @@ class DeleteContactBottomSheet extends StatelessWidget {
               ),
             ),
 
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSize.s10.h),
 
             // Cancel Button
             SizedBox(
               width: double.infinity,
-              height: 48.h,
+              height: AppSize.s48.h,
               child: TextButton(
                 style: TextButton.styleFrom(
                   backgroundColor: ColorManager.surfaceVariant,

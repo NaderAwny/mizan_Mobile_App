@@ -1,12 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/data/request/transaction_request.dart';
+import 'package:mizan/data/request/transaction_request/transaction_request.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
-import 'package:mizan/domain/model/transaction_model.dart';
-import 'package:mizan/domain/repository/transaction_repository.dart';
-import 'package:mizan/domain/use_case/create_transaction_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/transaction_model/transaction_model.dart';
+import 'package:mizan/domain/repository/transaction/transaction_repository.dart';
+import 'package:mizan/domain/use_case/transaction/create_transaction_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart';
 
 class FakeTransactionRepository implements TransactionRepository {

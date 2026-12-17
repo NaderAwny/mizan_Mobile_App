@@ -1,12 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/app_logger.dart';
+import 'package:mizan/app/utils/app_logger.dart';
 import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/domain/model/auth_session_model/auth_session_model.dart';
-import 'package:mizan/domain/use_case/verify_otp_use_case.dart';
+import 'package:mizan/domain/use_case/auth/verify_otp_use_case.dart';
 import 'package:mizan/presentation/auth_verification/verify_otp_cubit/verify_otp_state.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @injectable
 class VerifyOtpCubit extends Cubit<VerifyOtpState> {
@@ -16,28 +17,31 @@ class VerifyOtpCubit extends Cubit<VerifyOtpState> {
   Future<void> verify({required String email, required String code}) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: 'جاري التحقق',
-          message: 'جاري مطابقة رمز التحقق المدخل...',
+          title: AppStrings.verifyOtpCubitText1,
+          message: AppStrings.verifyOtpCubitText2,
         ),
       ),
     );
     (await _usecase.execute(VerifyOtpInput(email, code))).fold(
       (Failure failure) {
+        if (isClosed) return;
         AppLogger.e('verifyOtp failure', error: failure.message);
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: 'فشل التحقق',
+              title: AppStrings.verifyOtpCubitText3,
             ),
           ),
         );
       },
-      (AuthSession session) =>
-          emit(state.copyWith(data: session, flowState: ContentState())),
+      (AuthSession session) {
+        if (isClosed) return;
+        emit(state.copyWith(data: session, flowState: const ContentState()));
+      },
     );
   }
 }

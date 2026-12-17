@@ -2,11 +2,11 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/domain/use_case/create_contact_use_case.dart';
-import 'package:mizan/domain/use_case/update_contact_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/domain/use_case/contact/create_contact_use_case.dart';
+import 'package:mizan/domain/use_case/contact/update_contact_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_form_cubit/contact_form_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -26,7 +26,7 @@ class ContactFormCubit extends Cubit<ContactFormState> {
       state.copyWith(
         isEditMode: contact != null,
         isVip: contact?.isVip ?? false,
-        flowState: ContentState(),
+        flowState: const ContentState(),
       ),
     );
   }
@@ -50,12 +50,15 @@ class ContactFormCubit extends Cubit<ContactFormState> {
     final String trimmedPhone = phoneNumber.trim();
 
     if (trimmedName.isEmpty) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
-          flowState: ErrorState(
-            StateRendererType.popupErrorStatete,
-            "يرجى إدخال اسم الطرف",
-            title: "حقل مطلوب",
+          flowState: const ErrorState(
+            StateRendererType.popupErrorState,
+            AppStrings.contactFormCubitText1,
+            title: AppStrings.contactFormCubitText2,
           ),
         ),
       );
@@ -63,12 +66,15 @@ class ContactFormCubit extends Cubit<ContactFormState> {
     }
 
     if (!_isLettersOnly(trimmedName)) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
-          flowState: ErrorState(
-            StateRendererType.popupErrorStatete,
+          flowState: const ErrorState(
+            StateRendererType.popupErrorState,
             AppStrings.nameLettersOnly,
-            title: "خطأ في الاسم",
+            title: AppStrings.contactFormCubitText3,
           ),
         ),
       );
@@ -76,12 +82,15 @@ class ContactFormCubit extends Cubit<ContactFormState> {
     }
 
     if (trimmedPhone.isEmpty) {
+      if (state.flowState is ErrorState) {
+        emit(state.copyWith(flowState: const ContentState()));
+      }
       emit(
         state.copyWith(
-          flowState: ErrorState(
-            StateRendererType.popupErrorStatete,
-            "يرجى إدخال رقم الهاتف",
-            title: "حقل مطلوب",
+          flowState: const ErrorState(
+            StateRendererType.popupErrorState,
+            AppStrings.contactFormCubitText4,
+            title: AppStrings.contactFormCubitText2,
           ),
         ),
       );
@@ -94,8 +103,8 @@ class ContactFormCubit extends Cubit<ContactFormState> {
           stateRendererType: StateRendererType.popupLoadingState,
           title: AppStrings.loading,
           message: _initialContact == null
-              ? "جاري إضافة الطرف..."
-              : "جاري تعديل بيانات الطرف...",
+              ? AppStrings.contactFormCubitText5
+              : AppStrings.contactFormCubitText6,
         ),
       ),
     );
@@ -119,9 +128,9 @@ class ContactFormCubit extends Cubit<ContactFormState> {
           emit(
             state.copyWith(
               flowState: ErrorState(
-                StateRendererType.popupErrorStatete,
+                StateRendererType.popupErrorState,
                 failure.message,
-                title: "تعذر إضافة الطرف",
+                title: AppStrings.contactFormCubitText7,
               ),
             ),
           );
@@ -132,7 +141,7 @@ class ContactFormCubit extends Cubit<ContactFormState> {
             state.copyWith(
               savedContact: contact,
               isActionSuccess: true,
-              flowState: ContentState(),
+              flowState: const ContentState(),
             ),
           );
         },
@@ -157,9 +166,9 @@ class ContactFormCubit extends Cubit<ContactFormState> {
           emit(
             state.copyWith(
               flowState: ErrorState(
-                StateRendererType.popupErrorStatete,
+                StateRendererType.popupErrorState,
                 failure.message,
-                title: "تعذر تعديل بيانات الطرف",
+                title: AppStrings.contactFormCubitText8,
               ),
             ),
           );
@@ -170,7 +179,7 @@ class ContactFormCubit extends Cubit<ContactFormState> {
             state.copyWith(
               savedContact: contact,
               isActionSuccess: true,
-              flowState: ContentState(),
+              flowState: const ContentState(),
             ),
           );
         },

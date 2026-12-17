@@ -1,13 +1,15 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:mizan/app/utils/date_utils.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/domain/use_case/delete_contact_use_case.dart';
-import 'package:mizan/domain/use_case/get_contact_profile_use_case.dart';
-import 'package:mizan/domain/use_case/toggle_vip_contact_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/domain/use_case/contact/delete_contact_use_case.dart';
+import 'package:mizan/domain/use_case/contact/get_contact_profile_use_case.dart';
+import 'package:mizan/domain/use_case/contact/set_whatsapp_opt_in_contact_use_case.dart';
+import 'package:mizan/domain/use_case/contact/toggle_vip_contact_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_profile_cubit/contact_profile_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -16,20 +18,22 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
   final GetContactProfileUseCase _getContactProfileUseCase;
   final ToggleVipContactUseCase _toggleVipContactUseCase;
   final DeleteContactUseCase _deleteContactUseCase;
+  final SetWhatsAppOptInContactUseCase _setWhatsAppOptInContactUseCase;
 
   ContactProfileCubit(
     this._getContactProfileUseCase,
     this._toggleVipContactUseCase,
     this._deleteContactUseCase,
+    this._setWhatsAppOptInContactUseCase,
   ) : super(const ContactProfileState());
 
   Future<void> getProfile(String contactId) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
           title: AppStrings.loading,
-          message: "جاري جلب سجل الطرف المالي...",
+          message: AppStrings.contactProfileCubitText1,
         ),
       ),
     );
@@ -45,14 +49,29 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: "تعذر تحميل ملف الطرف",
+              title: AppStrings.contactProfileCubitText2,
             ),
           ),
         );
       },
       (ContactProfile profile) {
         if (isClosed) return;
-        emit(state.copyWith(data: profile, flowState: ContentState()));
+        final List<ContactTransaction> sortedTransactions =
+            List<ContactTransaction>.from(profile.transactions)..sort(
+              (ContactTransaction a, ContactTransaction b) =>
+                  (tryParseServerTime(b.transactionDate) ??
+                          DateTime.fromMillisecondsSinceEpoch(0))
+                      .compareTo(
+                        tryParseServerTime(a.transactionDate) ??
+                            DateTime.fromMillisecondsSinceEpoch(0),
+                      ),
+            );
+        emit(
+          state.copyWith(
+            data: profile.copyWith(transactions: sortedTransactions),
+            flowState: const ContentState(),
+          ),
+        );
       },
     );
   }
@@ -61,15 +80,8 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
     final ContactProfile? profile = state.data;
     if (profile == null) return;
 
-    final ContactProfile updatedProfile = ContactProfile(
-      contactId: profile.contactId,
-      contactName: profile.contactName,
-      phoneNumber: profile.phoneNumber,
-      contactEmail: profile.contactEmail,
+    final ContactProfile updatedProfile = profile.copyWith(
       isVip: !profile.isVip,
-      totalTransactions: profile.totalTransactions,
-      totalAmount: profile.totalAmount,
-      transactions: profile.transactions,
     );
 
     emit(state.copyWith(data: updatedProfile));
@@ -85,9 +97,9 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
           state.copyWith(
             data: profile,
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل تحديث حالة التمييز",
+              title: AppStrings.contactProfileCubitText3,
             ),
           ),
         );
@@ -96,16 +108,63 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
         if (isClosed) return;
         emit(
           state.copyWith(
-            data: ContactProfile(
+            data: profile.copyWith(
               contactId: updatedContact.id,
               contactName: updatedContact.name,
               phoneNumber: updatedContact.phoneNumber,
               contactEmail: updatedContact.contactEmail,
               isVip: updatedContact.isVip,
-              totalTransactions: profile.totalTransactions,
-              totalAmount: profile.totalAmount,
-              transactions: profile.transactions,
+              whatsAppOptIn: updatedContact.whatsAppOptIn,
+              whatsAppOptInAt: updatedContact.whatsAppOptInAt,
             ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> setWhatsAppOptIn(bool optIn) async {
+    final ContactProfile? profile = state.data;
+    if (profile == null || state.isUpdatingWhatsAppOptIn) return;
+    if (profile.whatsAppOptIn == optIn) return;
+
+    emit(
+      state.copyWith(
+        data: profile.copyWith(whatsAppOptIn: optIn),
+        isUpdatingWhatsAppOptIn: true,
+      ),
+    );
+
+    final Either<Failure, Contact> result =
+        await _setWhatsAppOptInContactUseCase.execute(
+          SetWhatsAppOptInParams(id: profile.contactId, optIn: optIn),
+        );
+
+    result.fold(
+      (Failure failure) {
+        if (isClosed) return;
+        // Revert
+        emit(
+          state.copyWith(
+            data: profile,
+            isUpdatingWhatsAppOptIn: false,
+            flowState: ErrorState(
+              StateRendererType.popupErrorState,
+              failure.message,
+              title: AppStrings.whatsAppOptInFailed,
+            ),
+          ),
+        );
+      },
+      (Contact updatedContact) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(
+            data: profile.copyWith(
+              whatsAppOptIn: updatedContact.whatsAppOptIn,
+              whatsAppOptInAt: updatedContact.whatsAppOptInAt,
+            ),
+            isUpdatingWhatsAppOptIn: false,
           ),
         );
       },
@@ -118,10 +177,10 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: "جاري الحذف",
-          message: "جاري حذف الطرف...",
+          title: AppStrings.contactProfileCubitText4,
+          message: AppStrings.contactProfileCubitText5,
         ),
       ),
     );
@@ -136,9 +195,9 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل الحذف",
+              title: AppStrings.contactProfileCubitText6,
             ),
           ),
         );
@@ -146,7 +205,7 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
       },
       (_) {
         if (isClosed) return true;
-        emit(state.copyWith(isDeleted: true, flowState: ContentState()));
+        emit(state.copyWith(isDeleted: true, flowState: const ContentState()));
         return true;
       },
     );

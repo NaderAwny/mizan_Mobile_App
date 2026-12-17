@@ -5,9 +5,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contact_form_cubit/contact_form_cubit.dart';
 import 'package:mizan/presentation/customers/contact_form_cubit/contact_form_state.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -89,85 +91,85 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
   Widget build(BuildContext context) {
     final bool isEdit = widget.contact != null;
 
-    return BlocConsumer<ContactFormCubit, ContactFormState>(
+    return BlocListener<ContactFormCubit, ContactFormState>(
       listenWhen: (ContactFormState prev, ContactFormState curr) =>
-          curr.isActionSuccess && !prev.isActionSuccess,
+          prev.flowState != curr.flowState ||
+          (curr.isActionSuccess && !prev.isActionSuccess),
       listener: (BuildContext context, ContactFormState state) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Navigator.of(
-            context,
-            rootNavigator: true,
-          ).popUntil((Route<dynamic> route) => route is! PopupRoute);
-          Navigator.of(context).pop(true);
-        });
+        if (state.isActionSuccess) {
+          FlowDialog.dismiss(context);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (context.mounted) {
+              context.popOrGo(Routes.customersRoute, true);
+            }
+          });
+          return;
+        }
+        FlowDialog.handle(context, state.flowState);
       },
-      builder: (BuildContext context, ContactFormState state) {
-        return Scaffold(
-          backgroundColor: ColorManager.background,
-          appBar: AppBar(
-            backgroundColor: ColorManager.surface,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            centerTitle: true,
-            leading: Padding(
-              padding: EdgeInsets.all(8.r),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: ColorManager.surfaceVariant,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: 1),
-                ),
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    color: ColorManager.textPrimary,
-                    size: 16.r,
-                  ),
-                  onPressed: () => Navigator.of(context).pop(),
+      child: Scaffold(
+        backgroundColor: ColorManager.background,
+        appBar: AppBar(
+          backgroundColor: ColorManager.surface,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          centerTitle: true,
+          leading: Padding(
+            padding: EdgeInsets.all(AppPadding.p8.r),
+            child: Container(
+              decoration: BoxDecoration(
+                color: ColorManager.surfaceVariant,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
                 ),
               ),
-            ),
-            title: Column(
-              children: <Widget>[
-                Text(
-                  isEdit
-                      ? AppStrings.editContact
-                      : AppStrings.addNewContactTitle,
-                  style: getBoldStyle(
-                    color: ColorManager.textPrimary,
-                    fontSize: FontSize.s16,
-                  ),
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                icon: Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: ColorManager.textPrimary,
+                  size: AppSize.s16.r,
                 ),
-                SizedBox(height: 2.h),
-                Text(
-                  isEdit
-                      ? AppStrings.editContactSubtitle
-                      : AppStrings.addContactSubtitle,
-                  style: getRegularStyle(
-                    color: ColorManager.textSecondary,
-                    fontSize: FontSize.s11,
-                  ),
-                ),
-              ],
+                onPressed: () => context.popOrGo(Routes.customersRoute),
+              ),
             ),
           ),
-          body:
-              state.flowState?.getScreenWidget(
-                context,
-                _buildFormContent(context, isEdit),
-                () {},
-              ) ??
-              _buildFormContent(context, isEdit),
-        );
-      },
+          title: Column(
+            children: <Widget>[
+              Text(
+                isEdit ? AppStrings.editContact : AppStrings.addNewContactTitle,
+                style: getBoldStyle(
+                  color: ColorManager.textPrimary,
+                  fontSize: FontSize.s16,
+                ),
+              ),
+              SizedBox(height: AppSize.s2.h),
+              Text(
+                isEdit
+                    ? AppStrings.editContactSubtitle
+                    : AppStrings.addContactSubtitle,
+                style: getRegularStyle(
+                  color: ColorManager.textSecondary,
+                  fontSize: FontSize.s11,
+                ),
+              ),
+            ],
+          ),
+        ),
+        body: _buildFormContent(context, isEdit),
+      ),
     );
   }
 
   Widget _buildFormContent(BuildContext context, bool isEdit) {
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p20.w,
+        vertical: AppPadding.p20.h,
+      ),
       child: Form(
         key: _formKey,
         child: Column(
@@ -175,62 +177,64 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
           children: <Widget>[
             // Field 1: Name
             _buildFieldLabel(AppStrings.clientOrBusinessName),
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSize.s8.h),
             _buildTextInputField(
               controller: _nameController,
-              hint: "مثال: محمود حسن إبراهيم",
+              hint: AppStrings.contactFormViewText1,
               keyboardType: TextInputType.name,
             ),
 
-            SizedBox(height: 18.h),
+            SizedBox(height: AppSize.s18.h),
 
             // Field 2: Phone with Country Code Badge
             _buildFieldLabel(AppStrings.personalPhoneNumber),
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSize.s8.h),
             _buildPhoneInputField(),
 
-            SizedBox(height: 18.h),
+            SizedBox(height: AppSize.s18.h),
 
             // Field 3: Email (Required in edit mode or optional)
             if (isEdit) ...<Widget>[
               _buildFieldLabel(AppStrings.optionalEmail),
-              SizedBox(height: 8.h),
+              SizedBox(height: AppSize.s8.h),
               _buildTextInputField(
                 controller: _emailController,
                 hint: "example@domain.com",
                 keyboardType: TextInputType.emailAddress,
               ),
-              SizedBox(height: 18.h),
+              SizedBox(height: AppSize.s18.h),
             ],
 
             // Field 4: Notes (multiline)
             _buildFieldLabel(AppStrings.optionalNotes),
-            SizedBox(height: 8.h),
+            SizedBox(height: AppSize.s8.h),
             _buildMultilineNotesField(),
 
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSize.s20.h),
 
             // Field 5: VIP Toggle Card (Figma Node #2175:14)
             if (isEdit) ...<Widget>[
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p16.w,
+                  vertical: AppPadding.p12.h,
+                ),
                 decoration: BoxDecoration(
                   color: ColorManager.lightSecondary,
                   borderRadius: BorderRadius.circular(AppRadius.r16.r),
                   border: Border.all(
                     color: ColorManager.secondary.withAlpha(160),
-                    width: 1.2,
+                    width: AppSize.s1_2,
                   ),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    BlocBuilder<ContactFormCubit, ContactFormState>(
-                      buildWhen: (ContactFormState p, ContactFormState c) =>
-                          p.isVip != c.isVip,
-                      builder: (BuildContext ctx, ContactFormState s) =>
+                    BlocSelector<ContactFormCubit, ContactFormState, bool>(
+                      selector: (ContactFormState s) => s.isVip,
+                      builder: (BuildContext ctx, bool isVip) =>
                           Switch.adaptive(
-                            value: s.isVip,
+                            value: isVip,
                             activeThumbColor: ColorManager.secondary,
                             activeTrackColor: ColorManager.secondary.withAlpha(
                               120,
@@ -248,23 +252,23 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
                   ],
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: AppSize.s24.h),
             ],
 
-            SizedBox(height: 10.h),
+            SizedBox(height: AppSize.s10.h),
 
             // Submit Button with Primary Gradient
             Container(
               width: double.infinity,
-              height: 50.h,
+              height: AppSize.s50.h,
               decoration: BoxDecoration(
                 gradient: ColorManager.primaryGradient,
                 borderRadius: BorderRadius.circular(AppRadius.r14.r),
                 boxShadow: const <BoxShadow>[
                   BoxShadow(
-                    color: Color(0x33C57B57),
+                    color: ColorManager.c33C57B57,
                     offset: Offset(0, 4),
-                    blurRadius: 12,
+                    blurRadius: AppSize.s12,
                   ),
                 ],
               ),
@@ -315,7 +319,7 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border, width: 1.2),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1_2),
       ),
       child: TextField(
         controller: controller,
@@ -337,8 +341,8 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 15.h,
+            horizontal: AppPadding.p16.w,
+            vertical: AppPadding.p15.h,
           ),
         ),
       ),
@@ -350,16 +354,22 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border, width: 1.2),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1_2),
       ),
       child: Row(
         children: <Widget>[
           // Country Code Prefix
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 15.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p14.w,
+              vertical: AppPadding.p15.h,
+            ),
             decoration: const BoxDecoration(
               border: Border(
-                right: BorderSide(color: ColorManager.border, width: 1.2),
+                right: BorderSide(
+                  color: ColorManager.border,
+                  width: AppSize.s1_2,
+                ),
               ),
             ),
             child: Text(
@@ -393,8 +403,8 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(
-                  horizontal: 14.w,
-                  vertical: 15.h,
+                  horizontal: AppPadding.p14.w,
+                  vertical: AppPadding.p15.h,
                 ),
               ),
             ),
@@ -406,11 +416,11 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
 
   Widget _buildMultilineNotesField() {
     return Container(
-      height: 116.h,
+      height: AppSize.s116.h,
       decoration: BoxDecoration(
         color: ColorManager.surface,
         borderRadius: BorderRadius.circular(AppRadius.r16.r),
-        border: Border.all(color: ColorManager.border, width: 1.2),
+        border: Border.all(color: ColorManager.border, width: AppSize.s1_2),
       ),
       child: TextField(
         controller: _notesController,
@@ -419,7 +429,7 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
         style: getRegularStyle(
           color: ColorManager.textPrimary,
           fontSize: FontSize.s14,
-          height: 1.5,
+          height: AppSize.s1_5,
         ),
         decoration: InputDecoration(
           filled: true,
@@ -433,8 +443,8 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: 14.h,
+            horizontal: AppPadding.p16.w,
+            vertical: AppPadding.p14.h,
           ),
         ),
       ),

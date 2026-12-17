@@ -1,11 +1,11 @@
-﻿import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/installments_history_model.dart';
-import 'package:mizan/domain/use_case/get_installments_history_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/installments_history_model/installments_history_model.dart';
+import 'package:mizan/domain/use_case/installment/get_installments_history_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/installments/installments_history/installments_history_state.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
@@ -27,10 +27,10 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
     if (isInitialLoad) {
       emit(
         state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
-            message: "جاري جلب سجل الأقساط...",
+            message: AppStrings.installmentsHistoryCubitText1,
           ),
           status: targetStatus,
           hasMore: true,
@@ -57,7 +57,7 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
             flowState: ErrorState(
               StateRendererType.fullScreenErrorState,
               failure.message,
-              title: "تعذر تحميل سجل الأقساط",
+              title: AppStrings.installmentsHistoryCubitText2,
             ),
           ),
         );
@@ -68,10 +68,10 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
         emit(
           state.copyWith(
             flowState: page.items.isEmpty
-                ? EmptyState("لا توجد أقساط في هذه الحالة")
-                : ContentState(),
+                ? const EmptyState(AppStrings.noHistoryItems)
+                : const ContentState(),
             data: page.items,
-            hasMore: page.hasNextPage,
+            hasMore: page.page < page.totalPages,
             totalCount: page.totalCount,
             currentPage: page.page,
             totalPages: page.totalPages,
@@ -117,7 +117,7 @@ class InstallmentsHistoryCubit extends Cubit<InstallmentsHistoryState> {
           state.copyWith(
             data: <InstallmentHistoryItemModel>[...currentItems, ...page.items],
             isLoadingMore: false,
-            hasMore: page.hasNextPage,
+            hasMore: page.page < page.totalPages,
             totalCount: page.totalCount,
             currentPage: page.page,
             totalPages: page.totalPages,

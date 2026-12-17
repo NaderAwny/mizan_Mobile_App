@@ -2,6 +2,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:emails_validator/emails_validator.dart';
+
 Uint8List createWav(List<double> samples, int sampleRate) {
   final int byteLength = samples.length * 2;
   final ByteData byteData = ByteData(44 + byteLength);
@@ -28,8 +30,16 @@ Uint8List createWav(List<double> samples, int sampleRate) {
   byteData.setUint16(20, 1, Endian.little); // AudioFormat PCM = 1
   byteData.setUint16(22, 1, Endian.little); // NumChannels = 1
   byteData.setUint32(24, sampleRate, Endian.little); // SampleRate
-  byteData.setUint32(28, sampleRate * 2, Endian.little); // ByteRate = SampleRate * NumChannels * BitsPerSample/8
-  byteData.setUint16(32, 2, Endian.little); // BlockAlign = NumChannels * BitsPerSample/8
+  byteData.setUint32(
+    28,
+    sampleRate * 2,
+    Endian.little,
+  ); // ByteRate = SampleRate * NumChannels * BitsPerSample/8
+  byteData.setUint16(
+    32,
+    2,
+    Endian.little,
+  ); // BlockAlign = NumChannels * BitsPerSample/8
   byteData.setUint16(34, 16, Endian.little); // BitsPerSample = 16
 
   // 'data'
@@ -49,7 +59,12 @@ Uint8List createWav(List<double> samples, int sampleRate) {
   return byteData.buffer.asUint8List();
 }
 
-List<double> generateTone(double freq, double durationSec, int sampleRate, double maxAmp) {
+List<double> generateTone(
+  double freq,
+  double durationSec,
+  int sampleRate,
+  double maxAmp,
+) {
   final int count = (durationSec * sampleRate).toInt();
   final List<double> samples = List<double>.filled(count, 0.0);
   final int attack = (0.01 * sampleRate).toInt();
@@ -75,22 +90,25 @@ void main() {
   final List<double> start1 = generateTone(523.25, 0.055, sampleRate, 0.7);
   final List<double> start2 = generateTone(659.25, 0.065, sampleRate, 0.75);
   final List<double> startAll = <double>[...start1, ...start2];
-  File('assets/audio/listening_start.wav')
-      .writeAsBytesSync(createWav(startAll, sampleRate));
+  File(
+    'assets/audio/listening_start.wav',
+  ).writeAsBytesSync(createWav(startAll, sampleRate));
 
   // 2. listening-end: falling tone E5 (659Hz) -> A4 (440Hz), total ~120ms
   final List<double> end1 = generateTone(659.25, 0.055, sampleRate, 0.7);
   final List<double> end2 = generateTone(440.00, 0.065, sampleRate, 0.65);
   final List<double> endAll = <double>[...end1, ...end2];
-  File('assets/audio/listening_end.wav')
-      .writeAsBytesSync(createWav(endAll, sampleRate));
+  File(
+    'assets/audio/listening_end.wav',
+  ).writeAsBytesSync(createWav(endAll, sampleRate));
 
   // 3. assistant-error: gentle alert tone F#4 (370Hz) -> D4 (294Hz), total ~160ms
   final List<double> err1 = generateTone(369.99, 0.075, sampleRate, 0.65);
   final List<double> err2 = generateTone(293.66, 0.085, sampleRate, 0.6);
   final List<double> errAll = <double>[...err1, ...err2];
-  File('assets/audio/assistant_error.wav')
-      .writeAsBytesSync(createWav(errAll, sampleRate));
+  File(
+    'assets/audio/assistant_error.wav',
+  ).writeAsBytesSync(createWav(errAll, sampleRate));
 
-  print('Audio files generated successfully!');
+  debugPrint('Audio files generated successfully!');
 }

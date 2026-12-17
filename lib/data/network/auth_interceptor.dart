@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:mizan/app/session_manager.dart';
+import 'package:mizan/app/services/session_manager.dart';
 import '../local/token_local_data_source.dart';
 
 class AuthInterceptor extends Interceptor {
@@ -74,7 +74,9 @@ class AuthInterceptor extends Interceptor {
         data: <String, String>{'refreshToken': refreshToken},
       );
       if (kDebugMode) {
-        debugPrint('⏱ POST /api/auth/refresh-token -> ${response.statusCode} in ${refreshWatch.elapsedMilliseconds} ms');
+        debugPrint(
+          '⏱ POST /api/auth/refresh-token -> ${response.statusCode} in ${refreshWatch.elapsedMilliseconds} ms',
+        );
       }
       final Map<String, dynamic> body =
           (response.data!['data'] as Map<String, dynamic>);
@@ -113,8 +115,9 @@ class AuthInterceptor extends Interceptor {
       headers['Authorization'] = 'Bearer $newAccessToken';
     }
     final Options options = Options(method: o.method, headers: headers);
-    final dynamic data =
-        o.data is FormData ? (o.data as FormData).clone() : o.data;
+    final dynamic data = o.data is FormData
+        ? (o.data as FormData).clone()
+        : o.data;
     final Stopwatch watch = Stopwatch()..start();
     final Response<dynamic> response = await authDio.request<dynamic>(
       o.path,
@@ -123,7 +126,9 @@ class AuthInterceptor extends Interceptor {
       options: options,
     );
     if (kDebugMode) {
-      debugPrint('⏱ RETRY ${o.method} ${o.path} -> ${response.statusCode} in ${watch.elapsedMilliseconds} ms');
+      debugPrint(
+        '⏱ RETRY ${o.method} ${o.path} -> ${response.statusCode} in ${watch.elapsedMilliseconds} ms',
+      );
     }
     return response;
   }

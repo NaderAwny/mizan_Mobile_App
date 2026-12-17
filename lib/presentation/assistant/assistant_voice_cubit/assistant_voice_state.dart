@@ -14,11 +14,13 @@ enum AssistantVoiceErrorKind {
 @freezed
 abstract class AssistantVoiceState with _$AssistantVoiceState {
   const factory AssistantVoiceState.idle() = _Idle;
-  const factory AssistantVoiceState.requestingPermission() = _RequestingPermission;
+  const factory AssistantVoiceState.requestingPermission() =
+      _RequestingPermission;
   const factory AssistantVoiceState.permissionDenied({
     @Default(false) bool isPermanent,
   }) = _PermissionDenied;
   const factory AssistantVoiceState.greeting() = _Greeting;
+  const factory AssistantVoiceState.speaking() = _Speaking;
   const factory AssistantVoiceState.listening({
     @Default('') String partialText,
     @Default(0.0) double soundLevel,

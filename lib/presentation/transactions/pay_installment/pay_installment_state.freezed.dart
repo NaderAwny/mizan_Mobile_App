@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$TransactionbyidModelCopyWith<$Res>? get updatedTransaction;
 
 }
 /// @nodoc
@@ -70,7 +70,19 @@ as bool,updatedTransaction: freezed == updatedTransaction ? _self.updatedTransac
 as TransactionbyidModel?,
   ));
 }
+/// Create a copy of PayInstallmentState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TransactionbyidModelCopyWith<$Res>? get updatedTransaction {
+    if (_self.updatedTransaction == null) {
+    return null;
+  }
 
+  return $TransactionbyidModelCopyWith<$Res>(_self.updatedTransaction!, (value) {
+    return _then(_self.copyWith(updatedTransaction: value));
+  });
+}
 }
 
 
@@ -249,7 +261,7 @@ $Res call({
 });
 
 
-
+@override $TransactionbyidModelCopyWith<$Res>? get updatedTransaction;
 
 }
 /// @nodoc
@@ -271,7 +283,19 @@ as TransactionbyidModel?,
   ));
 }
 
+/// Create a copy of PayInstallmentState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TransactionbyidModelCopyWith<$Res>? get updatedTransaction {
+    if (_self.updatedTransaction == null) {
+    return null;
+  }
 
+  return $TransactionbyidModelCopyWith<$Res>(_self.updatedTransaction!, (value) {
+    return _then(_self.copyWith(updatedTransaction: value));
+  });
+}
 }
 
 // dart format on

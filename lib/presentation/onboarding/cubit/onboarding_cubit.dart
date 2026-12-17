@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/di.dart';
+import 'package:mizan/app/di/di.dart';
 import 'package:mizan/data/local/onboarding_local_data_source.dart';
-import 'package:mizan/domain/model/onboarding_model.dart';
+import 'package:mizan/domain/model/onboarding_model/onboarding_model.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'onboarding_state.dart';
@@ -16,21 +16,21 @@ class OnBoardingCubit extends Cubit<OnBoardingState> {
   void init() {
     emit(
       state.copyWith(
-        sliders: <SliderObject>[
+        sliders: const <SliderObject>[
           SliderObject(
-            ImageAssets.onBoardingLogo1,
-            AppStrings.onBoardingTitle1,
-            AppStrings.onBoardingSubTitle1,
+            image: ImageAssets.onBoardingLogo1,
+            title: AppStrings.onBoardingTitle1,
+            subTitle: AppStrings.onBoardingSubTitle1,
           ),
           SliderObject(
-            ImageAssets.onBoardingLogo2,
-            AppStrings.onBoardingTitle2,
-            AppStrings.onBoardingSubTitle2,
+            image: ImageAssets.onBoardingLogo2,
+            title: AppStrings.onBoardingTitle2,
+            subTitle: AppStrings.onBoardingSubTitle2,
           ),
           SliderObject(
-            ImageAssets.onBoardingLogo3,
-            AppStrings.onBoardingTitle3,
-            AppStrings.onBoardingSubTitle3,
+            image: ImageAssets.onBoardingLogo3,
+            title: AppStrings.onBoardingTitle3,
+            subTitle: AppStrings.onBoardingSubTitle3,
           ),
         ],
       ),

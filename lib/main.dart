@@ -5,9 +5,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mizan/app/app.dart';
-import 'package:mizan/app/constants.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/app/notification_service.dart';
+import 'package:mizan/app/utils/constants.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/notification_service.dart';
+import 'package:mizan/app/services/payment_capture_service.dart';
+import 'package:mizan/app/services/quick_access_service.dart';
 
 Future<void> _wakeServer() async {
   try {
@@ -17,7 +19,7 @@ Future<void> _wakeServer() async {
         receiveTimeout: const Duration(seconds: 10),
         validateStatus: (_) => true,
       ),
-    ).head(Constants.baseUrl);
+    ).head<void>(Constants.baseUrl);
   } catch (_) {}
 }
 
@@ -31,5 +33,11 @@ void main() async {
   ]);
   await configureDependencies();
   await getIt<NotificationService>().initialize();
+  await QuickAccessService.initialize();
+  // التقاط عمليات المحفظة: استهلاك الإشعارات المنتظرة ورفع القائمة المحلية.
+  // فشله ما يوقفش تشغيل التطبيق (منصة غير مدعومة/صلاحية غير مفعلة).
+  try {
+    await getIt<PaymentCaptureService>().initialize();
+  } catch (_) {}
   runApp(MyApp());
 }

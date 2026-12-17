@@ -1,43 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
 /// UserBubble — Chat bubble for user messages (Right-aligned in RTL)
 /// ─────────────────────────────────────────────────────────────────────────────
 class UserBubble extends StatelessWidget {
+  static final intl.DateFormat _timeFormat = intl.DateFormat('hh:mm a', 'ar');
+
   final ChatMessage message;
   final VoidCallback? onRetry;
 
-  const UserBubble({
-    super.key,
-    required this.message,
-    this.onRetry,
-  });
+  const UserBubble({super.key, required this.message, this.onRetry});
 
   @override
   Widget build(BuildContext context) {
-    final String timeStr = intl.DateFormat('hh:mm a', 'ar').format(message.timestamp);
+    final String timeStr = _timeFormat.format(message.timestamp);
 
     return Align(
       alignment: AlignmentDirectional.centerEnd,
       child: Container(
         margin: EdgeInsets.only(
-          top: 6.h,
-          bottom: 6.h,
-          right: 16.w,
-          left: 60.w,
+          top: AppMargin.m6.h,
+          bottom: AppMargin.m6.h,
+          right: AppMargin.m16.w,
+          left: AppMargin.m60.w,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: AppPadding.p16.w,
+                vertical: AppPadding.p12.h,
+              ),
               decoration: BoxDecoration(
                 color: message.isFailed
                     ? ColorManager.lightError
@@ -51,7 +53,7 @@ class UserBubble extends StatelessWidget {
                 boxShadow: <BoxShadow>[
                   BoxShadow(
                     color: ColorManager.primary.withValues(alpha: 0.15),
-                    blurRadius: 8,
+                    blurRadius: AppSize.s8,
                     offset: const Offset(0, 3),
                   ),
                 ],
@@ -66,7 +68,7 @@ class UserBubble extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 3.h),
+            SizedBox(height: AppSize.s3.h),
             Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
@@ -78,12 +80,12 @@ class UserBubble extends StatelessWidget {
                       children: <Widget>[
                         Icon(
                           Icons.refresh_rounded,
-                          size: 13.r,
+                          size: AppSize.s13.r,
                           color: ColorManager.error,
                         ),
-                        SizedBox(width: 3.w),
+                        SizedBox(width: AppSize.s3.w),
                         Text(
-                          "فشل الإرسال • إعادة المحاولة",
+                          AppStrings.userBubbleText1,
                           style: getBoldStyle(
                             color: ColorManager.error,
                             fontSize: FontSize.s10,
@@ -92,7 +94,7 @@ class UserBubble extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: AppSize.s8.w),
                 ],
                 Text(
                   timeStr,

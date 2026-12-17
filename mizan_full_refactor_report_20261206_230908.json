@@ -1,0 +1,2650 @@
+{
+  "project": "D:\\mizan_app\\mizan",
+  "started_at": "2026-12-06T23:09:07",
+  "automated_scope": [
+    "confirmed typo path fixes",
+    "domain model + generated companion grouping",
+    "presentation hardcode and architecture audit",
+    "format/build_runner/analyze/test pipeline"
+  ],
+  "commands": [],
+  "branch": "mizan-full-skill-implementation",
+  "audit_before": {
+    "ui_files": [
+      {
+        "file": "lib/presentation/home.dart",
+        "lines": 339,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 8,
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart",
+        "lines": 493,
+        "matches": {
+          "view_logic_candidates": 37
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart",
+        "lines": 428,
+        "matches": {
+          "view_logic_candidates": 52
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/assistant_ui_signals.dart",
+        "lines": 50,
+        "matches": {
+          "value_notifier": 6
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/comparison_fetcher.dart",
+        "lines": 83,
+        "matches": {
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/count_up_number.dart",
+        "lines": 174,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 3
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/orb_reactive.dart",
+        "lines": 257,
+        "matches": {
+          "value_notifier": 4,
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/assistant_chat_view.dart",
+        "lines": 318,
+        "matches": {
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_chat_sections.dart",
+        "lines": 438,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 10,
+          "value_notifier": 3,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_card.dart",
+        "lines": 385,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 9,
+          "value_notifier": 4,
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_sections.dart",
+        "lines": 414,
+        "matches": {
+          "hardcoded_ui_strings": 7,
+          "hardcoded_dimensions": 10,
+          "value_notifier": 3,
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_orb.dart",
+        "lines": 431,
+        "matches": {
+          "hardcoded_colors": 27
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/thinking_counter_widget.dart",
+        "lines": 153,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 4,
+          "value_notifier": 3,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/user_bubble.dart",
+        "lines": 114,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 3
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/voice_recording_cards.dart",
+        "lines": 476,
+        "matches": {
+          "hardcoded_ui_strings": 11,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 19,
+          "value_notifier": 1
+        }
+      },
+      {
+        "file": "lib/presentation/auth_verification/auth_verification.dart",
+        "lines": 1034,
+        "matches": {
+          "hardcoded_ui_strings": 8,
+          "hardcoded_dimensions": 50,
+          "value_notifier": 9,
+          "private_widget_builders": 6
+        }
+      },
+      {
+        "file": "lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart",
+        "lines": 44,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/common/state_randrer/state_randrer.dart",
+        "lines": 281,
+        "matches": {
+          "hardcoded_dimensions": 1,
+          "private_widget_builders": 8
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_view.dart",
+        "lines": 439,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 21,
+          "private_widget_builders": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_view.dart",
+        "lines": 349,
+        "matches": {
+          "hardcoded_ui_strings": 6,
+          "hardcoded_dimensions": 18,
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/customers/customers_view.dart",
+        "lines": 272,
+        "matches": {
+          "hardcoded_dimensions": 4,
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contacts_cubit/contacts_cubit.dart",
+        "lines": 297,
+        "matches": {
+          "view_logic_candidates": 16
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart",
+        "lines": 190,
+        "matches": {
+          "view_logic_candidates": 4
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart",
+        "lines": 161,
+        "matches": {
+          "view_logic_candidates": 9
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contacts_search_bar.dart",
+        "lines": 162,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 4,
+          "value_notifier": 3
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_card.dart",
+        "lines": 217,
+        "matches": {
+          "hardcoded_colors": 9,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_financial_summary_card.dart",
+        "lines": 96,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_profile_content.dart",
+        "lines": 278,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 18
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_profile_header.dart",
+        "lines": 172,
+        "matches": {
+          "hardcoded_colors": 5,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_transaction_tile.dart",
+        "lines": 179,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 3,
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/customers_list_body.dart",
+        "lines": 199,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/delete_contact_bottom_sheet.dart",
+        "lines": 171,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 12,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/vip_contact_card.dart",
+        "lines": 261,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 15
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/vip_filter_tabs.dart",
+        "lines": 81,
+        "matches": {
+          "hardcoded_dimensions": 1
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/vip_stats_hero_card.dart",
+        "lines": 153,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 9,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/get_profile/get_profile.dart",
+        "lines": 661,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 31
+        }
+      },
+      {
+        "file": "lib/presentation/get_profile/cubit/get_profile_cubit.dart",
+        "lines": 67,
+        "matches": {
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/home/services/insights_service.dart",
+        "lines": 207,
+        "matches": {
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/custom_bottom_nav_bar.dart",
+        "lines": 505,
+        "matches": {
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 8,
+          "view_logic_candidates": 8
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/hero_balance_card.dart",
+        "lines": 760,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 25,
+          "value_notifier": 11,
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/home_header.dart",
+        "lines": 243,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 19
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/mizan_drawer.dart",
+        "lines": 303,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 14,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/monthly_summary_card.dart",
+        "lines": 169,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_dimensions": 7
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/quick_actions_bar.dart",
+        "lines": 202,
+        "matches": {
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/recent_transactions_section.dart",
+        "lines": 388,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 16,
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_view.dart",
+        "lines": 150,
+        "matches": {
+          "hardcoded_dimensions": 7
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart",
+        "lines": 63,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/installments_history_cubit.dart",
+        "lines": 130,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/installments_history_view.dart",
+        "lines": 187,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/widgets/installments_history_body.dart",
+        "lines": 167,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 12
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/widgets/installment_history_filter_tabs.dart",
+        "lines": 140,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 3
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/widgets/installment_timeline_card.dart",
+        "lines": 455,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_dimensions": 36
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/active_plans_banner.dart",
+        "lines": 102,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installments_dashboard_body.dart",
+        "lines": 127,
+        "matches": {
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_plan_card.dart",
+        "lines": 621,
+        "matches": {
+          "hardcoded_ui_strings": 6,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 34
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_status_style.dart",
+        "lines": 220,
+        "matches": {
+          "hardcoded_colors": 4,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_summary_grid.dart",
+        "lines": 208,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 12
+        }
+      },
+      {
+        "file": "lib/presentation/logout/logout_cubit/logout_cubit.dart",
+        "lines": 35,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/notifications_view.dart",
+        "lines": 221,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 9
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/notifications_cubit/notifications_cubit.dart",
+        "lines": 357,
+        "matches": {
+          "view_logic_candidates": 19
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart",
+        "lines": 60,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/run_reminders_scan/run_reminders_sheet.dart",
+        "lines": 345,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 29,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notifications_filter_tabs.dart",
+        "lines": 97,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 4
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notifications_load_more.dart",
+        "lines": 83,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 6
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notification_card.dart",
+        "lines": 168,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 13,
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notification_formatters.dart",
+        "lines": 39,
+        "matches": {
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/onboarding/onboarding_view.dart",
+        "lines": 395,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 6,
+          "private_widget_builders": 1
+        }
+      },
+      {
+        "file": "lib/presentation/onboarding/cubit/onboarding_cubit.dart",
+        "lines": 84,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_collect_view.dart",
+        "lines": 94,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_pay_view.dart",
+        "lines": 94,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "lines": 1623,
+        "matches": {
+          "hardcoded_ui_strings": 31,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 59,
+          "value_notifier": 33,
+          "private_widget_builders": 10,
+          "view_logic_candidates": 22
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "lines": 1619,
+        "matches": {
+          "hardcoded_ui_strings": 31,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 59,
+          "value_notifier": 33,
+          "private_widget_builders": 10,
+          "view_logic_candidates": 22
+        }
+      },
+      {
+        "file": "lib/presentation/operations/widgets/contact_picker_bottom_sheet.dart",
+        "lines": 719,
+        "matches": {
+          "hardcoded_ui_strings": 11,
+          "hardcoded_dimensions": 34,
+          "value_notifier": 6,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/register/register_view.dart",
+        "lines": 815,
+        "matches": {
+          "hardcoded_ui_strings": 5,
+          "hardcoded_dimensions": 51,
+          "private_widget_builders": 3
+        }
+      },
+      {
+        "file": "lib/presentation/register/cubit/register_cubit.dart",
+        "lines": 150,
+        "matches": {
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/resources/color_manager.dart",
+        "lines": 177,
+        "matches": {
+          "hardcoded_colors": 63
+        }
+      },
+      {
+        "file": "lib/presentation/resources/them_manager.dart",
+        "lines": 367,
+        "matches": {
+          "hardcoded_dimensions": 9
+        }
+      },
+      {
+        "file": "lib/presentation/resources/values_manager.dart",
+        "lines": 205,
+        "matches": {
+          "hardcoded_colors": 3
+        }
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_view.dart",
+        "lines": 799,
+        "matches": {
+          "hardcoded_dimensions": 50,
+          "private_widget_builders": 7
+        }
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart",
+        "lines": 58,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/send_otp/send_otp_view.dart",
+        "lines": 858,
+        "matches": {
+          "hardcoded_ui_strings": 10,
+          "hardcoded_dimensions": 50,
+          "private_widget_builders": 3
+        }
+      },
+      {
+        "file": "lib/presentation/send_otp/cubit/send_otp_state.dart",
+        "lines": 18,
+        "matches": {
+          "value_notifier": 1
+        }
+      },
+      {
+        "file": "lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart",
+        "lines": 106,
+        "matches": {
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/splash/splash_cubit/splash_cubit.dart",
+        "lines": 101,
+        "matches": {
+          "view_logic_candidates": 19
+        }
+      },
+      {
+        "file": "lib/presentation/statistics/statistics_view.dart",
+        "lines": 478,
+        "matches": {
+          "hardcoded_ui_strings": 4,
+          "hardcoded_dimensions": 4,
+          "view_logic_candidates": 28
+        }
+      },
+      {
+        "file": "lib/presentation/statistics/cubit/statistics_cubit.dart",
+        "lines": 192,
+        "matches": {
+          "view_logic_candidates": 10
+        }
+      },
+      {
+        "file": "lib/presentation/statistics/widgets/statistics_sections.dart",
+        "lines": 1175,
+        "matches": {
+          "hardcoded_ui_strings": 20,
+          "hardcoded_dimensions": 46,
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/transactions_view.dart",
+        "lines": 638,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 28,
+          "value_notifier": 1
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart",
+        "lines": 269,
+        "matches": {
+          "view_logic_candidates": 11
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart",
+        "lines": 101,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "lines": 1246,
+        "matches": {
+          "hardcoded_ui_strings": 10,
+          "hardcoded_dimensions": 53,
+          "private_widget_builders": 14,
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_cubit.dart",
+        "lines": 64,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "lines": 653,
+        "matches": {
+          "hardcoded_ui_strings": 11,
+          "hardcoded_dimensions": 24,
+          "private_widget_builders": 2,
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart",
+        "lines": 169,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/widgets/transactions_list_body.dart",
+        "lines": 403,
+        "matches": {
+          "hardcoded_ui_strings": 5,
+          "hardcoded_dimensions": 19,
+          "view_logic_candidates": 4
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart",
+        "lines": 165,
+        "matches": {
+          "view_logic_candidates": 9
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "lines": 1466,
+        "matches": {
+          "hardcoded_ui_strings": 14,
+          "hardcoded_dimensions": 68,
+          "private_widget_builders": 9,
+          "view_logic_candidates": 34
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart",
+        "lines": 112,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "lines": 1027,
+        "matches": {
+          "hardcoded_ui_strings": 6,
+          "hardcoded_dimensions": 54,
+          "private_widget_builders": 8,
+          "view_logic_candidates": 15
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart",
+        "lines": 137,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "lines": 1401,
+        "matches": {
+          "hardcoded_ui_strings": 7,
+          "hardcoded_dimensions": 50,
+          "private_widget_builders": 7,
+          "view_logic_candidates": 25
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart",
+        "lines": 69,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/widgets/voice_notes_summary_card.dart",
+        "lines": 361,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 6,
+          "private_widget_builders": 1
+        }
+      }
+    ],
+    "large_views": [
+      {
+        "file": "lib/presentation/auth_verification/auth_verification.dart",
+        "lines": 1034
+      },
+      {
+        "file": "lib/presentation/get_profile/get_profile.dart",
+        "lines": 661
+      },
+      {
+        "file": "lib/presentation/home/widgets/hero_balance_card.dart",
+        "lines": 760
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_plan_card.dart",
+        "lines": 621
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "lines": 1623
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "lines": 1619
+      },
+      {
+        "file": "lib/presentation/operations/widgets/contact_picker_bottom_sheet.dart",
+        "lines": 719
+      },
+      {
+        "file": "lib/presentation/register/register_view.dart",
+        "lines": 815
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_view.dart",
+        "lines": 799
+      },
+      {
+        "file": "lib/presentation/send_otp/send_otp_view.dart",
+        "lines": 858
+      },
+      {
+        "file": "lib/presentation/statistics/widgets/statistics_sections.dart",
+        "lines": 1175
+      },
+      {
+        "file": "lib/presentation/transactions/transactions_view.dart",
+        "lines": 638
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "lines": 1246
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "lines": 653
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "lines": 1466
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "lines": 1027
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "lines": 1401
+      }
+    ],
+    "hardcoded_counts": {
+      "hardcoded_ui_strings": 254,
+      "hardcoded_colors": 150,
+      "hardcoded_dimensions": 1238,
+      "set_state": 0,
+      "value_notifier": 121,
+      "private_widget_builders": 94,
+      "view_logic_candidates": 488
+    },
+    "logic_candidates": [
+      {
+        "file": "lib/presentation/home.dart",
+        "lines": 339,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart",
+        "lines": 493,
+        "logic_markers": 37,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart",
+        "lines": 428,
+        "logic_markers": 52,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/ux/comparison_fetcher.dart",
+        "lines": 83,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/ux/orb_reactive.dart",
+        "lines": 257,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 4
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_card.dart",
+        "lines": 385,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 4
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_sections.dart",
+        "lines": 414,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 3
+      },
+      {
+        "file": "lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart",
+        "lines": 44,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_view.dart",
+        "lines": 349,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/customers_view.dart",
+        "lines": 272,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contacts_cubit/contacts_cubit.dart",
+        "lines": 297,
+        "logic_markers": 16,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart",
+        "lines": 190,
+        "logic_markers": 4,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart",
+        "lines": 161,
+        "logic_markers": 9,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/get_profile/cubit/get_profile_cubit.dart",
+        "lines": 67,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/home/widgets/custom_bottom_nav_bar.dart",
+        "lines": 505,
+        "logic_markers": 8,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/home/widgets/hero_balance_card.dart",
+        "lines": 760,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 11
+      },
+      {
+        "file": "lib/presentation/home/widgets/recent_transactions_section.dart",
+        "lines": 388,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart",
+        "lines": 63,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/installments_history_cubit.dart",
+        "lines": 130,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/logout/logout_cubit/logout_cubit.dart",
+        "lines": 35,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/notifications/notifications_cubit/notifications_cubit.dart",
+        "lines": 357,
+        "logic_markers": 19,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart",
+        "lines": 60,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notification_card.dart",
+        "lines": 168,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/onboarding/cubit/onboarding_cubit.dart",
+        "lines": 84,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "lines": 1623,
+        "logic_markers": 22,
+        "set_state_calls": 0,
+        "value_notifier_markers": 33
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "lines": 1619,
+        "logic_markers": 22,
+        "set_state_calls": 0,
+        "value_notifier_markers": 33
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart",
+        "lines": 58,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart",
+        "lines": 106,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/splash/splash_cubit/splash_cubit.dart",
+        "lines": 101,
+        "logic_markers": 19,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/statistics/statistics_view.dart",
+        "lines": 478,
+        "logic_markers": 28,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/statistics/cubit/statistics_cubit.dart",
+        "lines": 192,
+        "logic_markers": 10,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart",
+        "lines": 269,
+        "logic_markers": 11,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart",
+        "lines": 101,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "lines": 1246,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_cubit.dart",
+        "lines": 64,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "lines": 653,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart",
+        "lines": 169,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/widgets/transactions_list_body.dart",
+        "lines": 403,
+        "logic_markers": 4,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart",
+        "lines": 165,
+        "logic_markers": 9,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "lines": 1466,
+        "logic_markers": 34,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart",
+        "lines": 112,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "lines": 1027,
+        "logic_markers": 15,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart",
+        "lines": 137,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "lines": 1401,
+        "logic_markers": 25,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart",
+        "lines": 69,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      }
+    ],
+    "widget_extraction_candidates": [
+      {
+        "file": "lib/presentation/auth_verification/auth_verification.dart",
+        "private_widget_builders": 6
+      },
+      {
+        "file": "lib/presentation/common/state_randrer/state_randrer.dart",
+        "private_widget_builders": 8
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_view.dart",
+        "private_widget_builders": 5
+      },
+      {
+        "file": "lib/presentation/onboarding/onboarding_view.dart",
+        "private_widget_builders": 1
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "private_widget_builders": 10
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "private_widget_builders": 10
+      },
+      {
+        "file": "lib/presentation/register/register_view.dart",
+        "private_widget_builders": 3
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_view.dart",
+        "private_widget_builders": 7
+      },
+      {
+        "file": "lib/presentation/send_otp/send_otp_view.dart",
+        "private_widget_builders": 3
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "private_widget_builders": 14
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "private_widget_builders": 2
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "private_widget_builders": 9
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "private_widget_builders": 8
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "private_widget_builders": 7
+      },
+      {
+        "file": "lib/presentation/voice_note/widgets/voice_notes_summary_card.dart",
+        "private_widget_builders": 1
+      }
+    ],
+    "naming_candidates": [
+      "lib/app/funcation.dart",
+      "lib/data/mapper/auth_session_mappr.dart",
+      "lib/data/mapper/get_list_trasaction_mapper.dart",
+      "lib/presentation/common/state_randrer/state_randrer.dart",
+      "lib/presentation/common/state_randrer/state_randrer_impl.dart"
+    ]
+  },
+  "audit": {
+    "ui_files": [
+      {
+        "file": "lib/presentation/home.dart",
+        "lines": 339,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 8,
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart",
+        "lines": 493,
+        "matches": {
+          "view_logic_candidates": 37
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart",
+        "lines": 428,
+        "matches": {
+          "view_logic_candidates": 52
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/assistant_ui_signals.dart",
+        "lines": 50,
+        "matches": {
+          "value_notifier": 6
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/comparison_fetcher.dart",
+        "lines": 83,
+        "matches": {
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/count_up_number.dart",
+        "lines": 174,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 3
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/ux/orb_reactive.dart",
+        "lines": 257,
+        "matches": {
+          "value_notifier": 4,
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/assistant_chat_view.dart",
+        "lines": 318,
+        "matches": {
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_chat_sections.dart",
+        "lines": 438,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 10,
+          "value_notifier": 3,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_card.dart",
+        "lines": 385,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 9,
+          "value_notifier": 4,
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_sections.dart",
+        "lines": 414,
+        "matches": {
+          "hardcoded_ui_strings": 7,
+          "hardcoded_dimensions": 10,
+          "value_notifier": 3,
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_orb.dart",
+        "lines": 431,
+        "matches": {
+          "hardcoded_colors": 27
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/thinking_counter_widget.dart",
+        "lines": 153,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 4,
+          "value_notifier": 3,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/user_bubble.dart",
+        "lines": 114,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 3
+        }
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/voice_recording_cards.dart",
+        "lines": 476,
+        "matches": {
+          "hardcoded_ui_strings": 11,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 19,
+          "value_notifier": 1
+        }
+      },
+      {
+        "file": "lib/presentation/auth_verification/auth_verification.dart",
+        "lines": 1034,
+        "matches": {
+          "hardcoded_ui_strings": 8,
+          "hardcoded_dimensions": 50,
+          "value_notifier": 9,
+          "private_widget_builders": 6
+        }
+      },
+      {
+        "file": "lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart",
+        "lines": 44,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/common/state_randrer/state_randrer.dart",
+        "lines": 281,
+        "matches": {
+          "hardcoded_dimensions": 1,
+          "private_widget_builders": 8
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_view.dart",
+        "lines": 439,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 21,
+          "private_widget_builders": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_view.dart",
+        "lines": 349,
+        "matches": {
+          "hardcoded_ui_strings": 6,
+          "hardcoded_dimensions": 18,
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/customers/customers_view.dart",
+        "lines": 272,
+        "matches": {
+          "hardcoded_dimensions": 4,
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contacts_cubit/contacts_cubit.dart",
+        "lines": 297,
+        "matches": {
+          "view_logic_candidates": 16
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart",
+        "lines": 190,
+        "matches": {
+          "view_logic_candidates": 4
+        }
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart",
+        "lines": 161,
+        "matches": {
+          "view_logic_candidates": 9
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contacts_search_bar.dart",
+        "lines": 162,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 4,
+          "value_notifier": 3
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_card.dart",
+        "lines": 217,
+        "matches": {
+          "hardcoded_colors": 9,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_financial_summary_card.dart",
+        "lines": 96,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_profile_content.dart",
+        "lines": 278,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 18
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_profile_header.dart",
+        "lines": 172,
+        "matches": {
+          "hardcoded_colors": 5,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/contact_transaction_tile.dart",
+        "lines": 179,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 3,
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/customers_list_body.dart",
+        "lines": 199,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/delete_contact_bottom_sheet.dart",
+        "lines": 171,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 12,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/vip_contact_card.dart",
+        "lines": 261,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 15
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/vip_filter_tabs.dart",
+        "lines": 81,
+        "matches": {
+          "hardcoded_dimensions": 1
+        }
+      },
+      {
+        "file": "lib/presentation/customers/widgets/vip_stats_hero_card.dart",
+        "lines": 153,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 9,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/get_profile/get_profile.dart",
+        "lines": 661,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 31
+        }
+      },
+      {
+        "file": "lib/presentation/get_profile/cubit/get_profile_cubit.dart",
+        "lines": 67,
+        "matches": {
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/home/services/insights_service.dart",
+        "lines": 207,
+        "matches": {
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/custom_bottom_nav_bar.dart",
+        "lines": 505,
+        "matches": {
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 8,
+          "view_logic_candidates": 8
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/hero_balance_card.dart",
+        "lines": 760,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 25,
+          "value_notifier": 11,
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/home_header.dart",
+        "lines": 243,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 19
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/mizan_drawer.dart",
+        "lines": 303,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 14,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/monthly_summary_card.dart",
+        "lines": 169,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_dimensions": 7
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/quick_actions_bar.dart",
+        "lines": 202,
+        "matches": {
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/home/widgets/recent_transactions_section.dart",
+        "lines": 388,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 16,
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_view.dart",
+        "lines": 150,
+        "matches": {
+          "hardcoded_dimensions": 7
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart",
+        "lines": 63,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/installments_history_cubit.dart",
+        "lines": 130,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/installments_history_view.dart",
+        "lines": 187,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 5
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/widgets/installments_history_body.dart",
+        "lines": 167,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 12
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/widgets/installment_history_filter_tabs.dart",
+        "lines": 140,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 3
+        }
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/widgets/installment_timeline_card.dart",
+        "lines": 455,
+        "matches": {
+          "hardcoded_ui_strings": 3,
+          "hardcoded_dimensions": 36
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/active_plans_banner.dart",
+        "lines": 102,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installments_dashboard_body.dart",
+        "lines": 127,
+        "matches": {
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_plan_card.dart",
+        "lines": 621,
+        "matches": {
+          "hardcoded_ui_strings": 6,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 34
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_status_style.dart",
+        "lines": 220,
+        "matches": {
+          "hardcoded_colors": 4,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_summary_grid.dart",
+        "lines": 208,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 12
+        }
+      },
+      {
+        "file": "lib/presentation/logout/logout_cubit/logout_cubit.dart",
+        "lines": 35,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/notifications_view.dart",
+        "lines": 221,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_colors": 2,
+          "hardcoded_dimensions": 9
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/notifications_cubit/notifications_cubit.dart",
+        "lines": 357,
+        "matches": {
+          "view_logic_candidates": 19
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart",
+        "lines": 60,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/run_reminders_scan/run_reminders_sheet.dart",
+        "lines": 345,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 29,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notifications_filter_tabs.dart",
+        "lines": 97,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 4
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notifications_load_more.dart",
+        "lines": 83,
+        "matches": {
+          "hardcoded_ui_strings": 1,
+          "hardcoded_dimensions": 6
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notification_card.dart",
+        "lines": 168,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 13,
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notification_formatters.dart",
+        "lines": 39,
+        "matches": {
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/onboarding/onboarding_view.dart",
+        "lines": 395,
+        "matches": {
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 6,
+          "private_widget_builders": 1
+        }
+      },
+      {
+        "file": "lib/presentation/onboarding/cubit/onboarding_cubit.dart",
+        "lines": 84,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_collect_view.dart",
+        "lines": 94,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_pay_view.dart",
+        "lines": 94,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 8
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "lines": 1623,
+        "matches": {
+          "hardcoded_ui_strings": 31,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 59,
+          "value_notifier": 33,
+          "private_widget_builders": 10,
+          "view_logic_candidates": 22
+        }
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "lines": 1619,
+        "matches": {
+          "hardcoded_ui_strings": 31,
+          "hardcoded_colors": 1,
+          "hardcoded_dimensions": 59,
+          "value_notifier": 33,
+          "private_widget_builders": 10,
+          "view_logic_candidates": 22
+        }
+      },
+      {
+        "file": "lib/presentation/operations/widgets/contact_picker_bottom_sheet.dart",
+        "lines": 719,
+        "matches": {
+          "hardcoded_ui_strings": 11,
+          "hardcoded_dimensions": 34,
+          "value_notifier": 6,
+          "view_logic_candidates": 1
+        }
+      },
+      {
+        "file": "lib/presentation/register/register_view.dart",
+        "lines": 815,
+        "matches": {
+          "hardcoded_ui_strings": 5,
+          "hardcoded_dimensions": 51,
+          "private_widget_builders": 3
+        }
+      },
+      {
+        "file": "lib/presentation/register/cubit/register_cubit.dart",
+        "lines": 150,
+        "matches": {
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/resources/color_manager.dart",
+        "lines": 177,
+        "matches": {
+          "hardcoded_colors": 63
+        }
+      },
+      {
+        "file": "lib/presentation/resources/them_manager.dart",
+        "lines": 367,
+        "matches": {
+          "hardcoded_dimensions": 9
+        }
+      },
+      {
+        "file": "lib/presentation/resources/values_manager.dart",
+        "lines": 205,
+        "matches": {
+          "hardcoded_colors": 3
+        }
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_view.dart",
+        "lines": 799,
+        "matches": {
+          "hardcoded_dimensions": 50,
+          "private_widget_builders": 7
+        }
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart",
+        "lines": 58,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/send_otp/send_otp_view.dart",
+        "lines": 858,
+        "matches": {
+          "hardcoded_ui_strings": 10,
+          "hardcoded_dimensions": 50,
+          "private_widget_builders": 3
+        }
+      },
+      {
+        "file": "lib/presentation/send_otp/cubit/send_otp_state.dart",
+        "lines": 18,
+        "matches": {
+          "value_notifier": 1
+        }
+      },
+      {
+        "file": "lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart",
+        "lines": 106,
+        "matches": {
+          "view_logic_candidates": 5
+        }
+      },
+      {
+        "file": "lib/presentation/splash/splash_cubit/splash_cubit.dart",
+        "lines": 101,
+        "matches": {
+          "view_logic_candidates": 19
+        }
+      },
+      {
+        "file": "lib/presentation/statistics/statistics_view.dart",
+        "lines": 478,
+        "matches": {
+          "hardcoded_ui_strings": 4,
+          "hardcoded_dimensions": 4,
+          "view_logic_candidates": 28
+        }
+      },
+      {
+        "file": "lib/presentation/statistics/cubit/statistics_cubit.dart",
+        "lines": 192,
+        "matches": {
+          "view_logic_candidates": 10
+        }
+      },
+      {
+        "file": "lib/presentation/statistics/widgets/statistics_sections.dart",
+        "lines": 1175,
+        "matches": {
+          "hardcoded_ui_strings": 20,
+          "hardcoded_dimensions": 46,
+          "view_logic_candidates": 2
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/transactions_view.dart",
+        "lines": 638,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 28,
+          "value_notifier": 1
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart",
+        "lines": 269,
+        "matches": {
+          "view_logic_candidates": 11
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart",
+        "lines": 101,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "lines": 1246,
+        "matches": {
+          "hardcoded_ui_strings": 10,
+          "hardcoded_dimensions": 53,
+          "private_widget_builders": 14,
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_cubit.dart",
+        "lines": 64,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "lines": 653,
+        "matches": {
+          "hardcoded_ui_strings": 11,
+          "hardcoded_dimensions": 24,
+          "private_widget_builders": 2,
+          "view_logic_candidates": 7
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart",
+        "lines": 169,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/transactions/widgets/transactions_list_body.dart",
+        "lines": 403,
+        "matches": {
+          "hardcoded_ui_strings": 5,
+          "hardcoded_dimensions": 19,
+          "view_logic_candidates": 4
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart",
+        "lines": 165,
+        "matches": {
+          "view_logic_candidates": 9
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "lines": 1466,
+        "matches": {
+          "hardcoded_ui_strings": 14,
+          "hardcoded_dimensions": 68,
+          "private_widget_builders": 9,
+          "view_logic_candidates": 34
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart",
+        "lines": 112,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "lines": 1027,
+        "matches": {
+          "hardcoded_ui_strings": 6,
+          "hardcoded_dimensions": 54,
+          "private_widget_builders": 8,
+          "view_logic_candidates": 15
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart",
+        "lines": 137,
+        "matches": {
+          "view_logic_candidates": 6
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "lines": 1401,
+        "matches": {
+          "hardcoded_ui_strings": 7,
+          "hardcoded_dimensions": 50,
+          "private_widget_builders": 7,
+          "view_logic_candidates": 25
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart",
+        "lines": 69,
+        "matches": {
+          "view_logic_candidates": 3
+        }
+      },
+      {
+        "file": "lib/presentation/voice_note/widgets/voice_notes_summary_card.dart",
+        "lines": 361,
+        "matches": {
+          "hardcoded_ui_strings": 2,
+          "hardcoded_dimensions": 6,
+          "private_widget_builders": 1
+        }
+      }
+    ],
+    "large_views": [
+      {
+        "file": "lib/presentation/auth_verification/auth_verification.dart",
+        "lines": 1034
+      },
+      {
+        "file": "lib/presentation/get_profile/get_profile.dart",
+        "lines": 661
+      },
+      {
+        "file": "lib/presentation/home/widgets/hero_balance_card.dart",
+        "lines": 760
+      },
+      {
+        "file": "lib/presentation/installments/widgets/installment_plan_card.dart",
+        "lines": 621
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "lines": 1623
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "lines": 1619
+      },
+      {
+        "file": "lib/presentation/operations/widgets/contact_picker_bottom_sheet.dart",
+        "lines": 719
+      },
+      {
+        "file": "lib/presentation/register/register_view.dart",
+        "lines": 815
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_view.dart",
+        "lines": 799
+      },
+      {
+        "file": "lib/presentation/send_otp/send_otp_view.dart",
+        "lines": 858
+      },
+      {
+        "file": "lib/presentation/statistics/widgets/statistics_sections.dart",
+        "lines": 1175
+      },
+      {
+        "file": "lib/presentation/transactions/transactions_view.dart",
+        "lines": 638
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "lines": 1246
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "lines": 653
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "lines": 1466
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "lines": 1027
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "lines": 1401
+      }
+    ],
+    "hardcoded_counts": {
+      "hardcoded_ui_strings": 254,
+      "hardcoded_colors": 150,
+      "hardcoded_dimensions": 1238,
+      "set_state": 0,
+      "value_notifier": 121,
+      "private_widget_builders": 94,
+      "view_logic_candidates": 488
+    },
+    "logic_candidates": [
+      {
+        "file": "lib/presentation/home.dart",
+        "lines": 339,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart",
+        "lines": 493,
+        "logic_markers": 37,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart",
+        "lines": 428,
+        "logic_markers": 52,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/ux/comparison_fetcher.dart",
+        "lines": 83,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/assistant/ux/orb_reactive.dart",
+        "lines": 257,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 4
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_card.dart",
+        "lines": 385,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 4
+      },
+      {
+        "file": "lib/presentation/assistant/view/widgets/assistant_message_sections.dart",
+        "lines": 414,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 3
+      },
+      {
+        "file": "lib/presentation/auth_verification/verify_otp_cubit/verify_otp_cubit.dart",
+        "lines": 44,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_view.dart",
+        "lines": 349,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/customers_view.dart",
+        "lines": 272,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contacts_cubit/contacts_cubit.dart",
+        "lines": 297,
+        "logic_markers": 16,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_cubit/contact_form_cubit.dart",
+        "lines": 190,
+        "logic_markers": 4,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/customers/contact_profile_cubit/contact_profile_cubit.dart",
+        "lines": 161,
+        "logic_markers": 9,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/get_profile/cubit/get_profile_cubit.dart",
+        "lines": 67,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/home/widgets/custom_bottom_nav_bar.dart",
+        "lines": 505,
+        "logic_markers": 8,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/home/widgets/hero_balance_card.dart",
+        "lines": 760,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 11
+      },
+      {
+        "file": "lib/presentation/home/widgets/recent_transactions_section.dart",
+        "lines": 388,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart",
+        "lines": 63,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/installments/installments_history/installments_history_cubit.dart",
+        "lines": 130,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/logout/logout_cubit/logout_cubit.dart",
+        "lines": 35,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/notifications/notifications_cubit/notifications_cubit.dart",
+        "lines": 357,
+        "logic_markers": 19,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/notifications/run_reminders_scan/run_reminders_scan_cubit.dart",
+        "lines": 60,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/notifications/widgets/notification_card.dart",
+        "lines": 168,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/onboarding/cubit/onboarding_cubit.dart",
+        "lines": 84,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "lines": 1623,
+        "logic_markers": 22,
+        "set_state_calls": 0,
+        "value_notifier_markers": 33
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "lines": 1619,
+        "logic_markers": 22,
+        "set_state_calls": 0,
+        "value_notifier_markers": 33
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_cubit/select_user_type_cubit.dart",
+        "lines": 58,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/send_otp/cubit/send_otp_cubit/send_otp_cubit.dart",
+        "lines": 106,
+        "logic_markers": 5,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/splash/splash_cubit/splash_cubit.dart",
+        "lines": 101,
+        "logic_markers": 19,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/statistics/statistics_view.dart",
+        "lines": 478,
+        "logic_markers": 28,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/statistics/cubit/statistics_cubit.dart",
+        "lines": 192,
+        "logic_markers": 10,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/get_list_transaction/get_list_transaction_cubit.dart",
+        "lines": 269,
+        "logic_markers": 11,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/get_transaction_by_id_cubit.dart",
+        "lines": 101,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "lines": 1246,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_cubit.dart",
+        "lines": 64,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "lines": 653,
+        "logic_markers": 7,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/transaction_form_cubit/transaction_form_cubit.dart",
+        "lines": 169,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/transactions/widgets/transactions_list_body.dart",
+        "lines": 403,
+        "logic_markers": 4,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_cubit.dart",
+        "lines": 165,
+        "logic_markers": 9,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "lines": 1466,
+        "logic_markers": 34,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_cubit.dart",
+        "lines": 112,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "lines": 1027,
+        "logic_markers": 15,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart",
+        "lines": 137,
+        "logic_markers": 6,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "lines": 1401,
+        "logic_markers": 25,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      },
+      {
+        "file": "lib/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart",
+        "lines": 69,
+        "logic_markers": 3,
+        "set_state_calls": 0,
+        "value_notifier_markers": 0
+      }
+    ],
+    "widget_extraction_candidates": [
+      {
+        "file": "lib/presentation/auth_verification/auth_verification.dart",
+        "private_widget_builders": 6
+      },
+      {
+        "file": "lib/presentation/common/state_randrer/state_randrer.dart",
+        "private_widget_builders": 8
+      },
+      {
+        "file": "lib/presentation/customers/contact_form_view.dart",
+        "private_widget_builders": 5
+      },
+      {
+        "file": "lib/presentation/onboarding/onboarding_view.dart",
+        "private_widget_builders": 1
+      },
+      {
+        "file": "lib/presentation/operations/quick_purchase_view.dart",
+        "private_widget_builders": 10
+      },
+      {
+        "file": "lib/presentation/operations/quick_sale_view.dart",
+        "private_widget_builders": 10
+      },
+      {
+        "file": "lib/presentation/register/register_view.dart",
+        "private_widget_builders": 3
+      },
+      {
+        "file": "lib/presentation/select_user_type/select_user_type_view.dart",
+        "private_widget_builders": 7
+      },
+      {
+        "file": "lib/presentation/send_otp/send_otp_view.dart",
+        "private_widget_builders": 3
+      },
+      {
+        "file": "lib/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart",
+        "private_widget_builders": 14
+      },
+      {
+        "file": "lib/presentation/transactions/pay_installment/pay_installment_sheet.dart",
+        "private_widget_builders": 2
+      },
+      {
+        "file": "lib/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart",
+        "private_widget_builders": 9
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart",
+        "private_widget_builders": 8
+      },
+      {
+        "file": "lib/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart",
+        "private_widget_builders": 7
+      },
+      {
+        "file": "lib/presentation/voice_note/widgets/voice_notes_summary_card.dart",
+        "private_widget_builders": 1
+      }
+    ],
+    "naming_candidates": [
+      "lib/app/funcation.dart",
+      "lib/data/mapper/auth_session_mappr.dart",
+      "lib/data/mapper/get_list_trasaction_mapper.dart",
+      "lib/presentation/common/state_randrer/state_randrer.dart",
+      "lib/presentation/common/state_randrer/state_randrer_impl.dart"
+    ]
+  },
+  "dry_run": true,
+  "finished_at": "2026-12-06T23:09:08"
+}

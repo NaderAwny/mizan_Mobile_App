@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizan/app/speech_recognition_service.dart';
+import 'package:mizan/app/services/speech_recognition_service.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_state.dart';
 
@@ -101,8 +101,8 @@ void main() {
 
     test('Updating review text cancels auto-send timer', () async {
       final List<AssistantVoiceState> emittedStates = <AssistantVoiceState>[];
-      final StreamSubscription<AssistantVoiceState> subscription =
-          cubit.stream.listen(emittedStates.add);
+      final StreamSubscription<AssistantVoiceState> subscription = cubit.stream
+          .listen(emittedStates.add);
 
       // Simulate entering review state
       cubit.updateReviewText('نص معدل يدوياً');
@@ -120,8 +120,10 @@ void main() {
 
       // Should NOT have emitted readyToSend because timer was cancelled by update
       expect(
-        emittedStates.any((AssistantVoiceState s) =>
-            s.maybeWhen(readyToSend: (_) => true, orElse: () => false)),
+        emittedStates.any(
+          (AssistantVoiceState s) =>
+              s.maybeWhen(readyToSend: (_) => true, orElse: () => false),
+        ),
         false,
       );
       await subscription.cancel();
@@ -135,16 +137,18 @@ void main() {
 
     test('sendReviewedText emits readyToSend then idle', () async {
       final List<AssistantVoiceState> emittedStates = <AssistantVoiceState>[];
-      final StreamSubscription<AssistantVoiceState> subscription =
-          cubit.stream.listen(emittedStates.add);
+      final StreamSubscription<AssistantVoiceState> subscription = cubit.stream
+          .listen(emittedStates.add);
 
       cubit.updateReviewText('أمر نهائي');
       cubit.sendReviewedText();
       await Future<void>.delayed(Duration.zero);
 
       expect(
-        emittedStates.any((AssistantVoiceState s) =>
-            s == const AssistantVoiceState.readyToSend('أمر نهائي')),
+        emittedStates.any(
+          (AssistantVoiceState s) =>
+              s == const AssistantVoiceState.readyToSend('أمر نهائي'),
+        ),
         true,
       );
       expect(cubit.state, const AssistantVoiceState.idle());

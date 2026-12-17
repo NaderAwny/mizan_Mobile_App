@@ -3,7 +3,9 @@ import 'package:mizan/app/app.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
 void main() {
-  testWidgets('App launches with SplashView and branding', (WidgetTester tester) async {
+  testWidgets('App launches with SplashView and branding', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(MyApp());
     // Pump 400ms into logo entrance animation
     await tester.pump(const Duration(milliseconds: 400));
@@ -19,7 +21,9 @@ void main() {
     expect(find.text(AppStrings.loading), findsOneWidget);
   });
 
-  testWidgets('SplashView navigates to OnBoardingView upon completion', (WidgetTester tester) async {
+  testWidgets('SplashView navigates to OnBoardingView upon completion', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(MyApp());
 
     // 1. Advance logo animation to completion (800ms in 100ms steps)

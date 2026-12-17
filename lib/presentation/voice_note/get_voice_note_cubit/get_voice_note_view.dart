@@ -7,24 +7,27 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:mizan/app/di.dart';
-import 'package:mizan/app/date_utils.dart';
-import 'package:mizan/app/voice_note_audio_service.dart';
-import 'package:mizan/data/request/voice_note_request.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
+import 'package:mizan/app/utils/date_utils.dart';
+import 'package:mizan/app/services/voice_note_audio_service.dart';
+import 'package:mizan/data/request/voice_note_request/voice_note_request.dart';
 import 'package:mizan/domain/model/voice_note_model/voice_note_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
+import 'package:mizan/presentation/resources/animation_manager.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
-import 'package:mizan/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart';
-import 'package:mizan/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_cubit/get_voice_note_cubit.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_cubit/get_voice_note_state.dart';
 import 'package:mizan/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_cubit.dart';
@@ -37,16 +40,12 @@ class GetVoiceNoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<GetListVoiceNotesCubit>(
-          create: (_) => getIt<GetListVoiceNotesCubit>()..getListVoiceNotes(),
-        ),
-        BlocProvider<VoiceNotesSummaryCubit>(
-          create: (_) => getIt<VoiceNotesSummaryCubit>()..getSummary(),
-        ),
-      ],
-      child: const _GetVoiceNoteScreen(),
+    return BlocProvider<GetListVoiceNotesCubit>(
+      create: (_) => getIt<GetListVoiceNotesCubit>()..getListVoiceNotes(),
+      child: BlocProvider<VoiceNotesSummaryCubit>(
+        create: (_) => getIt<VoiceNotesSummaryCubit>()..getSummary(),
+        child: const _GetVoiceNoteScreen(),
+      ),
     );
   }
 }
@@ -67,8 +66,8 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
     AppStrings.allTransactions,
     AppStrings.quickSale,
     AppStrings.quickPurchase,
-    "تحصيل قسط",
-    "سداد قسط",
+    AppStrings.createVoiceNoteViewText7,
+    AppStrings.createVoiceNoteViewText8,
   ];
 
   static const List<String?> _filterTypeValues = <String?>[
@@ -89,16 +88,16 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
 
     _audioPlayer.onDurationChanged.listen((Duration dur) {
       if (mounted) {
-        context
-            .read<GetListVoiceNotesCubit>()
-            .updatePlayback(currentAudioDuration: dur);
+        context.read<GetListVoiceNotesCubit>().updatePlayback(
+          currentAudioDuration: dur,
+        );
       }
     });
 
     _audioPlayer.onPositionChanged.listen((Duration pos) {
       if (!mounted) return;
-      final GetListVoiceNotesCubit cubit =
-          context.read<GetListVoiceNotesCubit>();
+      final GetListVoiceNotesCubit cubit = context
+          .read<GetListVoiceNotesCubit>();
       final int totalMs = cubit.state.currentAudioDuration.inMilliseconds;
       final double progress = totalMs > 0
           ? (pos.inMilliseconds / totalMs).clamp(0.0, 1.0)
@@ -109,11 +108,11 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
     _audioPlayer.onPlayerComplete.listen((_) {
       if (!mounted) return;
       context.read<GetListVoiceNotesCubit>().updatePlayback(
-            clearPlayingId: true,
-            playbackProgress: 0.0,
-            currentAudioDuration: Duration.zero,
-            currentPosition: Duration.zero,
-          );
+        clearPlayingId: true,
+        playbackProgress: 0.0,
+        currentAudioDuration: Duration.zero,
+        currentPosition: Duration.zero,
+      );
     });
   }
 
@@ -137,8 +136,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   }
 
   Future<void> _toggleAudioPreview(VoiceNoteModel item) async {
-    final GetListVoiceNotesCubit cubit =
-        context.read<GetListVoiceNotesCubit>();
+    final GetListVoiceNotesCubit cubit = context.read<GetListVoiceNotesCubit>();
     if (cubit.state.currentlyPlayingId == item.id) {
       // إيقاف التشغيل
       await _audioPlayer.stop();
@@ -161,7 +159,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
       if (item.audioPath.isEmpty) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('لا يوجد ملف صوتي لهذه الملاحظة')),
+            const SnackBar(content: Text(AppStrings.getVoiceNoteByIdViewText1)),
           );
         }
         cubit.updatePlayback(clearPlayingId: true);
@@ -178,9 +176,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('تعذّر تشغيل الملف الصوتي (الملف غير متاح على السيرفر حالياً)'),
-            ),
+            const SnackBar(content: Text(AppStrings.getVoiceNoteByIdViewText2)),
           );
           cubit.updatePlayback(clearPlayingId: true, playbackProgress: 0.0);
         }
@@ -214,9 +210,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   }
 
   Future<void> _navigateToCreate() async {
-    final bool? result = await Navigator.of(
-      context,
-    ).push<bool>(MaterialPageRoute<bool>(builder: (_) => const CreateVoiceNoteView()));
+    final bool? result = await context.push<bool>(Routes.createVoiceNoteRoute);
     if (result == true && mounted) {
       context.read<GetListVoiceNotesCubit>().getListVoiceNotes();
       context.read<VoiceNotesSummaryCubit>().getSummary();
@@ -224,9 +218,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   }
 
   void _navigateToDetails(String id) async {
-    final bool? result = await Navigator.of(
-      context,
-    ).push<bool>(MaterialPageRoute<bool>(builder: (_) => GetVoiceNoteByIdView(id: id)));
+    final bool? result = await context.push<bool>(
+      Routes.voiceNoteDetailsRoute,
+      extra: id,
+    );
     if (result == true && mounted) {
       context.read<GetListVoiceNotesCubit>().getListVoiceNotes();
       context.read<VoiceNotesSummaryCubit>().getSummary();
@@ -274,7 +269,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
     return Container(
       width: double.infinity,
       color: ColorManager.surface,
-      padding: EdgeInsets.only(top: 10.h, bottom: 10.h),
+      padding: EdgeInsets.only(top: AppPadding.p10.h, bottom: AppPadding.p10.h),
       child: BlocBuilder<VoiceNotesSummaryCubit, VoiceNotesSummaryState>(
         buildWhen: (VoiceNotesSummaryState p, VoiceNotesSummaryState c) =>
             p.selectedPeriod != c.selectedPeriod,
@@ -291,8 +286,17 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   Widget _buildSummaryCardSliver() {
     return SliverToBoxAdapter(
       child: Padding(
-        padding: EdgeInsets.only(top: 12.h, bottom: 12.h),
+        padding: EdgeInsets.only(
+          top: AppPadding.p12.h,
+          bottom: AppPadding.p12.h,
+        ),
         child: BlocBuilder<VoiceNotesSummaryCubit, VoiceNotesSummaryState>(
+          buildWhen:
+              (VoiceNotesSummaryState prev, VoiceNotesSummaryState curr) =>
+                  prev.flowState != curr.flowState ||
+                  prev.summary != curr.summary ||
+                  prev.selectedPeriod != curr.selectedPeriod ||
+                  prev.isBalanceVisible != curr.isBalanceVisible,
           builder: (BuildContext context, VoiceNotesSummaryState state) {
             final bool isLoading = state.flowState is LoadingState;
             final String? errorMessage = state.flowState is ErrorState
@@ -341,121 +345,161 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                   backgroundColor: ColorManager.surface,
                   onRefresh: () async {
                     await Future.wait([
-                      context.read<GetListVoiceNotesCubit>().getListVoiceNotes(),
+                      context
+                          .read<GetListVoiceNotesCubit>()
+                          .getListVoiceNotes(),
                       context.read<VoiceNotesSummaryCubit>().getSummary(),
                     ]);
                   },
-                  child: BlocBuilder<GetListVoiceNotesCubit,
-                      GetListVoiceNotesState>(
-                    builder:
-                        (BuildContext context, GetListVoiceNotesState state) {
-                      final List<Widget> slivers = <Widget>[
-                        _buildSummaryCardSliver(),
-                        SliverToBoxAdapter(
-                          child: _buildSearchAndFilters(),
-                        ),
-                      ];
+                  child:
+                      BlocBuilder<
+                        GetListVoiceNotesCubit,
+                        GetListVoiceNotesState
+                      >(
+                        buildWhen:
+                            (
+                              GetListVoiceNotesState prev,
+                              GetListVoiceNotesState curr,
+                            ) =>
+                                prev.flowState != curr.flowState ||
+                                prev.data != curr.data ||
+                                prev.selectedFilterIndex !=
+                                    curr.selectedFilterIndex ||
+                                prev.searchQuery != curr.searchQuery ||
+                                prev.isLoadingMore != curr.isLoadingMore ||
+                                prev.currentlyPlayingId !=
+                                    curr.currentlyPlayingId ||
+                                prev.playbackProgress !=
+                                    curr.playbackProgress ||
+                                prev.currentPosition != curr.currentPosition ||
+                                prev.currentAudioDuration !=
+                                    curr.currentAudioDuration,
+                        builder:
+                            (
+                              BuildContext context,
+                              GetListVoiceNotesState state,
+                            ) {
+                              final List<Widget> slivers = <Widget>[
+                                _buildSummaryCardSliver(),
+                                SliverToBoxAdapter(
+                                  child: _buildSearchAndFilters(),
+                                ),
+                              ];
 
-                      if (state.flowState is LoadingState &&
-                          (state.data == null || state.data!.isEmpty)) {
-                        slivers.add(
-                          const SliverFillRemaining(
-                            hasScrollBody: false,
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                color: ColorManager.primary,
-                              ),
-                            ),
-                          ),
-                        );
-                      } else if (state.flowState is ErrorState &&
-                          (state.data == null || state.data!.isEmpty)) {
-                        final ErrorState error = state.flowState as ErrorState;
-                        slivers.add(
-                          SliverFillRemaining(
-                            hasScrollBody: false,
-                            child: _buildErrorState(error.message),
-                          ),
-                        );
-                      } else {
-                        final List<VoiceNoteModel> allItems =
-                            state.data ?? <VoiceNoteModel>[];
-                        final List<VoiceNoteModel> filteredItems = _filterItems(
-                          allItems,
-                          state.selectedFilterIndex,
-                          state.searchQuery,
-                        );
-
-                        if (filteredItems.isEmpty) {
-                          slivers.add(
-                            SliverFillRemaining(
-                              hasScrollBody: false,
-                              child: _buildEmptyState(),
-                            ),
-                          );
-                        } else {
-                          slivers.add(
-                            SliverPadding(
-                              padding: EdgeInsets.fromLTRB(
-                                16.w,
-                                12.h,
-                                16.w,
-                                90.h,
-                              ),
-                              sliver: SliverList.separated(
-                                itemCount: filteredItems.length +
-                                    (state.isLoadingMore ? 1 : 0),
-                                separatorBuilder: (_, _) =>
-                                    SizedBox(height: 12.h),
-                                itemBuilder: (BuildContext context, int index) {
-                                  if (index == filteredItems.length) {
-                                    return const Center(
-                                      child: Padding(
-                                        padding: EdgeInsets.all(16.0),
-                                        child: CircularProgressIndicator(
-                                          color: ColorManager.primary,
-                                        ),
+                              if (state.flowState is LoadingState &&
+                                  (state.data == null || state.data!.isEmpty)) {
+                                slivers.add(
+                                  const SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color: ColorManager.primary,
                                       ),
+                                    ),
+                                  ),
+                                );
+                              } else if (state.flowState is ErrorState &&
+                                  (state.data == null || state.data!.isEmpty)) {
+                                final ErrorState error =
+                                    state.flowState as ErrorState;
+                                slivers.add(
+                                  SliverFillRemaining(
+                                    hasScrollBody: false,
+                                    child: _buildErrorState(error.message),
+                                  ),
+                                );
+                              } else {
+                                final List<VoiceNoteModel> allItems =
+                                    state.data ?? <VoiceNoteModel>[];
+                                final List<VoiceNoteModel> filteredItems =
+                                    _filterItems(
+                                      allItems,
+                                      state.selectedFilterIndex,
+                                      state.searchQuery,
                                     );
-                                  }
 
-                                  final VoiceNoteModel item =
-                                      filteredItems[index];
-                                  final bool isPlaying =
-                                      state.currentlyPlayingId == item.id;
-
-                                  return _VoiceNoteCard(
-                                    item: item,
-                                    isPlaying: isPlaying,
-                                    playbackProgress: isPlaying
-                                        ? state.playbackProgress
-                                        : 0.0,
-                                    currentPosition: isPlaying
-                                        ? state.currentPosition
-                                        : Duration.zero,
-                                    totalDuration: isPlaying
-                                        ? state.currentAudioDuration
-                                        : Duration.zero,
-                                    onTogglePlay: () =>
-                                        _toggleAudioPreview(item),
-                                    onTap: () => _navigateToDetails(item.id),
+                                if (filteredItems.isEmpty) {
+                                  slivers.add(
+                                    SliverFillRemaining(
+                                      hasScrollBody: false,
+                                      child: _buildEmptyState(),
+                                    ),
                                   );
-                                },
-                              ),
-                            ),
-                          );
-                        }
-                      }
+                                } else {
+                                  slivers.add(
+                                    SliverPadding(
+                                      padding: EdgeInsets.fromLTRB(
+                                        AppPadding.p16.w,
+                                        AppPadding.p12.h,
+                                        AppPadding.p16.w,
+                                        AppPadding.p90.h,
+                                      ),
+                                      sliver: SliverList.separated(
+                                        itemCount:
+                                            filteredItems.length +
+                                            (state.isLoadingMore ? 1 : 0),
+                                        separatorBuilder: (_, _) =>
+                                            SizedBox(height: AppSize.s12.h),
+                                        itemBuilder:
+                                            (BuildContext context, int index) {
+                                              if (index ==
+                                                  filteredItems.length) {
+                                                return const Center(
+                                                  child: Padding(
+                                                    padding: EdgeInsets.all(
+                                                      AppPadding.p16,
+                                                    ),
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                          color: ColorManager
+                                                              .primary,
+                                                        ),
+                                                  ),
+                                                );
+                                              }
 
-                      return CustomScrollView(
-                        controller: _scrollController,
-                        physics: const AlwaysScrollableScrollPhysics(
-                          parent: BouncingScrollPhysics(),
-                        ),
-                        slivers: slivers,
-                      );
-                    },
-                  ),
+                                              final VoiceNoteModel item =
+                                                  filteredItems[index];
+                                              final bool isPlaying =
+                                                  state.currentlyPlayingId ==
+                                                  item.id;
+
+                                              return _VoiceNoteCard(
+                                                key: ValueKey<String>(item.id),
+                                                item: item,
+                                                isPlaying: isPlaying,
+                                                playbackProgress: isPlaying
+                                                    ? state.playbackProgress
+                                                    : 0.0,
+                                                currentPosition: isPlaying
+                                                    ? state.currentPosition
+                                                    : Duration.zero,
+                                                totalDuration: isPlaying
+                                                    ? state.currentAudioDuration
+                                                    : Duration.zero,
+                                                onTogglePlay: () =>
+                                                    _toggleAudioPreview(item),
+                                                onTap: () =>
+                                                    _navigateToDetails(item.id),
+                                              );
+                                            },
+                                      ),
+                                    ),
+                                  );
+                                }
+                              }
+
+                              return CustomScrollView(
+                                controller: _scrollController,
+                                scrollCacheExtent:
+                                    const ScrollCacheExtent.pixels(600),
+                                physics: const AlwaysScrollableScrollPhysics(
+                                  parent: BouncingScrollPhysics(),
+                                ),
+                                slivers: slivers,
+                              );
+                            },
+                      ),
                 ),
               ),
             ],
@@ -468,36 +512,35 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   // ── Header ────────────────────────────────────────────────────────────────
   Widget _buildHeader(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppPadding.p16.w,
+        vertical: AppPadding.p12.h,
+      ),
       decoration: const BoxDecoration(
         color: ColorManager.surface,
         border: Border(
-          bottom: BorderSide(color: ColorManager.border, width: 1),
+          bottom: BorderSide(color: ColorManager.border, width: AppSize.s1),
         ),
       ),
       child: Row(
         children: <Widget>[
           IconButton(
-            onPressed: () {
-              if (Navigator.of(context).canPop()) {
-                Navigator.of(context).pop();
-              }
-            },
+            onPressed: () => context.popOrGo(Routes.homeRoute),
             style: IconButton.styleFrom(
               backgroundColor: ColorManager.surfaceVariant,
               shape: const CircleBorder(),
             ),
             icon: SvgPicture.asset(
               IconAssets.arrowLeft,
-              width: 18.r,
-              height: 18.r,
+              width: AppSize.s18.r,
+              height: AppSize.s18.r,
               colorFilter: const ColorFilter.mode(
                 ColorManager.textPrimary,
                 BlendMode.srcIn,
               ),
             ),
           ),
-          SizedBox(width: 12.w),
+          SizedBox(width: AppSize.s12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -510,7 +553,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                     fontSize: FontSize.s16,
                   ),
                 ),
-                SizedBox(height: 2.h),
+                SizedBox(height: AppSize.s2.h),
                 Text(
                   AppStrings.voiceNotesSubtitle,
                   style: getRegularStyle(
@@ -522,7 +565,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
             ),
           ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p10.w,
+              vertical: AppPadding.p6.h,
+            ),
             decoration: BoxDecoration(
               color: ColorManager.lightPrimary,
               borderRadius: BorderRadius.circular(AppRadius.r20.r),
@@ -532,26 +578,30 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
               children: <Widget>[
                 SvgPicture.asset(
                   IconAssets.mic,
-                  width: 14.r,
-                  height: 14.r,
+                  width: AppSize.s14.r,
+                  height: AppSize.s14.r,
                   colorFilter: const ColorFilter.mode(
                     ColorManager.primary,
                     BlendMode.srcIn,
                   ),
                 ),
-                SizedBox(width: 4.w),
-                BlocBuilder<GetListVoiceNotesCubit, GetListVoiceNotesState>(
-                  builder:
-                      (BuildContext context, GetListVoiceNotesState state) {
-                        final int count = state.data?.length ?? 0;
-                        return Text(
-                          "$count ملاحظة",
-                          style: getBoldStyle(
-                            color: ColorManager.primary,
-                            fontSize: FontSize.s11,
-                          ),
-                        );
-                      },
+                SizedBox(width: AppSize.s4.w),
+                BlocSelector<
+                  GetListVoiceNotesCubit,
+                  GetListVoiceNotesState,
+                  int
+                >(
+                  selector: (GetListVoiceNotesState state) =>
+                      state.data?.length ?? 0,
+                  builder: (BuildContext context, int count) {
+                    return Text(
+                      "$count ملاحظة",
+                      style: getBoldStyle(
+                        color: ColorManager.primary,
+                        fontSize: FontSize.s11,
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -565,7 +615,12 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   Widget _buildSearchAndFilters() {
     return Container(
       color: ColorManager.surface,
-      padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 12.h),
+      padding: EdgeInsets.fromLTRB(
+        AppPadding.p16.w,
+        AppPadding.p4.h,
+        AppPadding.p16.w,
+        AppPadding.p12.h,
+      ),
       child: Column(
         children: <Widget>[
           // Search Field
@@ -585,17 +640,17 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                 fontSize: FontSize.s13,
               ),
               decoration: InputDecoration(
-                hintText: "ابحث بالطرف أو الملاحظة أو المبلغ...",
+                hintText: AppStrings.getVoiceNoteViewText1,
                 hintStyle: getRegularStyle(
                   color: ColorManager.textTertiary,
                   fontSize: FontSize.s12,
                 ),
                 prefixIcon: Padding(
-                  padding: EdgeInsets.all(12.r),
+                  padding: EdgeInsets.all(AppPadding.p12.r),
                   child: SvgPicture.asset(
                     IconAssets.search,
-                    width: 16.r,
-                    height: 16.r,
+                    width: AppSize.s16.r,
+                    height: AppSize.s16.r,
                     colorFilter: const ColorFilter.mode(
                       ColorManager.textSecondary,
                       BlendMode.srcIn,
@@ -604,7 +659,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                 ),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.clear_rounded, size: 16),
+                        icon: const Icon(
+                          Icons.clear_rounded,
+                          size: AppSize.s16,
+                        ),
                         onPressed: () {
                           _searchController.clear();
                           context
@@ -615,39 +673,38 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                     : null,
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(
-                  horizontal: 12.w,
-                  vertical: 12.h,
+                  horizontal: AppPadding.p12.w,
+                  vertical: AppPadding.p12.h,
                 ),
               ),
             ),
           ),
 
-          SizedBox(height: 10.h),
+          SizedBox(height: AppSize.s10.h),
 
           // Filter Tabs
           BlocBuilder<GetListVoiceNotesCubit, GetListVoiceNotesState>(
-            buildWhen:
-                (GetListVoiceNotesState p, GetListVoiceNotesState c) =>
-                    p.selectedFilterIndex != c.selectedFilterIndex,
+            buildWhen: (GetListVoiceNotesState p, GetListVoiceNotesState c) =>
+                p.selectedFilterIndex != c.selectedFilterIndex,
             builder: (BuildContext context, GetListVoiceNotesState state) {
               return SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
                 child: Row(
-                  children:
-                      List<Widget>.generate(_filterTabs.length, (int index) {
-                    final bool isSelected =
-                        state.selectedFilterIndex == index;
+                  children: List<Widget>.generate(_filterTabs.length, (
+                    int index,
+                  ) {
+                    final bool isSelected = state.selectedFilterIndex == index;
                     return Padding(
-                      padding: EdgeInsets.only(left: 6.w),
+                      padding: EdgeInsets.only(left: AppPadding.p6.w),
                       child: ChoiceChip(
                         label: Text(_filterTabs[index]),
                         selected: isSelected,
                         onSelected: (bool selected) {
                           if (selected) {
-                            context
-                                .read<GetListVoiceNotesCubit>()
-                                .changeFilter(index);
+                            context.read<GetListVoiceNotesCubit>().changeFilter(
+                              index,
+                            );
                           }
                         },
                         selectedColor: ColorManager.primary,
@@ -662,12 +719,11 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                                 fontSize: FontSize.s12,
                               ),
                         padding: EdgeInsets.symmetric(
-                          horizontal: 12.w,
-                          vertical: 6.h,
+                          horizontal: AppPadding.p12.w,
+                          vertical: AppPadding.p6.h,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(AppRadius.r20.r),
+                          borderRadius: BorderRadius.circular(AppRadius.r20.r),
                           side: BorderSide(
                             color: isSelected
                                 ? ColorManager.primary
@@ -695,7 +751,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
         boxShadow: <BoxShadow>[
           BoxShadow(
             color: ColorManager.primary.withAlpha(90),
-            blurRadius: 16,
+            blurRadius: AppSize.s16,
             offset: const Offset(0, 6),
           ),
         ],
@@ -706,22 +762,25 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
           onTap: _navigateToCreate,
           borderRadius: BorderRadius.circular(AppRadius.r28.r),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppPadding.p18.w,
+              vertical: AppPadding.p12.h,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 SvgPicture.asset(
                   IconAssets.mic,
-                  width: 20.r,
-                  height: 20.r,
+                  width: AppSize.s20.r,
+                  height: AppSize.s20.r,
                   colorFilter: const ColorFilter.mode(
                     ColorManager.white,
                     BlendMode.srcIn,
                   ),
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSize.s8.w),
                 Text(
-                  "تسجيل ملاحظة",
+                  AppStrings.getVoiceNoteViewText2,
                   style: getBoldStyle(
                     color: ColorManager.white,
                     fontSize: FontSize.s14,
@@ -739,13 +798,13 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   Widget _buildEmptyState() {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(24.r),
+        padding: EdgeInsets.all(AppPadding.p24.r),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             Container(
-              width: 72.r,
-              height: 72.r,
+              width: AppSize.s72.r,
+              height: AppSize.s72.r,
               decoration: const BoxDecoration(
                 color: ColorManager.lightPrimary,
                 shape: BoxShape.circle,
@@ -753,8 +812,8 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
               child: Center(
                 child: SvgPicture.asset(
                   IconAssets.mic,
-                  width: 36.r,
-                  height: 36.r,
+                  width: AppSize.s36.r,
+                  height: AppSize.s36.r,
                   colorFilter: const ColorFilter.mode(
                     ColorManager.primary,
                     BlendMode.srcIn,
@@ -762,7 +821,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                 ),
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
             Text(
               AppStrings.noVoiceNotesTitle,
               style: getBoldStyle(
@@ -770,17 +829,17 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                 fontSize: FontSize.s16,
               ),
             ),
-            SizedBox(height: 6.h),
+            SizedBox(height: AppSize.s6.h),
             Text(
               AppStrings.noVoiceNotesSubtitle,
               textAlign: TextAlign.center,
               style: getRegularStyle(
                 color: ColorManager.textSecondary,
                 fontSize: FontSize.s12,
-                height: 1.4,
+                height: AppSize.s1_4,
               ),
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: AppSize.s20.h),
             ElevatedButton.icon(
               onPressed: _navigateToCreate,
               icon: const Icon(Icons.mic_rounded, color: ColorManager.white),
@@ -793,7 +852,10 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: ColorManager.primary,
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppPadding.p20.w,
+                  vertical: AppPadding.p12.h,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(AppRadius.r12.r),
                 ),
@@ -809,16 +871,16 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
   Widget _buildErrorState(String message) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(24.r),
+        padding: EdgeInsets.all(AppPadding.p24.r),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Icon(
               Icons.error_outline_rounded,
               color: ColorManager.error,
-              size: 48,
+              size: AppSize.s48,
             ),
-            SizedBox(height: 12.h),
+            SizedBox(height: AppSize.s12.h),
             Text(
               message,
               textAlign: TextAlign.center,
@@ -827,7 +889,7 @@ class _GetVoiceNoteScreenState extends State<_GetVoiceNoteScreen> {
                 fontSize: FontSize.s14,
               ),
             ),
-            SizedBox(height: 16.h),
+            SizedBox(height: AppSize.s16.h),
             ElevatedButton(
               onPressed: () =>
                   context.read<GetListVoiceNotesCubit>().getListVoiceNotes(),
@@ -865,6 +927,7 @@ class _VoiceNoteCard extends StatefulWidget {
   final VoidCallback onTap;
 
   const _VoiceNoteCard({
+    super.key,
     required this.item,
     required this.isPlaying,
     required this.playbackProgress,
@@ -887,7 +950,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
     super.initState();
     _waveController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 900),
+      duration: AppAnimation.waveformPulse,
     );
     if (widget.isPlaying) _waveController.repeat();
   }
@@ -946,7 +1009,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
       case 'installmentcollection':
       case 'collection':
         return _TypeVisuals(
-          label: "تحصيل قسط",
+          label: AppStrings.createVoiceNoteViewText7,
           color: ColorManager.secondary,
           container: ColorManager.lightSecondary,
           icon: IconAssets.arrowDownLeft,
@@ -954,7 +1017,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
       case 'installmentpayment':
       case 'payment':
         return _TypeVisuals(
-          label: "سداد قسط",
+          label: AppStrings.createVoiceNoteViewText8,
           color: ColorManager.voiceNotePurple,
           container: ColorManager.voiceNoteContainer,
           icon: IconAssets.walletCards,
@@ -963,7 +1026,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
         return _TypeVisuals(
           label: widget.item.operationTypeLabel.isNotEmpty
               ? widget.item.operationTypeLabel
-              : "معاملة",
+              : AppStrings.transactionByIdViewText8,
           color: ColorManager.primary,
           container: ColorManager.lightPrimary,
           icon: IconAssets.receiptText,
@@ -1005,7 +1068,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
         boxShadow: const <BoxShadow>[
           BoxShadow(
             color: ColorManager.shadowLight,
-            blurRadius: 10,
+            blurRadius: AppSize.s10,
             offset: Offset(0, 3),
           ),
         ],
@@ -1016,20 +1079,20 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
           onTap: widget.onTap,
           borderRadius: BorderRadius.circular(AppRadius.r16.r),
           child: Padding(
-            padding: EdgeInsets.all(14.r),
+            padding: EdgeInsets.all(AppPadding.p14.r),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 // Top Row: Type Badge + Date + Amount
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(AppPadding.p8),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 4.h,
+                          horizontal: AppPadding.p8.w,
+                          vertical: AppPadding.p4.h,
                         ),
                         decoration: BoxDecoration(
                           color: visuals.container,
@@ -1040,14 +1103,14 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                           children: <Widget>[
                             SvgPicture.asset(
                               visuals.icon,
-                              width: 12.r,
-                              height: 12.r,
+                              width: AppSize.s12.r,
+                              height: AppSize.s12.r,
                               colorFilter: ColorFilter.mode(
                                 visuals.color,
                                 BlendMode.srcIn,
                               ),
                             ),
-                            SizedBox(width: 4.w),
+                            SizedBox(width: AppSize.s4.w),
                             Text(
                               visuals.label,
                               style: getBoldStyle(
@@ -1068,7 +1131,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                                 fontSize: FontSize.s11,
                               ),
                             ),
-                            SizedBox(width: 10.w),
+                            SizedBox(width: AppSize.s10.w),
                           ],
                           Text(
                             "${widget.item.amount} ${AppStrings.egp}",
@@ -1083,14 +1146,14 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                   ),
                 ),
 
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSize.s12.h),
 
                 // Middle: Contact / Party
                 Row(
                   children: <Widget>[
                     Container(
-                      width: 32.r,
-                      height: 32.r,
+                      width: AppSize.s32.r,
+                      height: AppSize.s32.r,
                       decoration: const BoxDecoration(
                         color: ColorManager.surfaceVariant,
                         shape: BoxShape.circle,
@@ -1098,8 +1161,8 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                       child: Center(
                         child: SvgPicture.asset(
                           IconAssets.user,
-                          width: 16.r,
-                          height: 16.r,
+                          width: AppSize.s16.r,
+                          height: AppSize.s16.r,
                           colorFilter: const ColorFilter.mode(
                             ColorManager.primary,
                             BlendMode.srcIn,
@@ -1107,12 +1170,12 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                         ),
                       ),
                     ),
-                    SizedBox(width: 8.w),
+                    SizedBox(width: AppSize.s8.w),
                     Expanded(
                       child: Text(
                         widget.item.contactName.isNotEmpty
                             ? widget.item.contactName
-                            : "طرف ثانٍ غير محدد",
+                            : AppStrings.getVoiceNoteByIdViewText6,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: getBoldStyle(
@@ -1125,9 +1188,9 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                 ),
 
                 if (widget.item.notes.isNotEmpty) ...<Widget>[
-                  SizedBox(height: 6.h),
+                  SizedBox(height: AppSize.s6.h),
                   Padding(
-                    padding: EdgeInsets.only(right: 40.w),
+                    padding: EdgeInsets.only(right: AppPadding.p40.w),
                     child: Text(
                       widget.item.notes,
                       maxLines: 2,
@@ -1135,19 +1198,19 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                       style: getRegularStyle(
                         color: ColorManager.textSecondary,
                         fontSize: FontSize.s11,
-                        height: 1.3,
+                        height: AppSize.s1_3,
                       ),
                     ),
                   ),
                 ],
 
-                SizedBox(height: 12.h),
+                SizedBox(height: AppSize.s12.h),
 
                 // Bottom Audio Player Bar
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 8.h,
+                    horizontal: AppPadding.p10.w,
+                    vertical: AppPadding.p8.h,
                   ),
                   decoration: BoxDecoration(
                     color: widget.isPlaying
@@ -1166,8 +1229,8 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                       GestureDetector(
                         onTap: widget.onTogglePlay,
                         child: Container(
-                          width: 32.r,
-                          height: 32.r,
+                          width: AppSize.s32.r,
+                          height: AppSize.s32.r,
                           decoration: BoxDecoration(
                             color: ColorManager.primary,
                             shape: BoxShape.circle,
@@ -1175,8 +1238,8 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                                 ? <BoxShadow>[
                                     BoxShadow(
                                       color: ColorManager.primary.withAlpha(80),
-                                      blurRadius: 8,
-                                      spreadRadius: 1,
+                                      blurRadius: AppSize.s8,
+                                      spreadRadius: AppSize.s1,
                                     ),
                                   ]
                                 : <BoxShadow>[],
@@ -1187,12 +1250,12 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                                   ? Icons.pause_rounded
                                   : Icons.play_arrow_rounded,
                               color: ColorManager.white,
-                              size: 18.r,
+                              size: AppSize.s18.r,
                             ),
                           ),
                         ),
                       ),
-                      SizedBox(width: 10.w),
+                      SizedBox(width: AppSize.s10.w),
 
                       // Waveform + Progress
                       Expanded(
@@ -1200,59 +1263,29 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
-                            // Animated Waveform Bars
-                            SizedBox(
-                              height: 24.h,
-                              child: AnimatedBuilder(
-                                animation: _waveController,
-                                builder: (BuildContext context, _) {
-                                  return Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: List<Widget>.generate(18, (int i) {
-                                      final double phase =
-                                          (i / 18) * 2 * math.pi;
-                                      final double sinVal = widget.isPlaying
-                                          ? (math.sin(
-                                                      _waveController.value *
-                                                              2 *
-                                                              math.pi +
-                                                          phase,
-                                                    ) +
-                                                    1) /
-                                                2
-                                          : 0.25;
-                                      final double barH = (3.h + sinVal * 18.h)
-                                          .clamp(3.h, 21.h);
-                                      return AnimatedContainer(
-                                        duration: const Duration(
-                                          milliseconds: 80,
-                                        ),
-                                        width: 2.5.w,
-                                        height: barH,
-                                        decoration: BoxDecoration(
-                                          color: widget.isPlaying
-                                              ? ColorManager.primary.withAlpha(
-                                                  (155 + (sinVal * 100))
-                                                      .toInt(),
-                                                )
-                                              : ColorManager.borderDark,
-                                          borderRadius: BorderRadius.circular(
-                                            2.r,
-                                          ),
-                                        ),
-                                      );
-                                    }),
-                                  );
-                                },
+                            // Animated Waveform Bars (GPU CustomPaint inside RepaintBoundary — 0 rebuilds/frame)
+                            RepaintBoundary(
+                              child: SizedBox(
+                                height: AppSize.s24.h,
+                                width: double.infinity,
+                                child: CustomPaint(
+                                  painter: _VoiceWaveBarsPainter(
+                                    animation: _waveController,
+                                    isPlaying: widget.isPlaying,
+                                    activeColor: ColorManager.primary,
+                                    inactiveColor: ColorManager.borderDark,
+                                    barWidth: AppSize.s2_5.w,
+                                    cornerRadius: AppSize.s2.r,
+                                  ),
+                                ),
                               ),
                             ),
-                            SizedBox(height: 3.h),
+                            SizedBox(height: AppSize.s3.h),
                             // Progress bar
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(3.r),
+                              borderRadius: BorderRadius.circular(
+                                AppRadius.r3.r,
+                              ),
                               child: LinearProgressIndicator(
                                 value: widget.isPlaying
                                     ? widget.playbackProgress
@@ -1261,13 +1294,13 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                                 valueColor: const AlwaysStoppedAnimation<Color>(
                                   ColorManager.primary,
                                 ),
-                                minHeight: 2.5.h,
+                                minHeight: AppSize.s2_5.h,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(width: 8.w),
+                      SizedBox(width: AppSize.s8.w),
 
                       // عداد الوقت المتبقي
                       Column(
@@ -1287,7 +1320,7 @@ class _VoiceNoteCardState extends State<_VoiceNoteCard>
                             Icon(
                               Icons.chevron_left_rounded,
                               color: ColorManager.textSecondary,
-                              size: 16.r,
+                              size: AppSize.s16.r,
                             ),
                         ],
                       ),
@@ -1315,4 +1348,66 @@ class _TypeVisuals {
     required this.container,
     required this.icon,
   });
+}
+
+class _VoiceWaveBarsPainter extends CustomPainter {
+  static const int _barCount = 18;
+  final Animation<double> animation;
+  final bool isPlaying;
+  final Color activeColor;
+  final Color inactiveColor;
+  final double barWidth;
+  final double cornerRadius;
+  final Paint _paint = Paint()..style = PaintingStyle.fill;
+
+  _VoiceWaveBarsPainter({
+    required this.animation,
+    required this.isPlaying,
+    required this.activeColor,
+    required this.inactiveColor,
+    required this.barWidth,
+    required this.cornerRadius,
+  }) : super(repaint: animation);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double slotWidth = size.width / _barCount;
+    final double centerY = size.height / 2;
+    final double minBarH = (size.height * 0.125).clamp(2.5, size.height);
+    final double maxBarH = (size.height * 0.875).clamp(minBarH, size.height);
+    final Radius radius = Radius.circular(cornerRadius);
+
+    for (int i = 0; i < _barCount; i++) {
+      final double phase = (i / _barCount) * 2 * math.pi;
+      final double sinVal = isPlaying
+          ? (math.sin(animation.value * 2 * math.pi + phase) + 1) / 2
+          : 0.25;
+      final double barH = (minBarH + sinVal * (maxBarH - minBarH)).clamp(
+        minBarH,
+        maxBarH,
+      );
+
+      _paint.color = isPlaying
+          ? activeColor.withAlpha((155 + (sinVal * 100)).toInt())
+          : inactiveColor;
+
+      final double left = slotWidth * (i + 0.5) - barWidth / 2;
+      final double top = centerY - barH / 2;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(left, top, barWidth, barH),
+          radius,
+        ),
+        _paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _VoiceWaveBarsPainter oldDelegate) =>
+      oldDelegate.isPlaying != isPlaying ||
+      oldDelegate.activeColor != activeColor ||
+      oldDelegate.inactiveColor != inactiveColor ||
+      oldDelegate.barWidth != barWidth ||
+      oldDelegate.cornerRadius != cornerRadius;
 }

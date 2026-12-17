@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="ya_mizan_voice"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ya_mizan_short"
+        android:shortcutLongLabel="@string/shortcut_ya_mizan_long">
+        <intent
+            android:action="com.nader.mizan.action.ASSISTANT_AUTO_LISTEN"
+            android:targetPackage="com.nader.mizan"
+            android:targetClass="com.example.mizan.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

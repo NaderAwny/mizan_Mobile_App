@@ -43,12 +43,7 @@ class PendingActionData {
   @JsonKey(name: 'expiresAt')
   String? expiresAt;
 
-  PendingActionData({
-    this.actionId,
-    this.intent,
-    this.summary,
-    this.expiresAt,
-  });
+  PendingActionData({this.actionId, this.intent, this.summary, this.expiresAt});
 
   factory PendingActionData.fromJson(Map<String, dynamic> json) =>
       _$PendingActionDataFromJson(json);
@@ -66,6 +61,8 @@ class AssistantResponseData {
   String? type;
   @JsonKey(name: 'message')
   String? message;
+  @JsonKey(name: 'spokenText')
+  String? spokenText;
   @JsonKey(name: 'data')
   dynamic data;
   @JsonKey(name: 'options')
@@ -78,6 +75,7 @@ class AssistantResponseData {
     this.sessionReset,
     this.type,
     this.message,
+    this.spokenText,
     this.data,
     this.options,
     this.pendingAction,

@@ -5,4 +5,3 @@ class Failure {
   final String message;
   Failure(this.code, this.message);
 }
-

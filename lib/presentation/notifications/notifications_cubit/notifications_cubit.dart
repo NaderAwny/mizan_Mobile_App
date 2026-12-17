@@ -1,15 +1,16 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/app_badge_service.dart';
+import 'package:mizan/app/services/app_badge_service.dart';
 import 'package:mizan/data/network/failure.dart';
-import 'package:mizan/domain/model/notification_model.dart';
-import 'package:mizan/domain/use_case/get_notifications_use_case.dart';
-import 'package:mizan/domain/use_case/mark_all_notifications_read_use_case.dart';
-import 'package:mizan/domain/use_case/mark_notification_read_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/notification_model/notification_model.dart';
+import 'package:mizan/domain/use_case/notification/get_notifications_use_case.dart';
+import 'package:mizan/domain/use_case/notification/mark_all_notifications_read_use_case.dart';
+import 'package:mizan/domain/use_case/notification/mark_notification_read_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_state.dart';
+import 'package:mizan/presentation/notifications/widgets/notification_formatters.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
 @lazySingleton
@@ -24,14 +25,42 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     this._markAllNotificationsReadUseCase,
   ) : super(const NotificationsState());
 
-  int currentPage = 1;
+  int get currentPage => state.currentPage;
   final int pageSize = 20;
+  int _listRequestId =
+      0; // stale-response protection (getNotifications vs loadMore)
 
   // ── Badge helper ─────────────────────────────────────────────────────────
   void _syncBadge(int count) => AppBadgeService.updateCount(count);
 
+  void reset() {
+    _listRequestId++;
+    if (!isClosed) {
+      emit(const NotificationsState());
+    }
+    _syncBadge(0);
+  }
+
+  List<Object> _buildGroupedRows(List<NotificationModel> items) {
+    final Map<String, List<NotificationModel>> grouped =
+        <String, List<NotificationModel>>{};
+    for (final NotificationModel item in items) {
+      final String label = NotificationFormatters.getGroupLabel(item.createdAt);
+      grouped.putIfAbsent(label, () => <NotificationModel>[]).add(item);
+    }
+
+    final List<Object> rows = <Object>[];
+    for (final MapEntry<String, List<NotificationModel>> entry
+        in grouped.entries) {
+      rows.add(entry.key);
+      rows.addAll(entry.value);
+    }
+    return rows;
+  }
+
   /// جلب عدد الإشعارات غير المقروءة لتحديث الـ Badge
   Future<void> fetchUnreadCount() async {
+    if (isClosed) return;
     final Either<Failure, NotificationsPage> result =
         await _getNotificationsUseCase.execute(
           GetNotificationsParams(page: 1, pageSize: 1, unreadOnly: true),
@@ -46,24 +75,32 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   // ── 7.1 first load / refresh / change filter ─────────────────────────────
   Future<void> getNotifications({bool? unreadOnly}) async {
-    currentPage = 1;
+    if (isClosed) return;
+    final int requestId = ++_listRequestId;
     final bool isInitialLoad = state.data == null;
     final bool targetUnreadOnly = unreadOnly ?? state.unreadOnly;
 
     if (isInitialLoad) {
       emit(
         state.copyWith(
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.fullScreenLoadingState,
             title: AppStrings.loading,
             message: AppStrings.notificationsLoading,
           ),
           unreadOnly: targetUnreadOnly,
           hasMore: true,
+          isLoadingMore: false,
         ),
       );
     } else {
-      emit(state.copyWith(unreadOnly: targetUnreadOnly, hasMore: true));
+      emit(
+        state.copyWith(
+          unreadOnly: targetUnreadOnly,
+          hasMore: true,
+          isLoadingMore: false,
+        ),
+      );
     }
 
     final Either<Failure, NotificationsPage> result =
@@ -74,6 +111,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             unreadOnly: targetUnreadOnly,
           ),
         );
+    if (isClosed || requestId != _listRequestId) return; // stale
 
     result.fold(
       (Failure failure) {
@@ -90,14 +128,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       },
       (NotificationsPage page) {
         if (isClosed) return;
-        currentPage = page.page;
-        final int calculatedUnread = targetUnreadOnly
-            ? page.totalCount
-            : page.items.where((NotificationModel n) => !n.isRead).length;
-
         final int newUnread = targetUnreadOnly
             ? page.totalCount
-            : calculatedUnread;
+            : page.items.where((NotificationModel n) => !n.isRead).length;
         emit(
           state.copyWith(
             flowState: page.items.isEmpty
@@ -106,8 +139,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
                         ? AppStrings.notificationsUnreadEmpty
                         : AppStrings.notificationsEmpty,
                   )
-                : ContentState(),
+                : const ContentState(),
             data: page.items,
+            groupedRows: _buildGroupedRows(page.items),
             hasMore: page.hasNextPage,
             totalCount: page.totalCount,
             unreadCount: newUnread,
@@ -132,10 +166,11 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   // ── load more (same shape as loadMoreInstallments) ───────────────────────
   Future<void> loadMoreNotifications() async {
-    if (state.isLoadingMore || !state.hasMore) return;
+    if (isClosed || state.isLoadingMore || !state.hasMore) return;
 
+    final int requestId = _listRequestId;
     emit(state.copyWith(isLoadingMore: true));
-    final int nextPage = currentPage + 1;
+    final int nextPage = state.currentPage + 1;
 
     final Either<Failure, NotificationsPage> result =
         await _getNotificationsUseCase.execute(
@@ -145,6 +180,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             unreadOnly: state.unreadOnly,
           ),
         );
+    if (isClosed || requestId != _listRequestId) return;
 
     result.fold(
       (Failure failure) {
@@ -153,12 +189,16 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       },
       (NotificationsPage page) {
         if (isClosed) return;
-        currentPage = nextPage;
         final List<NotificationModel> currentItems =
             state.data ?? <NotificationModel>[];
+        final List<NotificationModel> updatedItems = <NotificationModel>[
+          ...currentItems,
+          ...page.items,
+        ];
         emit(
           state.copyWith(
-            data: <NotificationModel>[...currentItems, ...page.items],
+            data: updatedItems,
+            groupedRows: _buildGroupedRows(updatedItems),
             isLoadingMore: false,
             hasMore: page.hasNextPage,
             totalCount: page.totalCount,
@@ -192,6 +232,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     emit(
       state.copyWith(
         data: optimisticList,
+        groupedRows: _buildGroupedRows(optimisticList),
         unreadCount: newUnread,
         flowState: null, // clear any stale flowState before API call
       ),
@@ -216,6 +257,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         emit(
           state.copyWith(
             data: revertedList,
+            groupedRows: _buildGroupedRows(revertedList),
             unreadCount: revertedUnread,
             flowState: null,
           ),
@@ -236,7 +278,13 @@ class NotificationsCubit extends Cubit<NotificationsState> {
             status.isRead,
           );
         }
-        emit(state.copyWith(data: confirmedList, flowState: null));
+        emit(
+          state.copyWith(
+            data: confirmedList,
+            groupedRows: _buildGroupedRows(confirmedList),
+            flowState: null,
+          ),
+        );
       },
     );
   }
@@ -246,9 +294,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     final List<NotificationModel>? currentList = state.data;
     // Capture a deep copy of the original list so the revert is independent
     // of any future optimistic mutations applied to state.data.
-    final List<NotificationModel>? originalList = currentList
-        ?.map((NotificationModel n) => n)
-        .toList();
+    final List<NotificationModel>? originalList = currentList == null
+        ? null
+        : List<NotificationModel>.from(currentList);
     final int previousUnreadCount = state.unreadCount;
 
     // Optimistically mark all current items as read and set unreadCount to 0
@@ -259,8 +307,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       emit(
         state.copyWith(
           data: updatedList,
+          groupedRows: _buildGroupedRows(updatedList),
           unreadCount: 0,
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.popupLoadingState,
             message: AppStrings.markAllLoading,
           ),
@@ -270,7 +319,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
       emit(
         state.copyWith(
           unreadCount: 0,
-          flowState: LoadingState(
+          flowState: const LoadingState(
             stateRendererType: StateRendererType.popupLoadingState,
             message: AppStrings.markAllLoading,
           ),
@@ -284,24 +333,21 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     await result.fold(
       (Failure failure) async {
         if (isClosed) return;
-        // Revert optimistic changes and show error popup.
-        // After the user dismisses the popup the flowState is reset to null
-        // so no stale ErrorState lingers in subsequent rebuilds.
+        // Revert optimistic changes and show error popup via FlowDialog listener.
         emit(
           state.copyWith(
             data: originalList,
+            groupedRows: originalList == null
+                ? state.groupedRows
+                : _buildGroupedRows(originalList),
             unreadCount: previousUnreadCount,
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
               title: AppStrings.markAllFailed,
             ),
           ),
         );
-        // Give the popup time to render, then clear the flowState so that
-        // the next BlocBuilder rebuild does not re-trigger dismissDialog.
-        await Future<void>.delayed(const Duration(milliseconds: 100));
-        if (!isClosed) emit(state.copyWith(flowState: null));
       },
       (void _) async {
         if (isClosed) return;
@@ -314,15 +360,6 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   }
 
   NotificationModel _withReadFlag(NotificationModel n, bool isRead) {
-    return NotificationModel(
-      id: n.id,
-      type: n.type,
-      title: n.title,
-      message: n.message,
-      transactionId: n.transactionId,
-      installmentId: n.installmentId,
-      isRead: isRead,
-      createdAt: n.createdAt,
-    );
+    return n.copyWith(isRead: isRead);
   }
 }

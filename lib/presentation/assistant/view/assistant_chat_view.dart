@@ -1,28 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/domain/model/assistant_model.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/quick_access_service.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_state.dart';
 import 'package:mizan/presentation/assistant/ux/assistant_ui_signals.dart';
-import 'package:mizan/presentation/assistant/ux/orb_reactive.dart';
 import 'package:mizan/presentation/assistant/ux/sound_level_normalizer.dart';
 import 'package:mizan/presentation/assistant/ux/suggestions.dart';
-import 'package:mizan/presentation/assistant/view/widgets/assistant_message_card.dart';
-import 'package:mizan/presentation/assistant/view/widgets/assistant_orb.dart';
-import 'package:mizan/presentation/assistant/view/widgets/thinking_counter_widget.dart';
-import 'package:mizan/presentation/assistant/view/widgets/user_bubble.dart';
+import 'package:mizan/presentation/assistant/ux/voice_loop_policy.dart';
+import 'package:mizan/presentation/assistant/view/widgets/assistant_chat_sections.dart';
+import 'package:mizan/presentation/assistant/view/widgets/assistant_voice_settings_sheet.dart';
 import 'package:mizan/presentation/assistant/view/widgets/voice_recording_panel.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
-import 'package:mizan/presentation/resources/assets_manager.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
-import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/strings_manager.dart';
-import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
@@ -31,26 +25,27 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 /// thinking counter, and voice interaction.
 /// ─────────────────────────────────────────────────────────────────────────────
 class AssistantChatView extends StatelessWidget {
-  const AssistantChatView({super.key});
+  /// فتح من وصول سريع (Shortcut/Tile/Widget): ابدأ الاستماع على طول.
+  final bool autoListen;
+
+  const AssistantChatView({super.key, this.autoListen = false});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: <BlocProvider<dynamic>>[
-        BlocProvider<AssistantChatCubit>(
-          create: (_) => getIt<AssistantChatCubit>()..ensureSession(),
-        ),
-        BlocProvider<AssistantVoiceCubit>(
-          create: (_) => getIt<AssistantVoiceCubit>(),
-        ),
-      ],
-      child: const _AssistantChatScreen(),
+    return BlocProvider<AssistantChatCubit>(
+      create: (_) => getIt<AssistantChatCubit>()..ensureSession(),
+      child: BlocProvider<AssistantVoiceCubit>(
+        create: (_) => getIt<AssistantVoiceCubit>(),
+        child: _AssistantChatScreen(autoListen: autoListen),
+      ),
     );
   }
 }
 
 class _AssistantChatScreen extends StatefulWidget {
-  const _AssistantChatScreen();
+  final bool autoListen;
+
+  const _AssistantChatScreen({this.autoListen = false});
 
   @override
   State<_AssistantChatScreen> createState() => _AssistantChatScreenState();
@@ -64,6 +59,11 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
   late final SoundLevelNormalizer _soundNormalizer;
   final Set<String> _animatedMessageIds = <String>{};
 
+  /// حلقة المحادثة الصوتية شغالة؟ بتتفعل لما الكلام ييجي بالصوت،
+  /// وبتقف عند رد نهائي أو "خلاص" أو إلغاء أو خطأ.
+  bool _voiceLoopActive = false;
+  final Set<String> _spokenMessageIds = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -72,9 +72,18 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
     _scrollController = ScrollController();
     _signals = AssistantUiSignals();
     _soundNormalizer = SoundLevelNormalizer();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        context.read<AssistantVoiceCubit>().preWarm();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final AssistantVoiceCubit voiceCubit = context
+          .read<AssistantVoiceCubit>();
+      await voiceCubit.preWarm();
+      if (!mounted) return;
+      // وصول سريع: من الـ route extra أو من طلب معلّق (Shortcut/Tile/Widget)
+      final bool shouldAutoListen =
+          widget.autoListen || QuickAccessService.consumePendingAutoListen();
+      if (shouldAutoListen) {
+        _voiceLoopActive = true;
+        await voiceCubit.startVoiceConversation();
       }
     });
   }
@@ -93,11 +102,90 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
+          duration: AppDuration.d300,
           curve: Curves.easeOutCubic,
         );
       }
     });
+  }
+
+  void _markMessageAnimated(String id) {
+    if (_animatedMessageIds.length >= 100 &&
+        !_animatedMessageIds.contains(id)) {
+      _animatedMessageIds.remove(_animatedMessageIds.first);
+    }
+    _animatedMessageIds.add(id);
+  }
+
+  void _sendPrompt(BuildContext context, String text) {
+    context.read<AssistantChatCubit>().sendText(text);
+    _scrollToBottom();
+  }
+
+  /// التعامل مع كلام المستخدم في حلقة الصوت:
+  /// "خلاص" تنهي، وأثناء انتظار تأكيد: أكّد/لأ تتنفذ على المسارات
+  /// الحالية، وأي كلام تاني يتبعت كتعديل للباك إند.
+  void _handleVoiceText(BuildContext context, String text) {
+    final AssistantChatCubit chatCubit = context.read<AssistantChatCubit>();
+    final AssistantVoiceCubit voiceCubit = context
+        .read<AssistantVoiceCubit>();
+    final String trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+
+    _voiceLoopActive = true;
+    voiceCubit.autoSendEnabled = true;
+
+    if (VoiceLoopPolicy.isStopPhrase(trimmed)) {
+      _voiceLoopActive = false;
+      voiceCubit.autoSendEnabled = false;
+      if (chatCubit.state.pendingAction != null) {
+        chatCubit.cancel();
+      }
+      return;
+    }
+
+    if (chatCubit.state.pendingAction != null) {
+      switch (VoiceLoopPolicy.classifyConfirmation(trimmed)) {
+        case VoiceConfirmationIntent.confirm:
+          chatCubit.confirm();
+          return;
+        case VoiceConfirmationIntent.cancel:
+          chatCubit.cancel();
+          return;
+        case VoiceConfirmationIntent.stop:
+          _voiceLoopActive = false;
+          voiceCubit.autoSendEnabled = false;
+          chatCubit.cancel();
+          return;
+        case VoiceConfirmationIntent.modify:
+          break; // تعديل: كمّل للإرسال العادي تحت
+      }
+    }
+
+    _sendPrompt(context, trimmed);
+  }
+
+  /// نطق أحدث رد من المساعد لو الحلقة شغالة، والرجوع للاستماع
+  /// لو الرد سؤال توضيح أو تأكيد.
+  void _maybeSpeakLatestReply(BuildContext context) {
+    if (!_voiceLoopActive) return;
+    final AssistantChatState chatState = context
+        .read<AssistantChatCubit>()
+        .state;
+    if (chatState.messages.isEmpty) return;
+    final ChatMessage last = chatState.messages.last;
+    if (last.sender != ChatSender.assistant) return;
+    if (_spokenMessageIds.contains(last.id)) return;
+    _spokenMessageIds.add(last.id);
+
+    final bool resume = VoiceLoopPolicy.shouldResumeListening(last.type);
+    if (!resume) {
+      _voiceLoopActive = false;
+    }
+    context.read<AssistantVoiceCubit>().speakReply(
+      last.spokenText ?? last.text,
+      resumeListening: resume,
+    );
   }
 
   @override
@@ -128,6 +216,9 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
               greeting: () {
                 _signals.voiceState.value = VoiceUiState.speaking;
               },
+              speaking: () {
+                _signals.voiceState.value = VoiceUiState.speaking;
+              },
               listening: (String _, double rawLevel) {
                 _signals.voiceState.value = VoiceUiState.listening;
                 _signals.soundLevel.value = _soundNormalizer.normalize(
@@ -144,29 +235,35 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
               },
               readyToSend: (String text) {
                 _signals.voiceState.value = VoiceUiState.thinking;
-                if (text.trim().isNotEmpty) {
-                  context.read<AssistantChatCubit>().sendText(text.trim());
-                  _scrollToBottom();
-                }
+                _handleVoiceText(context, text);
               },
               error: (_, _) {
+                _voiceLoopActive = false;
+                context.read<AssistantVoiceCubit>().autoSendEnabled = false;
                 _signals.voiceState.value = VoiceUiState.error;
               },
             );
           },
         ),
         BlocListener<AssistantChatCubit, AssistantChatState>(
+          listenWhen: (AssistantChatState prev, AssistantChatState curr) =>
+              prev.flowState != curr.flowState ||
+              prev.messages.length != curr.messages.length,
           listener: (BuildContext context, AssistantChatState chatState) {
             if (chatState.flowState is LoadingState) {
               _signals.voiceState.value = VoiceUiState.thinking;
             } else if (chatState.flowState is ErrorState) {
+              _voiceLoopActive = false;
+              context.read<AssistantVoiceCubit>().autoSendEnabled = false;
               _signals.voiceState.value = VoiceUiState.error;
             } else {
+              _maybeSpeakLatestReply(context);
               final AssistantVoiceState voiceState = context
                   .read<AssistantVoiceCubit>()
                   .state;
               final bool isVoiceActive = voiceState.maybeWhen(
                 greeting: () => true,
+                speaking: () => true,
                 listening: (_, _) => true,
                 reviewing: (_, _) => true,
                 orElse: () => false,
@@ -181,39 +278,116 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
       ],
       child: Scaffold(
         backgroundColor: ColorManager.background,
-        appBar: _buildAppBar(context),
+        appBar: AssistantChatAppBar(
+          voiceStateListenable: _signals.voiceState,
+          onVoiceSettingsTap: () =>
+              showAssistantVoiceSettingsSheet(context),
+        ),
         body: SafeArea(
           child: Column(
             children: <Widget>[
               // Top trust badge
-              _buildTrustNotice(),
+              const AssistantTrustNotice(),
 
               // Messages / Content Body
               Expanded(
                 child: BlocBuilder<AssistantChatCubit, AssistantChatState>(
+                  buildWhen:
+                      (AssistantChatState prev, AssistantChatState curr) =>
+                          prev.messages != curr.messages ||
+                          (prev.flowState is LoadingState) !=
+                              (curr.flowState is LoadingState) ||
+                          prev.isActionExpired != curr.isActionExpired ||
+                          prev.isExecutingAction != curr.isExecutingAction,
                   builder:
                       (BuildContext context, AssistantChatState chatState) {
                         if (chatState.messages.isEmpty) {
-                          return _buildEmptyWelcomeState(chatState);
+                          return AssistantEmptyWelcomeState(
+                            chatState: chatState,
+                            signals: _signals,
+                            onMicTap: () {
+                              context.read<AssistantVoiceCubit>().onMicTap();
+                            },
+                            onRetryLast: () {
+                              context.read<AssistantChatCubit>().retryLast();
+                            },
+                            onSuggestionSelected: (String text) {
+                              _sendPrompt(context, text);
+                              _textController.clear();
+                            },
+                          );
                         }
-                        return _buildChatMessagesList(chatState);
+                        return AssistantChatMessagesList(
+                          chatState: chatState,
+                          scrollController: _scrollController,
+                          isMessageAnimated: _animatedMessageIds.contains,
+                          onMessageAnimated: _markMessageAnimated,
+                          onFetchComparison: context
+                              .read<AssistantChatCubit>()
+                              .fetchComparisonValue,
+                          onOptionSelected: (String option) {
+                            _textController.text = option;
+                            _sendPrompt(context, option);
+                          },
+                          onSuggestionTap: (Suggestion s) {
+                            if (s.sendText != null) {
+                              _sendPrompt(context, s.sendText!);
+                            } else if (s.route != null) {
+                              context.push(s.route!);
+                            }
+                          },
+                        );
                       },
                 ),
               ),
 
               // Voice Panel Overlay (if recording or reviewing)
               BlocBuilder<AssistantVoiceCubit, AssistantVoiceState>(
+                buildWhen:
+                    (AssistantVoiceState prev, AssistantVoiceState curr) {
+                      final String? prevPartial = prev.maybeWhen(
+                        listening: (String text, double _) => text,
+                        orElse: () => null,
+                      );
+                      final String? currPartial = curr.maybeWhen(
+                        listening: (String text, double _) => text,
+                        orElse: () => null,
+                      );
+                      if (prevPartial != null && currPartial != null) {
+                        return prevPartial != currPartial;
+                      }
+                      final bool prevHidden = prev.maybeWhen(
+                        idle: () => true,
+                        requestingPermission: () => true,
+                        greeting: () => true,
+                        speaking: () => true,
+                        readyToSend: (String _) => true,
+                        orElse: () => false,
+                      );
+                      final bool currHidden = curr.maybeWhen(
+                        idle: () => true,
+                        requestingPermission: () => true,
+                        greeting: () => true,
+                        speaking: () => true,
+                        readyToSend: (String _) => true,
+                        orElse: () => false,
+                      );
+                      if (prevHidden && currHidden) return false;
+                      return prev != curr;
+                    },
                 builder:
                     (BuildContext context, AssistantVoiceState voiceState) {
                       return VoiceRecordingPanel(
                         state: voiceState,
                         onCancel: () {
-                          context.read<AssistantVoiceCubit>().cancelListening();
+                          _voiceLoopActive = false;
+                          context
+                              .read<AssistantVoiceCubit>()
+                              .stopVoiceConversation();
                         },
                         onSend: (String text) {
                           context.read<AssistantVoiceCubit>().cancelListening();
-                          context.read<AssistantChatCubit>().sendText(text);
-                          _scrollToBottom();
+                          _sendPrompt(context, text);
                         },
                         onAppend: () {
                           context.read<AssistantVoiceCubit>().appendSpeech();
@@ -222,374 +396,23 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
                           context.read<AssistantVoiceCubit>().reRecord();
                         },
                         onTextEdited: (String newText) {
-                          context
-                              .read<AssistantVoiceCubit>()
-                              .updateReviewText(newText);
+                          context.read<AssistantVoiceCubit>().updateReviewText(
+                            newText,
+                          );
                         },
                       );
                     },
               ),
 
               // Bottom Input Bar
-              _buildBottomBar(context),
+              AssistantChatBottomBar(
+                textController: _textController,
+                focusNode: _focusNode,
+                onSendText: (String text) => _sendPrompt(context, text),
+              ),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  PreferredSizeWidget _buildAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: ColorManager.background,
-      elevation: 0,
-      centerTitle: true,
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          color: ColorManager.textPrimary,
-          size: 20,
-        ),
-        onPressed: () => Navigator.of(context).pop(),
-      ),
-      title: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Text(
-            AppStrings.assistantTitle,
-            style: getBoldStyle(
-              color: ColorManager.textPrimary,
-              fontSize: FontSize.s16,
-            ),
-          ),
-          SizedBox(height: 2.h),
-          ValueListenableBuilder<VoiceUiState>(
-            valueListenable: _signals.voiceState,
-            builder: (BuildContext context, VoiceUiState vs, Widget? child) {
-              return Text(
-                vs.arabicLabel,
-                style: getRegularStyle(
-                  color: vs == VoiceUiState.error
-                      ? ColorManager.error
-                      : ColorManager.textSecondary,
-                  fontSize: FontSize.s11,
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTrustNotice() {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 4.h),
-      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
-      decoration: BoxDecoration(
-        color: ColorManager.surface,
-        borderRadius: BorderRadius.circular(AppRadius.r20.r),
-        border: Border.all(color: ColorManager.border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(
-            Icons.shield_outlined,
-            size: 14.r,
-            color: ColorManager.secondary,
-          ),
-          SizedBox(width: 6.w),
-          Text(
-            "مفيش عملية بتتسجّل من غير تأكيدك",
-            style: getMediumStyle(
-              color: ColorManager.textSecondary,
-              fontSize: FontSize.s11,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyWelcomeState(AssistantChatState chatState) {
-    final bool isThinking = chatState.flowState is LoadingState;
-
-    return Center(
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(height: 12.h),
-
-            // Feature 1: Living reactive Orb
-            GestureDetector(
-              onTap: () {
-                context.read<AssistantVoiceCubit>().onMicTap();
-              },
-              child: OrbReactive(
-                signals: _signals,
-                orb: AssistantOrb(
-                  size: OrbSize.large,
-                  state: isThinking ? OrbState.thinking : OrbState.idle,
-                  heroTag: 'assistant_orb',
-                  diameter: 176.r,
-                ),
-                ringColor: const Color(0xFFD1A153),
-                size: 200.r,
-              ),
-            ),
-            SizedBox(height: 20.h),
-            Text(
-              AppStrings.assistantTitle,
-              style: getBoldStyle(
-                color: ColorManager.textPrimary,
-                fontSize: FontSize.s22,
-              ),
-            ),
-            SizedBox(height: 6.h),
-            ValueListenableBuilder<VoiceUiState>(
-              valueListenable: _signals.voiceState,
-              builder: (BuildContext context, VoiceUiState vs, Widget? child) {
-                return Text(
-                  vs == VoiceUiState.idle
-                      ? "مساعدك الذكي في حسابات المحل"
-                      : vs.arabicLabel,
-                  style: getRegularStyle(
-                    color: ColorManager.textSecondary,
-                    fontSize: FontSize.s13,
-                  ),
-                );
-              },
-            ),
-            SizedBox(height: 20.h),
-
-            // Thinking ticker if loading on empty state
-            if (isThinking) ...<Widget>[
-              ThinkingCounterWidget(
-                onTimeoutRetry: () {
-                  context.read<AssistantChatCubit>().retryLast();
-                },
-              ),
-            ] else ...<Widget>[_buildQuickSuggestions()],
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildChatMessagesList(AssistantChatState chatState) {
-    final bool isThinking = chatState.flowState is LoadingState;
-
-    // Find the last assistant message index and last user text for dynamic suggestions
-    int lastAssistantIndex = -1;
-    String? lastUserText;
-    for (int i = chatState.messages.length - 1; i >= 0; i--) {
-      final ChatMessage m = chatState.messages[i];
-      if (lastAssistantIndex == -1 && m.sender == ChatSender.assistant) {
-        lastAssistantIndex = i;
-      }
-      if (lastUserText == null && m.sender == ChatSender.user) {
-        lastUserText = m.text;
-      }
-    }
-
-    return ListView.builder(
-      controller: _scrollController,
-      physics: const BouncingScrollPhysics(),
-      padding: EdgeInsets.symmetric(vertical: 8.h),
-      itemCount: chatState.messages.length + (isThinking ? 1 : 0),
-      itemBuilder: (BuildContext context, int index) {
-        if (index == chatState.messages.length && isThinking) {
-          return ThinkingCounterWidget(
-            onTimeoutRetry: () {
-              context.read<AssistantChatCubit>().retryLast();
-            },
-          );
-        }
-
-        final ChatMessage msg = chatState.messages[index];
-
-        if (msg.sender == ChatSender.user) {
-          return UserBubble(
-            message: msg,
-            onRetry: () {
-              context.read<AssistantChatCubit>().retryLast();
-            },
-          );
-        } else {
-          return AssistantMessageCard(
-            message: msg,
-            isActionExpired: chatState.isActionExpired,
-            isExecutingAction: chatState.isExecutingAction,
-            isLastMessage: index == lastAssistantIndex,
-            lastUserText: lastUserText,
-            isAnimated: _animatedMessageIds.contains(msg.id),
-            onAnimated: () => _animatedMessageIds.add(msg.id),
-            onConfirm: () {
-              context.read<AssistantChatCubit>().confirm();
-            },
-            onCancel: () {
-              context.read<AssistantChatCubit>().cancel();
-            },
-            onOptionSelected: (String option) {
-              _textController.text = option;
-              context.read<AssistantChatCubit>().sendText(option);
-              _scrollToBottom();
-            },
-            onSuggestionTap: (Suggestion s) {
-              if (s.sendText != null) {
-                context.read<AssistantChatCubit>().sendText(s.sendText!);
-                _scrollToBottom();
-              } else if (s.route != null) {
-                Navigator.of(context).pushNamed(s.route!);
-              }
-            },
-          );
-        }
-      },
-    );
-  }
-
-  Widget _buildQuickSuggestions() {
-    final List<String> suggestions = <String>[
-      "مين عليه فلوس متأخرة؟",
-      "مبيعات النهارده كام؟",
-      "مشتريات الشهر كام؟",
-      "إجمالي الديون كام؟",
-    ];
-
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8.w,
-        runSpacing: 8.h,
-        children: suggestions.map((String text) {
-          return ActionChip(
-            label: Text(
-              text,
-              style: getMediumStyle(
-                color: ColorManager.textPrimary,
-                fontSize: FontSize.s12,
-              ),
-            ),
-            backgroundColor: ColorManager.surface,
-            elevation: 0,
-            side: const BorderSide(color: ColorManager.border),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadius.r20.r),
-            ),
-            onPressed: () {
-              context.read<AssistantChatCubit>().sendText(text);
-              _textController.clear();
-              _scrollToBottom();
-            },
-          );
-        }).toList(),
-      ),
-    );
-  }
-
-  Widget _buildBottomBar(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-      decoration: const BoxDecoration(
-        color: ColorManager.surface,
-        border: Border(top: BorderSide(color: ColorManager.border)),
-      ),
-      child: Row(
-        children: <Widget>[
-          // Mic Button
-          BlocBuilder<AssistantVoiceCubit, AssistantVoiceState>(
-            builder: (BuildContext context, AssistantVoiceState voiceState) {
-              final bool isListening = voiceState.maybeWhen(
-                listening: (String? _, double? _) => true,
-                orElse: () => false,
-              );
-              final bool isGreeting = voiceState.maybeWhen(
-                greeting: () => true,
-                orElse: () => false,
-              );
-              final bool isActive = isListening || isGreeting;
-
-              return IconButton(
-                onPressed: () {
-                  context.read<AssistantVoiceCubit>().onMicTap();
-                },
-                icon: CircleAvatar(
-                  backgroundColor: isActive
-                      ? ColorManager.successContainer
-                      : ColorManager.lightPrimary,
-                  radius: 20.r,
-                  child: SvgPicture.asset(
-                    IconAssets.mic,
-                    width: 20.r,
-                    height: 20.r,
-                    colorFilter: ColorFilter.mode(
-                      isActive ? ColorManager.success : ColorManager.primary,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-          SizedBox(width: 8.w),
-
-          // Text Field
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 14.w),
-              decoration: BoxDecoration(
-                color: ColorManager.surfaceVariant,
-                borderRadius: BorderRadius.circular(AppRadius.r24.r),
-              ),
-              child: TextField(
-                controller: _textController,
-                focusNode: _focusNode,
-                textInputAction: TextInputAction.send,
-                decoration: const InputDecoration(
-                  hintText: "اضغط وتكلم أو اكتب سؤالك...",
-                  border: InputBorder.none,
-                  isDense: true,
-                  contentPadding: EdgeInsets.symmetric(vertical: 10),
-                ),
-                onSubmitted: (String value) {
-                  final String text = value.trim();
-                  if (text.isNotEmpty) {
-                    context.read<AssistantChatCubit>().sendText(text);
-                    _textController.clear();
-                    _scrollToBottom();
-                  }
-                },
-              ),
-            ),
-          ),
-          SizedBox(width: 8.w),
-
-          // Send Button
-          IconButton(
-            onPressed: () {
-              final String text = _textController.text.trim();
-              if (text.isNotEmpty) {
-                context.read<AssistantChatCubit>().sendText(text);
-                _textController.clear();
-                _scrollToBottom();
-              }
-            },
-            icon: CircleAvatar(
-              backgroundColor: ColorManager.primary,
-              radius: 18.r,
-              child: const Icon(
-                Icons.arrow_upward_rounded,
-                color: ColorManager.white,
-                size: 20,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

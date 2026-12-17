@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/domain/model/contact_model.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -15,7 +15,7 @@ class ContactProfileHeader extends StatelessWidget {
 
   String _getInitialLetter(String name) {
     final String trimmed = name.trim();
-    if (trimmed.isEmpty) return "ط";
+    if (trimmed.isEmpty) return AppStrings.contactCardText1;
     return trimmed.substring(0, 1);
   }
 
@@ -24,19 +24,19 @@ class ContactProfileHeader extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        top: 20.h,
-        bottom: 30.h,
+        left: AppPadding.p20.w,
+        right: AppPadding.p20.w,
+        top: AppPadding.p20.h,
+        bottom: AppPadding.p30.h,
       ),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: <Color>[
-            Color(0xFFA8623B),
-            Color(0xFFD1A153),
-            Color(0xFFC57B57),
+            ColorManager.darkPrimary,
+            ColorManager.secondary,
+            ColorManager.primary,
           ],
         ),
         borderRadius: BorderRadius.only(
@@ -45,9 +45,9 @@ class ContactProfileHeader extends StatelessWidget {
         ),
         boxShadow: const <BoxShadow>[
           BoxShadow(
-            color: Color(0x28A8623B),
+            color: ColorManager.c28A8623B,
             offset: Offset(0, 8),
-            blurRadius: 18,
+            blurRadius: AppSize.s18,
           ),
         ],
       ),
@@ -55,16 +55,16 @@ class ContactProfileHeader extends StatelessWidget {
         children: <Widget>[
           // Circular White Avatar Container
           Container(
-            width: 80.r,
-            height: 80.r,
+            width: AppSize.s80.r,
+            height: AppSize.s80.r,
             decoration: const BoxDecoration(
               color: ColorManager.white,
               shape: BoxShape.circle,
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: Color(0x18000000),
+                  color: ColorManager.c18000000,
                   offset: Offset(0, 4),
-                  blurRadius: 12,
+                  blurRadius: AppSize.s12,
                 ),
               ],
             ),
@@ -79,7 +79,7 @@ class ContactProfileHeader extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 16.h),
+          SizedBox(height: AppSize.s16.h),
 
           // Name and VIP Badge
           Row(
@@ -88,8 +88,8 @@ class ContactProfileHeader extends StatelessWidget {
               if (profile.isVip) ...<Widget>[
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 3.h,
+                    horizontal: AppPadding.p10.w,
+                    vertical: AppPadding.p3.h,
                   ),
                   decoration: BoxDecoration(
                     color: ColorManager.white.withAlpha(220),
@@ -103,7 +103,7 @@ class ContactProfileHeader extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(width: 8.w),
+                SizedBox(width: AppSize.s8.w),
               ],
               Flexible(
                 child: Text(
@@ -120,7 +120,7 @@ class ContactProfileHeader extends StatelessWidget {
             ],
           ),
 
-          SizedBox(height: 10.h),
+          SizedBox(height: AppSize.s10.h),
 
           // Phone Row
           Row(
@@ -134,17 +134,17 @@ class ContactProfileHeader extends StatelessWidget {
                   fontSize: FontSize.s13,
                 ),
               ),
-              SizedBox(width: 6.w),
+              SizedBox(width: AppSize.s6.w),
               Icon(
                 Icons.phone_outlined,
                 color: ColorManager.white.withAlpha(240),
-                size: 16.r,
+                size: AppSize.s16.r,
               ),
             ],
           ),
 
           if (profile.contactEmail.isNotEmpty) ...<Widget>[
-            SizedBox(height: 6.h),
+            SizedBox(height: AppSize.s6.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
@@ -155,11 +155,11 @@ class ContactProfileHeader extends StatelessWidget {
                     fontSize: FontSize.s12,
                   ),
                 ),
-                SizedBox(width: 6.w),
+                SizedBox(width: AppSize.s6.w),
                 Icon(
                   Icons.mail_outline_rounded,
                   color: ColorManager.white.withAlpha(220),
-                  size: 15.r,
+                  size: AppSize.s15.r,
                 ),
               ],
             ),

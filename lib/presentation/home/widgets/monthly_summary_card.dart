@@ -3,7 +3,7 @@
 // import 'package:intl/intl.dart';
 // import 'package:mizan/presentation/resources/color_manager.dart';
 // import 'package:mizan/presentation/resources/font_manager.dart';
-// import 'package:mizan/presentation/resources/routes_manager.dart';
+// import 'package:mizan/app/router/routes.dart';
 // import 'package:mizan/presentation/resources/styles_manager.dart';
 // import 'package:mizan/presentation/resources/values_manager.dart';
 
@@ -44,7 +44,7 @@
 //       color: ColorManager.transparent,
 //       child: InkWell(
 //         onTap: () {
-//           Navigator.pushNamed(context, Routes.analyticsRoute);
+//           context.push(Routes.analyticsRoute);
 //         },
 //         borderRadius: BorderRadius.circular(AppRadius.r16.r),
 //         child: Container(

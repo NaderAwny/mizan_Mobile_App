@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$ContactCopyWith<$Res>? get savedContact;
 
 }
 /// @nodoc
@@ -72,7 +72,19 @@ as bool,isVip: null == isVip ? _self.isVip : isVip // ignore: cast_nullable_to_n
 as bool,
   ));
 }
+/// Create a copy of ContactFormState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ContactCopyWith<$Res>? get savedContact {
+    if (_self.savedContact == null) {
+    return null;
+  }
 
+  return $ContactCopyWith<$Res>(_self.savedContact!, (value) {
+    return _then(_self.copyWith(savedContact: value));
+  });
+}
 }
 
 
@@ -253,7 +265,7 @@ $Res call({
 });
 
 
-
+@override $ContactCopyWith<$Res>? get savedContact;
 
 }
 /// @nodoc
@@ -277,7 +289,19 @@ as bool,
   ));
 }
 
+/// Create a copy of ContactFormState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ContactCopyWith<$Res>? get savedContact {
+    if (_self.savedContact == null) {
+    return null;
+  }
 
+  return $ContactCopyWith<$Res>(_self.savedContact!, (value) {
+    return _then(_self.copyWith(savedContact: value));
+  });
+}
 }
 
 // dart format on

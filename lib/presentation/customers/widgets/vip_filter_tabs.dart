@@ -21,23 +21,23 @@ class VipFilterTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 10.h),
+      margin: EdgeInsets.symmetric(vertical: AppMargin.m10.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
         children: List<Widget>.generate(tabs.length, (int index) {
           final bool isSelected = selectedIndex == index;
           return Padding(
-            padding: EdgeInsets.only(left: 8.w),
+            padding: EdgeInsets.only(left: AppPadding.p8.w),
             child: Material(
               color: ColorManager.transparent,
               child: InkWell(
                 onTap: () => onTabSelected(index),
                 borderRadius: BorderRadius.circular(AppRadius.r20.r),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
+                  duration: AppDuration.d200,
                   padding: EdgeInsets.symmetric(
-                    horizontal: 18.w,
-                    vertical: 8.h,
+                    horizontal: AppPadding.p18.w,
+                    vertical: AppPadding.p8.h,
                   ),
                   decoration: BoxDecoration(
                     color: isSelected
@@ -48,14 +48,14 @@ class VipFilterTabs extends StatelessWidget {
                       color: isSelected
                           ? ColorManager.primary
                           : ColorManager.border,
-                      width: 1.2,
+                      width: AppSize.s1_2,
                     ),
                     boxShadow: isSelected
                         ? <BoxShadow>[
                             BoxShadow(
                               color: ColorManager.primary.withAlpha(40),
                               offset: const Offset(0, 3),
-                              blurRadius: 6,
+                              blurRadius: AppSize.s6,
                             ),
                           ]
                         : null,

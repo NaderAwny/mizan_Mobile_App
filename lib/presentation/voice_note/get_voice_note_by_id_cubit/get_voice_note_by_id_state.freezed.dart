@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$VoiceNoteModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -73,7 +73,19 @@ as Duration,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted // ignore
 as bool,
   ));
 }
+/// Create a copy of GetVoiceNoteByIdState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VoiceNoteModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $VoiceNoteModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 
@@ -255,7 +267,7 @@ $Res call({
 });
 
 
-
+@override $VoiceNoteModelCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -280,7 +292,19 @@ as bool,
   ));
 }
 
+/// Create a copy of GetVoiceNoteByIdState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$VoiceNoteModelCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $VoiceNoteModelCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 // dart format on

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:mizan/domain/model/notification_model.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mizan/domain/model/notification_model/notification_model.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/widgets/notification_formatters.dart';
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
 
@@ -28,10 +30,9 @@ class NotificationCard extends StatelessWidget {
     if (!context.mounted) return;
 
     if (item.transactionId.isNotEmpty) {
-      await Navigator.pushNamed(
-        context,
+      await context.push(
         Routes.transactionDetailsRoute,
-        arguments: item.transactionId,
+        extra: item.transactionId,
       );
       // Note: no getNotifications() on return — the optimistic update
       // in markAsRead() already reflects the read state. A full reload
@@ -43,16 +44,22 @@ class NotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isUnread = !item.isRead;
+    // تنبيهات الشذوذ من الباك إند بتيجي كإشعارات عادية بأنواع جديدة
+    final String normalizedType = item.type.toLowerCase();
+    final bool isAnomaly =
+        normalizedType.contains('anomaly') ||
+        normalizedType.contains('insight') ||
+        normalizedType.contains('alert');
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 10.h),
+      padding: EdgeInsets.only(bottom: AppPadding.p10.h),
       child: Material(
         color: ColorManager.transparent,
         child: InkWell(
           onTap: () => _onTap(context),
           borderRadius: BorderRadius.circular(AppRadius.r14.r),
           child: Container(
-            padding: EdgeInsets.all(14.r),
+            padding: EdgeInsets.all(AppPadding.p14.r),
             decoration: BoxDecoration(
               color: isUnread
                   ? ColorManager.lightPrimary.withAlpha(45)
@@ -62,13 +69,13 @@ class NotificationCard extends StatelessWidget {
                 color: isUnread
                     ? ColorManager.primary.withAlpha(80)
                     : ColorManager.border,
-                width: 1.0,
+                width: AppSize.s1,
               ),
               boxShadow: isUnread
                   ? const <BoxShadow>[
                       BoxShadow(
-                        color: Color(0x0DC57B57),
-                        blurRadius: 6.0,
+                        color: ColorManager.c0DC57B57,
+                        blurRadius: AppSize.s6,
                         offset: Offset(0, 2),
                       ),
                     ]
@@ -79,29 +86,37 @@ class NotificationCard extends StatelessWidget {
               children: <Widget>[
                 // Notification Icon
                 Container(
-                  width: 38.r,
-                  height: 38.r,
+                  width: AppSize.s38.r,
+                  height: AppSize.s38.r,
                   decoration: BoxDecoration(
-                    color: isUnread
+                    color: isAnomaly
+                        ? ColorManager.warningContainer
+                        : isUnread
                         ? ColorManager.lightPrimary
                         : ColorManager.surfaceVariant,
                     shape: BoxShape.circle,
                   ),
                   child: Center(
-                    child: SvgPicture.asset(
-                      IconAssets.bell,
-                      width: 18.r,
-                      height: 18.r,
-                      colorFilter: ColorFilter.mode(
-                        isUnread
-                            ? ColorManager.primary
-                            : ColorManager.textTertiary,
-                        BlendMode.srcIn,
-                      ),
-                    ),
+                    child: isAnomaly
+                        ? Icon(
+                            Icons.trending_down_rounded,
+                            color: ColorManager.warning,
+                            size: AppSize.s18.r,
+                          )
+                        : SvgPicture.asset(
+                            IconAssets.bell,
+                            width: AppSize.s18.r,
+                            height: AppSize.s18.r,
+                            colorFilter: ColorFilter.mode(
+                              isUnread
+                                  ? ColorManager.primary
+                                  : ColorManager.textTertiary,
+                              BlendMode.srcIn,
+                            ),
+                          ),
                   ),
                 ),
-                SizedBox(width: 12.w),
+                SizedBox(width: AppSize.s12.w),
                 // Content
                 Expanded(
                   child: Column(
@@ -121,7 +136,7 @@ class NotificationCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          SizedBox(width: 8.w),
+                          SizedBox(width: AppSize.s8.w),
                           Text(
                             NotificationFormatters.formatRelativeTime(
                               item.createdAt,
@@ -132,10 +147,10 @@ class NotificationCard extends StatelessWidget {
                             ),
                           ),
                           if (isUnread) ...<Widget>[
-                            SizedBox(width: 6.w),
+                            SizedBox(width: AppSize.s6.w),
                             Container(
-                              width: 8.r,
-                              height: 8.r,
+                              width: AppSize.s8.r,
+                              height: AppSize.s8.r,
                               decoration: const BoxDecoration(
                                 color: ColorManager.primary,
                                 shape: BoxShape.circle,
@@ -144,14 +159,39 @@ class NotificationCard extends StatelessWidget {
                           ],
                         ],
                       ),
-                      SizedBox(height: 6.h),
+                      if (isAnomaly) ...<Widget>[
+                        SizedBox(height: AppSize.s6.h),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppPadding.p8.w,
+                            vertical: AppPadding.p2.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ColorManager.warningContainer,
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.r8.r,
+                            ),
+                            border: Border.all(
+                              color: ColorManager.warningBorder,
+                            ),
+                          ),
+                          child: Text(
+                            AppStrings.anomalyNotificationLabel,
+                            style: getBoldStyle(
+                              color: ColorManager.warning,
+                              fontSize: FontSize.s11,
+                            ),
+                          ),
+                        ),
+                      ],
+                      SizedBox(height: AppSize.s6.h),
                       // Message
                       Text(
                         item.message,
                         style: getMediumStyle(
                           color: ColorManager.textSecondary,
                           fontSize: FontSize.s12,
-                          height: 1.4,
+                          height: AppSize.s1_4,
                         ),
                       ),
                     ],

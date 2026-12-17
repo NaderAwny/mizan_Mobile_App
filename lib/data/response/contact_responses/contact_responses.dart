@@ -17,6 +17,10 @@ class ContactData {
   bool? isVip;
   @JsonKey(name: "contactEmail")
   String? contactEmail;
+  @JsonKey(name: "whatsAppOptIn")
+  bool? whatsAppOptIn;
+  @JsonKey(name: "whatsAppOptInAt")
+  String? whatsAppOptInAt;
   @JsonKey(name: "createdAt")
   String? createdAt;
   @JsonKey(name: "updatedAt")
@@ -29,6 +33,8 @@ class ContactData {
     this.notes,
     this.isVip,
     this.contactEmail,
+    this.whatsAppOptIn,
+    this.whatsAppOptInAt,
     this.createdAt,
     this.updatedAt,
   });
@@ -138,6 +144,10 @@ class ContactProfileData {
   String? contactEmail;
   @JsonKey(name: "isVip")
   bool? isVip;
+  @JsonKey(name: "whatsAppOptIn")
+  bool? whatsAppOptIn;
+  @JsonKey(name: "whatsAppOptInAt")
+  String? whatsAppOptInAt;
   @JsonKey(name: "totalTransactions")
   int? totalTransactions;
   @JsonKey(name: "totalAmount")
@@ -152,6 +162,8 @@ class ContactProfileData {
     this.notes,
     this.contactEmail,
     this.isVip,
+    this.whatsAppOptIn,
+    this.whatsAppOptInAt,
     this.totalTransactions,
     this.totalAmount,
     this.transactions,

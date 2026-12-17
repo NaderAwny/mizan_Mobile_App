@@ -13,8 +13,14 @@ void main() {
       final now = DateTime.now();
 
       final val1 = normalizer.normalize(0.0, now);
-      final val2 = normalizer.normalize(10.0, now.add(const Duration(milliseconds: 100)));
-      final val3 = normalizer.normalize(5.0, now.add(const Duration(milliseconds: 200)));
+      final val2 = normalizer.normalize(
+        10.0,
+        now.add(const Duration(milliseconds: 100)),
+      );
+      final val3 = normalizer.normalize(
+        5.0,
+        now.add(const Duration(milliseconds: 200)),
+      );
 
       expect(val1, inInclusiveRange(0.0, 1.0));
       expect(val2, equals(1.0));
@@ -158,13 +164,16 @@ void main() {
   });
 
   group('Suggestions Logic Tests', () {
-    test('does not return suggestions for confirmation, error, or question', () {
-      expect(suggestionsFor(type: 'confirmation', data: {}), isEmpty);
-      expect(suggestionsFor(type: 'question', data: {}), isEmpty);
-      expect(suggestionsFor(type: 'error', data: {}), isEmpty);
-      expect(suggestionsFor(type: 'clarification', data: {}), isEmpty);
-      expect(suggestionsFor(type: 'cancelled', data: {}), isEmpty);
-    });
+    test(
+      'does not return suggestions for confirmation, error, or question',
+      () {
+        expect(suggestionsFor(type: 'confirmation', data: {}), isEmpty);
+        expect(suggestionsFor(type: 'question', data: {}), isEmpty);
+        expect(suggestionsFor(type: 'error', data: {}), isEmpty);
+        expect(suggestionsFor(type: 'clarification', data: {}), isEmpty);
+        expect(suggestionsFor(type: 'cancelled', data: {}), isEmpty);
+      },
+    );
 
     test('does not return suggestions when data is a list (multi-tool)', () {
       expect(suggestionsFor(type: 'answer', data: [1, 2, 3]), isEmpty);
@@ -184,10 +193,7 @@ void main() {
     });
 
     test('returns success suggestions after action is completed', () {
-      final suggestions = suggestionsFor(
-        type: 'success',
-        data: {},
-      );
+      final suggestions = suggestionsFor(type: 'success', data: {});
 
       expect(suggestions.length, equals(2));
       expect(suggestions[0].label, equals('مبيعات النهارده كام؟'));

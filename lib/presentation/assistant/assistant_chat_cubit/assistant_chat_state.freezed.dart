@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$AssistantPendingActionCopyWith<$Res>? get pendingAction;
 
 }
 /// @nodoc
@@ -79,7 +79,19 @@ as String?,lastFailedText: freezed == lastFailedText ? _self.lastFailedText : la
 as String?,
   ));
 }
+/// Create a copy of AssistantChatState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AssistantPendingActionCopyWith<$Res>? get pendingAction {
+    if (_self.pendingAction == null) {
+    return null;
+  }
 
+  return $AssistantPendingActionCopyWith<$Res>(_self.pendingAction!, (value) {
+    return _then(_self.copyWith(pendingAction: value));
+  });
+}
 }
 
 
@@ -273,7 +285,7 @@ $Res call({
 });
 
 
-
+@override $AssistantPendingActionCopyWith<$Res>? get pendingAction;
 
 }
 /// @nodoc
@@ -304,7 +316,19 @@ as String?,
   ));
 }
 
+/// Create a copy of AssistantChatState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AssistantPendingActionCopyWith<$Res>? get pendingAction {
+    if (_self.pendingAction == null) {
+    return null;
+  }
 
+  return $AssistantPendingActionCopyWith<$Res>(_self.pendingAction!, (value) {
+    return _then(_self.copyWith(pendingAction: value));
+  });
+}
 }
 
 // dart format on

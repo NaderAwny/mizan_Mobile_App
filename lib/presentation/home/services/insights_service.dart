@@ -1,5 +1,6 @@
 import 'package:intl/intl.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 
 /// Single dynamic financial insight item
 class InsightItem {
@@ -7,11 +8,7 @@ class InsightItem {
   final String? route;
   final Object? arguments;
 
-  const InsightItem({
-    required this.text,
-    this.route,
-    this.arguments,
-  });
+  const InsightItem({required this.text, this.route, this.arguments});
 
   @override
   bool operator ==(Object other) =>
@@ -33,9 +30,8 @@ class InsightsService {
   /// If data is insufficient, returns an empty list (never displays fake numbers).
   List<InsightItem> generateInsights(StatisticsPageModel? stats) {
     if (stats == null) return const <InsightItem>[];
-    final List<TransactionStatisticsModel> txns =
-        stats.transactions ?? const <TransactionStatisticsModel>[];
-    final int opCount = stats.operationsCount ?? txns.length;
+    final List<TransactionStatisticsModel> txns = stats.transactions;
+    final int opCount = stats.operationsCount;
     if (txns.isEmpty && opCount == 0) {
       return const <InsightItem>[];
     }
@@ -50,15 +46,19 @@ class InsightsService {
     final Map<String, double> customerSalesMap = <String, double>{};
 
     for (final TransactionStatisticsModel t in txns) {
-      final String opType = t.operationType?.toLowerCase() ?? '';
-      final bool isSale = opType.contains('sale') || opType.contains('بيع');
+      final String opType = t.operationType.toLowerCase();
+      final bool isSale =
+          opType.contains('sale') || opType.contains(AppStrings.quickSale);
       final bool isPurchase =
-          opType.contains('purchase') || opType.contains('شراء');
-      final double amt = (t.amount ?? 0).toDouble();
+          opType.contains('purchase') ||
+          opType.contains(AppStrings.quickPurchase);
+      final double amt = t.amount.toDouble();
 
       // Check date
-      final DateTime? date =
-          DateTime.tryParse(t.operationDate ?? t.createdAt ?? '');
+      final String effectiveDate = t.operationDate.isNotEmpty
+          ? t.operationDate
+          : t.createdAt;
+      final DateTime? date = DateTime.tryParse(effectiveDate);
       if (date != null &&
           date.year == now.year &&
           date.month == now.month &&
@@ -73,10 +73,10 @@ class InsightsService {
 
       // Track customer
       if (isSale) {
-        final String name = (t.contactName?.isNotEmpty == true)
-            ? t.contactName!
-            : (t.partyName?.isNotEmpty == true ? t.partyName! : '');
-        if (name.isNotEmpty && name != 'غير محدد') {
+        final String name = t.contactName.isNotEmpty
+            ? t.contactName
+            : (t.partyName.isNotEmpty ? t.partyName : '');
+        if (name.isNotEmpty && name != AppStrings.insightsServiceText1) {
           customerSalesMap[name] = (customerSalesMap[name] ?? 0) + amt;
         }
       }
@@ -86,11 +86,7 @@ class InsightsService {
     if (hasTodayTxn) {
       final double todayNet = todaySales - todayPurchases;
       final String formattedNet = _currencyFormat.format(todayNet);
-      results.add(
-        InsightItem(
-          text: '💰 صافي النهارده $formattedNet ج.م',
-        ),
-      );
+      results.add(InsightItem(text: '💰 صافي النهارده $formattedNet ج.م'));
     }
 
     // 2. Top customer insight
@@ -104,47 +100,35 @@ class InsightsService {
         }
       });
       if (topCustomer != null && topCustomer!.isNotEmpty) {
-        results.add(
-          InsightItem(
-            text: '🏆 أكتر عميل عندك: $topCustomer',
-          ),
-        );
+        results.add(InsightItem(text: '🏆 أكتر عميل عندك: $topCustomer'));
       }
     }
 
     // 3. Sales vs purchases insight
-    final double totalSales = (stats.totalSales ?? 0).toDouble();
-    final double totalPurchases = (stats.totalPurchases ?? 0).toDouble();
+    final double totalSales = stats.totalSales.toDouble();
+    final double totalPurchases = stats.totalPurchases.toDouble();
     if (totalSales > 0 && totalPurchases > 0) {
       final double ratio = (totalSales / (totalSales + totalPurchases)) * 100;
       if (ratio >= 60) {
         results.add(
-          InsightItem(
-            text: '📈 مبيعاتك تمثّل ${ratio.toInt()}% من إجمالي حركة الشهر',
-          ),
+          InsightItem(text: AppStrings.insightsServiceText2(ratio.toInt())),
         );
       } else if (totalPurchases > totalSales) {
-        results.add(
-          const InsightItem(
-            text: '⚠️ مشترياتك أعلى من المبيعات هذا الشهر',
-          ),
-        );
+        results.add(const InsightItem(text: AppStrings.insightsServiceText3));
       }
     } else if (totalSales > 0) {
       results.add(
         InsightItem(
-          text: '📈 إجمالي مبيعات الشهر ${_currencyFormat.format(totalSales)} ج.م',
+          text: AppStrings.insightsServiceText4(
+            _currencyFormat.format(totalSales),
+          ),
         ),
       );
     }
 
     // 4. Operations count insight
     if (opCount > 0 && results.length < 3) {
-      results.add(
-        InsightItem(
-          text: '⚡ سجّلت $opCount معاملة مالية هذا الشهر',
-        ),
-      );
+      results.add(InsightItem(text: '⚡ سجّلت $opCount معاملة مالية هذا الشهر'));
     }
 
     return results;
@@ -154,8 +138,7 @@ class InsightsService {
   /// If data has fewer than 2 days or empty, returns empty list.
   List<double> calculateDailyCumulativeNet(StatisticsPageModel? stats) {
     if (stats == null) return const <double>[];
-    final List<TransactionStatisticsModel> txns =
-        stats.transactions ?? const <TransactionStatisticsModel>[];
+    final List<TransactionStatisticsModel> txns = stats.transactions;
     if (txns.isEmpty) return const <double>[];
 
     final DateTime now = DateTime.now();
@@ -172,15 +155,18 @@ class InsightsService {
     final Set<int> distinctDays = <int>{};
 
     for (final TransactionStatisticsModel t in txns) {
-      final DateTime? date =
-          DateTime.tryParse(t.operationDate ?? t.createdAt ?? '');
+      final String effectiveDate = t.operationDate.isNotEmpty
+          ? t.operationDate
+          : t.createdAt;
+      final DateTime? date = DateTime.tryParse(effectiveDate);
       if (date != null && date.year == now.year && date.month == now.month) {
         final int day = date.day;
         if (day >= 1 && day <= currentDay) {
           distinctDays.add(day);
-          final String opType = t.operationType?.toLowerCase() ?? '';
-          final bool isSale = opType.contains('sale') || opType.contains('بيع');
-          final double amt = (t.amount ?? 0).toDouble();
+          final String opType = t.operationType.toLowerCase();
+          final bool isSale =
+              opType.contains('sale') || opType.contains(AppStrings.quickSale);
+          final double amt = t.amount.toDouble();
           dailyDelta[day] = (dailyDelta[day] ?? 0.0) + (isSale ? amt : -amt);
         }
       }

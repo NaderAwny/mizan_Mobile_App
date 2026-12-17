@@ -1,13 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/app/data_refresh_manager.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/domain/model/transaction_by_id_mode/transaction_by_id_mode.dart';
-import 'package:mizan/domain/use_case/delete_transaction_use_case.dart';
-import 'package:mizan/domain/use_case/get_transaction_by_id_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/use_case/transaction/delete_transaction_use_case.dart';
+import 'package:mizan/domain/use_case/transaction/get_transaction_by_id_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/transactions/get_transaction_by_id/get_transaction_by_id_state.dart';
 
@@ -26,7 +26,7 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
   Future<void> getTransactionById(String id) async {
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
           title: AppStrings.loading,
           message: AppStrings.txDetailsLoading,
@@ -52,7 +52,9 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
       },
       (TransactionbyidModel transaction) {
         if (isClosed) return;
-        emit(state.copyWith(data: transaction, flowState: ContentState()));
+        emit(
+          state.copyWith(data: transaction, flowState: const ContentState()),
+        );
       },
     );
   }
@@ -64,16 +66,16 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
 
     emit(
       state.copyWith(
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.popupLoadingState,
-          title: "جاري الحذف",
-          message: "جاري حذف العملية...",
+          title: AppStrings.contactProfileCubitText4,
+          message: AppStrings.getTransactionByIdCubitText1,
         ),
       ),
     );
 
     final Either<Failure, void> result = await _deleteTransactionUseCase
-        .execute(transaction.id!);
+        .execute(transaction.id);
 
     return result.fold(
       (Failure failure) {
@@ -81,9 +83,9 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
         emit(
           state.copyWith(
             flowState: ErrorState(
-              StateRendererType.popupErrorStatete,
+              StateRendererType.popupErrorState,
               failure.message,
-              title: "فشل الحذف",
+              title: AppStrings.contactProfileCubitText6,
             ),
           ),
         );
@@ -92,7 +94,7 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
       (_) {
         _dataRefreshManager?.notifyTransactionsChanged();
         if (isClosed) return true;
-        emit(state.copyWith(isDeleted: true, flowState: ContentState()));
+        emit(state.copyWith(isDeleted: true, flowState: const ContentState()));
         return true;
       },
     );

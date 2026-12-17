@@ -49,7 +49,7 @@ $Res call({
 });
 
 
-
+$ContactProfileCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -70,7 +70,19 @@ as ContactProfile?,isDeleted: null == isDeleted ? _self.isDeleted : isDeleted //
 as bool,
   ));
 }
+/// Create a copy of ContactProfileState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ContactProfileCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $ContactProfileCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 
@@ -249,7 +261,7 @@ $Res call({
 });
 
 
-
+@override $ContactProfileCopyWith<$Res>? get data;
 
 }
 /// @nodoc
@@ -271,7 +283,19 @@ as bool,
   ));
 }
 
+/// Create a copy of ContactProfileState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ContactProfileCopyWith<$Res>? get data {
+    if (_self.data == null) {
+    return null;
+  }
 
+  return $ContactProfileCopyWith<$Res>(_self.data!, (value) {
+    return _then(_self.copyWith(data: value));
+  });
+}
 }
 
 // dart format on

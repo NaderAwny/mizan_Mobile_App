@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:mizan/domain/use_case/get_voice_notes_summary_use_case.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/use_case/voice_note/get_voice_notes_summary_use_case.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/voice_note/voice_notes_summary_cubit/voice_notes_summary_state.dart';
 
 @injectable
@@ -10,16 +10,13 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
   final GetVoiceNotesSummaryUseCase _getVoiceNotesSummaryUseCase;
 
   VoiceNotesSummaryCubit(this._getVoiceNotesSummaryUseCase)
-      : super(const VoiceNotesSummaryState());
+    : super(const VoiceNotesSummaryState());
 
-  Future<void> getSummary({
-    String? period,
-    String? from,
-    String? to,
-  }) async {
+  Future<void> getSummary({String? period, String? from, String? to}) async {
     final targetPeriod = period ?? state.selectedPeriod;
-    final targetFrom =
-        targetPeriod == 'custom' ? (from ?? state.customFrom) : null;
+    final targetFrom = targetPeriod == 'custom'
+        ? (from ?? state.customFrom)
+        : null;
     final targetTo = targetPeriod == 'custom' ? (to ?? state.customTo) : null;
 
     if (isClosed) return;
@@ -28,7 +25,7 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
         selectedPeriod: targetPeriod,
         customFrom: targetFrom,
         customTo: targetTo,
-        flowState: LoadingState(
+        flowState: const LoadingState(
           stateRendererType: StateRendererType.fullScreenLoadingState,
         ),
       ),
@@ -53,10 +50,7 @@ class VoiceNotesSummaryCubit extends Cubit<VoiceNotesSummaryState> {
         ),
       ),
       (summary) => emit(
-        state.copyWith(
-          flowState: ContentState(),
-          summary: summary,
-        ),
+        state.copyWith(flowState: const ContentState(), summary: summary),
       ),
     );
   }

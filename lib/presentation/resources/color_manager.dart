@@ -173,4 +173,44 @@ class ColorManager {
   static const Color shadowMedium = Color(0x0A000000);
   static const Color shadowDark = Color(0x1A000000);
   static const Color shadowWarm = Color(0x061C1816);
+
+  // ── auto-extracted by mizan_refactor ──
+  static const Color cFFD97706 = Color(0xFFD97706);
+  static const Color cFFFEF3C7 = Color(0xFFFEF3C7);
+  static const Color cFFFDE68A = Color(0xFFFDE68A);
+  static const Color cFFD49E58 = Color(0xFFD49E58);
+  static const Color cFFCD9160 = Color(0xFFCD9160);
+  static const Color cFFA25E3B = Color(0xFFA25E3B);
+  static const Color cFF8B4725 = Color(0xFF8B4725);
+  static const Color cFF35684E = Color(0xFF35684E);
+  static const Color cFF24543C = Color(0xFF24543C);
+  static const Color cFF163C2A = Color(0xFF163C2A);
+  static const Color cFF90DFC6 = Color(0xFF90DFC6);
+  static const Color c33C57B57 = Color(0x33C57B57);
+  static const Color cFFE6EEF8 = Color(0xFFE6EEF8);
+  static const Color cFF5B3F8A = Color(0xFF5B3F8A);
+  static const Color cFF9E7226 = Color(0xFF9E7226);
+  static const Color cFF2B5B84 = Color(0xFF2B5B84);
+  static const Color c081C1816 = Color(0x081C1816);
+  static const Color c28A8623B = Color(0x28A8623B);
+  static const Color c18000000 = Color(0x18000000);
+  static const Color c0C1C1816 = Color(0x0C1C1816);
+  static const Color cFFBA704F = Color(0xFFBA704F);
+  static const Color cFFD6A75D = Color(0xFFD6A75D);
+  static const Color c28C57B57 = Color(0x28C57B57);
+  static const Color cFF4A3E36 = Color(0xFF4A3E36);
+  static const Color c181C1816 = Color(0x181C1816);
+  static const Color c0E000000 = Color(0x0E000000);
+  static const Color cFFE41E3F = Color(0xFFE41E3F);
+  static const Color cFFE2FDE6 = Color(0xFFE2FDE6);
+  static const Color cFFFFD4C8 = Color(0xFFFFD4C8);
+  static const Color c38C57B57 = Color(0x38C57B57);
+  static const Color c2AC57B57 = Color(0x2AC57B57);
+  static const Color c0A1C1816 = Color(0x0A1C1816);
+  static const Color c332D5C43 = Color(0x332D5C43);
+  static const Color c339B3A2C = Color(0x339B3A2C);
+  static const Color c33D1A153 = Color(0x33D1A153);
+  static const Color cFFD4865E = Color(0xFFD4865E);
+  static const Color c0DC57B57 = Color(0x0DC57B57);
+  static const Color c1FC57B57 = Color(0x1FC57B57);
 }

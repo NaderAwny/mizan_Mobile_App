@@ -5,24 +5,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:mizan/app/di.dart';
-import 'package:mizan/domain/model/contact_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:go_router/go_router.dart';
+import 'package:mizan/app/di/di.dart';
+import 'package:mizan/domain/model/contact_model/contact_model.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_cubit.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_state.dart';
-import 'package:mizan/presentation/customers/widgets/alphabet_section_header.dart';
-import 'package:mizan/presentation/customers/widgets/contact_card.dart';
 import 'package:mizan/presentation/customers/widgets/contacts_search_bar.dart';
+import 'package:mizan/presentation/customers/widgets/customers_list_body.dart';
 import 'package:mizan/presentation/customers/widgets/delete_contact_bottom_sheet.dart';
-import 'package:mizan/presentation/customers/widgets/vip_contact_card.dart';
 import 'package:mizan/presentation/customers/widgets/vip_filter_tabs.dart';
-import 'package:mizan/presentation/customers/widgets/vip_stats_hero_card.dart';
-import 'package:mizan/presentation/home.dart';
+import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
-import 'package:mizan/presentation/resources/routes_manager.dart';
+import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class CustomersView extends StatelessWidget {
   const CustomersView({super.key});
@@ -90,8 +89,8 @@ class _CustomersScreenState extends State<_CustomersScreen> {
       return;
     }
     // If pushed as a separate route, pop it
-    if (Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (context.canPop()) {
+      context.pop();
       return;
     }
     // If embedded in HomeView, switch back to Home dashboard (tab 0)
@@ -110,291 +109,167 @@ class _CustomersScreenState extends State<_CustomersScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<ContactsCubit, ContactsState>(
-      listener: (BuildContext context, ContactsState state) {},
-      builder: (BuildContext context, ContactsState state) {
-        return Scaffold(
-          backgroundColor: ColorManager.background,
-          appBar: AppBar(
-            backgroundColor: ColorManager.surface,
-            elevation: 0,
-            scrolledUnderElevation: 0,
-            centerTitle: true,
-            leading: Padding(
-              padding: EdgeInsets.all(8.r),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: ColorManager.surfaceVariant,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: ColorManager.border, width: 1),
-                ),
-                child: IconButton(
-                  padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(),
-                  icon: Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    color: ColorManager.textPrimary,
-                    size: 16.r,
-                  ),
-                  onPressed: _handleBack,
-                ),
-              ),
-            ),
-            title: Column(
-              children: <Widget>[
-                Text(
-                  state.isVipOnly
-                      ? AppStrings.vipContacts
-                      : AppStrings.contactsDirectory,
-                  style: getBoldStyle(
-                    color: ColorManager.textPrimary,
-                    fontSize: FontSize.s16,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  state.isVipOnly
-                      ? AppStrings.vipSubtitle
-                      : AppStrings.contactsSubtitle,
-                  style: getRegularStyle(
-                    color: ColorManager.textSecondary,
-                    fontSize: FontSize.s11,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          body: Column(
-            children: <Widget>[
-              // Pinned Search and Filter Bar (Never disappears on state changes)
-              Padding(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
-                child: Column(
-                  children: <Widget>[
-                    ContactsSearchBar(
-                      controller: _searchController,
-                      onChanged: (String query) {
-                        context.read<ContactsCubit>().searchContacts(query);
-                      },
-                      onClear: () {
-                        context.read<ContactsCubit>().getContacts(search: '');
-                      },
-                    ),
-                    SizedBox(height: 8.h),
-                    VipFilterTabs(
-                      tabs: const <String>[
-                        AppStrings.allContacts,
-                        AppStrings.vipContacts,
-                      ],
-                      selectedIndex: state.isVipOnly ? 1 : 0,
-                      onTabSelected: _onTabChanged,
-                    ),
-                  ],
-                ),
-              ),
-
-              // Dynamic Contacts List with Loading / Error / Content states
-              Expanded(
-                child:
-                    state.flowState?.getScreenWidget(
-                      context,
-                      _buildBody(context, state),
-                      () => context.read<ContactsCubit>().getContacts(),
-                    ) ??
-                    _buildBody(context, state),
-              ),
-            ],
-          ),
-          floatingActionButton: FloatingActionButton(
-            heroTag: 'customers_fab',
-            backgroundColor: ColorManager.primary,
-            elevation: 4,
-            shape: const CircleBorder(),
-            onPressed: () async {
-              await Navigator.pushNamed(context, Routes.contactFormRoute);
-              if (context.mounted) {
-                _searchController.clear();
-                context.read<ContactsCubit>().getContacts(search: '');
-              }
-            },
-            child: const Icon(
-              Icons.add_rounded,
-              color: ColorManager.white,
-              size: 28,
-            ),
-          ),
-        );
+    return BlocListener<ContactsCubit, ContactsState>(
+      listenWhen: (ContactsState prev, ContactsState curr) =>
+          prev.flowState != curr.flowState,
+      listener: (BuildContext context, ContactsState state) {
+        FlowDialog.handle(context, state.flowState);
       },
-    );
-  }
-
-  Widget _buildBody(BuildContext context, ContactsState state) {
-    final List<Contact> contacts = state.data ?? <Contact>[];
-    final bool isVipMode = state.isVipOnly;
-
-    return RefreshIndicator(
-      onRefresh: () => context.read<ContactsCubit>().getContacts(),
-      color: ColorManager.primary,
-      child: CustomScrollView(
-        controller: _scrollController,
-        physics: const AlwaysScrollableScrollPhysics(
-          parent: BouncingScrollPhysics(),
-        ),
-        slivers: <Widget>[
-          // VIP Hero Stats Banner (Figma Node #2025:647)
-          if (isVipMode)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                child: VipStatsHeroCard(
-                  totalVipCount: contacts.length,
-                  totalPages: (contacts.length / 20).ceil() > 0
-                      ? (contacts.length / 20).ceil()
-                      : 1,
+      child: Scaffold(
+        backgroundColor: ColorManager.background,
+        appBar: AppBar(
+          backgroundColor: ColorManager.surface,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          centerTitle: true,
+          leading: Padding(
+            padding: EdgeInsets.all(AppPadding.p8.r),
+            child: Container(
+              decoration: BoxDecoration(
+                color: ColorManager.surfaceVariant,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: ColorManager.border,
+                  width: AppSize.s1,
                 ),
               ),
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                icon: Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: ColorManager.textPrimary,
+                  size: AppSize.s16.r,
+                ),
+                onPressed: _handleBack,
+              ),
             ),
-
-          // Contacts List
-          if (contacts.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: Padding(
-                  padding: EdgeInsets.all(24.r),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        width: 72.r,
-                        height: 72.r,
-                        decoration: const BoxDecoration(
-                          color: ColorManager.surfaceVariant,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Center(
-                          child: Icon(
-                            isVipMode
-                                ? Icons.star_border_rounded
-                                : Icons.people_outline_rounded,
-                            color: ColorManager.textTertiary,
-                            size: 36.r,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 16.h),
-                      Text(
-                        isVipMode
-                            ? "لا يوجد عملاء مميزون مسجلون حالياً"
-                            : AppStrings.noContactsYet,
-                        style: getBoldStyle(
-                          color: ColorManager.textSecondary,
-                          fontSize: FontSize.s15,
-                        ),
-                      ),
-                    ],
+          ),
+          title: BlocSelector<ContactsCubit, ContactsState, bool>(
+            selector: (ContactsState s) => s.isVipOnly,
+            builder: (BuildContext context, bool isVipOnly) {
+              return Column(
+                children: <Widget>[
+                  Text(
+                    isVipOnly
+                        ? AppStrings.vipContacts
+                        : AppStrings.contactsDirectory,
+                    style: getBoldStyle(
+                      color: ColorManager.textPrimary,
+                      fontSize: FontSize.s16,
+                    ),
                   ),
-                ),
+                  SizedBox(height: AppSize.s2.h),
+                  Text(
+                    isVipOnly
+                        ? AppStrings.vipSubtitle
+                        : AppStrings.contactsSubtitle,
+                    style: getRegularStyle(
+                      color: ColorManager.textSecondary,
+                      fontSize: FontSize.s11,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+        body: Column(
+          children: <Widget>[
+            // Pinned Search and Filter Bar (Never disappears on state changes)
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppPadding.p16.w,
+                AppPadding.p12.h,
+                AppPadding.p16.w,
+                AppPadding.p8.h,
               ),
-            )
-          else
-            _buildContactsSliverList(context, contacts, isVipMode),
-
-          // Loading more spinner at bottom
-          if (state.isLoadingMore)
-            const SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 20.0),
-                child: Center(
-                  child: CircularProgressIndicator(color: ColorManager.primary),
-                ),
+              child: Column(
+                children: <Widget>[
+                  ContactsSearchBar(
+                    controller: _searchController,
+                    onChanged: (String query) {
+                      context.read<ContactsCubit>().searchContacts(query);
+                    },
+                    onClear: () {
+                      context.read<ContactsCubit>().getContacts(search: '');
+                    },
+                  ),
+                  SizedBox(height: AppSize.s8.h),
+                  BlocSelector<ContactsCubit, ContactsState, bool>(
+                    selector: (ContactsState s) => s.isVipOnly,
+                    builder: (BuildContext context, bool isVipOnly) {
+                      return VipFilterTabs(
+                        tabs: const <String>[
+                          AppStrings.allContacts,
+                          AppStrings.vipContacts,
+                        ],
+                        selectedIndex: isVipOnly ? 1 : 0,
+                        onTabSelected: _onTabChanged,
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
 
-          SliverToBoxAdapter(child: SizedBox(height: 80.h)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildContactsSliverList(
-    BuildContext context,
-    List<Contact> contacts,
-    bool isVipMode,
-  ) {
-    if (isVipMode) {
-      // VIP Cards List with quick actions (Node #2025:647)
-      return SliverPadding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        sliver: SliverList(
-          delegate: SliverChildBuilderDelegate((
-            BuildContext context,
-            int index,
-          ) {
-            final Contact contact = contacts[index];
-            return VipContactCard(
-              contact: contact,
-              onTap: () => _navigateToProfile(context, contact.id),
-              onCall: () {},
-              onSendReminder: () {},
-              onDelete: () => _confirmDelete(context, contact),
-            );
-          }, childCount: contacts.length),
-        ),
-      );
-    }
-
-    // Alphabetical Grouping for All Contacts (Node #3:206)
-    final Map<String, List<Contact>> grouped = _groupByFirstLetter(contacts);
-    final List<String> sortedLetters = grouped.keys.toList()..sort();
-
-    return SliverPadding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      sliver: SliverList(
-        delegate: SliverChildBuilderDelegate((BuildContext context, int index) {
-          final String letter = sortedLetters[index];
-          final List<Contact> items = grouped[letter]!;
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              AlphabetSectionHeader(letter: letter),
-              ...items.map(
-                (Contact c) => ContactCard(
-                  contact: c,
-                  onTap: () => _navigateToProfile(context, c.id),
-                  onToggleVip: () {
-                    context.read<ContactsCubit>().toggleVip(c.id);
-                  },
-                  onDelete: () => _confirmDelete(context, c),
-                ),
+            // Dynamic Contacts List with Loading / Error / Content states
+            Expanded(
+              child: BlocBuilder<ContactsCubit, ContactsState>(
+                buildWhen: (ContactsState prev, ContactsState curr) =>
+                    prev.flowState != curr.flowState ||
+                    prev.data != curr.data ||
+                    prev.flatRows != curr.flatRows ||
+                    prev.isLoadingMore != curr.isLoadingMore ||
+                    prev.isVipOnly != curr.isVipOnly,
+                builder: (BuildContext context, ContactsState state) {
+                  final Widget content = CustomersListBody(
+                    scrollController: _scrollController,
+                    state: state,
+                    onNavigateToProfile: (String contactId) =>
+                        _navigateToProfile(context, contactId),
+                    onConfirmDelete: (Contact contact) =>
+                        _confirmDelete(context, contact),
+                  );
+                  return state.flowState?.renderFullScreen(
+                        context,
+                        content: content,
+                        onRetry: () =>
+                            context.read<ContactsCubit>().getContacts(),
+                      ) ??
+                      content;
+                },
               ),
-            ],
-          );
-        }, childCount: sortedLetters.length),
+            ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton(
+          heroTag: 'customers_fab',
+          backgroundColor: ColorManager.primary,
+          elevation: AppElevation.e4,
+          shape: const CircleBorder(),
+          onPressed: () async {
+            await context.push(Routes.contactFormRoute);
+            if (context.mounted) {
+              _searchController.clear();
+              context.read<ContactsCubit>().getContacts(search: '');
+            }
+          },
+          child: const Icon(
+            Icons.add_rounded,
+            color: ColorManager.white,
+            size: AppSize.s28,
+          ),
+        ),
       ),
     );
-  }
-
-  Map<String, List<Contact>> _groupByFirstLetter(List<Contact> contacts) {
-    final Map<String, List<Contact>> map = <String, List<Contact>>{};
-    for (final Contact contact in contacts) {
-      final String name = contact.name.trim();
-      final String letter = name.isNotEmpty ? name.substring(0, 1) : "أ";
-      map.putIfAbsent(letter, () => <Contact>[]).add(contact);
-    }
-    return map;
   }
 
   Future<void> _navigateToProfile(
     BuildContext context,
     String contactId,
   ) async {
-    await Navigator.pushNamed(
-      context,
-      Routes.contactProfileRoute,
-      arguments: contactId,
-    );
+    await context.push(Routes.contactProfileRoute, extra: contactId);
     if (context.mounted) {
       _searchController.clear();
       context.read<ContactsCubit>().getContacts(search: '');

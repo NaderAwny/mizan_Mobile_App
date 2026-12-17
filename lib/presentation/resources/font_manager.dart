@@ -44,4 +44,8 @@ class FontSize {
   static const double s50 = 50.0;
   static const double s56 = 56.0;
   static const double s60 = 60.0;
+
+  // ── auto-extracted by mizan_refactor ──
+  static const double s12_5 = 12.5;
+  static const double s9_5 = 9.5;
 }

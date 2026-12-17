@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:mizan/domain/model/notification_model.dart';
-import 'package:mizan/presentation/common/state_randrer/state_randrer_impl.dart';
+import 'package:mizan/domain/model/notification_model/notification_model.dart';
+import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 
 part 'notifications_state.freezed.dart';
 
@@ -16,5 +16,6 @@ abstract class NotificationsState with _$NotificationsState {
     @Default(0) int unreadCount,
     @Default(1) int currentPage,
     @Default(1) int totalPages,
+    @Default(<Object>[]) List<Object> groupedRows,
   }) = _NotificationsState;
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
+import 'package:mizan/presentation/resources/values_manager.dart';
 
 class NotificationDateHeader extends StatelessWidget {
   final String title;
@@ -12,7 +13,7 @@ class NotificationDateHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(top: 14.h, bottom: 8.h),
+      padding: EdgeInsets.only(top: AppPadding.p14.h, bottom: AppPadding.p8.h),
       child: Text(
         title,
         style: getBoldStyle(
