@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/quick_access_service.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
@@ -9,7 +11,9 @@ import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voi
 import 'package:mizan/presentation/assistant/ux/assistant_ui_signals.dart';
 import 'package:mizan/presentation/assistant/ux/sound_level_normalizer.dart';
 import 'package:mizan/presentation/assistant/ux/suggestions.dart';
+import 'package:mizan/presentation/assistant/ux/voice_loop_policy.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_chat_sections.dart';
+import 'package:mizan/presentation/assistant/view/widgets/assistant_voice_settings_sheet.dart';
 import 'package:mizan/presentation/assistant/view/widgets/voice_recording_panel.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -21,7 +25,10 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 /// thinking counter, and voice interaction.
 /// ─────────────────────────────────────────────────────────────────────────────
 class AssistantChatView extends StatelessWidget {
-  const AssistantChatView({super.key});
+  /// فتح من وصول سريع (Shortcut/Tile/Widget): ابدأ الاستماع على طول.
+  final bool autoListen;
+
+  const AssistantChatView({super.key, this.autoListen = false});
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +36,16 @@ class AssistantChatView extends StatelessWidget {
       create: (_) => getIt<AssistantChatCubit>()..ensureSession(),
       child: BlocProvider<AssistantVoiceCubit>(
         create: (_) => getIt<AssistantVoiceCubit>(),
-        child: const _AssistantChatScreen(),
+        child: _AssistantChatScreen(autoListen: autoListen),
       ),
     );
   }
 }
 
 class _AssistantChatScreen extends StatefulWidget {
-  const _AssistantChatScreen();
+  final bool autoListen;
+
+  const _AssistantChatScreen({this.autoListen = false});
 
   @override
   State<_AssistantChatScreen> createState() => _AssistantChatScreenState();
@@ -50,6 +59,11 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
   late final SoundLevelNormalizer _soundNormalizer;
   final Set<String> _animatedMessageIds = <String>{};
 
+  /// حلقة المحادثة الصوتية شغالة؟ بتتفعل لما الكلام ييجي بالصوت،
+  /// وبتقف عند رد نهائي أو "خلاص" أو إلغاء أو خطأ.
+  bool _voiceLoopActive = false;
+  final Set<String> _spokenMessageIds = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -58,9 +72,18 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
     _scrollController = ScrollController();
     _signals = AssistantUiSignals();
     _soundNormalizer = SoundLevelNormalizer();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        context.read<AssistantVoiceCubit>().preWarm();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      final AssistantVoiceCubit voiceCubit = context
+          .read<AssistantVoiceCubit>();
+      await voiceCubit.preWarm();
+      if (!mounted) return;
+      // وصول سريع: من الـ route extra أو من طلب معلّق (Shortcut/Tile/Widget)
+      final bool shouldAutoListen =
+          widget.autoListen || QuickAccessService.consumePendingAutoListen();
+      if (shouldAutoListen) {
+        _voiceLoopActive = true;
+        await voiceCubit.startVoiceConversation();
       }
     });
   }
@@ -99,6 +122,72 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
     _scrollToBottom();
   }
 
+  /// التعامل مع كلام المستخدم في حلقة الصوت:
+  /// "خلاص" تنهي، وأثناء انتظار تأكيد: أكّد/لأ تتنفذ على المسارات
+  /// الحالية، وأي كلام تاني يتبعت كتعديل للباك إند.
+  void _handleVoiceText(BuildContext context, String text) {
+    final AssistantChatCubit chatCubit = context.read<AssistantChatCubit>();
+    final AssistantVoiceCubit voiceCubit = context
+        .read<AssistantVoiceCubit>();
+    final String trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+
+    _voiceLoopActive = true;
+    voiceCubit.autoSendEnabled = true;
+
+    if (VoiceLoopPolicy.isStopPhrase(trimmed)) {
+      _voiceLoopActive = false;
+      voiceCubit.autoSendEnabled = false;
+      if (chatCubit.state.pendingAction != null) {
+        chatCubit.cancel();
+      }
+      return;
+    }
+
+    if (chatCubit.state.pendingAction != null) {
+      switch (VoiceLoopPolicy.classifyConfirmation(trimmed)) {
+        case VoiceConfirmationIntent.confirm:
+          chatCubit.confirm();
+          return;
+        case VoiceConfirmationIntent.cancel:
+          chatCubit.cancel();
+          return;
+        case VoiceConfirmationIntent.stop:
+          _voiceLoopActive = false;
+          voiceCubit.autoSendEnabled = false;
+          chatCubit.cancel();
+          return;
+        case VoiceConfirmationIntent.modify:
+          break; // تعديل: كمّل للإرسال العادي تحت
+      }
+    }
+
+    _sendPrompt(context, trimmed);
+  }
+
+  /// نطق أحدث رد من المساعد لو الحلقة شغالة، والرجوع للاستماع
+  /// لو الرد سؤال توضيح أو تأكيد.
+  void _maybeSpeakLatestReply(BuildContext context) {
+    if (!_voiceLoopActive) return;
+    final AssistantChatState chatState = context
+        .read<AssistantChatCubit>()
+        .state;
+    if (chatState.messages.isEmpty) return;
+    final ChatMessage last = chatState.messages.last;
+    if (last.sender != ChatSender.assistant) return;
+    if (_spokenMessageIds.contains(last.id)) return;
+    _spokenMessageIds.add(last.id);
+
+    final bool resume = VoiceLoopPolicy.shouldResumeListening(last.type);
+    if (!resume) {
+      _voiceLoopActive = false;
+    }
+    context.read<AssistantVoiceCubit>().speakReply(
+      last.spokenText ?? last.text,
+      resumeListening: resume,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocListener(
@@ -127,6 +216,9 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
               greeting: () {
                 _signals.voiceState.value = VoiceUiState.speaking;
               },
+              speaking: () {
+                _signals.voiceState.value = VoiceUiState.speaking;
+              },
               listening: (String _, double rawLevel) {
                 _signals.voiceState.value = VoiceUiState.listening;
                 _signals.soundLevel.value = _soundNormalizer.normalize(
@@ -143,12 +235,11 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
               },
               readyToSend: (String text) {
                 _signals.voiceState.value = VoiceUiState.thinking;
-                if (text.trim().isNotEmpty) {
-                  context.read<AssistantChatCubit>().sendText(text.trim());
-                  _scrollToBottom();
-                }
+                _handleVoiceText(context, text);
               },
               error: (_, _) {
+                _voiceLoopActive = false;
+                context.read<AssistantVoiceCubit>().autoSendEnabled = false;
                 _signals.voiceState.value = VoiceUiState.error;
               },
             );
@@ -162,13 +253,17 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
             if (chatState.flowState is LoadingState) {
               _signals.voiceState.value = VoiceUiState.thinking;
             } else if (chatState.flowState is ErrorState) {
+              _voiceLoopActive = false;
+              context.read<AssistantVoiceCubit>().autoSendEnabled = false;
               _signals.voiceState.value = VoiceUiState.error;
             } else {
+              _maybeSpeakLatestReply(context);
               final AssistantVoiceState voiceState = context
                   .read<AssistantVoiceCubit>()
                   .state;
               final bool isVoiceActive = voiceState.maybeWhen(
                 greeting: () => true,
+                speaking: () => true,
                 listening: (_, _) => true,
                 reviewing: (_, _) => true,
                 orElse: () => false,
@@ -183,7 +278,11 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
       ],
       child: Scaffold(
         backgroundColor: ColorManager.background,
-        appBar: AssistantChatAppBar(voiceStateListenable: _signals.voiceState),
+        appBar: AssistantChatAppBar(
+          voiceStateListenable: _signals.voiceState,
+          onVoiceSettingsTap: () =>
+              showAssistantVoiceSettingsSheet(context),
+        ),
         body: SafeArea(
           child: Column(
             children: <Widget>[
@@ -261,6 +360,7 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
                         idle: () => true,
                         requestingPermission: () => true,
                         greeting: () => true,
+                        speaking: () => true,
                         readyToSend: (String _) => true,
                         orElse: () => false,
                       );
@@ -268,6 +368,7 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
                         idle: () => true,
                         requestingPermission: () => true,
                         greeting: () => true,
+                        speaking: () => true,
                         readyToSend: (String _) => true,
                         orElse: () => false,
                       );
@@ -279,7 +380,10 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
                       return VoiceRecordingPanel(
                         state: voiceState,
                         onCancel: () {
-                          context.read<AssistantVoiceCubit>().cancelListening();
+                          _voiceLoopActive = false;
+                          context
+                              .read<AssistantVoiceCubit>()
+                              .stopVoiceConversation();
                         },
                         onSend: (String text) {
                           context.read<AssistantVoiceCubit>().cancelListening();

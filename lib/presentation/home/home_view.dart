@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/notification_service.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
 import 'package:mizan/presentation/home/home_tab_cubit.dart';
 import 'package:mizan/presentation/home/widgets/custom_bottom_nav_bar.dart';
@@ -47,6 +48,10 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     // عند العودة للتطبيق من الخلفية → أعد مزامنة العدد فوراً
     if (state == AppLifecycleState.resumed) {
       _notificationsCubit.fetchUnreadCount();
+      // نطق أي إشعار مهم وصل في الخلفية (لو الإشعار الناطق مفعّل)
+      if (getIt.isRegistered<NotificationService>()) {
+        getIt<NotificationService>().refreshOnAppResume();
+      }
     }
   }
 

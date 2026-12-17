@@ -12,6 +12,8 @@ import 'package:mizan/presentation/home/widgets/hero_balance_card.dart';
 import 'package:mizan/presentation/home/widgets/home_header.dart';
 import 'package:mizan/presentation/home/widgets/quick_actions_bar.dart';
 import 'package:mizan/presentation/home/widgets/recent_transactions_section.dart';
+import 'package:mizan/presentation/imported_payments/widgets/imported_payments_entry_card.dart';
+import 'package:mizan/presentation/reminders/widgets/mizan_results_card.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -147,6 +149,16 @@ class _HomeDashboardTabState extends State<HomeDashboardTab> {
                   },
                 ),
               ),
+
+              SizedBox(height: AppSize.s14.h),
+
+              // 4.5 Mizan Results Card (تذكيرات واتساب + نتيجة التحصيل)
+              const MizanResultsCard(),
+
+              SizedBox(height: AppSize.s14.h),
+
+              // 4.6 Imported Payments Inbox (عمليات وصلت من المحفظة)
+              const ImportedPaymentsEntryCard(),
 
               SizedBox(height: AppSize.s14.h),
 

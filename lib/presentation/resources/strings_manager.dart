@@ -104,6 +104,101 @@ class AppStrings {
   static const String runRemindersDone = "تم تشغيل التذكيرات";
   static const String runRemindersProcessedSuffix = "تذكير تمت معالجته";
 
+  // --- WhatsApp Reminders (تذكيرات النهاردة) ---
+  static const String remindersTitle = "تذكيرات النهاردة";
+  static const String remindersSubtitle = "رسايل واتساب جاهزة لعملاء الأقساط";
+  static const String remindersLoading = "جاري جلب تذكيرات النهاردة...";
+  static const String remindersLoadError = "تعذر تحميل التذكيرات";
+  static const String remindersEmpty = "مفيش تذكيرات النهاردة، كله تمام";
+  static const String remindersSendWhatsApp = "ابعت واتساب";
+  static const String remindersSkip = "تخطي";
+  static const String remindersSentQuestion = "اتبعتت الرسالة؟";
+  static const String remindersSentYes = "أيوه، اتبعتت";
+  static const String remindersSentNo = "لأ، لسه";
+  static const String remindersMarkSentFailed = "تعذر تسجيل الإرسال";
+  static const String remindersSkipFailed = "تعذر تخطي التذكير";
+  static const String remindersOpenWhatsAppFailed = "تعذر فتح واتساب";
+  static const String remindersDueToday = "مستحق النهاردة";
+  static const String remindersDueOn = "الاستحقاق";
+  static const String remindersOverdueDaysSuffix = "يوم تأخير";
+  static const String remindersNoOptIn = "العميل مش موافق على رسايل واتساب";
+  static const String mizanResultsTitle = "نتيجة ميزان";
+  static const String mizanResultsSubtitle = "اللي اتحصّل بعد تذكيرات ميزان";
+  static const String mizanResultsSentSuffix = "تذكير اتبعت";
+  static const String mizanResultsCollectedSuffix = "اتحصّلت بعد التذكير";
+  static const String mizanResultsPaidSuffix = "قسط اتدفع";
+  static const String mizanResultsTapHint = "اضغط لعرض تذكيرات النهاردة";
+
+  // --- WhatsApp Opt-In (موافقة العميل) ---
+  static const String whatsAppOptInTitle = "تذكيرات واتساب";
+  static const String whatsAppOptInOn =
+      "العميل موافق يستقبل تذكيرات الأقساط على واتساب";
+  static const String whatsAppOptInOff =
+      "العميل مش موافق على تذكيرات واتساب، فعّلها بس لو هو وافق فعلاً";
+  static const String whatsAppOptInFailed = "تعذر تحديث موافقة واتساب";
+
+  // --- Reminder Settings (إعدادات التذكيرات) ---
+  static const String reminderSettingsTitle = "إعدادات التذكيرات";
+  static const String reminderSettingsSubtitle = "إزاي تذكيرات الأقساط تتبعت لعملائك";
+  static const String reminderSettingsManualTitle = "يدوي — مجاني (الافتراضي)";
+  static const String reminderSettingsManualBody =
+      "ميزان يجهز الرسالة وانت تبعتها بضغطة من رقمك على واتساب. من غير أي تكلفة، ومن رقمك اللي العميل يعرفه.";
+  static const String reminderSettingsAutoTitle = "تلقائي رسمي";
+  static const String reminderSettingsAutoBody =
+      "الرسايل تتبعت لوحدها من رقم بيزنس رسمي عبر WhatsApp Business API، وبتتحاسب بالرسالة. محتاج موافقة كل عميل الأول.";
+  static const String reminderSettingsAutoLocked =
+      "لسه مش مفعّل من السيرفر — الإرسال اليدوي شغال زي ما هو لحد ما يتفعّل.";
+  static const String reminderSettingsAutoAvailable =
+      "مفعّل من السيرفر. التلقائي بيتبعت بس للعملاء الموافقين على رسايل واتساب.";
+  static const String reminderSettingsServerUnknown =
+      "مش قادرين نأكد حالة التفعيل من السيرفر دلوقتي، فالوضع اليدوي المجاني هو الشغال.";
+  static const String reminderSettingsSelected = "الوضع الحالي";
+  static const String reminderSettingsOptInNote =
+      "في الحالتين، ما تبعتش تذكير لعميل مش موافق. موافقة كل عميل بتتظبط من صفحته.";
+
+  // --- Monthly Results (تقرير النتيجة الشهري) ---
+  static const String monthlyResultsTitle = "نتيجة ميزان الشهرية";
+  static const String monthlyResultsSubtitle = "اللي اتحصّل بعد تذكيرات ميزان في الشهر ده";
+  static const String monthlyResultsLoading = "جاري جلب تقرير الشهر...";
+  static const String monthlyResultsError = "تعذر تحميل تقرير الشهر";
+  static const String monthlyResultsEmpty =
+      "مفيش تذكيرات ولا تحصيل بعد تذكير في الشهر ده لسه";
+  static const String monthlyResultsOverdueSuffix = "قسط متأخر";
+  static const String monthlyResultsOverdueAmountSuffix = "متأخرات";
+  static const String monthlyResultsSuggestedFee = "الرسم المقترح";
+  static const String monthlyResultsChangeMonth = "غيّر الشهر";
+  static const String anomalyNotificationLabel = "تنبيه ميزان";
+
+  // --- Imported Payments (عمليات وصلت) ---
+  static const String importedPaymentsTitle = "عمليات وصلت";
+  static const String importedPaymentsSubtitle =
+      "تحويلات المحفظة والبنك في انتظار تأكيدك";
+  static const String importedPaymentsLoading = "جاري جلب العمليات الواصلة...";
+  static const String importedPaymentsLoadError = "تعذر تحميل العمليات الواصلة";
+  static const String importedPaymentsEmpty =
+      "مفيش عمليات جديدة، أول ما يوصلك تحويل هيظهر هنا";
+  static const String importedPaymentsConfirm = "تأكيد التسجيل";
+  static const String importedPaymentsIgnore = "تجاهل";
+  static const String importedPaymentsConfirmFailed = "تعذر تأكيد العملية";
+  static const String importedPaymentsIgnoreFailed = "تعذر تجاهل العملية";
+  static const String importedPaymentsIncoming = "وارد";
+  static const String importedPaymentsOutgoing = "صادر";
+  static const String importedPaymentsSuggestedPrefix = "اقتراح ميزان:";
+  static const String importedPaymentsFromPrefix = "من";
+  static const String importedPaymentsReferencePrefix = "رقم العملية";
+  static const String importedPaymentsPermissionTitle =
+      "خلي ميزان يلقط تحويلات محفظتك";
+  static const String importedPaymentsPermissionBody =
+      "فعّل \"الوصول للإشعارات\" لميزان عشان يلقط إشعارات فودافون كاش وإنستاباي والبنوك بس، ويقترح تسجيلها. ميزان ما بيقراش واتساب ولا أكواد تأكيد، ونص الإشعار ما بيطلعش بره موبايلك، ومفيش حاجة بتتسجل من غير تأكيدك.";
+  static const String importedPaymentsPermissionEnabled =
+      "التقاط التحويلات مفعّل";
+  static const String importedPaymentsPermissionDisabled =
+      "التقاط التحويلات مش مفعّل";
+  static const String importedPaymentsOpenSettings = "افتح الإعدادات";
+  static const String importedPaymentsEntryTitle = "عمليات وصلت";
+  static const String importedPaymentsEntrySubtitle =
+      "تحويلات محفظة في انتظار التأكيد";
+
   // --- Navigation Tabs ---
   static const String home = "الرئيسية";
   static const String transactions = "المعاملات";

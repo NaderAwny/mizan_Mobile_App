@@ -29,8 +29,13 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 class AssistantChatAppBar extends StatelessWidget
     implements PreferredSizeWidget {
   final ValueNotifier<VoiceUiState> voiceStateListenable;
+  final VoidCallback? onVoiceSettingsTap;
 
-  const AssistantChatAppBar({super.key, required this.voiceStateListenable});
+  const AssistantChatAppBar({
+    super.key,
+    required this.voiceStateListenable,
+    this.onVoiceSettingsTap,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -49,6 +54,18 @@ class AssistantChatAppBar extends StatelessWidget
         ),
         onPressed: () => context.popOrGo(Routes.homeRoute),
       ),
+      actions: <Widget>[
+        if (onVoiceSettingsTap != null)
+          IconButton(
+            icon: const Icon(
+              Icons.record_voice_over_rounded,
+              color: ColorManager.textPrimary,
+              size: AppSize.s20,
+            ),
+            tooltip: 'إعدادات الصوت',
+            onPressed: onVoiceSettingsTap,
+          ),
+      ],
       title: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[

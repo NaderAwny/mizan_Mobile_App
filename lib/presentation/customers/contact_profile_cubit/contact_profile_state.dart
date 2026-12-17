@@ -10,5 +10,6 @@ abstract class ContactProfileState with _$ContactProfileState {
     FlowState? flowState,
     ContactProfile? data,
     @Default(false) bool isDeleted,
+    @Default(false) bool isUpdatingWhatsAppOptIn,
   }) = _ContactProfileState;
 }

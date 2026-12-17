@@ -189,6 +189,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
       id: '${DateTime.now().microsecondsSinceEpoch}_reply',
       sender: ChatSender.assistant,
       text: reply.message,
+      spokenText: reply.spokenText,
       type: reply.type,
       payload: reply.payload,
       options: reply.options,
@@ -360,6 +361,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
           text: reply.message.isNotEmpty
               ? reply.message
               : AppStrings.assistantConfirmSuccess,
+          spokenText: reply.spokenText,
           type: reply.type,
           payload: reply.payload,
           timestamp: DateTime.now(),
@@ -425,6 +427,7 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
           text: reply.message.isNotEmpty
               ? reply.message
               : AppStrings.assistantConfirmCancelled,
+          spokenText: reply.spokenText,
           type: reply.type,
           payload: reply.payload,
           timestamp: DateTime.now(),

@@ -20,6 +20,9 @@ class Routes {
   static const String installmentsHistoryRoute = '/installmentsHistory';
   static const String analyticsRoute = '/analytics';
   static const String notificationsRoute = '/notifications';
+  static const String remindersRoute = '/reminders';
+  static const String reminderSettingsRoute = '/reminderSettings';
+  static const String importedPaymentsRoute = '/importedPayments';
 
   static const String quickSaleRoute = '/quickSale';
   static const String quickPurchaseRoute = '/quickPurchase';

@@ -20,6 +20,9 @@ import 'package:mizan/presentation/installments/installments_history/installment
 import 'package:mizan/presentation/installments/installments_view.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/presentation/notifications/notifications_view.dart';
+import 'package:mizan/presentation/imported_payments/imported_payments_view.dart';
+import 'package:mizan/presentation/reminders/reminder_settings_view.dart';
+import 'package:mizan/presentation/reminders/reminders_view.dart';
 import 'package:mizan/presentation/onboarding/onboarding_view.dart';
 import 'package:mizan/presentation/operations/quick_collect_view.dart';
 import 'package:mizan/presentation/operations/quick_pay_view.dart';
@@ -129,6 +132,18 @@ class AppRouter {
         builder: (context, state) => const NotificationsView(),
       ),
       GoRoute(
+        path: Routes.remindersRoute,
+        builder: (context, state) => const RemindersView(),
+      ),
+      GoRoute(
+        path: Routes.reminderSettingsRoute,
+        builder: (context, state) => const ReminderSettingsView(),
+      ),
+      GoRoute(
+        path: Routes.importedPaymentsRoute,
+        builder: (context, state) => const ImportedPaymentsView(),
+      ),
+      GoRoute(
         path: Routes.quickSaleRoute,
         builder: (context, state) => QuickSaleView(
           args: state.extra is QuickTransactionArgs
@@ -179,7 +194,8 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.assistantRoute,
-        builder: (context, state) => const AssistantChatView(),
+        builder: (context, state) =>
+            AssistantChatView(autoListen: state.extra == true),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

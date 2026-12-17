@@ -191,6 +191,10 @@ class ContactRepositoryImpl implements ContactRepository {
               ? domain.contactEmail
               : (contactDomain?.contactEmail ?? ''),
           isVip: domain.isVip || (contactDomain?.isVip ?? false),
+          // قيمة العميل نفسه هي المرجع لو رجعت، عشان الإيقاف ما يرجعش
+          whatsAppOptIn: contactDomain?.whatsAppOptIn ?? domain.whatsAppOptIn,
+          whatsAppOptInAt:
+              contactDomain?.whatsAppOptInAt ?? domain.whatsAppOptInAt,
         );
 
         return Right(combined);
@@ -210,6 +214,33 @@ class ContactRepositoryImpl implements ContactRepository {
       try {
         final ContactResponse response = await contactRemoteDataSource
             .updateContact(updateContactRequest);
+        if (response.success == true) {
+          return Right(response.data.toDomain());
+        } else {
+          return Left(
+            Failure(
+              ApiInternalStatus.FAILURE,
+              response.message ?? ResponseMessage.DEAFULT,
+            ),
+          );
+        }
+      } catch (e) {
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNECTION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Contact>> setWhatsAppOptIn(
+    String id,
+    bool optIn,
+  ) async {
+    if (await networkInfo.isConnected) {
+      try {
+        final ContactResponse response = await contactRemoteDataSource
+            .setWhatsAppOptIn(id, optIn);
         if (response.success == true) {
           return Right(response.data.toDomain());
         } else {

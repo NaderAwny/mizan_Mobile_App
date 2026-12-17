@@ -6,6 +6,7 @@ import 'package:mizan/data/network/failure.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/domain/use_case/contact/delete_contact_use_case.dart';
 import 'package:mizan/domain/use_case/contact/get_contact_profile_use_case.dart';
+import 'package:mizan/domain/use_case/contact/set_whatsapp_opt_in_contact_use_case.dart';
 import 'package:mizan/domain/use_case/contact/toggle_vip_contact_use_case.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
@@ -17,11 +18,13 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
   final GetContactProfileUseCase _getContactProfileUseCase;
   final ToggleVipContactUseCase _toggleVipContactUseCase;
   final DeleteContactUseCase _deleteContactUseCase;
+  final SetWhatsAppOptInContactUseCase _setWhatsAppOptInContactUseCase;
 
   ContactProfileCubit(
     this._getContactProfileUseCase,
     this._toggleVipContactUseCase,
     this._deleteContactUseCase,
+    this._setWhatsAppOptInContactUseCase,
   ) : super(const ContactProfileState());
 
   Future<void> getProfile(String contactId) async {
@@ -111,7 +114,57 @@ class ContactProfileCubit extends Cubit<ContactProfileState> {
               phoneNumber: updatedContact.phoneNumber,
               contactEmail: updatedContact.contactEmail,
               isVip: updatedContact.isVip,
+              whatsAppOptIn: updatedContact.whatsAppOptIn,
+              whatsAppOptInAt: updatedContact.whatsAppOptInAt,
             ),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> setWhatsAppOptIn(bool optIn) async {
+    final ContactProfile? profile = state.data;
+    if (profile == null || state.isUpdatingWhatsAppOptIn) return;
+    if (profile.whatsAppOptIn == optIn) return;
+
+    emit(
+      state.copyWith(
+        data: profile.copyWith(whatsAppOptIn: optIn),
+        isUpdatingWhatsAppOptIn: true,
+      ),
+    );
+
+    final Either<Failure, Contact> result =
+        await _setWhatsAppOptInContactUseCase.execute(
+          SetWhatsAppOptInParams(id: profile.contactId, optIn: optIn),
+        );
+
+    result.fold(
+      (Failure failure) {
+        if (isClosed) return;
+        // Revert
+        emit(
+          state.copyWith(
+            data: profile,
+            isUpdatingWhatsAppOptIn: false,
+            flowState: ErrorState(
+              StateRendererType.popupErrorState,
+              failure.message,
+              title: AppStrings.whatsAppOptInFailed,
+            ),
+          ),
+        );
+      },
+      (Contact updatedContact) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(
+            data: profile.copyWith(
+              whatsAppOptIn: updatedContact.whatsAppOptIn,
+              whatsAppOptInAt: updatedContact.whatsAppOptInAt,
+            ),
+            isUpdatingWhatsAppOptIn: false,
           ),
         );
       },

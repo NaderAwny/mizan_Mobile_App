@@ -15,6 +15,7 @@ abstract class ContactRemoteDataSource {
   );
   Future<ContactResponse> getContactById(String id);
   Future<ContactResponse> toggleVip(String id);
+  Future<ContactResponse> setWhatsAppOptIn(String id, bool optIn);
   Future<ContactProfileResponse> getContactProfile(String id);
   Future<ContactResponse> updateContact(
     UpdateContactRequest updateContactRequest,
@@ -68,6 +69,13 @@ class ContactRemoteDataSourceImpl implements ContactRemoteDataSource {
   @override
   Future<ContactResponse> toggleVip(String id) {
     return _appServiceClient.toggleVip(id);
+  }
+
+  @override
+  Future<ContactResponse> setWhatsAppOptIn(String id, bool optIn) {
+    return _appServiceClient.setWhatsAppOptIn(id, <String, dynamic>{
+      'optIn': optIn,
+    });
   }
 
   @override

@@ -20,6 +20,9 @@ abstract class ContactRepository {
 
   Future<Either<Failure, Contact>> toggleVip(String id);
 
+  /// PATCH /api/contacts/{id}/whatsapp-opt-in
+  Future<Either<Failure, Contact>> setWhatsAppOptIn(String id, bool optIn);
+
   Future<Either<Failure, ContactProfile>> getContactProfile(String id);
 
   Future<Either<Failure, Contact>> updateContact(

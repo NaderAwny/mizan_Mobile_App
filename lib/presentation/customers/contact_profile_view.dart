@@ -51,6 +51,8 @@ class _ContactProfileScreen extends StatelessWidget {
       notes: '',
       isVip: profile.isVip,
       contactEmail: profile.contactEmail,
+      whatsAppOptIn: profile.whatsAppOptIn,
+      whatsAppOptInAt: profile.whatsAppOptInAt,
       createdAt: '',
       updatedAt: '',
     );
@@ -255,7 +257,9 @@ class _ContactProfileScreen extends StatelessWidget {
         FlowDialog.handle(context, state.flowState);
       },
       buildWhen: (ContactProfileState prev, ContactProfileState curr) =>
-          prev.data != curr.data || prev.flowState != curr.flowState,
+          prev.data != curr.data ||
+          prev.flowState != curr.flowState ||
+          prev.isUpdatingWhatsAppOptIn != curr.isUpdatingWhatsAppOptIn,
       builder: (BuildContext context, ContactProfileState state) {
         final ContactProfile? profile = state.data;
 
@@ -338,6 +342,11 @@ class _ContactProfileScreen extends StatelessWidget {
                         profile: profile,
                         onAddTransaction: () =>
                             _onAddTransaction(context, profile),
+                        onWhatsAppOptInChanged: (bool value) => context
+                            .read<ContactProfileCubit>()
+                            .setWhatsAppOptIn(value),
+                        isUpdatingWhatsAppOptIn:
+                            state.isUpdatingWhatsAppOptIn,
                       ),
                 onRetry: () =>
                     context.read<ContactProfileCubit>().getProfile(contactId),
@@ -348,6 +357,10 @@ class _ContactProfileScreen extends StatelessWidget {
                       profile: profile,
                       onAddTransaction: () =>
                           _onAddTransaction(context, profile),
+                      onWhatsAppOptInChanged: (bool value) => context
+                          .read<ContactProfileCubit>()
+                          .setWhatsAppOptIn(value),
+                      isUpdatingWhatsAppOptIn: state.isUpdatingWhatsAppOptIn,
                     )),
         );
       },

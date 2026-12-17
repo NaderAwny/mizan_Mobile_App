@@ -11,6 +11,8 @@ import 'package:mizan/data/response/get_profile_responses/get_profile_responses.
 import 'package:mizan/data/response/installments_dashboard_responses/installments_dashboard_responses.dart';
 import 'package:mizan/data/response/installments_history_responses/installments_history_responses.dart';
 import 'package:mizan/data/response/register_responses/register_responses.dart';
+import 'package:mizan/data/response/imported_payments_responses/imported_payments_responses.dart';
+import 'package:mizan/data/response/reminders_responses/reminders_responses.dart';
 import 'package:mizan/data/response/notifications_responses/notifications_responses.dart';
 import 'package:mizan/data/response/pay_installment_responses/pay_installment_responses.dart';
 import 'package:mizan/data/response/statistics_response/statistic_response.dart';
@@ -80,6 +82,13 @@ abstract class AppServiceClient {
 
   @PATCH("/api/contacts/{id}/toggle-vip")
   Future<ContactResponse> toggleVip(@Path("id") String id);
+
+  /// PATCH /api/contacts/{id}/whatsapp-opt-in — موافقة العميل على رسايل واتساب
+  @PATCH("/api/contacts/{id}/whatsapp-opt-in")
+  Future<ContactResponse> setWhatsAppOptIn(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
 
   @GET("/api/contacts/{id}/transactions")
   Future<ContactProfileResponse> getContactProfile(@Path("id") String id);
@@ -236,4 +245,64 @@ abstract class AppServiceClient {
   /// DELETE /api/assistant/sessions/{sessionId} — إنهاء جلسة المساعد
   @DELETE("/api/assistant/sessions/{sessionId}")
   Future<BaseResponse> endAssistantSession(@Path("sessionId") String sessionId);
+
+  // ======================== Reminders Endpoints (تذكيرات واتساب) =======================
+  /// GET /api/reminders/queue/today — قائمة تذكيرات النهاردة
+  @GET("/api/reminders/queue/today")
+  Future<RemindersQueueResponse> getTodayRemindersQueue();
+
+  /// POST /api/reminders/{id}/mark-sent — تسجيل إرسال التذكير
+  @POST("/api/reminders/{id}/mark-sent")
+  Future<BaseResponse> markReminderSent(@Path("id") String id);
+
+  /// POST /api/reminders/{id}/skip — تخطي التذكير
+  @POST("/api/reminders/{id}/skip")
+  Future<BaseResponse> skipReminder(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  /// GET /api/reports/results — تقرير نتيجة ميزان
+  @GET("/api/reports/results")
+  Future<ResultsReportResponse> getResultsReport(
+    @Query("period") String period,
+  );
+
+  /// GET /api/reminders/settings — وضع إرسال التذكيرات وحالة التفعيل
+  @GET("/api/reminders/settings")
+  Future<ReminderSettingsResponse> getReminderSettings();
+
+  /// GET /api/reports/results/monthly — تقرير النتيجة الشهري
+  @GET("/api/reports/results/monthly")
+  Future<MonthlyResultsReportResponse> getMonthlyResultsReport(
+    @Query("year") int year,
+    @Query("month") int month,
+  );
+
+  // ======================== Imported Payments Endpoints ========================
+  /// POST /api/imported-payments — عملية مستخرجة من إشعار محفظة/بنك
+  @POST("/api/imported-payments")
+  Future<BaseResponse> createImportedPayment(
+    @Body() Map<String, dynamic> body,
+  );
+
+  /// GET /api/imported-payments?status=pending — عمليات وصلت
+  @GET("/api/imported-payments")
+  Future<ImportedPaymentsResponse> getImportedPayments(
+    @Query("status") String status,
+  );
+
+  /// POST /api/imported-payments/{id}/confirm — تأكيد وربط بعميل/قسط
+  @POST("/api/imported-payments/{id}/confirm")
+  Future<BaseResponse> confirmImportedPayment(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
+
+  /// POST /api/imported-payments/{id}/ignore — تجاهل العملية
+  @POST("/api/imported-payments/{id}/ignore")
+  Future<BaseResponse> ignoreImportedPayment(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> body,
+  );
 }

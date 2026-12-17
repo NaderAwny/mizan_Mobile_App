@@ -7,6 +7,9 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/app/services/app_badge_service.dart';
+import 'package:mizan/app/services/assistant_tts_service.dart';
+import 'package:mizan/presentation/assistant/ux/voice_loop_policy.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:mizan/app/utils/app_logger.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/data/local/token_local_data_source.dart';
@@ -69,6 +72,11 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
       final int notificationId = (message.messageId ?? now.toString()).hashCode;
 
+      // إشعار ناطق: النطق من FCM background isolate غير موثوق
+      // (المحرك ممكن ما يكونش مسجل أو الصوت يتأخر/يتكرر)، فبنخزّن
+      // النص المنطوق وننطقه أول ما المستخدم يرجع للتطبيق.
+      await _queueSpokenNotificationIfNeeded(message, title, body);
+
       await localNotifications.show(
         notificationId,
         title,
@@ -100,6 +108,47 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
     }
   } catch (e) {
     debugPrint('Background notification display error: $e');
+  }
+}
+
+/// تخزين نص الإشعار الناطق لو الإعداد مفعّل والإشعار مهم.
+/// بيشتغل في الـ background isolate، فبيستخدم SharedPreferences مباشرة.
+Future<void> _queueSpokenNotificationIfNeeded(
+  RemoteMessage message,
+  String title,
+  String body,
+) async {
+  try {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.reload();
+    final bool enabled =
+        prefs.getBool(AssistantTtsServiceImpl.keySpokenNotifications) ??
+        false;
+    if (!enabled) return;
+    if (!VoiceLoopPolicy.isImportantNotification(
+      data: message.data,
+      title: title,
+      body: body,
+    )) {
+      return;
+    }
+    final bool hideAmounts =
+        prefs.getBool(AssistantTtsServiceImpl.keyHideAmounts) ?? true;
+    final String spokenText = VoiceLoopPolicy.buildSpokenNotificationText(
+      title: title,
+      body: body,
+      hideAmounts: hideAmounts,
+    );
+    await prefs.setString(
+      AssistantTtsServiceImpl.keyPendingSpokenNotification,
+      spokenText,
+    );
+    await prefs.setInt(
+      AssistantTtsServiceImpl.keyPendingSpokenNotificationAt,
+      DateTime.now().millisecondsSinceEpoch,
+    );
+  } catch (e) {
+    debugPrint('Queue spoken notification error: $e');
   }
 }
 
@@ -216,7 +265,51 @@ class NotificationService {
   }
 
   void _onNotificationTapped(NotificationResponse response) {
+    if (response.payload == 'importedPayments') {
+      _navigateToImportedPaymentsScreen();
+      return;
+    }
     _navigateToNotificationsScreen();
+  }
+
+  void _navigateToImportedPaymentsScreen() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final bool isAuthenticated = await _tokenLocalDataSource
+          .hasValidSession();
+      if (!isAuthenticated) return;
+      unawaited(AppRouter.router.push(Routes.importedPaymentsRoute));
+    });
+  }
+
+  /// إشعار محلي بعملية مالية ملتقطة جديدة في انتظار التأكيد.
+  /// المبلغ/الاسم بيظهروا هنا بس لأن التطبيق شغال والمستخدم
+  /// فعّل الالتقاط بنفسه؛ إشعار الخلفية في Kotlin من غير تفاصيل.
+  Future<void> showImportedPaymentNotification({
+    required double amount,
+    required String provider,
+    String? senderName,
+  }) async {
+    final String providerLabel = switch (provider) {
+      'VodafoneCash' => 'فودافون كاش',
+      'InstaPay' => 'إنستاباي',
+      'OrangeCash' => 'أورانج كاش',
+      'EtisalatCash' => 'اتصالات كاش',
+      'Bank' => 'تحويل بنكي',
+      _ => provider,
+    };
+    final String amountLabel = amount == amount.roundToDouble()
+        ? amount.toInt().toString()
+        : amount.toStringAsFixed(2);
+    final String fromLabel = (senderName == null || senderName.isEmpty)
+        ? ''
+        : ' من $senderName';
+    await _localNotifications.show(
+      DateTime.now().millisecondsSinceEpoch.hashCode,
+      'ميزان: عملية وصلت',
+      'وصل $amountLabel جنيه $providerLabel$fromLabel — أسجلها؟',
+      NotificationDetails(android: createAndroidDetails()),
+      payload: 'importedPayments',
+    );
   }
 
   void _handleNotificationTap(RemoteMessage message) {
@@ -259,6 +352,73 @@ class NotificationService {
 
     // تحديث عدد الإشعارات والـ badge فوراً عند وصول إشعار جديد (foreground)
     _refreshNotificationCount();
+
+    // إشعار ناطق فوري والتطبيق مفتوح (لو مفعّل والإشعار مهم)
+    unawaited(_speakNotificationIfNeeded(message, title, body));
+  }
+
+  Future<void> _speakNotificationIfNeeded(
+    RemoteMessage message,
+    String title,
+    String body,
+  ) async {
+    try {
+      if (!getIt.isRegistered<AssistantTtsService>()) return;
+      final AssistantTtsService tts = getIt<AssistantTtsService>();
+      if (!await tts.isSpokenNotificationsEnabled()) return;
+      if (!VoiceLoopPolicy.isImportantNotification(
+        data: message.data,
+        title: title,
+        body: body,
+      )) {
+        return;
+      }
+      final bool hideAmounts =
+          await tts.isHideAmountsInSpokenNotifications();
+      await tts.speak(
+        VoiceLoopPolicy.buildSpokenNotificationText(
+          title: title,
+          body: body,
+          hideAmounts: hideAmounts,
+        ),
+      );
+    } catch (e) {
+      AppLogger.e('Spoken notification error', error: e);
+    }
+  }
+
+  /// نطق إشعار مهم وصل والتطبيق في الخلفية، عند الرجوع للتطبيق.
+  /// بنتجاهل النص لو عدى عليه أكتر من 10 دقايق عشان ما يبقاش قديم.
+  Future<void> speakPendingNotificationIfAny() async {
+    try {
+      if (!getIt.isRegistered<AssistantTtsService>()) return;
+      final AssistantTtsService tts = getIt<AssistantTtsService>();
+      if (!await tts.isSpokenNotificationsEnabled()) return;
+
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      final String? spokenText = prefs.getString(
+        AssistantTtsServiceImpl.keyPendingSpokenNotification,
+      );
+      final int? queuedAt = prefs.getInt(
+        AssistantTtsServiceImpl.keyPendingSpokenNotificationAt,
+      );
+      await prefs.remove(
+        AssistantTtsServiceImpl.keyPendingSpokenNotification,
+      );
+      await prefs.remove(
+        AssistantTtsServiceImpl.keyPendingSpokenNotificationAt,
+      );
+      if (spokenText == null || spokenText.isEmpty || queuedAt == null) {
+        return;
+      }
+      final int ageMs =
+          DateTime.now().millisecondsSinceEpoch - queuedAt;
+      if (ageMs > const Duration(minutes: 10).inMilliseconds) return;
+      await tts.speak(spokenText);
+    } catch (e) {
+      AppLogger.e('Pending spoken notification error', error: e);
+    }
   }
 
   /// يُحدّث عدد الإشعارات غير المقروءة في الـ cubit والـ badge الخارجي
@@ -273,8 +433,10 @@ class NotificationService {
   }
 
   /// يُستدعى عند العودة للتطبيق (resume) لإعادة مزامنة العدد
+  /// ونطق أي إشعار مهم وصل في الخلفية.
   Future<void> refreshOnAppResume() async {
     _refreshNotificationCount();
+    await speakPendingNotificationIfAny();
   }
 
   /// Registers device token ONLY if authenticated.

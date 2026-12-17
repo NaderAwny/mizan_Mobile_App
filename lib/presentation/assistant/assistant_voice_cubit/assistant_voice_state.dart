@@ -20,6 +20,7 @@ abstract class AssistantVoiceState with _$AssistantVoiceState {
     @Default(false) bool isPermanent,
   }) = _PermissionDenied;
   const factory AssistantVoiceState.greeting() = _Greeting;
+  const factory AssistantVoiceState.speaking() = _Speaking;
   const factory AssistantVoiceState.listening({
     @Default('') String partialText,
     @Default(0.0) double soundLevel,

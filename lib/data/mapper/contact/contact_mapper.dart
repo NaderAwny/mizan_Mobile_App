@@ -11,6 +11,8 @@ extension ContactResponseMapper on ContactData? {
       notes: this?.notes.orEmpty() ?? '',
       isVip: this?.isVip.orFalse() ?? false,
       contactEmail: this?.contactEmail.orEmpty() ?? '',
+      whatsAppOptIn: this?.whatsAppOptIn.orFalse() ?? false,
+      whatsAppOptInAt: this?.whatsAppOptInAt.orEmpty() ?? '',
       createdAt: this?.createdAt.orEmpty() ?? '',
       updatedAt: this?.updatedAt.orEmpty() ?? '',
     );
@@ -54,6 +56,8 @@ extension ContactProfileResponseMapper on ContactProfileData? {
       notes: this?.notes.orEmpty() ?? '',
       contactEmail: this?.contactEmail.orEmpty() ?? '',
       isVip: this?.isVip.orFalse() ?? false,
+      whatsAppOptIn: this?.whatsAppOptIn.orFalse() ?? false,
+      whatsAppOptInAt: this?.whatsAppOptInAt.orEmpty() ?? '',
       totalTransactions: this?.totalTransactions.orZero() ?? 0,
       totalAmount: this?.totalAmount.orZeroNum() ?? 0,
       transactions:

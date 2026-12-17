@@ -6,6 +6,7 @@ import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/customers/widgets/contact_financial_summary_card.dart';
 import 'package:mizan/presentation/customers/widgets/contact_profile_header.dart';
+import 'package:mizan/presentation/customers/widgets/contact_whatsapp_opt_in_card.dart';
 import 'package:mizan/presentation/customers/widgets/contact_transaction_tile.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
@@ -16,11 +17,15 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 class ContactProfileContent extends StatelessWidget {
   final ContactProfile profile;
   final VoidCallback onAddTransaction;
+  final ValueChanged<bool> onWhatsAppOptInChanged;
+  final bool isUpdatingWhatsAppOptIn;
 
   const ContactProfileContent({
     super.key,
     required this.profile,
     required this.onAddTransaction,
+    required this.onWhatsAppOptInChanged,
+    this.isUpdatingWhatsAppOptIn = false,
   });
 
   @override
@@ -42,6 +47,12 @@ class ContactProfileContent extends StatelessWidget {
                 ContactFinancialSummaryCard(
                   totalTransactions: profile.totalTransactions,
                   totalAmount: profile.totalAmount,
+                ),
+                SizedBox(height: AppSize.s16.h),
+                ContactWhatsAppOptInCard(
+                  whatsAppOptIn: profile.whatsAppOptIn,
+                  isUpdating: isUpdatingWhatsAppOptIn,
+                  onChanged: onWhatsAppOptInChanged,
                 ),
                 SizedBox(height: AppSize.s16.h),
                 Row(

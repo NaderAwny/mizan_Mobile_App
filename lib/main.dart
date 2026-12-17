@@ -8,6 +8,8 @@ import 'package:mizan/app/app.dart';
 import 'package:mizan/app/utils/constants.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/app/services/notification_service.dart';
+import 'package:mizan/app/services/payment_capture_service.dart';
+import 'package:mizan/app/services/quick_access_service.dart';
 
 Future<void> _wakeServer() async {
   try {
@@ -31,5 +33,11 @@ void main() async {
   ]);
   await configureDependencies();
   await getIt<NotificationService>().initialize();
+  await QuickAccessService.initialize();
+  // التقاط عمليات المحفظة: استهلاك الإشعارات المنتظرة ورفع القائمة المحلية.
+  // فشله ما يوقفش تشغيل التطبيق (منصة غير مدعومة/صلاحية غير مفعلة).
+  try {
+    await getIt<PaymentCaptureService>().initialize();
+  } catch (_) {}
   runApp(MyApp());
 }

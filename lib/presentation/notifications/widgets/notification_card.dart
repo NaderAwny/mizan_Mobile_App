@@ -9,6 +9,7 @@ import 'package:mizan/presentation/notifications/widgets/notification_formatters
 import 'package:mizan/presentation/resources/assets_manager.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/font_manager.dart';
+import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
@@ -43,6 +44,12 @@ class NotificationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isUnread = !item.isRead;
+    // تنبيهات الشذوذ من الباك إند بتيجي كإشعارات عادية بأنواع جديدة
+    final String normalizedType = item.type.toLowerCase();
+    final bool isAnomaly =
+        normalizedType.contains('anomaly') ||
+        normalizedType.contains('insight') ||
+        normalizedType.contains('alert');
 
     return Padding(
       padding: EdgeInsets.only(bottom: AppPadding.p10.h),
@@ -82,23 +89,31 @@ class NotificationCard extends StatelessWidget {
                   width: AppSize.s38.r,
                   height: AppSize.s38.r,
                   decoration: BoxDecoration(
-                    color: isUnread
+                    color: isAnomaly
+                        ? ColorManager.warningContainer
+                        : isUnread
                         ? ColorManager.lightPrimary
                         : ColorManager.surfaceVariant,
                     shape: BoxShape.circle,
                   ),
                   child: Center(
-                    child: SvgPicture.asset(
-                      IconAssets.bell,
-                      width: AppSize.s18.r,
-                      height: AppSize.s18.r,
-                      colorFilter: ColorFilter.mode(
-                        isUnread
-                            ? ColorManager.primary
-                            : ColorManager.textTertiary,
-                        BlendMode.srcIn,
-                      ),
-                    ),
+                    child: isAnomaly
+                        ? Icon(
+                            Icons.trending_down_rounded,
+                            color: ColorManager.warning,
+                            size: AppSize.s18.r,
+                          )
+                        : SvgPicture.asset(
+                            IconAssets.bell,
+                            width: AppSize.s18.r,
+                            height: AppSize.s18.r,
+                            colorFilter: ColorFilter.mode(
+                              isUnread
+                                  ? ColorManager.primary
+                                  : ColorManager.textTertiary,
+                              BlendMode.srcIn,
+                            ),
+                          ),
                   ),
                 ),
                 SizedBox(width: AppSize.s12.w),
@@ -144,6 +159,31 @@ class NotificationCard extends StatelessWidget {
                           ],
                         ],
                       ),
+                      if (isAnomaly) ...<Widget>[
+                        SizedBox(height: AppSize.s6.h),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: AppPadding.p8.w,
+                            vertical: AppPadding.p2.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: ColorManager.warningContainer,
+                            borderRadius: BorderRadius.circular(
+                              AppRadius.r8.r,
+                            ),
+                            border: Border.all(
+                              color: ColorManager.warningBorder,
+                            ),
+                          ),
+                          child: Text(
+                            AppStrings.anomalyNotificationLabel,
+                            style: getBoldStyle(
+                              color: ColorManager.warning,
+                              fontSize: FontSize.s11,
+                            ),
+                          ),
+                        ),
+                      ],
                       SizedBox(height: AppSize.s6.h),
                       // Message
                       Text(

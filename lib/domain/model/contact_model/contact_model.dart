@@ -11,6 +11,8 @@ abstract class Contact with _$Contact {
     @Default('') String notes,
     @Default(false) bool isVip,
     @Default('') String contactEmail,
+    @Default(false) bool whatsAppOptIn,
+    @Default('') String whatsAppOptInAt,
     @Default('') String createdAt,
     @Default('') String updatedAt,
   }) = _Contact;
@@ -36,6 +38,8 @@ abstract class ContactProfile with _$ContactProfile {
     @Default('') String notes,
     @Default('') String contactEmail,
     @Default(false) bool isVip,
+    @Default(false) bool whatsAppOptIn,
+    @Default('') String whatsAppOptInAt,
     @Default(0) int totalTransactions,
     @Default(0) num totalAmount,
     @Default(<ContactTransaction>[]) List<ContactTransaction> transactions,

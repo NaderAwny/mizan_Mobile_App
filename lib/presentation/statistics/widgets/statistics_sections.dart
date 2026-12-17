@@ -14,6 +14,7 @@ import 'package:mizan/presentation/statistics/widgets/cost_bar.dart';
 import 'package:mizan/presentation/statistics/widgets/empty_statistics_transactions.dart';
 import 'package:mizan/presentation/statistics/widgets/kpi_card.dart';
 import 'package:mizan/presentation/statistics/widgets/transaction_partner_row.dart';
+import 'package:mizan/presentation/reminders/widgets/monthly_results_card.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 
 abstract final class StatisticsFormatters {
@@ -467,6 +468,8 @@ class StatisticsDashboardBody extends StatelessWidget {
                   StatisticsKpiCards(data: data),
                   SizedBox(height: AppSize.s12.h),
                   StatisticsNetBanner(data: data),
+                  SizedBox(height: AppSize.s14.h),
+                  const MonthlyResultsCard(),
                   SizedBox(height: AppSize.s14.h),
                   StatisticsCostStructure(data: data),
                   SizedBox(height: AppSize.s14.h),

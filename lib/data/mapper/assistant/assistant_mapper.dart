@@ -51,6 +51,9 @@ extension AssistantResponseMapper on AssistantResponseData? {
       sessionReset: this?.sessionReset.orFalse() ?? false,
       type: parsedType,
       message: this?.message.orEmpty() ?? '',
+      spokenText: (this?.spokenText?.trim().isNotEmpty ?? false)
+          ? this!.spokenText!.trim()
+          : null,
       payload: this?.data,
       options: (this?.options ?? const <String>[])
           .where((String o) => o.trim().isNotEmpty)
