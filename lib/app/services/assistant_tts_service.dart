@@ -21,6 +21,9 @@ abstract class AssistantTtsService {
   /// هل الصوت العربي متاح على الجهاز ده؟
   bool get isArabicAvailable;
 
+  /// آخر سبب معروف لفشل النطق (للعرض على المستخدم بدل الصمت)، أو null.
+  String? get lastError;
+
   /// هل النطق مفعّل من إعدادات المستخدم؟ (افتراضياً مفعّل لحلقة الصوت)
   Future<bool> isEnabled();
   Future<void> setEnabled(bool enabled);
@@ -61,7 +64,14 @@ class AssistantTtsServiceImpl implements AssistantTtsService {
   bool _initialized = false;
   bool _arabicAvailable = false;
   bool _isSpeaking = false;
+  String? _lastError;
   Future<bool>? _initFuture;
+
+  /// رسالة واضحة لو مفيش صوت عربي على الجهاز.
+  static const String noArabicVoiceMessage =
+      'مفيش صوت عربي متثبت على الجهاز. افتح إعدادات الجهاز ← '
+      'الإدارة العامة ← تحويل النص إلى كلام، وثبّت صوت عربي، '
+      'وبعدين ارجع جرّب الصوت من هنا.';
 
   static const String keyEnabled = 'assistant_tts_enabled';
   static const String keyRate = 'assistant_tts_rate';
@@ -88,6 +98,9 @@ class AssistantTtsServiceImpl implements AssistantTtsService {
   bool get isArabicAvailable => _arabicAvailable;
 
   @override
+  String? get lastError => _lastError;
+
+  @override
   bool get isSpeaking => _isSpeaking;
 
   @override
@@ -108,49 +121,135 @@ class AssistantTtsServiceImpl implements AssistantTtsService {
       _tts.setStartHandler(() => _isSpeaking = true);
       _tts.setCompletionHandler(() => _isSpeaking = false);
       _tts.setCancelHandler(() => _isSpeaking = false);
-      _tts.setErrorHandler((dynamic _) => _isSpeaking = false);
+      _tts.setErrorHandler((dynamic message) {
+        _isSpeaking = false;
+        _lastError = 'محرك الصوت رجّع خطأ: $message';
+        debugPrint('[AssistantTts] engine error: $message');
+      });
 
       _arabicAvailable = await _selectArabicLanguage();
       _initialized = true;
+      if (!_arabicAvailable) {
+        _lastError = noArabicVoiceMessage;
+        debugPrint('[AssistantTts] no Arabic voice found on device');
+      } else {
+        _lastError = null;
+      }
       return _arabicAvailable;
     } catch (e) {
+      // ما نثبّتش الفشل للأبد: المحاولة الجاية تعيد التهيئة،
+      // لأن محرك Samsung ممكن يكون لسه بيقوم أول مرة.
       debugPrint('[AssistantTts] initialize error: $e');
-      _initialized = true;
+      _initialized = false;
       _arabicAvailable = false;
+      _lastError = 'تعذّرت تهيئة محرك الصوت: $e';
       return false;
     } finally {
       _initFuture = null;
     }
   }
 
-  /// بيجرّب ar-EG الأول، وبعدين أي لغة عربية متاحة على الجهاز.
+  /// نتيجة setLanguage: على أندرويد 0/1/2 نجاح و-1/-2 فشل
+  /// (بيانات ناقصة/لغة غير مدعومة)، وعلى iOS ‏1 نجاح و0 فشل.
+  static bool isSetLanguageSuccess(dynamic result, {required bool isAndroid}) {
+    if (result == true) return true;
+    if (result is num) return isAndroid ? result >= 0 : result == 1;
+    return false;
+  }
+
+  /// بيختار أفضل كود لغة عربي من قائمة لغات الجهاز (ar-EG الأول).
+  static String? pickArabicLanguage(Iterable<dynamic> languages) {
+    final List<String> codes = languages
+        .map((dynamic e) => e.toString())
+        .where((String c) => c.toLowerCase().replaceAll('_', '-').startsWith('ar'))
+        .toList();
+    if (codes.isEmpty) return null;
+    for (final String preferred in <String>['ar-eg', 'ar']) {
+      for (final String code in codes) {
+        if (code.toLowerCase().replaceAll('_', '-') == preferred) return code;
+      }
+    }
+    return codes.first;
+  }
+
+  /// بيختار أفضل صوت عربي من أصوات الجهاز (ar-EG الأول).
+  static Map<String, String>? pickArabicVoice(Iterable<dynamic> voices) {
+    final List<Map<String, String>> arabic = <Map<String, String>>[];
+    for (final dynamic voice in voices) {
+      if (voice is Map) {
+        final String name = '${voice['name'] ?? ''}';
+        final String locale = '${voice['locale'] ?? ''}';
+        if (name.isNotEmpty &&
+            locale.toLowerCase().replaceAll('_', '-').startsWith('ar')) {
+          arabic.add(<String, String>{'name': name, 'locale': locale});
+        }
+      }
+    }
+    if (arabic.isEmpty) return null;
+    for (final Map<String, String> voice in arabic) {
+      if (voice['locale']!.toLowerCase().replaceAll('_', '-') == 'ar-eg') {
+        return voice;
+      }
+    }
+    return arabic.first;
+  }
+
+  Future<bool> _trySetLanguage(String language) async {
+    try {
+      final dynamic result = await _tts.setLanguage(language);
+      final bool ok = isSetLanguageSuccess(
+        result,
+        isAndroid: defaultTargetPlatform == TargetPlatform.android,
+      );
+      debugPrint('[AssistantTts] setLanguage($language) -> $result (ok=$ok)');
+      return ok;
+    } catch (e) {
+      debugPrint('[AssistantTts] setLanguage($language) error: $e');
+      return false;
+    }
+  }
+
+  /// fallback متدرج: صوت عربي من أصوات الجهاز، ثم ar-EG، ثم ar،
+  /// ثم أي لغة عربية في قائمة الجهاز. فشل خطوة ما بيوقفش اللي بعدها.
   Future<bool> _selectArabicLanguage() async {
-    const List<String> preferred = <String>['ar-EG', 'ar_EG', 'ar'];
-    for (final String language in preferred) {
-      try {
-        final dynamic available = await _tts.isLanguageAvailable(language);
-        if (available == true) {
-          await _tts.setLanguage(language);
+    try {
+      final dynamic voices = await _tts.getVoices;
+      if (voices is List) {
+        final Map<String, String>? voice = pickArabicVoice(voices);
+        if (voice != null) {
+          final dynamic result = await _tts.setVoice(voice);
+          debugPrint('[AssistantTts] setVoice($voice) -> $result');
+          if (await _trySetLanguage(voice['locale']!)) return true;
+          // الصوت اتعيّن حتى لو setLanguage رجّع فشل على Samsung.
           return true;
         }
-      } catch (_) {
-        // كمّل للغة اللي بعدها
+      }
+    } catch (e) {
+      debugPrint('[AssistantTts] getVoices error: $e');
+    }
+
+    for (final String language in <String>['ar-EG', 'ar_EG', 'ar']) {
+      try {
+        final dynamic available = await _tts.isLanguageAvailable(language);
+        debugPrint(
+          '[AssistantTts] isLanguageAvailable($language) -> $available',
+        );
+        if (available == true || available == 1) {
+          if (await _trySetLanguage(language)) return true;
+        }
+      } catch (e) {
+        debugPrint('[AssistantTts] isLanguageAvailable($language) error: $e');
       }
     }
 
     try {
       final dynamic languages = await _tts.getLanguages;
       if (languages is List) {
-        for (final dynamic language in languages) {
-          final String code = language.toString();
-          if (code.toLowerCase().startsWith('ar')) {
-            await _tts.setLanguage(code);
-            return true;
-          }
-        }
+        final String? code = pickArabicLanguage(languages);
+        if (code != null && await _trySetLanguage(code)) return true;
       }
-    } catch (_) {
-      // مفيش قائمة لغات — هنعتبر العربي غير متاح
+    } catch (e) {
+      debugPrint('[AssistantTts] getLanguages error: $e');
     }
     return false;
   }
@@ -226,25 +325,35 @@ class AssistantTtsServiceImpl implements AssistantTtsService {
     if (clean.isEmpty) return false;
     if (!await isEnabled()) return false;
 
-    final bool ready = await initialize();
-    if (!ready) {
-      // مفيش صوت عربي على الجهاز: نسكت بأمان بدل نطق غلط.
-      debugPrint('[AssistantTts] Arabic voice not available, skipping speak');
-      return false;
+    await initialize();
+    // ما بنبوّبش النطق على نتيجة كشف الصوت: على Samsung الكشف ممكن
+    // يقول «مش متاح» والمحرك ينطق عادي، فبنجرب النطق فعلاً، ولو فشل
+    // بنعيد اختيار اللغة مرة ونحاول تاني قبل ما نستسلم.
+    for (int attempt = 0; attempt < 2; attempt++) {
+      try {
+        await stop();
+        _isSpeaking = true;
+        final dynamic result = await _tts.speak(clean);
+        _isSpeaking = false;
+        debugPrint('[AssistantTts] speak attempt ${attempt + 1} -> $result');
+        // flutter_tts بيرجع 1 عند النجاح على أندرويد/iOS.
+        if (result == 1 || result == true) {
+          _lastError = null;
+          return true;
+        }
+        _lastError = _arabicAvailable
+            ? 'محرك الصوت رفض النطق (النتيجة: $result).'
+            : noArabicVoiceMessage;
+      } catch (e) {
+        _isSpeaking = false;
+        debugPrint('[AssistantTts] speak error: $e');
+        _lastError = 'خطأ أثناء النطق: $e';
+      }
+      if (attempt == 0) {
+        _arabicAvailable = await _selectArabicLanguage();
+      }
     }
-
-    try {
-      await stop();
-      _isSpeaking = true;
-      final dynamic result = await _tts.speak(clean);
-      _isSpeaking = false;
-      // flutter_tts بيرجع 1 عند النجاح على أندرويد/iOS.
-      return result == 1 || result == true;
-    } catch (e) {
-      _isSpeaking = false;
-      debugPrint('[AssistantTts] speak error: $e');
-      return false;
-    }
+    return false;
   }
 
   @override

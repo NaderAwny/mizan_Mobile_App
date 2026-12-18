@@ -223,6 +223,61 @@ void main() {
       expect(await service.speechRate(), 0.65);
     });
 
+    test('اختيار اللغة العربية: ar-EG الأول ثم أي عربي', () {
+      expect(
+        AssistantTtsServiceImpl.pickArabicLanguage(<dynamic>[
+          'en-US',
+          'ar-SA',
+          'ar_EG',
+        ]),
+        'ar_EG',
+      );
+      expect(
+        AssistantTtsServiceImpl.pickArabicLanguage(<dynamic>['ar-SA', 'en']),
+        'ar-SA',
+      );
+      expect(
+        AssistantTtsServiceImpl.pickArabicLanguage(<dynamic>['en-US']),
+        isNull,
+      );
+    });
+
+    test('اختيار الصوت العربي من أصوات الجهاز', () {
+      expect(
+        AssistantTtsServiceImpl.pickArabicVoice(<dynamic>[
+          <String, String>{'name': 'en voice', 'locale': 'en-US'},
+          <String, String>{'name': 'ar sa', 'locale': 'ar-SA'},
+          <String, String>{'name': 'ar eg', 'locale': 'ar-EG'},
+        ]),
+        <String, String>{'name': 'ar eg', 'locale': 'ar-EG'},
+      );
+      expect(
+        AssistantTtsServiceImpl.pickArabicVoice(<dynamic>[
+          <String, String>{'name': 'en voice', 'locale': 'en-US'},
+        ]),
+        isNull,
+      );
+    });
+
+    test('نتيجة setLanguage: أكواد أندرويد وiOS', () {
+      expect(
+        AssistantTtsServiceImpl.isSetLanguageSuccess(0, isAndroid: true),
+        isTrue,
+      );
+      expect(
+        AssistantTtsServiceImpl.isSetLanguageSuccess(-2, isAndroid: true),
+        isFalse,
+      );
+      expect(
+        AssistantTtsServiceImpl.isSetLanguageSuccess(1, isAndroid: false),
+        isTrue,
+      );
+      expect(
+        AssistantTtsServiceImpl.isSetLanguageSuccess(0, isAndroid: false),
+        isFalse,
+      );
+    });
+
     test('سرعة الكلام بتتقيّد بحدود آمنة', () async {
       await service.setSpeechRate(5.0);
       expect(await service.speechRate(), 1.0);

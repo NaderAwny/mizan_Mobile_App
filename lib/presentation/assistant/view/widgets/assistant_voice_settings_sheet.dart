@@ -38,6 +38,8 @@ class _AssistantVoiceSettingsSheetState
   double _rate = AssistantTtsServiceImpl.defaultRate;
   bool _spokenNotifications = false;
   bool _hideAmounts = true;
+  bool? _arabicAvailable;
+  String? _voiceStatus;
 
   @override
   void initState() {
@@ -51,6 +53,7 @@ class _AssistantVoiceSettingsSheetState
       return;
     }
     _tts = getIt<AssistantTtsService>();
+    final bool arabicAvailable = await _tts!.initialize();
     final List<dynamic> values = await Future.wait<dynamic>(<Future<dynamic>>[
       _tts!.isEnabled(),
       _tts!.speechRate(),
@@ -63,6 +66,11 @@ class _AssistantVoiceSettingsSheetState
       _rate = values[1] as double;
       _spokenNotifications = values[2] as bool;
       _hideAmounts = values[3] as bool;
+      _arabicAvailable = arabicAvailable;
+      _voiceStatus = arabicAvailable
+          ? 'الصوت العربي جاهز على الجهاز.'
+          : (_tts!.lastError ??
+                AssistantTtsServiceImpl.noArabicVoiceMessage);
       _loaded = true;
     });
   }
@@ -134,6 +142,39 @@ class _AssistantVoiceSettingsSheetState
                     ),
                   ),
                 ],
+              ),
+              if (_voiceStatus != null) ...<Widget>[
+                Text(
+                  _voiceStatus!,
+                  style: getRegularStyle(
+                    color: _arabicAvailable == true
+                        ? ColorManager.textSecondary
+                        : ColorManager.error,
+                    fontSize: FontSize.s12,
+                  ),
+                ),
+                SizedBox(height: AppSize.s8.h),
+              ],
+              OutlinedButton.icon(
+                onPressed: _ttsEnabled
+                    ? () async {
+                        final bool spoke = await _tts?.speak(
+                              'أهلاً يا نادر، أنا ميزان وصوتي شغال.',
+                            ) ??
+                            false;
+                        if (!mounted) return;
+                        setState(() {
+                          _arabicAvailable = _tts?.isArabicAvailable;
+                          _voiceStatus = spoke
+                              ? 'الصوت العربي جاهز على الجهاز.'
+                              : (_tts?.lastError ??
+                                    AssistantTtsServiceImpl
+                                        .noArabicVoiceMessage);
+                        });
+                      }
+                    : null,
+                icon: const Icon(Icons.volume_up_outlined),
+                label: const Text('جرّب الصوت'),
               ),
               const Divider(),
               SwitchListTile(
