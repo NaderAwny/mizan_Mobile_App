@@ -1,5 +1,8 @@
+import 'package:injectable/injectable.dart';
+
 /// Service that handles smart domain post-processing, number normalization,
 /// terminology correction, and customer name fuzzy matching.
+@lazySingleton
 class DomainTextNormalizer {
   // Eastern Arabic/Indic numerals to Western Arabic (0-9)
   static const Map<String, String> _indicToArabicDigits = <String, String>{

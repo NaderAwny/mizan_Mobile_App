@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mizan/data/network/app_api.dart';
@@ -28,6 +29,11 @@ abstract class AppModule {
 
   @lazySingleton
   FlutterSecureStorage get provideSecureStorage => const FlutterSecureStorage();
+
+  /// محرك النطق اللي AssistantTtsService بياخده في الـ constructor —
+  /// من غير التسجيل ده injectable بيولّد gh<FlutterTts>() وGetIt بيقع.
+  @lazySingleton
+  FlutterTts get flutterTts => FlutterTts();
 
   @lazySingleton
   Dio dio(DioFactory dioFactory) => dioFactory.dio;

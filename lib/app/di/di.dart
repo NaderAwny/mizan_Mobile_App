@@ -1,3 +1,4 @@
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -55,6 +56,11 @@ Future<void> configureDependencies() async {
     getIt.registerLazySingleton<AssistantAudioService>(
       () => AssistantAudioServiceImpl(prefs),
     );
+  }
+  // FlutterTts لازم يبقى مسجل قبل ما أي خدمة تطلبه من GetIt
+  // (AssistantTtsService بياخده في الـ constructor بعد توليد injectable).
+  if (!getIt.isRegistered<FlutterTts>()) {
+    getIt.registerLazySingleton<FlutterTts>(() => FlutterTts());
   }
   if (!getIt.isRegistered<AssistantTtsService>()) {
     getIt.registerLazySingleton<AssistantTtsService>(
