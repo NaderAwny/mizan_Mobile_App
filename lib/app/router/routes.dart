@@ -34,6 +34,7 @@ class Routes {
   static const String voiceNoteDetailsRoute = '/voiceNoteDetails';
 
   static const String assistantRoute = '/assistant';
+  static const String companyFlowRoute = '/companyFlow';
 }
 
 class AuthVerificationArgs {

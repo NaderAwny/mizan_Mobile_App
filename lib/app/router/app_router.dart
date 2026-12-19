@@ -10,6 +10,7 @@ import 'package:mizan/presentation/analytics/analytics_view.dart';
 import 'package:mizan/presentation/assistant/view/assistant_chat_view.dart';
 import 'package:mizan/presentation/auth_verification/auth_verification.dart';
 import 'package:mizan/presentation/common/state_renderer/flow_dialog.dart';
+import 'package:mizan/presentation/company_flow/company_flow_view.dart';
 import 'package:mizan/presentation/customers/contact_form_view.dart';
 import 'package:mizan/presentation/customers/contact_profile_view.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
@@ -180,6 +181,10 @@ class AppRouter {
       GoRoute(
         path: Routes.assistantRoute,
         builder: (context, state) => const AssistantChatView(),
+      ),
+      GoRoute(
+        path: Routes.companyFlowRoute,
+        builder: (context, state) => const CompanyFlowView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

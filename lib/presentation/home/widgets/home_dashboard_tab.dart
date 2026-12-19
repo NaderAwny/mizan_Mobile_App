@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/domain/model/get_profile_model/get_profile_model.dart';
 import 'package:mizan/domain/model/statistics_model/statistics_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
+import 'package:mizan/presentation/company_flow/company_now_card.dart';
 import 'package:mizan/presentation/get_profile/cubit/get_profile_cubit.dart';
 import 'package:mizan/presentation/get_profile/cubit/get_profile_state.dart';
 import 'package:mizan/presentation/home/widgets/hero_balance_card.dart';
@@ -147,6 +148,11 @@ class _HomeDashboardTabState extends State<HomeDashboardTab> {
                   },
                 ),
               ),
+
+              SizedBox(height: AppSize.s14.h),
+
+              // شركتي دلوقتي — مدخل شاشة بناء الفلو
+              const CompanyNowCard(),
 
               SizedBox(height: AppSize.s14.h),
 
