@@ -46,12 +46,25 @@ extension AssistantResponseMapper on AssistantResponseData? {
     final AssistantReplyType parsedType = AssistantReplyType.fromString(
       this?.type,
     );
+    Object? payload = this?.data;
+    final dynamic steps = this?.steps;
+    final String? missingQuestion = this?.missingQuestion;
+    if (steps != null || (missingQuestion?.trim().isNotEmpty ?? false)) {
+      final Map<String, dynamic> merged = payload is Map
+          ? Map<String, dynamic>.from(payload)
+          : <String, dynamic>{};
+      if (steps != null) merged['steps'] = steps;
+      if (missingQuestion?.trim().isNotEmpty ?? false) {
+        merged['missingQuestion'] = missingQuestion;
+      }
+      payload = merged;
+    }
     return AssistantReply(
       sessionId: this?.sessionId.orEmpty() ?? '',
       sessionReset: this?.sessionReset.orFalse() ?? false,
       type: parsedType,
       message: this?.message.orEmpty() ?? '',
-      payload: this?.data,
+      payload: payload,
       options: (this?.options ?? const <String>[])
           .where((String o) => o.trim().isNotEmpty)
           .toList(),

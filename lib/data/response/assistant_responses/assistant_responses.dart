@@ -67,6 +67,10 @@ class AssistantResponseData {
   List<String>? options;
   @JsonKey(name: 'pendingAction')
   PendingActionData? pendingAction;
+  @JsonKey(name: 'steps')
+  dynamic steps;
+  @JsonKey(name: 'missingQuestion')
+  String? missingQuestion;
 
   AssistantResponseData({
     this.sessionId,
@@ -76,6 +80,8 @@ class AssistantResponseData {
     this.data,
     this.options,
     this.pendingAction,
+    this.steps,
+    this.missingQuestion,
   });
 
   factory AssistantResponseData.fromJson(Map<String, dynamic> json) =>

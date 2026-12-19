@@ -70,6 +70,8 @@ AssistantResponseData _$AssistantResponseDataFromJson(
       : PendingActionData.fromJson(
           json['pendingAction'] as Map<String, dynamic>,
         ),
+  steps: json['steps'],
+  missingQuestion: json['missingQuestion'] as String?,
 );
 
 Map<String, dynamic> _$AssistantResponseDataToJson(
@@ -82,6 +84,8 @@ Map<String, dynamic> _$AssistantResponseDataToJson(
   'data': instance.data,
   'options': instance.options,
   'pendingAction': instance.pendingAction,
+  'steps': instance.steps,
+  'missingQuestion': instance.missingQuestion,
 };
 
 AssistantCommandResponse _$AssistantCommandResponseFromJson(

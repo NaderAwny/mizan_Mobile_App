@@ -23,7 +23,6 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
   String _latestRecognizedText = '';
   String _prefixText = '';
 
-  bool _greetingPlayed = false;
   bool _micPermissionGranted = false;
   int _flowToken = 0;
 
@@ -47,9 +46,8 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
 
   DateTime _lastLevelAt = DateTime.fromMillisecondsSinceEpoch(0);
 
-  /// Pre-warms STT engine (if mic permission already granted) and preloads welcome audio
+  /// Pre-warms STT engine only. Replies are text-only: no TTS/welcome audio.
   Future<void> preWarm() async {
-    final Future<void>? audioFuture = _audioService?.preload();
     bool hasPerm = false;
     try {
       hasPerm = await Permission.microphone.isGranted;
@@ -58,16 +56,11 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
     }
     _micPermissionGranted = hasPerm;
 
-    await Future.wait(<Future<void>>[
-      if (hasPerm) _speechService.preWarm(),
-      ?audioFuture,
-    ]);
+    if (hasPerm) await _speechService.preWarm();
   }
 
   /// Main entry point when user taps the Mic or Orb.
   Future<void> onMicTap({bool Function()? isMicBusyChecker}) async {
-    final Stopwatch tapSw = Stopwatch()..start();
-
     final bool isListening = state.maybeWhen(
       listening: (_, _) => true,
       orElse: () => false,
@@ -105,27 +98,8 @@ class AssistantVoiceCubit extends Cubit<AssistantVoiceState> {
       await _speechService.preWarm();
     }
 
-    if (!_greetingPlayed) {
-      _greetingPlayed = true;
-      final int token = ++_flowToken;
-      emit(const AssistantVoiceState.greeting());
-
-      debugPrint(
-        '[Perf] Tap -> playWelcome call: ${tapSw.elapsedMilliseconds}ms',
-      );
-      await _audioService?.playWelcome(
-        onComplete: () {
-          final Stopwatch handoffSw = Stopwatch()..start();
-          if (isClosed || _flowToken != token) return;
-          debugPrint(
-            '[Perf] Welcome onComplete -> starting STT (handoff ${handoffSw.elapsedMilliseconds}ms)',
-          );
-          _startActualListening(isMicBusyChecker: isMicBusyChecker);
-        },
-      );
-    } else {
-      await _startActualListening(isMicBusyChecker: isMicBusyChecker);
-    }
+    // Text-only replies: no spoken greeting/TTS, mic goes straight to listening.
+    await _startActualListening(isMicBusyChecker: isMicBusyChecker);
   }
 
   /// Interrupts ongoing welcome audio immediately and starts listening.
