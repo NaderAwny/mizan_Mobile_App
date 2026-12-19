@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
 import 'package:mizan/presentation/assistant/ux/comparison.dart';
+import 'package:mizan/presentation/assistant/ux/assistant_steps.dart';
 import 'package:mizan/presentation/assistant/ux/suggestions.dart';
+import 'package:mizan/presentation/assistant/view/widgets/assistant_steps_card.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_message_sections.dart';
 import 'package:mizan/presentation/assistant/view/widgets/assistant_orb.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
@@ -139,6 +141,12 @@ class AssistantMessageCard extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Multi-task plan steps + missing question, when the server sends them
+            if (!AssistantPlan.parse(message.payload).isEmpty) ...<Widget>[
+              SizedBox(height: AppSize.s8.h),
+              AssistantStepsCard(plan: AssistantPlan.parse(message.payload)),
+            ],
 
             // If payload contains items list (e.g. debts, installments, transactions)
             if (_hasPayloadItems(message.payload)) ...<Widget>[

@@ -125,7 +125,8 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
                 _signals.voiceState.value = VoiceUiState.error;
               },
               greeting: () {
-                _signals.voiceState.value = VoiceUiState.speaking;
+                // Text-only replies: greeting state never speaks.
+                _signals.voiceState.value = VoiceUiState.idle;
               },
               listening: (String _, double rawLevel) {
                 _signals.voiceState.value = VoiceUiState.listening;
