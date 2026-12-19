@@ -44,6 +44,11 @@ class ContactProfileContent extends StatelessWidget {
                   totalAmount: profile.totalAmount,
                 ),
                 SizedBox(height: AppSize.s16.h),
+                CustomerChannelsCard(
+                  contactId: profile.contactId,
+                  contactName: profile.contactName,
+                ),
+                SizedBox(height: AppSize.s16.h),
                 Row(
                   children: <Widget>[
                     Expanded(
