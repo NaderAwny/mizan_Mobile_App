@@ -14,6 +14,10 @@ import 'package:mizan/domain/use_case/notification/register_device_use_case.dart
 import 'package:mizan/domain/use_case/notification/unregister_device_use_case.dart';
 import 'package:mizan/presentation/notifications/notifications_cubit/notifications_cubit.dart';
 import 'package:mizan/app/router/routes.dart';
+import 'package:mizan/app/services/raas_settings_service.dart';
+import 'package:mizan/app/services/speech_logic.dart';
+import 'package:mizan/app/services/spoken_notification_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -66,6 +70,24 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
       final NotificationDetails notificationDetails = NotificationDetails(
         android: androidDetails,
       );
+
+      // تنبيه مستعجل والتطبيق في الخلفية: النطق الفوري مش مضمون بقيود
+      // أندرويد، فبيتخزن ويتنطق أول ما صاحب المحل يرجع للتطبيق.
+      try {
+        final SharedPreferences prefs =
+            await SharedPreferences.getInstance();
+        final RaasSettingsService settings = RaasSettingsService(prefs);
+        if (settings.spokenUrgentEnabled &&
+            isUrgentNotification(
+              title: title,
+              body: body,
+              data: message.data,
+            )) {
+          String spoken = body.isEmpty ? title : '$title. $body';
+          if (settings.hideAmounts) spoken = hideAmountsForSpeech(spoken);
+          await settings.queuePendingSpoken(spoken);
+        }
+      } catch (_) {}
 
       final int notificationId = (message.messageId ?? now.toString()).hashCode;
 
@@ -259,6 +281,19 @@ class NotificationService {
 
     // تحديث عدد الإشعارات والـ badge فوراً عند وصول إشعار جديد (foreground)
     _refreshNotificationCount();
+
+    // نطق المستعجل فوراً والتطبيق مفتوح (opt-in).
+    try {
+      if (getIt.isRegistered<SpokenNotificationService>()) {
+        unawaited(
+          getIt<SpokenNotificationService>().maybeSpeakForeground(
+            title: title,
+            body: body,
+            data: message.data,
+          ),
+        );
+      }
+    } catch (_) {}
   }
 
   /// يُحدّث عدد الإشعارات غير المقروءة في الـ cubit والـ badge الخارجي

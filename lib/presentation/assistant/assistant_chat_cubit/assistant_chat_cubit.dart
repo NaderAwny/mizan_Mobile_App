@@ -181,6 +181,10 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
   }
 
   void _handleCommandSuccess(AssistantReply reply) {
+    // تنفيذ مباشر (من غير تأكيد) نجح: القوائم والهوم يتحدثوا لحظياً.
+    if (reply.type == AssistantReplyType.success) {
+      _dataRefreshManager?.notifyAllChanged();
+    }
     // 2. Clear rate-limit on first successful send
     _rateLimitTimer?.cancel();
     _rateLimitTimer = null;
@@ -351,7 +355,8 @@ class AssistantChatCubit extends Cubit<AssistantChatState> {
         );
       },
       (reply) {
-        _dataRefreshManager?.notifyTransactionsChanged();
+        // المساعد ممكن يلمس معاملات وعملاء وأقساط — حدّث الكل لحظياً.
+        _dataRefreshManager?.notifyAllChanged();
         _updatePendingAction(null);
 
         final ChatMessage confirmMsg = ChatMessage(

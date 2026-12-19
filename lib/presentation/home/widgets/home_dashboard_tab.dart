@@ -11,6 +11,7 @@ import 'package:mizan/presentation/get_profile/cubit/get_profile_state.dart';
 import 'package:mizan/presentation/home/widgets/hero_balance_card.dart';
 import 'package:mizan/presentation/home/widgets/home_header.dart';
 import 'package:mizan/presentation/home/widgets/quick_actions_bar.dart';
+import 'package:mizan/presentation/home/widgets/raas_home_cards.dart';
 import 'package:mizan/presentation/home/widgets/recent_transactions_section.dart';
 import 'package:mizan/presentation/resources/color_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
@@ -147,6 +148,11 @@ class _HomeDashboardTabState extends State<HomeDashboardTab> {
                   },
                 ),
               ),
+
+              SizedBox(height: AppSize.s14.h),
+
+              // RaaS v2: فريق الوكلاء + الدفتر اللي بيتصوّر
+              const RaasHomeCards(),
 
               SizedBox(height: AppSize.s14.h),
 

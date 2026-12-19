@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/app/router/routes.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
@@ -97,6 +98,8 @@ class _ContactFormScreenState extends State<_ContactFormScreen> {
           (curr.isActionSuccess && !prev.isActionSuccess),
       listener: (BuildContext context, ContactFormState state) {
         if (state.isActionSuccess) {
+          // قائمة العملاء تتحدث لحظياً من غير refresh يدوي.
+          getIt<DataRefreshManager>().notifyChanged(DataDomain.contacts);
           FlowDialog.dismiss(context);
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) {

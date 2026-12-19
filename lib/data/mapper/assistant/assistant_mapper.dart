@@ -1,6 +1,7 @@
 import 'package:mizan/app/utils/extensions.dart';
 import 'package:mizan/data/response/assistant_responses/assistant_responses.dart';
 import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
+import 'package:mizan/domain/model/raas/agent_step.dart';
 
 DateTime? parseIsoDateSafe(String? dateStr) {
   if (dateStr == null || dateStr.trim().isEmpty) return null;
@@ -46,12 +47,37 @@ extension AssistantResponseMapper on AssistantResponseData? {
     final AssistantReplyType parsedType = AssistantReplyType.fromString(
       this?.type,
     );
+    // خطوات فريق الوكلاء (اختيارية) بتتحمل جوه الـ payload بمفتاح محجوز
+    // عشان شكل AssistantReply ما يتغيرش — extractAgentSteps بتقراها.
+    final List<AgentStep> steps = (this?.steps ?? const <AssistantStepData>[])
+        .map(
+          (AssistantStepData s) => AgentStep(
+            title: s.title.orEmpty(),
+            agent: s.agent.orEmpty(),
+            status: AgentStepStatus.fromString(s.status),
+          ),
+        )
+        .where((AgentStep s) => s.title.isNotEmpty)
+        .toList();
+    Object? payload = this?.data;
+    if (steps.isNotEmpty) {
+      final Map<String, dynamic> merged = <String, dynamic>{
+        if (payload is Map)
+          ...payload.map(
+            (Object? k, Object? v) =>
+                MapEntry<String, dynamic>(k.toString(), v),
+          ),
+        kAgentStepsPayloadKey:
+            steps.map((AgentStep s) => s.toJson()).toList(),
+      };
+      payload = merged;
+    }
     return AssistantReply(
       sessionId: this?.sessionId.orEmpty() ?? '',
       sessionReset: this?.sessionReset.orFalse() ?? false,
       type: parsedType,
       message: this?.message.orEmpty() ?? '',
-      payload: this?.data,
+      payload: payload,
       options: (this?.options ?? const <String>[])
           .where((String o) => o.trim().isNotEmpty)
           .toList(),

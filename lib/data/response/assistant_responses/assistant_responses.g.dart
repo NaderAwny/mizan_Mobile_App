@@ -54,6 +54,20 @@ Map<String, dynamic> _$PendingActionDataToJson(PendingActionData instance) =>
       'expiresAt': instance.expiresAt,
     };
 
+AssistantStepData _$AssistantStepDataFromJson(Map<String, dynamic> json) =>
+    AssistantStepData(
+      title: json['title'] as String?,
+      agent: json['agent'] as String?,
+      status: json['status'] as String?,
+    );
+
+Map<String, dynamic> _$AssistantStepDataToJson(AssistantStepData instance) =>
+    <String, dynamic>{
+      'title': instance.title,
+      'agent': instance.agent,
+      'status': instance.status,
+    };
+
 AssistantResponseData _$AssistantResponseDataFromJson(
   Map<String, dynamic> json,
 ) => AssistantResponseData(
@@ -70,6 +84,9 @@ AssistantResponseData _$AssistantResponseDataFromJson(
       : PendingActionData.fromJson(
           json['pendingAction'] as Map<String, dynamic>,
         ),
+  steps: (json['steps'] as List<dynamic>?)
+      ?.map((e) => AssistantStepData.fromJson(e as Map<String, dynamic>))
+      .toList(),
 );
 
 Map<String, dynamic> _$AssistantResponseDataToJson(
@@ -82,6 +99,7 @@ Map<String, dynamic> _$AssistantResponseDataToJson(
   'data': instance.data,
   'options': instance.options,
   'pendingAction': instance.pendingAction,
+  'steps': instance.steps,
 };
 
 AssistantCommandResponse _$AssistantCommandResponseFromJson(

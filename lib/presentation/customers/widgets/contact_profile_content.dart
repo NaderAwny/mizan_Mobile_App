@@ -12,6 +12,7 @@ import 'package:mizan/presentation/resources/font_manager.dart';
 import 'package:mizan/presentation/resources/strings_manager.dart';
 import 'package:mizan/presentation/resources/styles_manager.dart';
 import 'package:mizan/presentation/resources/values_manager.dart';
+import 'package:mizan/presentation/telegram_link/telegram_link_sheet.dart';
 
 class ContactProfileContent extends StatelessWidget {
   final ContactProfile profile;
@@ -124,6 +125,20 @@ class ContactProfileContent extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+                SizedBox(height: AppSize.s12.h),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () => showCustomerTelegramLinkSheet(
+                      context,
+                      contactId: profile.contactId,
+                      customerName: profile.contactName,
+                      phoneNumber: profile.phoneNumber,
+                    ),
+                    icon: const Icon(Icons.send_rounded),
+                    label: const Text(AppStrings.raasTelegramLinkButton),
+                  ),
                 ),
                 if (profile.notes.trim().isNotEmpty) ...<Widget>[
                   SizedBox(height: AppSize.s16.h),

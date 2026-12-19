@@ -92,7 +92,7 @@ class GetTransactionByIdCubit extends Cubit<GetTransactionByIdState> {
         return false;
       },
       (_) {
-        _dataRefreshManager?.notifyTransactionsChanged();
+        _dataRefreshManager?.notifyTransactionAndInstallmentsChanged();
         if (isClosed) return true;
         emit(state.copyWith(isDeleted: true, flowState: const ContentState()));
         return true;

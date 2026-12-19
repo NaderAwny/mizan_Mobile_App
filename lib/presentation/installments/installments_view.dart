@@ -3,12 +3,15 @@
 // Mizan Design System — Figma Node #3:300 compliant
 // ─────────────────────────────────────────────────────────────
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/home/home_view.dart';
 import 'package:mizan/presentation/installments/installments_dashboard/installments_dashboard_cubit.dart';
@@ -35,8 +38,38 @@ class InstallmentsView extends StatelessWidget {
   }
 }
 
-class _InstallmentsDashboardScreen extends StatelessWidget {
+class _InstallmentsDashboardScreen extends StatefulWidget {
   const _InstallmentsDashboardScreen();
+
+  @override
+  State<_InstallmentsDashboardScreen> createState() =>
+      _InstallmentsDashboardScreenState();
+}
+
+class _InstallmentsDashboardScreenState
+    extends State<_InstallmentsDashboardScreen> {
+  StreamSubscription<void>? _refreshSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    // تحصيل/بيع بالأجل/دفتر/مساعد: الأقساط تتحدث لحظياً.
+    _refreshSubscription = getIt<DataRefreshManager>()
+        .onChangedDebounced(DataDomain.installments)
+        .listen((_) {
+      if (mounted) {
+        context
+            .read<InstallmentsDashboardCubit>()
+            .getInstallmentsDashboard();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _refreshSubscription?.cancel();
+    super.dispose();
+  }
 
   void _handleBack(BuildContext context) {
     if (context.canPop()) {

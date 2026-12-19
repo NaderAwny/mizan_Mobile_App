@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/app/router/app_router.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
@@ -244,6 +245,7 @@ class _ContactProfileScreen extends StatelessWidget {
           (curr.isDeleted && !prev.isDeleted),
       listener: (BuildContext context, ContactProfileState state) {
         if (state.isDeleted) {
+          getIt<DataRefreshManager>().notifyChanged(DataDomain.contacts);
           FlowDialog.dismiss(context);
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (context.mounted) {

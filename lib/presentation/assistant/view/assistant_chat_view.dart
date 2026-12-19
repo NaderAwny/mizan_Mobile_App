@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/raas_settings_service.dart';
+import 'package:mizan/app/services/speech_output_service.dart';
+import 'package:mizan/domain/model/assistant_model/assistant_model.dart';
+import 'package:mizan/domain/model/raas/agent_step.dart';
+import 'package:mizan/presentation/assistant/view/widgets/assistant_voice_strip.dart';
+import 'package:mizan/presentation/live_execution/live_execution_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_cubit.dart';
 import 'package:mizan/presentation/assistant/assistant_chat_cubit/assistant_chat_state.dart';
 import 'package:mizan/presentation/assistant/assistant_voice_cubit/assistant_voice_cubit.dart';
@@ -21,7 +27,10 @@ import 'package:mizan/presentation/resources/values_manager.dart';
 /// thinking counter, and voice interaction.
 /// ─────────────────────────────────────────────────────────────────────────────
 class AssistantChatView extends StatelessWidget {
-  const AssistantChatView({super.key});
+  /// true = افتح في وضع الاستماع على طول (الأيقونة العائمة).
+  final bool autoListen;
+
+  const AssistantChatView({super.key, this.autoListen = false});
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +38,16 @@ class AssistantChatView extends StatelessWidget {
       create: (_) => getIt<AssistantChatCubit>()..ensureSession(),
       child: BlocProvider<AssistantVoiceCubit>(
         create: (_) => getIt<AssistantVoiceCubit>(),
-        child: const _AssistantChatScreen(),
+        child: _AssistantChatScreen(autoListen: autoListen),
       ),
     );
   }
 }
 
 class _AssistantChatScreen extends StatefulWidget {
-  const _AssistantChatScreen();
+  final bool autoListen;
+
+  const _AssistantChatScreen({this.autoListen = false});
 
   @override
   State<_AssistantChatScreen> createState() => _AssistantChatScreenState();
@@ -50,6 +61,16 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
   late final SoundLevelNormalizer _soundNormalizer;
   final Set<String> _animatedMessageIds = <String>{};
 
+  // RaaS v2: محادثة صوتية متدفقة بأقرب بديل مجاني — استماع مستمر،
+  // الرد بيتقسم جمل تنطق تباعاً، وبعدها الاستماع يرجع لوحده.
+  // (مش Gemini Live: مفيش full-duplex، دي أدوار متتابعة سريعة.)
+  bool _continuousVoice = false;
+  bool _speakReplies = false;
+  String? _lastSpokenMessageId;
+  String? _lastLiveMessageId;
+
+  SpeechOutputService get _speech => getIt<SpeechOutputService>();
+
   @override
   void initState() {
     super.initState();
@@ -58,9 +79,15 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
     _scrollController = ScrollController();
     _signals = AssistantUiSignals();
     _soundNormalizer = SoundLevelNormalizer();
+    if (getIt.isRegistered<RaasSettingsService>()) {
+      _speakReplies = getIt<RaasSettingsService>().speakReplies;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         context.read<AssistantVoiceCubit>().preWarm();
+        if (widget.autoListen) {
+          context.read<AssistantVoiceCubit>().onMicTap();
+        }
       }
     });
   }
@@ -97,6 +124,50 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
   void _sendPrompt(BuildContext context, String text) {
     context.read<AssistantChatCubit>().sendText(text);
     _scrollToBottom();
+  }
+
+  void _onChatStateChanged(BuildContext context, AssistantChatState state) {
+    if (state.messages.isEmpty) return;
+    final ChatMessage last = state.messages.last;
+    if (last.sender != ChatSender.assistant) return;
+
+    // العرض الحي: سلسلة خطوات أو عملية مالية معلقة بتتنفذ قدام صاحب المحل.
+    final List<AgentStep> steps = extractAgentSteps(last.payload);
+    final bool hasPending = state.pendingAction != null;
+    final bool stepsInProgress = steps.any(
+      (AgentStep step) =>
+          step.status == AgentStepStatus.pending ||
+          step.status == AgentStepStatus.running,
+    );
+    if ((stepsInProgress || hasPending) &&
+        _lastLiveMessageId != last.id &&
+        getIt.isRegistered<LiveExecutionCubit>()) {
+      _lastLiveMessageId = last.id;
+      final AssistantChatCubit chatCubit = context.read<AssistantChatCubit>();
+      getIt<LiveExecutionCubit>().start(
+        backendSteps: steps,
+        hasPendingFinancialAction: hasPending,
+        pendingSummary: state.pendingAction?.summary ?? last.text,
+        onConfirmFinancial: chatCubit.confirm,
+        onCancelFinancial: chatCubit.cancel,
+        onEditedCommand: (String corrected) async {
+          await chatCubit.sendText(corrected);
+        },
+      );
+    }
+
+    // نطق الرد جملة جملة، وبعده الاستماع يرجع في الوضع المستمر.
+    if (getIt.isRegistered<SpeechOutputService>() &&
+        (_continuousVoice || _speakReplies) &&
+        _lastSpokenMessageId != last.id &&
+        last.text.trim().isNotEmpty) {
+      _lastSpokenMessageId = last.id;
+      _speech.speak(last.text).then((_) {
+        if (mounted && _continuousVoice) {
+          context.read<AssistantVoiceCubit>().onMicTap();
+        }
+      });
+    }
   }
 
   @override
@@ -178,6 +249,7 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
               }
             }
             _scrollToBottom();
+            _onChatStateChanged(context, chatState);
           },
         ),
       ],
@@ -189,6 +261,30 @@ class _AssistantChatScreenState extends State<_AssistantChatScreen> {
             children: <Widget>[
               // Top trust badge
               const AssistantTrustNotice(),
+
+              // شريط الصوت: جرّب الصوت / محادثة مستمرة / نطق الردود
+              if (getIt.isRegistered<SpeechOutputService>())
+                AssistantVoiceStrip(
+                  speech: _speech,
+                  continuous: _continuousVoice,
+                  speakReplies: _speakReplies,
+                  onToggleContinuous: () {
+                    setState(() => _continuousVoice = !_continuousVoice);
+                    if (_continuousVoice) {
+                      context.read<AssistantVoiceCubit>().onMicTap();
+                    } else {
+                      _speech.interrupt();
+                    }
+                  },
+                  onToggleSpeakReplies: () {
+                    setState(() => _speakReplies = !_speakReplies);
+                    if (getIt.isRegistered<RaasSettingsService>()) {
+                      getIt<RaasSettingsService>()
+                          .setSpeakReplies(_speakReplies);
+                    }
+                    if (!_speakReplies) _speech.interrupt();
+                  },
+                ),
 
               // Messages / Content Body
               Expanded(

@@ -47,7 +47,7 @@ class PayInstallmentCubit extends Cubit<PayInstallmentState> {
         );
       },
       (TransactionbyidModel transactionModel) {
-        _dataRefreshManager?.notifyTransactionsChanged();
+        _dataRefreshManager?.notifyTransactionAndInstallmentsChanged();
         if (isClosed) return;
         emit(
           state.copyWith(

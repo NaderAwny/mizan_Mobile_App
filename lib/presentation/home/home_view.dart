@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/presentation/customers/customers_view.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
+import 'package:mizan/app/services/raas_settings_service.dart';
+import 'package:mizan/app/services/spoken_notification_service.dart';
 import 'package:mizan/presentation/home/home_tab_cubit.dart';
 import 'package:mizan/presentation/home/widgets/custom_bottom_nav_bar.dart';
 import 'package:mizan/presentation/installments/installments_view.dart';
@@ -32,6 +35,7 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
   late final NotificationsCubit _notificationsCubit;
+  StreamSubscription<void>? _refreshSubscription;
 
   @override
   void initState() {
@@ -40,6 +44,23 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     _notificationsCubit = getIt<NotificationsCubit>();
     // جلب العدد فور بناء الصفحة
     _notificationsCubit.fetchUnreadCount();
+    // بعد أي عملية (مساعد/دفتر/يدوي) عدّاد التنبيهات يتزامن لحظياً؛
+    // الهوم نفسه بيتبني من Statistics/Transactions Cubits المشتركين
+    // أصلاً في DataRefreshManager.
+    _refreshSubscription = getIt<DataRefreshManager>()
+        .onTransactionsChangedDebounced
+        .listen((_) => _notificationsCubit.fetchUnreadCount());
+    _maybeShowRaasOnboarding();
+  }
+
+  /// تعريف RaaS أول تشغيل بعد تسجيل الدخول — مرة واحدة قابلة للتخطي،
+  /// وإعادة عرضها من إعدادات الصوت والوكلاء.
+  void _maybeShowRaasOnboarding() {
+    if (!getIt.isRegistered<RaasSettingsService>()) return;
+    if (getIt<RaasSettingsService>().raasOnboardingSeen) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.push(Routes.raasOnboardingRoute);
+    });
   }
 
   @override
@@ -47,11 +68,16 @@ class _HomeViewState extends State<HomeView> with WidgetsBindingObserver {
     // عند العودة للتطبيق من الخلفية → أعد مزامنة العدد فوراً
     if (state == AppLifecycleState.resumed) {
       _notificationsCubit.fetchUnreadCount();
+      // تنبيهات مستعجلة وصلت في الخلفية بتتنطق دلوقتي (قيود أندرويد).
+      if (getIt.isRegistered<SpokenNotificationService>()) {
+        getIt<SpokenNotificationService>().speakQueuedOnResume();
+      }
     }
   }
 
   @override
   void dispose() {
+    _refreshSubscription?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

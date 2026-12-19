@@ -5,7 +5,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mizan/app/di/di.dart';
 import 'package:mizan/app/router/app_router.dart';
+import 'package:mizan/app/router/routes.dart';
+import 'package:mizan/app/services/floating_assistant_service.dart';
 import 'package:mizan/app/services/session_manager.dart';
+import 'package:mizan/presentation/live_execution/live_execution_overlay.dart';
 import 'package:mizan/presentation/resources/constants_manager.dart';
 import 'package:mizan/presentation/resources/theme_manager.dart';
 
@@ -26,6 +29,16 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+    // دوسة الأيقونة العائمة تفتح المساعد في وضع الاستماع.
+    if (getIt.isRegistered<FloatingAssistantService>()) {
+      unawaited(
+        getIt<FloatingAssistantService>().init(
+          onOpenAssistant: () {
+            AppRouter.router.push(Routes.assistantRoute, extra: true);
+          },
+        ),
+      );
+    }
     if (getIt.isRegistered<SessionManager>()) {
       _sessionSubscription = getIt<SessionManager>().onSessionExpired.listen((
         _,
@@ -53,6 +66,10 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           theme: getApplicationTheme(),
           routerConfig: AppRouter.router,
+          // العرض الحي مرسوم فوق الشاشات الحقيقية من غير ما يلمس التنقل.
+          builder: (BuildContext context, Widget? child) {
+            return LiveExecutionOverlay(child: child ?? const SizedBox.shrink());
+          },
           locale: const Locale('ar'),
           supportedLocales: const <Locale>[Locale('ar'), Locale('en')],
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

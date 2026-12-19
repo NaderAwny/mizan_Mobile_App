@@ -112,7 +112,7 @@ class TransactionFormCubit extends Cubit<TransactionFormState> {
         );
       },
       (Transaction transaction) {
-        _dataRefreshManager?.notifyTransactionsChanged();
+        _dataRefreshManager?.notifyTransactionAndInstallmentsChanged();
         if (isClosed) return;
         emit(
           state.copyWith(

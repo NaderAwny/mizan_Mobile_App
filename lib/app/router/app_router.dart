@@ -33,6 +33,10 @@ import 'package:mizan/presentation/send_otp/send_otp_view.dart';
 import 'package:mizan/presentation/splash/splash_view.dart';
 import 'package:mizan/presentation/transactions/get_transaction_by_id/transaction_by_id_view.dart';
 import 'package:mizan/presentation/transactions/transactions_view.dart';
+import 'package:mizan/presentation/ledger/ledger_review_view.dart';
+import 'package:mizan/presentation/raas_onboarding/raas_onboarding_view.dart';
+import 'package:mizan/presentation/raas_settings/raas_settings_view.dart';
+import 'package:mizan/presentation/team/team_overview_view.dart';
 import 'package:mizan/presentation/voice_note/create_voice_note_cubit/create_voice_note_view.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_by_id_cubit/get_voice_note_by_id_view.dart';
 import 'package:mizan/presentation/voice_note/get_voice_note_cubit/get_voice_note_view.dart';
@@ -179,7 +183,25 @@ class AppRouter {
       ),
       GoRoute(
         path: Routes.assistantRoute,
-        builder: (context, state) => const AssistantChatView(),
+        // extra: true = افتح في وضع الاستماع (من الأيقونة العائمة مثلاً)
+        builder: (context, state) =>
+            AssistantChatView(autoListen: state.extra == true),
+      ),
+      GoRoute(
+        path: Routes.teamRoute,
+        builder: (context, state) => const TeamOverviewView(),
+      ),
+      GoRoute(
+        path: Routes.ledgerScanRoute,
+        builder: (context, state) => const LedgerReviewView(),
+      ),
+      GoRoute(
+        path: Routes.raasSettingsRoute,
+        builder: (context, state) => const RaasSettingsView(),
+      ),
+      GoRoute(
+        path: Routes.raasOnboardingRoute,
+        builder: (context, state) => const RaasOnboardingView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

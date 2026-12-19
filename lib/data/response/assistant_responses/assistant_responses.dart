@@ -51,6 +51,24 @@ class PendingActionData {
   Map<String, dynamic> toJson() => _$PendingActionDataToJson(this);
 }
 
+/// خطوة تنفيذ من فريق الوكلاء — اختيارية مع رد المساعد (RaaS v2).
+@JsonSerializable()
+class AssistantStepData {
+  @JsonKey(name: 'title')
+  String? title;
+  @JsonKey(name: 'agent')
+  String? agent;
+  @JsonKey(name: 'status')
+  String? status;
+
+  AssistantStepData({this.title, this.agent, this.status});
+
+  factory AssistantStepData.fromJson(Map<String, dynamic> json) =>
+      _$AssistantStepDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$AssistantStepDataToJson(this);
+}
+
 @JsonSerializable()
 class AssistantResponseData {
   @JsonKey(name: 'sessionId')
@@ -67,6 +85,8 @@ class AssistantResponseData {
   List<String>? options;
   @JsonKey(name: 'pendingAction')
   PendingActionData? pendingAction;
+  @JsonKey(name: 'steps')
+  List<AssistantStepData>? steps;
 
   AssistantResponseData({
     this.sessionId,
@@ -76,6 +96,7 @@ class AssistantResponseData {
     this.data,
     this.options,
     this.pendingAction,
+    this.steps,
   });
 
   factory AssistantResponseData.fromJson(Map<String, dynamic> json) =>

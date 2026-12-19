@@ -897,4 +897,198 @@ class AppStrings {
     Object? p3,
   ) =>
       'موعد استحقاق هذا القسط بعد $daysRemaining $p2 ($p3).\n\nهل أنت متأكد من رغبتك في سداد القسط الآن قبل موعد الاستحقاق؟';
+
+  // ── RaaS v2: فريق الوكلاء، الدفتر، العرض الحي، الصوت ──
+  static const String raasTeamTitle = 'فريق الوكلاء';
+  static const String raasTeamCardHint = 'خمسة وكلاء بيشتغلوا معاك وانت نايم';
+  static const String raasTeamAgents = 'الوكلاء';
+  static const String raasMorningReport = 'التقرير الصباحي';
+  static const String raasWeeklyValue = 'إثبات القيمة الأسبوعي';
+  static const String raasReportEmpty = 'لسه مفيش بيانات — هتظهر أول ما الفريق يشتغل.';
+  static const String raasModeTitle = 'وضع التشغيل';
+  static const String raasModeAssistant = 'مساعد';
+  static const String raasModeAutopilot = 'طيار آلي';
+  static const String raasModeAssistantHint =
+      'الفريق يقترح وانت تأكد قبل أي تنفيذ.';
+  static const String raasModeAutopilotHint =
+      'الفريق ينفذ لوحده جوه الحدود اللي تحددها، وبراها يطلب تأكيدك.';
+  static String raasLimitsSummary(Object? perAction, Object? perDay) =>
+      'الحدود الحالية: لحد $perAction جنيه في العملية، و$perDay جنيه في اليوم.';
+  static const String raasLimitsEdit = 'عدّل الحدود';
+  static const String raasLimitsTitle = 'حدود الطيار الآلي';
+  static const String raasLimitsHint =
+      'أي عملية تعدي الحدود دي هتقف وتطلب تأكيدك قبل التنفيذ.';
+  static const String raasLimitPerAction = 'أقصى مبلغ في العملية (جنيه)';
+  static const String raasLimitPerDay = 'أقصى مبلغ في اليوم (جنيه)';
+  static const String raasLimitConfirmAbove = 'اطلب تأكيدي فوق الحدود';
+  static const String raasSave = 'حفظ';
+  static const String raasAgentWorking = 'بيشتغل';
+  static const String raasAgentIdle = 'في الانتظار';
+  static const String raasAgentError = 'في مشكلة';
+
+  static const String raasLedgerCardTitle = 'صوّر دفترك الورقي';
+  static const String raasLedgerCardHint =
+      'صوّر صفحة الدفتر وهنقراها وتراجعها قبل أي تسجيل';
+  static const String raasLedgerTitle = 'الدفتر اللي بيتصوّر';
+  static const String raasLedgerHint =
+      'صوّر صفحة الدفتر أو اختار صورة، وهنطلع السطور عشان تراجعها وتصححها. مفيش حاجة بتتسجل من غير تأكيدك.';
+  static const String raasLedgerCamera = 'صوّر بالكاميرا';
+  static const String raasLedgerGallery = 'اختار من المعرض';
+  static const String raasLedgerScanning = 'بنقرأ الدفتر…';
+  static const String raasLedgerNoLines =
+      'مقدرناش نقرأ سطور من الصورة دي — جرّب صورة أوضح وإضاءة أحسن.';
+  static const String raasLedgerReviewTitle = 'راجع وصحّح';
+  static String raasLedgerReviewSummary(
+    Object? count,
+    Object? total,
+    Object? low,
+  ) => '$count سطر بإجمالي $total جنيه — $low سطر محتاج تركيز (ثقة قليلة).';
+  static const String raasLedgerConfirmReview =
+      'راجعت كل السطور وهي صحيحة';
+  static const String raasLedgerRegisterAll = 'سجّل الكل';
+  static const String raasLedgerRegistering = 'بنسجّل…';
+  static const String raasLedgerRegisterLocked =
+      'زرار التسجيل مقفول لحد ما تأكد إنك راجعت السطور.';
+  static const String raasLedgerResultsTitle = 'نتيجة التسجيل';
+  static const String raasLedgerLineDone = 'اتسجل بنجاح';
+  static const String raasLedgerNote = 'من دفتر ورقي مصوّر';
+  static const String raasLedgerNoName = 'اسم ناقص';
+  static String raasLedgerInstallments(Object? count) => '$count قسط';
+  static const String raasLedgerOverdue = 'متأخر';
+  static String raasLedgerLowConfidence(Object? percent) =>
+      'ثقة القراءة $percent٪ — راجعه كويس';
+  static const String raasLedgerEdit = 'تعديل';
+  static const String raasLedgerDelete = 'حذف';
+  static const String raasLedgerEditTitle = 'صحّح السطر';
+  static const String raasLedgerPhone = 'رقم التليفون';
+  static const String raasLedgerAmount = 'إجمالي المبلغ (جنيه)';
+  static const String raasLedgerCount = 'عدد الأقساط';
+  static const String raasLedgerNoteLabel = 'ملاحظة';
+
+  static const String raasLiveTitle = 'يا ميزان بيشتغل قدامك';
+  static const String raasLiveDismiss = 'إخفاء العرض';
+  static const String raasLiveConfirmHint =
+      'راجع الخطوات — التنفيذ المالي مش هيحصل إلا بتأكيدك.';
+  static const String raasLiveConfirm = 'أكّد التنفيذ';
+  static const String raasLiveCancelAction = 'إلغاء العملية';
+  static const String raasLivePauseEdit = 'إيقاف مؤقت للتعديل';
+  static const String raasLiveResume = 'كمّل';
+  static const String raasLiveCustomerName = 'اسم العميل';
+  static const String raasLiveAmount = 'المبلغ (جنيه)';
+
+  static const String raasSettingsTitle = 'إعدادات الصوت والوكلاء';
+  static const String raasFloatingTitle = 'الأيقونة العائمة';
+  static const String raasFloatingToggle = 'أيقونة يا ميزان فوق أي شاشة';
+  static const String raasFloatingHint =
+      'دوسة واحدة تفتح المساعد في وضع الاستماع. اسحبها لأي مكان، ودوسة طويلة تخفيها.';
+  static const String raasFloatingNeedsPermission =
+      'محتاجة سماح «العرض فوق التطبيقات» من إعدادات النظام الأول.';
+  static const String raasFloatingGrant = 'افتح شاشة السماح';
+  static const String raasFloatingAndroidOnly =
+      'متاحة على أندرويد بس — iOS مش بيسمح بأيقونات فوق التطبيقات.';
+  static const String raasFloatingLimits =
+      'ملحوظة: بعض الموبايلات بتقفل الخدمة في الخلفية، والأيقونة ممكن تحتاج تشغيل تاني بعد إعادة تشغيل الموبايل.';
+  static const String raasSpokenTitle = 'التنبيهات الناطقة';
+  static const String raasSpokenToggle = 'انطق التنبيهات المستعجلة';
+  static const String raasSpokenHint =
+      'والتطبيق مفتوح هتسمعها فوراً؛ ولو مقفول هتتنطق أول ما ترجع للتطبيق.';
+  static const String raasHideAmounts = 'إخفاء المبالغ من النطق';
+  static const String raasHideAmountsHint =
+      'عشان محدش حواليك يعرف أرقام عملائك.';
+  static const String raasSpokenTest = 'جرّب تنبيه ناطق';
+  static const String raasVoiceTitle = 'صوت يا ميزان';
+  static const String raasVoiceHint =
+      'بنستخدم صوت الموبايل لو العربي شغال، ولو مش شغال بنستخدم صوت السيرفر تلقائياً.';
+  static const String raasVoiceTest = 'جرّب الصوت';
+  static const String raasVoiceTesting = 'بنجرّب الصوت…';
+  static const String raasVoiceDeviceOk = 'الصوت شغال بصوت الموبايل.';
+  static const String raasVoiceServerOk =
+      'صوت الموبايل العربي مش شغال، فاستخدمنا صوت السيرفر — شغال تمام.';
+  static const String raasVoiceFailed =
+      'الصوت مش شغال دلوقتي — اتأكد من النت وجرّب تاني.';
+  static const String raasContinuousVoice = 'محادثة صوتية مستمرة';
+  static const String raasInterruptVoice = 'قاطع';
+  static const String raasSpeakReplies = 'انطق الردود';
+
+  // ── RaaS v2: تعريف أول تشغيل، جدول الدفتر، ربط تيليجرام العميل ──
+  static const String raasOnboardingSkip = 'تخطي';
+  static const String raasOnboardingNext = 'اللي بعده';
+  static const String raasOnboardingStart = 'يلا بينا';
+  static const String raasOnboardingReplay = 'شوف التعريف من الأول';
+  static const String raasOnboardingReplayHint =
+      'شرح سريع للفريق والأيقونة العائمة والدفتر وتيليجرام والصوت.';
+  static const String raasOnbTeamTitle = 'فريق وكلاء بيشتغل معاك';
+  static const String raasOnbTeamBody =
+      'مدير وتحصيل ومبيعات وخدمة عملاء ومحاسب — بيشتغلوا وانت نايم، وانت اللي بتأكد قبل أي تنفيذ مالي.';
+  static const String raasOnbFloatingTitle = 'أيقونة يا ميزان العائمة';
+  static const String raasOnbFloatingBody =
+      'أيقونة صغيرة فوق أي شاشة تكلم منها المساعد من غير ما تفتح التطبيق. تقدر تشغّلها أو تقفلها من الإعدادات في أي وقت.';
+  static const String raasOnbLedgerTitle = 'صوّر دفترك الورقي';
+  static const String raasOnbLedgerBody =
+      'صوّر صفحة الكشكول وهنقرأ السطور في جدول تراجعه وتصححه، ومفيش حاجة بتتسجل غير بعد تأكيدك.';
+  static const String raasOnbTelegramTitle = 'متابعة العميل على تيليجرام';
+  static const String raasOnbTelegramBody =
+      'اربط العميل مرة واحدة بلينك أو QR يدوس Start، وبعدها توصله تذكيرات الأقساط. مفيش إرسال من غير رقم صحيح وربط وموافقة.';
+  static const String raasOnbVoiceTitle = 'كلم يا ميزان بصوتك';
+  static const String raasOnbVoiceBody =
+      'اطلب كذا حاجة في جملة واحدة وهيتنفذوا قدامك خطوة خطوة، والتنبيهات المستعجلة ممكن تتنطق بصوت واضح.';
+
+  static const String raasLedgerColCustomer = 'العميل';
+  static const String raasLedgerColOperation = 'العملية ونوعها';
+  static const String raasLedgerColPhone = 'رقم التليفون';
+  static const String raasLedgerColAmount = 'المبلغ';
+  static const String raasLedgerColInstallments = 'الأقساط والاستحقاق';
+  static const String raasLedgerMissingCell = 'ناقص — كمّله';
+  static const String raasLedgerNoPhone = 'من غير رقم';
+  static const String raasLedgerNoFollowUp = 'المتابعة مقفولة';
+  static const String raasLedgerFollowUpOn = 'متابعة مفعّلة';
+  static const String raasLedgerDueOn = 'الاستحقاق';
+  static const String raasLedgerCompleteFirst =
+      'فيه سطور ناقصة أو مشكوك فيها مميزة تحت — كمّلها وصحّحها الأول، والتسجيل هيفتح بعد تأكيد المراجعة.';
+  static String raasLedgerInvalidSummary(Object? count) =>
+      '$count سطر محتاج يتكمّل قبل التسجيل.';
+  static const String raasLedgerTypeLabel = 'نوع العملية';
+  static const String raasLedgerTypeHint = 'اختار بيع أو شراء';
+  static const String raasLedgerFollowUpToggle = 'ابعت للعميل متابعة وتذكير';
+  static const String raasLedgerFollowUpHint =
+      'لو مفعّلة لازم رقم موبايل مصري صحيح عشان المتابعة توصله.';
+  static const String raasLedgerDueDateLabel = 'تاريخ الاستحقاق';
+  static const String raasLedgerFixErrors =
+      'صحّح اللي مميز بالأحمر الأول وبعدين احفظ.';
+
+  static const String raasTelegramLinkButton = 'اربط تيليجرام العميل';
+  static const String raasTelegramTitle = 'ربط تيليجرام العميل';
+  static const String raasTelegramHint =
+      'ابعت اللينك للعميل أو خلّيه يصوّر الـ QR، ولازم يدوس Start مرة واحدة عشان الربط يكمّل.';
+  static const String raasTelegramNoSendRule =
+      'مفيش أي إرسال للعميل من غير رقم موبايل صحيح وربط كامل وموافقة منه.';
+  static const String raasTelegramGenerate = 'اعمل لينك الربط';
+  static const String raasTelegramRegenerate = 'اعمل لينك جديد';
+  static const String raasTelegramCopy = 'انسخ اللينك';
+  static const String raasTelegramCopied = 'اللينك اتنسخ — ابعته للعميل.';
+  static const String raasTelegramRefreshStatus = 'حدّث حالة الربط';
+  static const String raasTelegramChecking = 'بنراجع حالة الربط…';
+  static const String raasTelegramLinked = 'مربوط';
+  static const String raasTelegramNotLinked = 'لسه مش مربوط';
+  static const String raasTelegramConsentYes = 'الموافقة موجودة';
+  static const String raasTelegramConsentNo = 'لسه مفيش موافقة';
+  static const String raasTelegramPhoneOk = 'الرقم صحيح';
+  static const String raasTelegramPhoneBad = 'الرقم مش صحيح — صحّحه من بيانات العميل';
+  static const String raasTelegramReady =
+      'جاهز: المتابعة والتذكيرات هتوصله على تيليجرام.';
+  static const String raasTelegramNotReady =
+      'لسه مش جاهز للإرسال — كمّل الربط والموافقة والرقم الصحيح.';
+  static String raasTelegramExpires(Object? when) =>
+      'اللينك صالح لحد $when — لو انتهى اعمل لينك جديد.';
+  static const String raasTelegramUnavailable =
+      'خدمة ربط تيليجرام لسه مش متفعّلة على السيرفر — جرّب تاني بعد ما تتفعّل.';
+  static const String raasTelegramRevoke = 'إلغاء الربط والموافقة';
+  static const String raasTelegramRevokeTitle = 'إلغاء ربط تيليجرام؟';
+  static const String raasTelegramRevokeBody =
+      'هيتوقف إرسال التذكيرات للعميل على تيليجرام لحد ما يربط من جديد ويدوس Start.';
+  static const String raasTelegramRevokeConfirm = 'أيوه، إلغاء الربط';
+  static const String raasTelegramRevoked =
+      'اتلغى الربط والموافقة — مفيش تذكيرات هتتبعت للعميل لحد ما يربط من جديد.';
+  static const String raasTelegramNoContact =
+      'العميل ده ملوش رقم تعريف لسه — احفظه الأول وبعدين اربطه.';
 }

@@ -2,11 +2,14 @@
 // CustomersView — Mizan design system & Figma Nodes #3:206 & #2025:647 compliant
 // ─────────────────────────────────────────────────────────────
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mizan/app/di/di.dart';
+import 'package:mizan/app/services/data_refresh_manager.dart';
 import 'package:mizan/domain/model/contact_model/contact_model.dart';
 import 'package:mizan/presentation/common/state_renderer/state_renderer_impl.dart';
 import 'package:mizan/presentation/customers/contacts_cubit/contacts_cubit.dart';
@@ -45,12 +48,20 @@ class _CustomersScreen extends StatefulWidget {
 class _CustomersScreenState extends State<_CustomersScreen> {
   final ScrollController _scrollController = ScrollController();
   late final TextEditingController _searchController;
+  StreamSubscription<void>? _refreshSubscription;
 
   @override
   void initState() {
     super.initState();
     _searchController = TextEditingController();
     _scrollController.addListener(_onScroll);
+    // أي عملية لمست العملاء (مساعد/دفتر/إضافة يدوية) تحدّث القائمة
+    // لحظياً بنفس البحث والفلتر الحاليين، من غير refresh يدوي.
+    _refreshSubscription = getIt<DataRefreshManager>()
+        .onChangedDebounced(DataDomain.contacts)
+        .listen((_) {
+      if (mounted) context.read<ContactsCubit>().getContacts();
+    });
   }
 
   void _onScroll() {
@@ -65,6 +76,7 @@ class _CustomersScreenState extends State<_CustomersScreen> {
 
   @override
   void dispose() {
+    _refreshSubscription?.cancel();
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();

@@ -34,6 +34,12 @@ class Routes {
   static const String voiceNoteDetailsRoute = '/voiceNoteDetails';
 
   static const String assistantRoute = '/assistant';
+
+  // RaaS v2
+  static const String teamRoute = '/team';
+  static const String ledgerScanRoute = '/ledgerScan';
+  static const String raasSettingsRoute = '/raasSettings';
+  static const String raasOnboardingRoute = '/raasOnboarding';
 }
 
 class AuthVerificationArgs {
