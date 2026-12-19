@@ -9,6 +9,9 @@ class CompanyFlowNodeType {
   static const String ownerApproval = 'owner_approval';
   static const String waitFollowup = 'wait_followup';
   static const String gmailNotify = 'gmail_notify';
+  static const String triggerUpcoming = 'trigger_upcoming';
+  static const String triggerInactive = 'trigger_inactive';
+  static const String weeklySummary = 'weekly_summary';
 
   static const List<String> all = <String>[
     triggerOverdue,
@@ -18,6 +21,9 @@ class CompanyFlowNodeType {
     ownerApproval,
     waitFollowup,
     gmailNotify,
+    triggerUpcoming,
+    triggerInactive,
+    weeklySummary,
   ];
 
   static String titleOf(String type) {
@@ -36,6 +42,12 @@ class CompanyFlowNodeType {
         return 'استنى وتابع';
       case gmailNotify:
         return 'إيميل Gmail';
+      case triggerUpcoming:
+        return 'ميعاد قرب';
+      case triggerInactive:
+        return 'عميل اختفى';
+      case weeklySummary:
+        return 'ملخص أسبوعي';
       default:
         return type;
     }
@@ -57,6 +69,12 @@ class CompanyFlowNodeType {
         return '3 أيام';
       case gmailNotify:
         return 'تنبيه بالإيميل';
+      case triggerUpcoming:
+        return 'قبل الميعاد بيوم';
+      case triggerInactive:
+        return 'ما اشتراش من فترة';
+      case weeklySummary:
+        return 'أرقام الأسبوع ليك';
       default:
         return '';
     }
@@ -181,6 +199,70 @@ class CompanyFlowDefinition {
     );
   }
 
+
+  static CompanyFlowDefinition _chain(String name, List<String> types) {
+    final List<CompanyFlowNode> nodes = <CompanyFlowNode>[];
+    for (int i = 0; i < types.length; i++) {
+      nodes.add(CompanyFlowNode(
+        id: 'n${i + 1}',
+        type: types[i],
+        x: 700 - (i % 4) * 200,
+        y: 60 + (i ~/ 4) * 170,
+      ));
+    }
+    return CompanyFlowDefinition(
+      name: name,
+      enabled: false,
+      nodes: nodes,
+      edges: <CompanyFlowEdge>[
+        for (int i = 0; i + 1 < nodes.length; i++)
+          CompanyFlowEdge(fromId: nodes[i].id, toId: nodes[i + 1].id),
+      ],
+    );
+  }
+
+  /// قالب «فكّر قبل الميعاد»: تذكير ودي قبل الاستحقاق.
+  factory CompanyFlowDefinition.remindBeforeTemplate() => _chain(
+        'فكّر قبل الميعاد',
+        const <String>[
+          CompanyFlowNodeType.triggerUpcoming,
+          CompanyFlowNodeType.customerCard,
+          CompanyFlowNodeType.telegram,
+          CompanyFlowNodeType.geminiReply,
+          CompanyFlowNodeType.ownerApproval,
+        ],
+      );
+
+  /// قالب «رجّع اللي اختفوا»: عملاء ما اشتروش من فترة.
+  factory CompanyFlowDefinition.reviveTemplate() => _chain(
+        'رجّع اللي اختفوا',
+        const <String>[
+          CompanyFlowNodeType.triggerInactive,
+          CompanyFlowNodeType.customerCard,
+          CompanyFlowNodeType.telegram,
+          CompanyFlowNodeType.geminiReply,
+          CompanyFlowNodeType.waitFollowup,
+        ],
+      );
+
+  /// قالب «لخّص أسبوعي»: ملخص أرقام الأسبوع لصاحب المحل.
+  factory CompanyFlowDefinition.weeklySummaryTemplate() => _chain(
+        'لخّص أسبوعي',
+        const <String>[
+          CompanyFlowNodeType.weeklySummary,
+          CompanyFlowNodeType.geminiReply,
+          CompanyFlowNodeType.gmailNotify,
+        ],
+      );
+
+  /// من الصفر: لوحة فاضية يبنيها صاحب المحل بنفسه.
+  factory CompanyFlowDefinition.blank() => CompanyFlowDefinition(
+        name: 'فلو جديد',
+        enabled: false,
+        nodes: <CompanyFlowNode>[],
+        edges: <CompanyFlowEdge>[],
+      );
+
   Map<String, dynamic> definitionToJson() => <String, dynamic>{
     'nodes': nodes.map((CompanyFlowNode n) => n.toJson()).toList(),
     'edges': edges.map((CompanyFlowEdge e) => e.toJson()).toList(),
@@ -223,7 +305,6 @@ class CompanyFlowDefinition {
           )
           .where((CompanyFlowNode n) => n.id.isNotEmpty)
           .toList();
-      if (nodes.isEmpty) return null;
       final Set<String> ids = nodes.map((CompanyFlowNode n) => n.id).toSet();
       final List<CompanyFlowEdge> edges = rawEdges
           .whereType<Map<dynamic, dynamic>>()

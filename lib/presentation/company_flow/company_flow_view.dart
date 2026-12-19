@@ -10,11 +10,13 @@ import 'package:mizan/presentation/resources/color_manager.dart';
 import 'company_flow_icons.dart';
 import 'company_flow_models.dart';
 import 'company_flow_service.dart';
+import 'company_models.dart';
+import 'company_panels.dart';
 
-/// شاشة بناء فلو الشركة — مرحلة 1.
-/// اللوحة فوق (سحب وربط أيقونات حقيقية)، والشات تحتها داخل هذه الشاشة فقط.
-/// منطق الشات هنا محلي وآمن: يفهم طلبات عربية بسيطة معروفة ويعدّل الفلو
-/// مرئيًا ويشرحه كتابة فقط. ليس Gemini حيًا في هذه المرحلة.
+/// شاشة بناء فلو الشركة.
+/// اللوحة فوق (سحب وربط أيقونات حقيقية)، والشات تحتها داخل هذه الشاشة فقط
+/// وكتابة فقط. الشات يروح للسيرفر الأول (Gemini) ويطبق الفلو الراجع مرئيًا؛
+/// لو السيرفر ما ردش فيه رد محلي موسوم بوضوح إنه محلي.
 class CompanyFlowView extends StatefulWidget {
   const CompanyFlowView({super.key});
 
@@ -25,7 +27,10 @@ class CompanyFlowView extends StatefulWidget {
 class _ChatMessage {
   final bool fromOwner;
   final String text;
-  const _ChatMessage(this.fromOwner, this.text);
+
+  /// مصدر الرد: 'Gemini' أو 'رد محلي' — يظهر فوق الرسالة بصراحة.
+  final String source;
+  const _ChatMessage(this.fromOwner, this.text, [this.source = '']);
 }
 
 class _CompanyFlowViewState extends State<CompanyFlowView> {
@@ -55,6 +60,9 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
   bool _loading = true;
   bool _saving = false;
   bool _dryRunning = false;
+  bool _chatSending = false;
+  bool _companyBusy = false;
+  List<CompanyTemplate> _serverTemplates = <CompanyTemplate>[];
   String _status = '';
   int _nodeCounter = 100;
 
@@ -103,6 +111,53 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
       });
     } finally {
       if (mounted) setState(() => _loading = false);
+    }
+    try {
+      final List<CompanyTemplate> templates = await _service.templates();
+      if (mounted && templates.isNotEmpty) {
+        setState(() => _serverTemplates = templates);
+      }
+    } catch (_) {
+      // القوالب المحلية الجاهزة موجودة دائمًا كبديل.
+    }
+  }
+
+  void _applyFlow(CompanyFlowDefinition flow, String status) {
+    _pushUndo();
+    setState(() {
+      _flow = flow;
+      _selectedNodeId = null;
+      _connectFromId = null;
+      _status = status;
+    });
+  }
+
+  Future<void> _toggleCompany(bool value) async {
+    if (_companyBusy) return;
+    setState(() => _companyBusy = true);
+    try {
+      if (value) {
+        await _service.start();
+      } else {
+        await _service.stopAll();
+      }
+      if (!mounted) return;
+      _pushUndo();
+      setState(() {
+        _flow.enabled = value;
+        _status = value
+            ? 'الشركة اشتغلت على السيرفر. احفظ الفلو لو عدّلت فيه.'
+            : 'الشركة وقفت فورًا على السيرفر (إيقاف الكل).';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(
+        () => _status =
+            'ما قدرتش ${value ? 'أشغّل' : 'أوقف'} الشركة على السيرفر، '
+            'فالحالة ما اتغيرتش. جرّب تاني وانت متصل.',
+      );
+    } finally {
+      if (mounted) setState(() => _companyBusy = false);
     }
   }
 
@@ -278,12 +333,67 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
         'لعميل بياناته ناقصة.';
   }
 
-  void _sendChat() {
+  Future<void> _sendChat() async {
     final String text = _chatController.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || _chatSending) return;
     _chatController.clear();
-    setState(() => _messages.add(_ChatMessage(true, text)));
+    setState(() {
+      _messages.add(_ChatMessage(true, text));
+      _chatSending = true;
+    });
+    _scrollChatToBottom();
 
+    // السيرفر الأول: يرجع فلوًا معدلًا نطبقه مرئيًا على اللوحة.
+    try {
+      final CompanyChatResult result = await _service.chat(text, _flow);
+      if (!mounted) return;
+      final String reply = result.reply.isNotEmpty
+          ? result.reply
+          : 'تمام، عدّلت الفلو قدامك.';
+      final String full = result.explanation.isNotEmpty
+          ? '$reply\n\n${result.explanation}'
+          : reply;
+      if (result.flow != null) {
+        _pushUndo();
+        setState(() {
+          _flow = result.flow!;
+          _selectedNodeId = null;
+          _connectFromId = null;
+        });
+      }
+      setState(() {
+        _messages.add(
+          _ChatMessage(false, full, result.usedGemini ? 'Gemini' : 'السيرفر'),
+        );
+        _chatSending = false;
+      });
+      _scrollChatToBottom();
+      return;
+    } catch (_) {
+      // سقوط صادق للرد المحلي، موسوم إنه محلي.
+      if (!mounted) return;
+      final String reply = _localChatReply(text);
+      setState(() {
+        _messages.add(_ChatMessage(false, reply, 'رد محلي — السيرفر ما ردش'));
+        _chatSending = false;
+      });
+      _scrollChatToBottom();
+    }
+  }
+
+  void _scrollChatToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_chatScroll.hasClients) {
+        _chatScroll.animateTo(
+          _chatScroll.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  String _localChatReply(String text) {
     final String normalized = text
         .replaceAll('إ', 'ا')
         .replaceAll('أ', 'ا')
@@ -348,16 +458,7 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
       }
     }
 
-    setState(() => _messages.add(_ChatMessage(false, reply)));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_chatScroll.hasClients) {
-        _chatScroll.animateTo(
-          _chatScroll.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-        );
-      }
-    });
+    return reply;
   }
 
   String? _detectNodeType(String normalized) {
@@ -383,6 +484,15 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
     }
     if (normalized.contains('ايميل') || normalized.contains('gmail')) {
       return CompanyFlowNodeType.gmailNotify;
+    }
+    if (normalized.contains('قبل الميعاد') || normalized.contains('قرب')) {
+      return CompanyFlowNodeType.triggerUpcoming;
+    }
+    if (normalized.contains('اختف') || normalized.contains('رجع')) {
+      return CompanyFlowNodeType.triggerInactive;
+    }
+    if (normalized.contains('اسبوع') || normalized.contains('لخص')) {
+      return CompanyFlowNodeType.weeklySummary;
     }
     if (normalized.contains('اتاخر') || normalized.contains('قسط')) {
       return CompanyFlowNodeType.triggerOverdue;
@@ -472,15 +582,7 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
                 Switch(
                   value: _flow.enabled,
                   activeThumbColor: ColorManager.brandGreen,
-                  onChanged: (bool value) {
-                    _pushUndo();
-                    setState(() {
-                      _flow.enabled = value;
-                      _status = value
-                          ? 'الشركة هتشتغل بعد الحفظ والتجربة الجافة.'
-                          : 'الشركة واقفة.';
-                    });
-                  },
+                  onChanged: _companyBusy ? null : _toggleCompany,
                 ),
               ],
             ),
@@ -520,12 +622,156 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
                         ),
                       ),
                     ),
+                  _buildTemplates(),
                   _buildPalette(),
                   Expanded(flex: 5, child: _buildCanvas()),
                   _buildToolbar(),
+                  _buildPanelsRow(),
                   Expanded(flex: 4, child: _buildChat()),
                 ],
               ),
+      ),
+    );
+  }
+
+
+  Widget _buildTemplates() {
+    final List<(String, CompanyFlowDefinition)> local =
+        <(String, CompanyFlowDefinition)>[
+      ('حصّل فلوسي', CompanyFlowDefinition.collectTemplate()),
+      ('فكّر قبل الميعاد', CompanyFlowDefinition.remindBeforeTemplate()),
+      ('رجّع اللي اختفوا', CompanyFlowDefinition.reviveTemplate()),
+      ('لخّص أسبوعي', CompanyFlowDefinition.weeklySummaryTemplate()),
+      ('من الصفر', CompanyFlowDefinition.blank()),
+    ];
+    return Container(
+      color: ColorManager.background,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: <Widget>[
+            const Text(
+              'قوالب جاهزة:',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: ColorManager.textSecondary,
+              ),
+            ),
+            const SizedBox(width: 8),
+            for (final (String label, CompanyFlowDefinition flow) in local)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                child: ActionChip(
+                  label: Text(label),
+                  backgroundColor: ColorManager.surface,
+                  side: const BorderSide(color: ColorManager.borderDark),
+                  onPressed: () => _applyFlow(
+                    flow.deepCopy(),
+                    'حطيت قالب «$label» على اللوحة. عدّل واحفظ وجرّب قبل التشغيل.',
+                  ),
+                ),
+              ),
+            for (final CompanyTemplate t in _serverTemplates)
+              if (t.flow != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.cloud_outlined, size: 16),
+                    label: Text(t.name),
+                    backgroundColor: ColorManager.lightPrimary,
+                    side: const BorderSide(color: ColorManager.borderDark),
+                    onPressed: () => _applyFlow(
+                      t.flow!.deepCopy(),
+                      'حطيت قالب «${t.name}» من السيرفر على اللوحة.',
+                    ),
+                  ),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPanelsRow() {
+    Widget btn(IconData icon, String label, VoidCallback onTap) {
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(end: 8),
+        child: OutlinedButton.icon(
+          onPressed: onTap,
+          icon: Icon(icon, size: 18),
+          label: Text(label),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: ColorManager.textPrimary,
+            side: const BorderSide(color: ColorManager.borderDark),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      color: ColorManager.surface,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: <Widget>[
+            btn(Icons.bolt_outlined, 'النشاط', () {
+              showCompanySheet(
+                context,
+                CompanyActivitySheet(service: _service),
+              );
+            }),
+            btn(Icons.how_to_reg_outlined, 'الموافقات', () {
+              showCompanySheet(
+                context,
+                CompanyApprovalsSheet(service: _service),
+              );
+            }),
+            btn(Icons.lightbulb_outline, 'اقتراح المدرب', () {
+              showCompanySheet(
+                context,
+                CompanySuggestionsSheet(
+                  service: _service,
+                  onApplyFlow: (CompanyFlowDefinition flow) =>
+                      _applyFlow(flow, 'اتطبق اقتراح المدرب على الفلو.'),
+                  onAddNodeType: (String type) =>
+                      _addNode(type, _nextFreePosition()),
+                ),
+              );
+            }),
+            btn(Icons.swap_horiz, 'التحويلات', () {
+              showCompanySheet(
+                context,
+                CompanyTransferSheet(service: _service),
+              );
+            }),
+            btn(Icons.cell_tower_outlined, 'حالة القنوات', () {
+              showCompanySheet(
+                context,
+                CompanyChannelsSheet(service: _service),
+              );
+            }),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: FilledButton.icon(
+                onPressed: _companyBusy ? null : () => _toggleCompany(false),
+                style: FilledButton.styleFrom(
+                  backgroundColor: ColorManager.error,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                icon: const Icon(Icons.stop_circle_outlined, size: 18),
+                label: const Text('إيقاف الشركة كلها'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -839,13 +1085,30 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
                           : ColorManager.lightPrimary,
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: Text(
-                      message.text,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        height: 1.55,
-                        color: ColorManager.textPrimary,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        if (message.source.isNotEmpty) ...<Widget>[
+                          Text(
+                            message.source,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              color: ColorManager.darkPrimary,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                        ],
+                        Text(
+                          message.text,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            height: 1.55,
+                            color: ColorManager.textPrimary,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 );
@@ -882,7 +1145,7 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
-                  onPressed: _sendChat,
+                  onPressed: _chatSending ? null : _sendChat,
                   style: FilledButton.styleFrom(
                     backgroundColor: ColorManager.brandGreen,
                     padding: const EdgeInsets.symmetric(
@@ -893,7 +1156,7 @@ class _CompanyFlowViewState extends State<CompanyFlowView> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                   ),
-                  child: const Text('ابعت'),
+                  child: Text(_chatSending ? 'بيفكر…' : 'ابعت'),
                 ),
               ],
             ),

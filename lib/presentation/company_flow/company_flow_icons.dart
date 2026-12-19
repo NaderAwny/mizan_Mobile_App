@@ -35,7 +35,11 @@ class _ServiceIconPainter extends CustomPainter {
     final double h = size.height;
     switch (type) {
       case CompanyFlowNodeType.triggerOverdue:
+      case CompanyFlowNodeType.triggerUpcoming:
         _calendar(canvas, w, h);
+        break;
+      case CompanyFlowNodeType.weeklySummary:
+        _chart(canvas, w, h);
         break;
       case CompanyFlowNodeType.customerCard:
         _firebase(canvas, w, h);
@@ -47,6 +51,8 @@ class _ServiceIconPainter extends CustomPainter {
         _gemini(canvas, w, h);
         break;
       case CompanyFlowNodeType.ownerApproval:
+        _approval(canvas, w, h);
+        break;
       case CompanyFlowNodeType.gmailNotify:
         _gmail(canvas, w, h);
         break;
@@ -196,6 +202,64 @@ class _ServiceIconPainter extends CustomPainter {
         ..close(),
       _fill(const Color(0xFFFBBC04)),
     );
+  }
+
+
+  void _approval(Canvas canvas, double w, double h) {
+    canvas.drawCircle(
+      Offset(w / 2, h / 2),
+      w * 0.46,
+      _fill(const Color(0xFF1C4A38)),
+    );
+    final Paint check = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.11
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.28, h * 0.52)
+        ..lineTo(w * 0.44, h * 0.68)
+        ..lineTo(w * 0.74, h * 0.34),
+      check,
+    );
+  }
+
+  void _chart(Canvas canvas, double w, double h) {
+    final RRect body = RRect.fromRectAndRadius(
+      Rect.fromLTWH(w * 0.08, h * 0.1, w * 0.84, h * 0.8),
+      Radius.circular(w * 0.1),
+    );
+    canvas.drawRRect(body, _fill(Colors.white));
+    canvas.drawRRect(
+      body,
+      Paint()
+        ..color = const Color(0xFFDADCE0)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4,
+    );
+    const List<Color> colors = <Color>[
+      Color(0xFF4285F4),
+      Color(0xFFEA4335),
+      Color(0xFFFBBC04),
+      Color(0xFF34A853),
+    ];
+    const List<double> heights = <double>[0.28, 0.45, 0.36, 0.58];
+    for (int i = 0; i < 4; i++) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+            w * (0.2 + i * 0.17),
+            h * (0.8 - heights[i]),
+            w * 0.11,
+            h * heights[i],
+          ),
+          Radius.circular(w * 0.03),
+        ),
+        _fill(colors[i]),
+      );
+    }
   }
 
   void _clock(Canvas canvas, double w, double h) {
